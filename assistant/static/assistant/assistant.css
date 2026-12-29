@@ -1,0 +1,16 @@
+summary { min-height: 48px; padding: 12px 0; color: var(--accent); font-weight: 600; cursor: pointer; }
+summary span { font-weight: 400; }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+.card { margin-top: 16px; padding: 4px 16px 16px; border-radius: 16px; background: var(--card); scroll-margin-top: 80px; }
+.card h2 { margin: 12px 0 0; }
+.card h3 { margin: 14px 0 0; font-size: 1rem; }
+.card :is(ul, ol) { margin: 4px 0; padding-left: 1.3em; }
+.product { display: flex; align-items: center; gap: 12px; min-height: 48px; padding-top: 8px; }
+.product img { flex: none; width: 48px; height: 48px; object-fit: contain; border-radius: 8px; background: #fff; }
+.rows .product { flex-wrap: wrap; }
+.rows .product .text { flex: 1 1 200px; }
+#filled { margin-top: 12px; }
+form + form { margin-top: 28px; }
+ol a { color: var(--accent); }
+ol { padding-left: 1.3em; }
+ol li + li { margin-top: 6px; }

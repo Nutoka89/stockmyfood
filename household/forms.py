@@ -1,0 +1,177 @@
+from django import forms
+from django.conf import settings
+from django.contrib.auth.forms import AuthenticationForm
+from django.contrib.auth.password_validation import (
+    password_validators_help_text_html,
+    validate_password,
+)
+from django.core.exceptions import ValidationError
+from django.utils.translation import get_language
+from django.utils.translation import gettext_lazy as _
+
+from . import countries
+from .access import can_be_open
+from .links import client_address
+from .models import Household, Invitation, LoginAttempt, Role, User
+
+
+class LoginForm(AuthenticationForm):
+    error_messages = {
+        **AuthenticationForm.error_messages,
+        "invalid_login": _("Email address or password is wrong."),
+        "too_many": _("Too many attempts. Please try again in 15 minutes."),
+    }
+
+    def clean(self):
+        email = self.cleaned_data.get("username")
+        if not email or not self.cleaned_data.get("password"):
+            return self.cleaned_data
+        address = client_address(self.request)
+        if not LoginAttempt.allow(email, address):
+            raise ValidationError(self.error_messages["too_many"], code="too_many")
+        super().clean()
+        LoginAttempt.clear(email, address)
+        return self.cleaned_data
+
+
+class NewUserForm(forms.ModelForm):
+    """Creates an account. The role never comes from the form, only from the calling view."""
+
+    password = forms.CharField(
+        label=_("Password"),
+        strip=False,
+        widget=forms.PasswordInput(attrs={"autocomplete": "new-password"}),
+        help_text=password_validators_help_text_html,
+    )
+
+    class Meta:
+        model = User
+        fields = ["name", "email"]
+        widgets = {
+            "name": forms.TextInput(attrs={"autocomplete": "name"}),
+            "email": forms.EmailInput(attrs={"autocomplete": "username"}),
+        }
+
+    def clean_email(self):
+        return self.cleaned_data["email"].lower()
+
+    def _post_clean(self):
+        super()._post_clean()
+        password = self.cleaned_data.get("password")
+        if password:
+            try:
+                validate_password(password, self.instance)
+            except ValidationError as error:
+                self.add_error("password", error)
+
+    def create(self, role, language=""):
+        self.instance.role = role
+        self.instance.language = language
+        self.instance.set_password(self.cleaned_data["password"])
+        return self.save()
+
+
+class CountryField(forms.ChoiceField):
+    def __init__(self, **kwargs):
+        super().__init__(
+            label=_("Where you shop"),
+            choices=countries.choices,
+            required=False,
+            help_text=_(
+                "Open Food Facts then gives product names as they are on the packages there."
+            ),
+            **kwargs,
+        )
+
+
+class SetupForm(NewUserForm):
+    household_name = forms.CharField(label=_("Household name"), max_length=60)
+    country = CountryField(initial=lambda: countries.USUAL.get(get_language()[:2], ""))
+
+    open_access = forms.ChoiceField(
+        label=_("Do you want to sign in to use the stock?"),
+        choices=[
+            ("", _("Yes, everyone has an account")),
+            ("1", _("No, everyone in the home network can use it")),
+        ],
+        required=False,
+        initial="",
+        widget=forms.RadioSelect,
+        help_text=_(
+            "Without signing in, anyone in your network can see and change the stock. Settings, "
+            "backups and people always need your account. You can change this later."
+        ),
+    )
+
+    field_order = ["household_name", "country", "name", "email", "password", "open_access"]
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        if not can_be_open():
+            del self.fields["open_access"]
+
+
+class HouseholdForm(forms.ModelForm):
+    country = CountryField()
+
+    class Meta:
+        model = Household
+        fields = ["name", "country"]
+
+
+class AccountForm(forms.ModelForm):
+    language = forms.ChoiceField(
+        label=_("Language"),
+        choices=[("", _("As on the device")), *settings.LANGUAGES],
+        required=False,
+    )
+    current_password = forms.CharField(
+        label=_("Current password"),
+        required=False,
+        strip=False,
+        widget=forms.PasswordInput(attrs={"autocomplete": "current-password"}),
+        help_text=_("Only needed to change the email address."),
+    )
+
+    class Meta:
+        model = User
+        fields = ["name", "language", "email"]
+
+    def clean_email(self):
+        return self.cleaned_data["email"].lower()
+
+    def clean(self):
+        cleaned = super().clean()
+        if "email" in self.changed_data and not self.instance.check_password(
+            cleaned.get("current_password", "")
+        ):
+            self.add_error("current_password", _("Please enter your current password."))
+        return cleaned
+
+
+class InvitationForm(forms.ModelForm):
+    class Meta:
+        model = Invitation
+        fields = ["role"]
+        widgets = {"role": forms.RadioSelect}
+
+
+class RoleForm(forms.Form):
+    role = forms.ChoiceField(label=_("Role"), choices=Role, widget=forms.RadioSelect)
+
+
+class DeleteAccountForm(forms.Form):
+    password = forms.CharField(
+        label=_("Current password"),
+        strip=False,
+        widget=forms.PasswordInput(attrs={"autocomplete": "current-password"}),
+    )
+
+    def __init__(self, user, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.user = user
+
+    def clean_password(self):
+        if not self.user.check_password(self.cleaned_data["password"]):
+            raise ValidationError(_("This password is wrong."))
+        return self.cleaned_data["password"]

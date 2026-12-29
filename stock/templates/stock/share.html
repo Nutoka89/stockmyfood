@@ -1,0 +1,13 @@
+{% extends "household/base.html" %}{% load i18n static %}
+{% block head %}<link rel="stylesheet" href="{% static 'stock/stock.css' %}">{% endblock %}
+{% block header %}<div class="bar"><a class="plain" href="{% url 'share_list' %}">{% translate "Back" %}</a><h1>{% translate "Share" %}</h1><button class="primary" form="form">{% translate "Send" %}</button></div>{% endblock %}
+{% block content %}
+<p>{% translate "This is sent to Open Food Facts and is public from then on. Please compare it with the package." %}</p>
+{% if by_ai %}<p class="message warn">{% translate "An AI may have filled in some of this. Only send what is on the package." %}</p>{% endif %}
+<p>{% translate "Barcode" %}: <strong>{{ product.code }}</strong></p>
+{% if has_photo %}<img class="shared" src="{% url 'image' product.image %}" alt="{% translate 'Picture of the product' %}">
+<p class="muted">{% translate "The photo should show the front of the package, and no people or anything private." %}</p>{% endif %}
+<form id="form" method="post">{% csrf_token %}{% include "household/fields.html" %}
+<button class="wide" name="action" value="skip" formnovalidate>{% translate "Do not share this one" %}</button></form>
+<p class="muted">{% translate "Your stock, dates, places and names of people are not sent." %}</p>
+{% endblock %}

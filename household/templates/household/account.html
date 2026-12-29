@@ -1,0 +1,3 @@
+{% extends "household/form_page.html" %}{% load i18n %}
+{% block heading %}{% translate "Your account" %}{% endblock %}
+{% block after %}<a class="button danger wide" href="{% url 'account_delete' %}">{% translate "Delete account" %}</a>{% endblock %}

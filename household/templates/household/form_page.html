@@ -1,0 +1,9 @@
+{% extends "household/base.html" %}{% load i18n %}
+{% block header %}<div class="bar">
+<a class="plain" href="{% block back %}{% url 'manage' %}{% endblock %}">{% translate "Back" %}</a>
+<h1>{% block heading %}{% endblock %}</h1>
+<button class="primary" form="form">{% block submit %}{% translate "Save" %}{% endblock %}</button>
+</div>{% endblock %}
+{% block content %}{% block intro %}{% endblock %}
+<form id="form" method="post">{% csrf_token %}{% include "household/fields.html" %}</form>
+{% block after %}{% endblock %}{% endblock %}

@@ -1,0 +1,47 @@
+<p align="right"><a href="../README.md">Start page</a> · <b>English</b> · <a href="develop.de.md">Deutsch</a></p>
+
+# How StockMyFood is built
+
+- One installation is one household, with its own SQLite database and its own secret key in the `data` volume. Households share nothing, so no query can mix them up. To run a second household, start a second installation.
+- **Owners** invite people, change roles and rename the household. **Members** use the stock. At least one owner always remains.
+- Every page needs a login unless its view says otherwise or the household does without, see `household/access.py`. `AccessTest` fails for a new page until someone decides who may open it.
+- New barcodes are looked up once at [Open Food Facts](https://world.openfoodfacts.org) (data under ODbL, pictures under CC BY-SA). Only the barcode is sent, unless someone adds a product there. The answers are kept in a table of their own.
+- While scanning, the camera picture stays on the phone, where [zxing-wasm](https://github.com/Sec-ant/zxing-wasm) (MIT) reads the barcode.
+- `assistant/claude.py` is the only module that talks to Claude, through the official SDK. Everything else hands it texts and pictures and gets JSON in a fixed format, so another model, for example one running at home, can take its place.
+- Python with Django, no JavaScript framework. Code and texts are in English, `locale` holds the German and French translations.
+
+## Branches
+
+- `main` is the released version, the one to install.
+- `dev` is where new things come together and are tested. Pull requests go there. When it has proven itself, it is merged into `main`.
+
+To try out what is new, best on a separate installation, because going back after an update is only possible with a backup:
+
+```sh
+git clone -b dev https://github.com/nutoka89/stockmyfood.git stockmyfood-dev
+```
+
+## Develop
+
+```sh
+python -m venv .venv && . .venv/bin/activate
+pip install -r requirements-dev.txt
+export STOCKMYFOOD_DEBUG=1
+python manage.py migrate
+python manage.py setup_link
+python manage.py runserver
+```
+
+Before a commit:
+
+```sh
+ruff check . && ruff format --check .
+python manage.py test
+```
+
+After changing texts (needs gettext), run this, translate the new entries in `locale/de/LC_MESSAGES` and `locale/fr/LC_MESSAGES`, and finish with `python manage.py compilemessages`:
+
+```sh
+python manage.py makemessages -l de -l fr
+python manage.py makemessages -l de -l fr -d djangojs -i "*/vendor/*" -i staticfiles
+```

@@ -1,0 +1,107 @@
+<p align="right"><a href="../README.md">Start page</a> · <b>English</b> · <a href="guide.de.md">Deutsch</a></p>
+
+# Using StockMyFood
+
+Installation and settings of the server are in [install.md](install.md).
+
+## The list
+
+Choose the storage place at the top. “Use first” shows only what should go soon, the most urgent on top. The search knows other words for the same thing (“shrimp” also finds prawns) and names matches in other storage places.
+
+- Tap an entry to see and change all its details.
+- Tap the amount or swipe the entry a little to the left, and the button for taking out appears. A long swipe takes out at once. “Undo” puts it back.
+- "More" has "Recently taken out", where you can put something back later too. "Move" scans a product, label or compartment and asks for the new place.
+- The button next to the search opens the view: filter by compartment or tag, sort, group (by category, compartment, age or best-before date) and choose which details to show. Every storage place remembers its own view, on this device only. At first, every list is grouped by category.
+
+## Storing
+
+1. Scan the barcode. If your household knows the product already, your own details apply. Otherwise the app asks Open Food Facts.
+2. If it is known there, name and picture are filled in right away. With an AI, brand, category and tags are added, which can be turned off under "AI account". If the picture is missing, the app asks whether you want to take one.
+3. If Open Food Facts does not know the barcode or does not answer, the app asks whether you want to use the AI. It recognises the product in a photo and fills in the rest. If no AI is set up or the daily limit is reached, the app says so, and you type in the name once. If a barcode cannot be read, the app points to the photo with the AI after ten seconds.
+4. After saving, the app asks whether you want to add a product that is unknown there to Open Food Facts, if sharing is turned on.
+
+You can always save without answering any of these questions. Homemade and loose food is stored with "Without barcode". If you like, put a label on it that you printed beforehand and scan it as well. The app never gives out a number by itself.
+
+## AI
+
+Optional. An owner opens "More", "Management and settings", "AI account" and chooses one. It is used by everyone in the household:
+
+- **Claude** with a key from the [Claude Console](https://platform.claude.com)
+- **ChatGPT** with a key from the [OpenAI platform](https://platform.openai.com)
+- **A model of your own** on a computer at home, see below
+
+It then
+
+- recognises products in photos and suggests name, brand, category and tags,
+- adds missing details after a scan (can be switched off) or for the whole stock,
+- suggests recipes from what should be used first,
+- draws symbols for storage places.
+
+You pay Anthropic or OpenAI for the use. The pages show estimates, and there is a daily limit, 30 requests at first. Without an AI, at the limit or without internet everything else keeps working.
+
+Sent are the photos you take for it with the barcode you scanned, and the names, details and pictures of products, for recipes the stock list. Own photos are otherwise only sent when you start "Add missing details". Keys are stored in `assistant.json` in the data directory, readable only for the app, and are never shown again. Before the AI works through the stock, the app saves a backup, at most once a day.
+
+If you host the app for others, `STOCKMYFOOD_ASSISTANT=server` removes these settings. A Claude key then comes from `STOCKMYFOOD_CLAUDE_KEY` and the daily limit from `STOCKMYFOOD_CLAUDE_LIMIT`. Pass these to the container yourself, `compose.yaml` does not.
+
+### A model of your own
+
+Enter the address of the computer it runs on, for example `http://192.168.1.10:11434`, and pick a model. There is no daily limit, and nothing leaves your network.
+
+- **Ollama** needs `OLLAMA_HOST=0.0.0.0` to answer other computers. It has no password, so do not make it reachable from outside.
+- **LM Studio, llama.cpp, vLLM** and others work through the OpenAI protocol (`/v1/chat/completions`). Give the model room for at least 8192 tokens there. With Ollama the app does that itself.
+- Which model fits which computer: [suggestions](local-models.md).
+- For photos the model has to see pictures. Small models make more mistakes. With Gemma 3 (4B) on four processor cores and without a graphics card, a photo took about a minute.
+- Answers may take up to ten minutes. The app does not hold a request open that long, so a reverse proxy needs no special setting.
+
+## Tutorial
+
+New people find a tutorial on their list for two weeks, later under "More", "Management and settings". It runs the real pages with made-up stock in the browser: store something, look at it, take it out and filter the list. Nothing of it is saved.
+
+## Shopping list
+
+Products with a barcode can have a minimum, set under "More details" when storing or editing. The app counts all storage places together and lists what has fallen below it.
+
+## Stocktaking, favorites, review and table
+
+- An entry can be remembered as a favorite. Favorites are offered while storing, for things that are bought or cooked again and again.
+- "First stocktaking" is for what is already in the freezer. While it is on, storing asks for the rough age on all phones. The setup offers it at the end, later it is under "More", "Management and settings". For a single thing, tap "Only roughly known" when storing. Estimates are always shown as such.
+- "More", "Management and settings", "Year in review" shows what was used most and what stayed longest. "Stock as a table" downloads a CSV file.
+
+## Labels
+
+Under "More", "Management and settings", "Print labels" the app makes PDF sheets with QR codes: numbers (`GT-0001`) for food without a barcode, and codes for compartments (`FACH-0001`). Numbers are reserved when a sheet is made and never given out twice, so sheets can be printed ahead.
+
+## Languages and country
+
+The app speaks English, German and French. It follows the language of the device, and everyone can choose another one for their account. The country where the household shops is a separate setting under "More", "Management and settings", "Household". It decides in which language Open Food Facts names the products, so a German-speaking household in France gets the names from French packages.
+
+## Adding to Open Food Facts
+
+When Open Food Facts does not know a product, the household can add it there. This is off until an owner turns it on under "More", "Management and settings", "Open Food Facts account", with a free account there that the whole household uses. The list then offers new products after storing. Someone looks at each one and sends it, nothing is sent by itself. If Open Food Facts does not answer, the app keeps trying for a week.
+
+- Sent are the barcode, name, brand, contents and language on the package, and the photo if its box is ticked. Place, time and camera are removed from the photo first. A random-looking number per person goes along, so that moderators can block one person instead of everyone. Contributions are public under the licenses of Open Food Facts.
+- The user name and password are in `openfoodfacts.json` in the data directory, readable only for the app, and not in backups.
+- `STOCKMYFOOD_FOOD_FACTS_TEST=1` uses the test server of Open Food Facts for looking up and adding. It has accounts of its own.
+
+If you host the app for others, `STOCKMYFOOD_FOOD_FACTS_USER` and `STOCKMYFOOD_FOOD_FACTS_PASSWORD` bring one account for all households. They only see a switch. Pass these to the container yourself, `compose.yaml` does not.
+
+## Backups
+
+The app saves a backup every night, and before an update, an import, restoring, emptying the stock and changes by the AI. It keeps the last 7 nightly ones and 10 others. Owners find them under "More", "Management and settings", "Backups", where they can also make, download, restore and delete one.
+
+- A backup is a ZIP file with the stock, its history and the pictures. Accounts, passwords, AI keys and `secret_key` are not in it.
+- Restoring replaces the stock and leaves accounts alone. Printed codes stay valid, and numbers of labels are never given out again.
+- The files are in `backups` in the data directory, so on the same disk as the app. To have them elsewhere, mount a folder of your choice there. It has to belong to user 1000:
+
+  ```yaml
+      volumes:
+        - data:/data
+        - /path/to/backups:/data/backups
+  ```
+
+- From the command line: `docker compose exec stockmyfood python manage.py backup`
+- On a new server, set up the household, then choose the downloaded file under "More", "Management and settings", "Import data from another server". Invite the others again.
+
+## Import data from another server
+
+In StockMyFood, an owner opens "More", "Management and settings", "Import data from another server" and chooses a backup. This works with backups of another StockMyFood and of FoodStock, the predecessor of this app. Compartment and label codes stay valid. You can repeat this to start over with a newer backup, which replaces the whole stock.

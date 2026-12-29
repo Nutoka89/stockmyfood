@@ -1,0 +1,24 @@
+services:
+  stockmyfood:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "${STOCKMYFOOD_PORT:-8000}:8000"
+    environment:
+      STOCKMYFOOD_URL: ${STOCKMYFOOD_URL:-http://localhost:8000}
+      STOCKMYFOOD_TRUSTED_PROXIES: ${STOCKMYFOOD_TRUSTED_PROXIES:-}
+      STOCKMYFOOD_SETUP: ${STOCKMYFOOD_SETUP:-browser}
+      STOCKMYFOOD_FOOD_FACTS_TEST: ${STOCKMYFOOD_FOOD_FACTS_TEST:-}
+      TZ: ${TZ:-Europe/Berlin}
+    volumes:
+      - data:/data
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+
+volumes:
+  data:

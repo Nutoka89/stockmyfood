@@ -1,0 +1,6 @@
+{% extends "household/form_page.html" %}{% load i18n %}
+{% block heading %}{{ person.name }}{% endblock %}
+{% block intro %}<p class="muted">{{ person.email }}</p>{% include "household/roles.html" %}{% endblock %}
+{% block after %}
+{% if not person.is_owner %}<form method="post" action="{% url 'member_reset_link' person.pk %}">{% csrf_token %}<button class="wide">{% translate "Link for a new password" %}</button></form>{% endif %}
+<a class="button danger wide" href="{% url 'member_remove' person.pk %}">{% translate "Remove from household" %}</a>{% endblock %}

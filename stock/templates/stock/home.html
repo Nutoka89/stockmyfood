@@ -1,0 +1,139 @@
+{% extends "household/base.html" %}{% load i18n static %}
+{% block head %}<link rel="stylesheet" href="{% static 'stock/stock.css' %}">
+<script src="{% url 'texts' %}" defer></script>
+<script src="{% static 'stock/vendor/zxing-reader-3.1.9.js' %}" defer></script>
+<script src="{% static 'stock/scanner.js' %}" defer></script>
+<script src="{% static 'stock/basics.js' %}" defer></script>
+{% block practice %}{% endblock %}<script src="{% static 'stock/list.js' %}" defer></script>
+<script src="{% static 'stock/stock.js' %}" defer></script>
+{% endblock %}
+{% block header %}<div class="bar"><h1 class="brand">{% include "household/brand.html" %}</h1></div>{% endblock %}
+{% block content %}{% block guide %}{% if is_new %}<div id="tutorial-offer" class="message" hidden><strong>{% translate "New here?" %}</strong>
+<p>{% translate "Practise storing and taking out with made-up stock. It takes two minutes." %}</p>
+<div class="pair"><a class="button primary" href="{% url 'tutorial' %}">{% translate "Start the tutorial" %}</a><button type="button">{% translate "No, thanks" %}</button></div></div>{% endif %}{% endblock %}
+<div id="stock" data-api="{% url 'home' %}api/" data-claude="{% url 'ai' %}api/" data-ai="{{ claude.name }}" data-company="{{ claude.company }}" data-images="{% url 'home' %}images/" data-offer="{% url 'share_list' %}" data-token="{{ csrf_token }}">
+<a class="button wide" id="survey" href="{% url 'survey' %}" hidden>{% translate "First stocktaking is running: stop" %}</a>
+<div class="areas" id="areas" role="group" aria-label="{% translate 'Storage place' %}"></div>
+<p id="summary" class="muted"></p>
+<a class="button wide" id="shopping" href="{% url 'shopping' %}" hidden></a>
+<a class="button wide" id="share" href="{% url 'share_list' %}" hidden></a>
+<div id="search-row"><input id="search" type="search" placeholder="{% translate 'Search' %}" aria-label="{% translate 'Search' %}" autocomplete="off">
+<button type="button" id="view-open" aria-label="{% translate 'View and filters' %}"><svg class="symbol" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h8.800M17.200 7H20M4 17h2.800M11.200 17H20M12.800 7a2.200 2.200 0 1 0 4.400 0a2.200 2.200 0 1 0-4.400 0M6.800 17a2.200 2.200 0 1 0 4.400 0a2.200 2.200 0 1 0-4.400 0"/></svg></button></div>
+<div class="chips" id="quick"></div>
+<div id="list"></div>
+<p id="empty" class="muted" role="status"></p>
+<div id="elsewhere"></div>
+{% if user.is_owner %}<a class="button primary wide" id="first-area" href="{% url 'first_areas' %}" hidden>{% translate "Choose storage places" %}</a>{% endif %}
+</div>{% endblock %}
+{% block dialogs %}
+<dialog id="scan" aria-labelledby="scan-title" data-wasm="{% static 'stock/vendor/zxing-reader-3.1.9.wasm' %}">
+<div class="top"><div class="bar"><h2 id="scan-title"></h2><button type="button" class="plain" id="scan-close"></button></div></div>
+<div id="scan-done" class="message" role="status" hidden><span></span>
+<div id="scan-share" hidden><p>{% translate "Open Food Facts does not know it yet. Do you want to add it there?" %}</p>
+<div class="pair"><a class="button" id="scan-share-link">{% translate "Look and send" %}</a><button type="button" id="scan-share-no">{% translate "Not now" %}</button></div></div></div>
+<div id="scan-target">
+<div class="areas" id="scan-areas" role="group" aria-label="{% translate 'Storage place' %}"></div>
+<div id="scan-shelf-box"><strong id="scan-shelf-label">{% translate "Compartment (optional)" %}</strong>
+<div class="chips" id="scan-shelves" role="group" aria-labelledby="scan-shelf-label"></div></div>
+</div>
+<div id="camera"><video id="video" playsinline muted></video><div id="frame"></div><button type="button" id="torch" hidden>{% translate "Light" %}</button></div>
+<p id="scan-message" role="status"></p>
+<div id="scan-favorites"><strong id="favorites-title">{% translate "Favorites" %}</strong>
+<div class="chips" id="favorites" role="group" aria-labelledby="favorites-title"></div></div>
+<label class="button wide" id="scan-photo-label" hidden>{% translate "Photograph the barcode" %}<input id="scan-photo" class="file" type="file" accept="image/*" capture="environment"></label>
+<button type="button" class="wide" id="scan-no-label" hidden>{% translate "Save without a label" %}</button>
+<label class="button primary wide" id="scan-claude-label" hidden>{% blocktranslate with ai=claude.name %}Photo with {{ ai }}{% endblocktranslate %}<input id="scan-claude" class="file" type="file" accept="image/*" capture="environment"></label>
+<button type="button" class="wide" id="scan-no-code">{% translate "Without barcode" %}</button>
+<p class="muted" id="scan-claude-note" hidden></p>
+<form id="scan-form" class="inline"><input id="scan-input" placeholder="{% translate 'Number below the code' %}" aria-label="{% translate 'Number below the code' %}" autocomplete="off" autocapitalize="characters"><button>{% translate "Next" %}</button></form>
+</dialog>
+
+<dialog id="view" aria-labelledby="view-title">
+<form id="view-form">
+<div class="top"><div class="bar"><h2 id="view-title"></h2><button type="button" class="plain" data-close>{% translate "Done" %}</button></div></div>
+<div class="field" id="only"><strong id="only-title">{% translate "Show only" %}</strong>
+<div class="inline" role="group" aria-labelledby="only-title"><select id="only-shelf" aria-label="{% translate 'Compartment' %}"></select><select id="only-tag" aria-label="{% translate 'Tag' %}"></select></div></div>
+<div class="field"><label for="v-layout">{% translate "Display" %}</label><select id="v-layout" name="layout"><option value="images">{% translate "With pictures" %}</option><option value="compact">{% translate "Without pictures" %}</option></select></div>
+<div class="field"><label for="v-sort">{% translate "Sort" %}</label><select id="v-sort" name="sort"><option value="old"></option><option value="new">{% translate "Newest first" %}</option><option value="name">{% translate "By name" %}</option><option value="category">{% translate "By category" %}</option></select></div>
+<div class="field"><label for="v-group">{% translate "Group" %}</label><select id="v-group" name="group"><option value="category">{% translate "By category" %}</option><option value="shelf">{% translate "By compartment" %}</option><option value="age"></option><option value="">{% translate "Do not group" %}</option></select></div>
+<fieldset><legend>{% translate "Show these details" %}</legend>
+<label class="choice"><input type="checkbox" name="age"> {% translate "In here since" %}</label>
+<label class="choice"><input type="checkbox" name="use_by"> {% translate "Best before" %}</label>
+<label class="choice"><input type="checkbox" name="shelf"> {% translate "Compartment" %}</label>
+<label class="choice"><input type="checkbox" name="brand"> {% translate "Brand" %}</label>
+<label class="choice"><input type="checkbox" name="category"> {% translate "Category" %}</label>
+<label class="choice"><input type="checkbox" name="tags"> {% translate "Tags" %}</label>
+<label class="choice"><input type="checkbox" name="note"> {% translate "Note" %}</label>
+<label class="choice"><input type="checkbox" name="code"> {% translate "Label number" %}</label></fieldset>
+<button type="button" class="wide" id="view-reset">{% translate "Reset" %}</button>
+<p class="muted">{% translate "The view applies to this device only, separately for each storage place." %}</p>
+</form>
+</dialog>
+
+<dialog id="editor" aria-labelledby="editor-title">
+<form id="editor-form" novalidate>
+<div class="top"><div class="bar"><button type="button" class="plain" data-close>{% translate "Cancel" %}</button><h2 id="editor-title"></h2><button class="primary" id="editor-save">{% translate "Save" %}</button></div>
+<p class="error" id="editor-error" role="alert"></p></div>
+<p class="message" id="editor-hint" role="status" hidden></p>
+<div class="message" id="photo-ask" role="status" hidden><p></p><div class="pair"><button type="button" class="primary" id="photo-yes">{% translate "Take a photo" %}</button><button type="button" id="photo-no"></button></div>{% if may_set_up_ai %}<a class="plain" id="photo-setup" href="{% url 'ai' %}">{% translate "Set up an AI" %}</a>{% endif %}</div>
+<p class="muted" id="claude-note" role="status" hidden></p>
+<div class="areas" id="editor-areas" role="group" aria-label="{% translate 'Storage place' %}"></div>
+<div class="pair" id="editor-actions"><button type="button" id="editor-part">{% translate "Take a part" %}</button><button type="button" id="editor-move">{% translate "Move" %}</button></div>
+<button type="button" id="editor-image" aria-label="{% translate 'Enlarge the picture' %}" hidden><img alt="{% translate 'Picture of the product' %}"></button>
+<div class="photos" id="photos"><label class="button" id="claude-photo-label" hidden>{% blocktranslate with ai=claude.name %}Photo with {{ ai }}{% endblocktranslate %}<input id="claude-photo" class="file" type="file" accept="image/*" capture="environment"></label>
+<label class="button"><span id="own-photo-text"></span><input id="own-photo" class="file" type="file" accept="image/*" capture="environment"></label>
+<button type="button" class="plain" id="photo-remove">{% translate "Remove photo" %}</button></div>
+<p class="muted" id="claude-limit" hidden></p>
+<div class="field"><label for="f-name">{% translate "Name" %}</label><input id="f-name" name="name" maxlength="120" autocomplete="off"></div>
+<div class="field" id="label-box"><strong id="label-title">{% translate "Own label" %}</strong>
+<div class="chips" role="group" aria-labelledby="label-title"><button type="button" data-label="">{% translate "None" %}</button><button type="button" data-label="scan">{% translate "Scan a label" %}</button></div>
+<div class="help">{% translate "Print the labels beforehand, under “More”, “Management and settings”, “Print labels”." %}</div></div>
+<div class="field"><label for="f-quantity">{% translate "Amount" %}</label>
+<div class="stepper"><button type="button" data-step="-1" aria-label="{% translate 'Less' %}">−</button><input id="f-quantity" name="quantity" inputmode="decimal" autocomplete="off"><button type="button" data-step="1" aria-label="{% translate 'More of it' %}">+</button>
+<select name="unit" aria-label="{% translate 'Unit' %}">{% for unit in units %}<option value="{{ unit.value }}">{{ unit.label }}</option>{% endfor %}</select></div>
+<div class="message" id="unit-ask" role="status" hidden><span></span><div class="pair"><button type="button" id="unit-yes"></button><button type="button" id="unit-no"></button></div></div></div>
+<div class="field"><strong id="shelf-title">{% translate "Compartment (optional)" %}</strong>
+<div class="chips" id="editor-shelves" role="group" aria-labelledby="shelf-title"></div>
+<input name="shelf" maxlength="40" autocomplete="off" aria-label="{% translate 'New compartment' %}" placeholder="{% translate 'Or type a new one' %}"></div>
+<div class="field" id="stored-box"><div id="age-box" hidden><strong id="age-title"></strong>
+<div class="chips" id="ages" role="group" aria-labelledby="age-title"></div></div>
+<label for="f-stored" id="stored-label"></label><input id="f-stored" name="stored_on" type="date"><input name="age" type="hidden">
+<button type="button" class="plain" id="age-ask">{% translate "Only roughly known" %}</button></div>
+<div class="field"><label for="f-use-by">{% translate "Best before" %}</label><input id="f-use-by" name="use_by" type="date"></div>
+<details><summary>{% translate "More details" %}</summary>
+<div class="field" id="minimum-box"><label for="f-minimum">{% translate "Always keep at least" %}</label><input id="f-minimum" name="minimum" inputmode="decimal" autocomplete="off" aria-describedby="minimum-help">
+<div class="help" id="minimum-help">{% translate "If there is less in all storage places together, it appears on the shopping list. Empty means never." %}</div></div>
+<div class="field"><label for="f-brand">{% translate "Brand" %}</label><input id="f-brand" name="brand" maxlength="80" autocomplete="off"></div>
+<div class="field"><label for="f-category">{% translate "Category" %}</label><input id="f-category" name="category" maxlength="40" list="categories" autocomplete="off"><datalist id="categories"></datalist></div>
+<div class="field"><label for="f-tags">{% translate "Tags, separated by commas" %}</label><input id="f-tags" name="tags" maxlength="250" autocomplete="off"></div>
+<div class="field"><label for="f-note">{% translate "Note" %}</label><input id="f-note" name="note" maxlength="300" autocomplete="off"></div>
+</details>
+<button type="button" class="wide" id="editor-favorite"></button>
+<button type="button" class="danger wide" id="editor-delete">{% translate "Delete entry" %}</button>
+</form>
+</dialog>
+
+<dialog id="picker" aria-labelledby="picker-title">
+<div class="top"><div class="bar"><h2 id="picker-title"></h2><button type="button" class="plain" data-close>{% translate "Close" %}</button></div></div>
+<p id="picker-hint"></p><div id="picker-list"></div><div id="picker-actions"></div>
+</dialog>
+
+<dialog id="amount" aria-labelledby="amount-title">
+<form id="amount-form" novalidate>
+<div class="top"><div class="bar"><button type="button" class="plain" data-close>{% translate "Cancel" %}</button><h2 id="amount-title"></h2><button class="primary" id="amount-save"></button></div>
+<p class="error" id="amount-error" role="alert"></p></div>
+<p id="amount-text"></p>
+<div class="chips" id="fractions"></div>
+<div class="field"><label for="a-quantity" id="amount-label"></label><div class="stepper"><button type="button" data-step="-1" aria-label="{% translate 'Less' %}">−</button><input id="a-quantity" name="quantity" inputmode="decimal" autocomplete="off"><button type="button" data-step="1" aria-label="{% translate 'More of it' %}">+</button></div></div>
+<div id="amount-target"><div class="field"><strong id="target-title">{% translate "Where to?" %}</strong><div class="areas" id="target-areas" role="group" aria-labelledby="target-title"></div></div>
+<div class="field" id="target-shelf-box"><strong id="target-shelf-title">{% translate "Compartment (optional)" %}</strong><div class="chips" id="target-shelves" role="group" aria-labelledby="target-shelf-title"></div></div>
+<button type="button" class="wide" id="target-scan">{% translate "Scan the compartment code" %}</button></div>
+</form>
+</dialog>
+
+<dialog id="viewer" aria-labelledby="viewer-title">
+<div class="top"><div class="bar"><h2 id="viewer-title"></h2><button type="button" class="plain" data-close>{% translate "Close" %}</button></div></div>
+<img alt="{% translate 'Picture of the product' %}">
+</dialog>
+<div id="toast" role="status" hidden><span></span><button type="button"></button></div>
+{% endblock %}

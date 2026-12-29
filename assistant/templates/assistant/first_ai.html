@@ -1,0 +1,9 @@
+{% extends "household/base.html" %}{% load i18n static %}
+{% block head %}<link rel="stylesheet" href="{% static 'assistant/assistant.css' %}">{% endblock %}
+{% block header %}<p class="brand">{% include "household/brand.html" %}</p>{% endblock %}
+{% block nav %}{% endblock %}
+{% block content %}<h1>{% translate "Would you like help from an AI?" %}</h1>
+<p>{% translate "It recognises products in photos, adds brand, category and tags, suggests recipes and draws symbols. This is optional, and you can set it up later under “More”, “Management and settings” too." %}</p>
+{% include "assistant/providers.html" %}
+<form method="post">{% csrf_token %}<button class="{% if current.enabled %}primary {% endif %}wide">{% if current.enabled %}{% translate "Done" %}{% else %}{% translate "Continue without AI" %}{% endif %}</button></form>
+{% endblock %}

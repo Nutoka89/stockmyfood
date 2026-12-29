@@ -1,0 +1,3048 @@
+# German translation of StockMyFood.
+msgid ""
+msgstr ""
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-29 08:32+0100\n"
+"Language: de\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: assistant/chatgpt.py:33
+msgid "The OpenAI key is not accepted."
+msgstr "Der Schlüssel von OpenAI wird nicht angenommen."
+
+#: assistant/chatgpt.py:35
+msgid "The OpenAI key may not use this model."
+msgstr "Der Schlüssel von OpenAI darf dieses Modell nicht benutzen."
+
+#: assistant/chatgpt.py:37
+msgid "This ChatGPT model is not available for the key."
+msgstr "Dieses ChatGPT-Modell gibt es für den Schlüssel nicht."
+
+#: assistant/chatgpt.py:39
+msgid "There is no credit left at OpenAI."
+msgstr "Bei OpenAI ist kein Guthaben mehr da."
+
+#: assistant/chatgpt.py:41
+msgid "OpenAI takes no more requests right now. Please try again later."
+msgstr ""
+"OpenAI nimmt gerade keine Anfragen mehr an. Bitte versuch es später noch "
+"einmal."
+
+#: assistant/chatgpt.py:43
+msgid "OpenAI has a disruption right now. Please try again later."
+msgstr "OpenAI hat gerade eine Störung. Bitte versuch es später noch einmal."
+
+#: assistant/chatgpt.py:44
+msgid "OpenAI refused the request."
+msgstr "OpenAI hat die Anfrage abgelehnt."
+
+#: assistant/chatgpt.py:64
+msgid "OpenAI cannot be reached."
+msgstr "OpenAI ist nicht erreichbar."
+
+#: assistant/claude.py:47
+msgid "The Claude key is not accepted."
+msgstr "Der Claude-Schlüssel wird nicht angenommen."
+
+#: assistant/claude.py:49
+msgid "The Claude key may not use this model."
+msgstr "Der Claude-Schlüssel darf dieses Modell nicht benutzen."
+
+#: assistant/claude.py:51
+msgid "This Claude model is not available for the key."
+msgstr "Dieses Claude-Modell steht für den Schlüssel nicht zur Verfügung."
+
+#: assistant/claude.py:53
+msgid "Claude takes no more requests right now. Please try again later."
+msgstr ""
+"Claude nimmt gerade keine weiteren Anfragen an. Bitte versuche es später "
+"noch einmal."
+
+#: assistant/claude.py:57
+msgid "Claude has a disruption right now. Please try again later."
+msgstr "Claude ist gerade gestört. Bitte versuche es später noch einmal."
+
+#: assistant/claude.py:59
+msgid "Claude refused the request. Is there credit left in the Claude Console?"
+msgstr ""
+"Claude hat die Anfrage abgelehnt. Ist in der Claude Console noch Guthaben da?"
+
+#: assistant/claude.py:62
+msgid "Claude cannot be reached."
+msgstr "Claude ist nicht erreichbar."
+
+#: assistant/forms.py:16
+msgid "API key"
+msgstr "API-Schlüssel"
+
+#: assistant/forms.py:37
+#, python-format
+msgid ""
+"This does not look like a key from %(company)s. It starts with %(start)s"
+msgstr ""
+"Das sieht nicht nach einem Schlüssel von %(company)s aus. Er beginnt mit "
+"%(start)s"
+
+#: assistant/forms.py:44 assistant/forms.py:122
+msgid "Model"
+msgstr "Modell"
+
+#: assistant/forms.py:51
+#, python-format
+msgid ""
+"%(name)s: %(about)s. A photo costs about %(photo)s, recipe ideas %(recipe)s."
+msgstr ""
+"%(name)s: %(about)s. Ein Foto kostet etwa %(photo)s, Rezeptideen %(recipe)s."
+
+#: assistant/forms.py:65
+msgid "Requests per day at most"
+msgstr "Anfragen höchstens pro Tag"
+
+#: assistant/forms.py:68
+msgid "0 is off. Does not count for a model of your own."
+msgstr "0 heißt aus. Gilt nicht für ein eigenes Modell."
+
+#: assistant/forms.py:71
+msgid "Add missing details when storing"
+msgstr "Beim Einlagern fehlende Angaben nachschlagen"
+
+#: assistant/forms.py:74
+msgid ""
+"After a scan, brand, category and tags are looked up by themselves. That is "
+"one request for each new product. Taking a photo for it always works."
+msgstr ""
+"Nach dem Scannen ergänzt die KI Marke, Kategorie und Tags von selbst. Das "
+"ist je neuem Produkt eine Anfrage. Ein Foto kannst du ihr immer schicken."
+
+#: assistant/forms.py:82
+msgid "Address"
+msgstr "Adresse"
+
+#: assistant/forms.py:108
+#, python-format
+msgid "This is not an address, for example %(example)s."
+msgstr "Das ist keine Adresse. Beispiel: %(example)s"
+
+#: assistant/forms.py:114
+msgid ""
+"In its container the app only finds itself there. Enter the address of the "
+"computer in your network."
+msgstr ""
+"Dort findet die App in ihrem Container nur sich selbst. Gib die Adresse des "
+"Rechners in deinem Netz ein."
+
+#: assistant/forms.py:129
+#, python-format
+msgid "%(model)s (cannot see pictures)"
+msgstr "%(model)s (kann keine Bilder sehen)"
+
+#: assistant/jobs.py:51
+msgid "The answer is gone. Please try again."
+msgstr "Die Antwort ist nicht mehr da. Bitte versuch es noch einmal."
+
+#: assistant/local.py:42
+#, python-format
+msgid "The local model cannot be reached at %(url)s."
+msgstr "Das lokale Modell ist unter %(url)s nicht erreichbar."
+
+#: assistant/local.py:62
+#, python-format
+msgid "There is a server at %(url)s, but none with a language model."
+msgstr ""
+"Unter %(url)s antwortet ein Server, aber keiner mit einem Sprachmodell."
+
+#: assistant/local.py:147
+#, python-format
+msgid "The local model reports an error: %(error)s"
+msgstr "Das lokale Modell meldet einen Fehler: %(error)s"
+
+#: assistant/local.py:150
+msgid "The local model took too long to answer."
+msgstr "Das lokale Modell hat zu lange gebraucht."
+
+#: assistant/prompts.py:17
+msgid "Meat"
+msgstr "Fleisch"
+
+#: assistant/prompts.py:18
+msgid "Fish"
+msgstr "Fisch"
+
+#: assistant/prompts.py:19 stock/practice.py:50
+msgid "Vegetables"
+msgstr "Gemüse"
+
+#: assistant/prompts.py:20
+msgid "Fruit"
+msgstr "Obst"
+
+#: assistant/prompts.py:21 stock/practice.py:31
+msgid "Ready meals"
+msgstr "Fertiggericht"
+
+#: assistant/prompts.py:22
+msgid "Pizza"
+msgstr "Pizza"
+
+#: assistant/prompts.py:23
+msgid "Side dishes"
+msgstr "Beilagen"
+
+#: assistant/prompts.py:24
+msgid "Sauces"
+msgstr "Soßen"
+
+#: assistant/prompts.py:25
+msgid "Herbs"
+msgstr "Kräuter"
+
+#: assistant/prompts.py:26
+msgid "Cheese"
+msgstr "Käse"
+
+#: assistant/prompts.py:27
+msgid "Bread and pastries"
+msgstr "Backwaren"
+
+#: assistant/prompts.py:28
+msgid "Desserts"
+msgstr "Desserts"
+
+#: assistant/prompts.py:29
+msgid "Ice cream"
+msgstr "Eis"
+
+#: assistant/prompts.py:30
+msgid "Pasta and rice"
+msgstr "Nudeln und Reis"
+
+#: assistant/prompts.py:31 stock/practice.py:42
+msgid "Canned food"
+msgstr "Konserven"
+
+#: assistant/prompts.py:32
+msgid "Baking ingredients"
+msgstr "Backzutaten"
+
+#: assistant/prompts.py:33
+msgid "Spices"
+msgstr "Gewürze"
+
+#: assistant/prompts.py:34
+msgid "Breakfast"
+msgstr "Frühstück"
+
+#: assistant/prompts.py:35
+msgid "Sweets and snacks"
+msgstr "Süßes und Snacks"
+
+#: assistant/prompts.py:36
+msgid "Drinks"
+msgstr "Getränke"
+
+#: assistant/prompts.py:37 stock/icons.py:60
+msgid "Household goods"
+msgstr "Haushalt"
+
+#: assistant/prompts.py:38
+msgid "Other"
+msgstr "Sonstiges"
+
+#: assistant/providers.py:43 assistant/providers.py:61
+msgid "fast and cheapest, recommended"
+msgstr "schnell und am günstigsten, empfohlen"
+
+#: assistant/providers.py:44 assistant/providers.py:62
+msgid "stronger, about 20 times the price"
+msgstr "stärker, etwa 20-mal so teuer"
+
+#: assistant/providers.py:46
+msgid "strongest, about 40 times the price, Anthropic keeps requests 30 days"
+msgstr ""
+"am stärksten, etwa 40-mal so teuer, Anthropic bewahrt Anfragen 30 Tage auf"
+
+#: assistant/providers.py:63
+msgid "strongest, about 80 times the price"
+msgstr "am stärksten, etwa 80-mal so teuer"
+
+#: assistant/services.py:84 assistant/templates/assistant/details.html:9
+#: assistant/templates/assistant/recipes.html:9
+msgid "No AI is set up yet."
+msgstr "Es ist noch keine KI eingerichtet."
+
+#: assistant/services.py:89
+#, python-format
+msgid "The daily limit of %(limit)s requests has been reached."
+msgstr "Das Tageslimit von %(limit)s Anfragen ist erreicht."
+
+#: assistant/services.py:183
+#, python-format
+msgid "%(model)s cannot see pictures. An owner can choose another model."
+msgstr ""
+"%(model)s kann keine Bilder sehen. Ein Besitzer kann ein anderes Modell "
+"wählen."
+
+#: assistant/services.py:189 stock/services.py:226
+msgid "The photo could not be read."
+msgstr "Das Foto konnte nicht gelesen werden."
+
+#: assistant/services.py:299 stock/views.py:371
+msgid ""
+"The backup could not be saved, so nothing was changed. Is the disk full?"
+msgstr ""
+"Die Sicherung ließ sich nicht speichern, deshalb wurde nichts geändert. Ist "
+"die Festplatte voll?"
+
+#: assistant/services.py:374 stock/services.py:109
+msgid "This code cannot be read."
+msgstr "Dieser Code ist nicht lesbar."
+
+#: assistant/services.py:463 assistant/services.py:466
+#: assistant/services.py:555 assistant/services.py:566 stock/services.py:91
+msgid "This request is incomplete. Please reload the page."
+msgstr "Die Anfrage ist unvollständig. Bitte lade die Seite neu."
+
+#: assistant/services.py:471
+msgid "This proposal is no longer there."
+msgstr "Dieser Vorschlag ist nicht mehr da."
+
+#: assistant/services.py:578
+msgid "The chosen ingredients are gone. Please choose again."
+msgstr "Die gewählten Zutaten sind nicht mehr da. Bitte wähle neu."
+
+#: assistant/services.py:580 assistant/templates/assistant/recipes.html:10
+msgid "There is nothing in stock for a recipe yet."
+msgstr "Für ein Rezept ist noch nichts im Vorrat."
+
+#: assistant/services.py:605
+#, python-format
+msgid "%(ai)s had no usable idea right now. Please try again."
+msgstr "%(ai)s hatte gerade keine brauchbare Idee. Versuch es noch einmal."
+
+#: assistant/services.py:610
+#, python-format
+msgid "%(ai)s has no other idea right now. Change the wish or try again."
+msgstr ""
+"%(ai)s fällt gerade nichts anderes ein. Ändere den Wunsch oder versuch es "
+"noch einmal."
+
+#: assistant/services.py:623 stock/services.py:210
+msgid "Please enter a name."
+msgstr "Bitte einen Namen eingeben."
+
+#: assistant/services.py:630
+#, python-format
+msgid "%(ai)s has not managed a usable symbol. Please try again."
+msgstr ""
+"%(ai)s ist gerade kein brauchbares Symbol gelungen. Versuch es noch einmal."
+
+#: assistant/templates/assistant/details.html:7
+#: assistant/templates/assistant/key.html:3
+#: assistant/templates/assistant/local.html:3
+#: assistant/templates/assistant/recipes.html:7
+#: assistant/templates/assistant/settings.html:3
+#: household/templates/household/account_delete.html:2
+#: household/templates/household/form_page.html:3
+#: household/templates/household/manage.html:2
+#: household/templates/household/open_access.html:2
+#: stock/templates/stock/areas.html:2 stock/templates/stock/backup.html:2
+#: stock/templates/stock/backups.html:2 stock/templates/stock/empty.html:2
+#: stock/templates/stock/history.html:2 stock/templates/stock/import.html:2
+#: stock/templates/stock/labels.html:2 stock/templates/stock/review.html:3
+#: stock/templates/stock/share.html:3 stock/templates/stock/share_list.html:3
+#: stock/templates/stock/share_settings.html:3
+#: stock/templates/stock/shelves.html:2 stock/templates/stock/shopping.html:3
+#: stock/templates/stock/survey.html:2
+msgid "Back"
+msgstr "Zurück"
+
+#: assistant/templates/assistant/details.html:7
+#: household/templates/household/manage.html:13
+msgid "Add missing details"
+msgstr "Angaben ergänzen"
+
+#: assistant/templates/assistant/details.html:10
+#, python-format
+msgid ""
+"%(ai)s looks at everything in stock where brand, category or tags are "
+"missing, and adds them. What is already there stays. The app keeps a copy of "
+"the database first."
+msgstr ""
+"%(ai)s sieht sich alles im Vorrat an, bei dem Marke, Kategorie oder Tags "
+"fehlen, und trägt sie nach. Was schon dasteht, bleibt. Vorher legt die App "
+"eine Kopie der Datenbank an."
+
+#: assistant/templates/assistant/details.html:11
+msgid ""
+"Names and pictures of the products stay at home. This can take a while, so "
+"keep the page open."
+msgstr ""
+"Namen und Bilder der Produkte bleiben zu Hause. Das kann eine Weile dauern, "
+"lass die Seite so lange offen."
+
+#: assistant/templates/assistant/details.html:11
+#, python-format
+msgid ""
+"Names and pictures of the products, your own photos too, are sent to "
+"%(company)s for this."
+msgstr ""
+"Dafür gehen Namen und Bilder der Produkte an %(company)s, auch deine eigenen "
+"Fotos."
+
+#: assistant/templates/assistant/details.html:15
+#, python-format
+msgid "Proposals from %(ai)s"
+msgstr "Vorschläge von %(ai)s"
+
+#: assistant/templates/assistant/details.html:16
+msgid ""
+"Only what you accept is changed. Remove the tick where the current value "
+"should stay."
+msgstr ""
+"Geändert wird nur, was du übernimmst. Nimm den Haken weg, wo der jetzige "
+"Wert bleiben soll."
+
+#: assistant/templates/assistant/details.html:18
+msgid "Keep everything as it is"
+msgstr "Bei allen das Jetzige behalten"
+
+#: assistant/templates/assistant/details.html:19
+msgid "Not found"
+msgstr "Nicht gefunden"
+
+#: assistant/templates/assistant/details.html:20
+#, python-format
+msgid ""
+"%(ai)s does not ask about these again by itself. Fill them in under “Edit”, "
+"or take a new photo with %(ai)s there. “Tick off” removes the entry from "
+"this list."
+msgstr ""
+"Danach fragt die App nicht von selbst noch einmal. Trag die Angaben unter "
+"„Bearbeiten“ ein oder mach dort ein neues Foto mit %(ai)s. „Erledigt“ nimmt "
+"den Eintrag aus dieser Liste."
+
+#: assistant/templates/assistant/details.html:22
+msgid "Ask about all of them again"
+msgstr "Alle noch einmal fragen"
+
+#: assistant/templates/assistant/details.html:23
+msgid "Check again"
+msgstr "Erneut prüfen"
+
+#: assistant/templates/assistant/details.html:24
+#, python-format
+msgid ""
+"%(ai)s looks at everything once more, complete entries too. Empty fields are "
+"filled. Where %(ai)s sees something differently, you get a proposal."
+msgstr ""
+"%(ai)s sieht sich alles noch einmal an, auch Vollständiges. Leere Felder "
+"werden ausgefüllt. Sieht %(ai)s etwas anders als eingetragen, bekommst du "
+"einen Vorschlag."
+
+#: assistant/templates/assistant/first_ai.html:5
+msgid "Would you like help from an AI?"
+msgstr "Soll dir eine KI helfen?"
+
+#: assistant/templates/assistant/first_ai.html:6
+msgid ""
+"It recognises products in photos, adds brand, category and tags, suggests "
+"recipes and draws symbols. This is optional, and you can set it up later "
+"under “More”, “Management and settings” too."
+msgstr ""
+"Sie erkennt Produkte auf Fotos, ergänzt Marke, Kategorie und Tags, schlägt "
+"Rezepte vor und zeichnet Symbole. Das ist freiwillig und geht auch später "
+"unter „Mehr“, „Verwalten und Einstellungen“."
+
+#: assistant/templates/assistant/first_ai.html:8
+#: household/templates/household/done_page.html:2
+#: stock/templates/stock/home.html:53
+msgid "Done"
+msgstr "Fertig"
+
+#: assistant/templates/assistant/first_ai.html:8
+msgid "Continue without AI"
+msgstr "Ohne KI weiter"
+
+#: assistant/templates/assistant/key.html:6
+#, python-format
+msgid "%(ai)s is in use, with the key ending in %(key_end)s."
+msgstr "%(ai)s wird benutzt, mit dem Schlüssel, der auf %(key_end)s endet."
+
+#: assistant/templates/assistant/key.html:6
+#, python-format
+msgid "%(ai)s is set up with the key ending in %(key_end)s, but not in use."
+msgstr ""
+"%(ai)s ist mit dem Schlüssel eingerichtet, der auf %(key_end)s endet, wird "
+"aber nicht benutzt."
+
+#: assistant/templates/assistant/key.html:7
+#, python-format
+msgid "Use %(ai)s"
+msgstr "%(ai)s benutzen"
+
+#: assistant/templates/assistant/key.html:8
+msgid "How to get a key"
+msgstr "So bekommst du einen Schlüssel"
+
+#: assistant/templates/assistant/key.html:10
+#, python-format
+msgid ""
+"Create an account at %(company)s for developers. A subscription to %(ai)s "
+"does not include it."
+msgstr ""
+"Leg bei %(company)s ein Konto für Entwickler an. In einem Abo von %(ai)s ist "
+"das nicht enthalten."
+
+#: assistant/templates/assistant/key.html:11
+#, python-format
+msgid ""
+"Load some credit under <a href=\"%(url)s\" target=\"_blank\" rel=\"noopener "
+"noreferrer\">Billing</a>. A few dollars last long, a photo costs far less "
+"than a cent with the recommended model."
+msgstr ""
+"Lade unter <a href=\"%(url)s\" target=\"_blank\" rel=\"noopener "
+"noreferrer\">Billing</a> etwas Guthaben auf. Ein paar Dollar reichen lange, "
+"ein Foto kostet mit dem empfohlenen Modell weit weniger als einen Cent."
+
+#: assistant/templates/assistant/key.html:12
+#, python-format
+msgid ""
+"Create a key under <a href=\"%(url)s\" target=\"_blank\" rel=\"noopener "
+"noreferrer\">API keys</a> and copy it right away. It is only shown once."
+msgstr ""
+"Erstelle unter <a href=\"%(url)s\" target=\"_blank\" rel=\"noopener "
+"noreferrer\">API keys</a> einen Schlüssel und kopier ihn gleich. Er wird nur "
+"einmal gezeigt."
+
+#: assistant/templates/assistant/key.html:13
+msgid ""
+"Paste it here. The app checks it free of charge and never shows it again."
+msgstr ""
+"Füg ihn hier ein. Die App prüft ihn kostenlos und zeigt ihn nie wieder an."
+
+#: assistant/templates/assistant/key.html:18
+msgid "Until a new key works, the current one stays."
+msgstr "Bis ein neuer Schlüssel funktioniert, bleibt der jetzige."
+
+#: assistant/templates/assistant/key.html:19
+msgid "Check and save"
+msgstr "Prüfen und speichern"
+
+#: assistant/templates/assistant/key.html:20
+#, python-format
+msgid ""
+"Photos you take for it and the names, pictures and stock list of your "
+"products are sent to %(company)s. Names and email addresses of people are "
+"never sent. You pay %(company)s directly for the use."
+msgstr ""
+"Fotos, die du dafür machst, sowie Namen, Bilder und Vorratsliste deiner "
+"Produkte gehen an %(company)s. Namen und E-Mail-Adressen der Personen gehen "
+"nie mit. Die Nutzung bezahlst du direkt an %(company)s."
+
+#: assistant/templates/assistant/key.html:24
+#, python-format
+msgid ""
+"Estimates in US cents with prices from %(prices_from)s. Your invoice from "
+"%(company)s is what counts."
+msgstr ""
+"Schätzung in US-Cent mit Preisen vom %(prices_from)s. Es gilt die Abrechnung "
+"von %(company)s."
+
+#: assistant/templates/assistant/key.html:25
+#: assistant/templates/assistant/local.html:16
+msgid "Use this model"
+msgstr "Modell übernehmen"
+
+#: assistant/templates/assistant/key.html:26
+msgid "Remove the key"
+msgstr "Schlüssel entfernen"
+
+#: assistant/templates/assistant/local.html:3
+#: assistant/templates/assistant/providers.html:4
+msgid "A model of your own"
+msgstr "Eigenes Modell"
+
+#: assistant/templates/assistant/local.html:6
+msgid ""
+"A language model on a computer of your own can do all of this. Photos and "
+"stock lists then stay at home, and it costs nothing per request."
+msgstr ""
+"Ein Sprachmodell auf einem eigenen Rechner kann das alles auch. Fotos und "
+"Vorratsliste bleiben dann zu Hause, und Anfragen kosten nichts."
+
+#: assistant/templates/assistant/local.html:7
+msgid ""
+"Small models make more mistakes than Claude or ChatGPT, and without a good "
+"graphics card an answer takes minutes. For photos the model has to see "
+"pictures."
+msgstr ""
+"Kleine Modelle machen mehr Fehler als Claude oder ChatGPT, und ohne "
+"Grafikkarte dauert eine Antwort leicht eine Minute und länger. Für Fotos "
+"muss das Modell Bilder sehen können."
+
+#: assistant/templates/assistant/local.html:11
+msgid ""
+"Works with Ollama, LM Studio, llama.cpp and others that understand the "
+"OpenAI protocol. Ollama only answers other computers once "
+"OLLAMA_HOST=0.0.0.0 is set there. It asks for no password, so leave it in "
+"your home network."
+msgstr ""
+"Geht mit Ollama, LM Studio, llama.cpp und anderen, die das Protokoll von "
+"OpenAI verstehen. Ollama antwortet anderen Rechnern erst, wenn dort "
+"OLLAMA_HOST=0.0.0.0 gesetzt ist. Es fragt nach keinem Passwort, also gib es "
+"nicht nach außen frei."
+
+#: assistant/templates/assistant/local.html:12
+msgid "Find models"
+msgstr "Modelle suchen"
+
+#: assistant/templates/assistant/local.html:17
+msgid "There is no model on this computer yet. Load one there first."
+msgstr "Auf diesem Rechner ist noch kein Modell. Lade dort zuerst eines."
+
+#: assistant/templates/assistant/providers.html:2
+#: assistant/templates/assistant/providers.html:3
+#: assistant/templates/assistant/providers.html:4
+msgid "In use"
+msgstr "Wird benutzt"
+
+#: assistant/templates/assistant/providers.html:2
+#: assistant/templates/assistant/providers.html:3
+#: assistant/templates/assistant/providers.html:4
+msgid "Set up, not in use"
+msgstr "Eingerichtet, wird nicht benutzt"
+
+#: assistant/templates/assistant/providers.html:2
+msgid "From Anthropic, with a key of your own"
+msgstr "Von Anthropic, mit eigenem Schlüssel"
+
+#: assistant/templates/assistant/providers.html:3
+msgid "From OpenAI, with a key of your own"
+msgstr "Von OpenAI, mit eigenem Schlüssel"
+
+#: assistant/templates/assistant/providers.html:4
+msgid "On a computer at home, for example with Ollama"
+msgstr "Auf einem Rechner zu Hause, zum Beispiel mit Ollama"
+
+#: assistant/templates/assistant/recipes.html:7
+#: household/templates/household/more.html:6
+msgid "Recipe ideas"
+msgstr "Rezeptideen"
+
+#: assistant/templates/assistant/recipes.html:12
+msgid "What has to go?"
+msgstr "Was soll weg?"
+
+#: assistant/templates/assistant/recipes.html:13
+msgid "Search ingredient"
+msgstr "Zutat suchen"
+
+#: assistant/templates/assistant/recipes.html:18
+msgctxt "eating"
+msgid "People"
+msgstr "Personen"
+
+#: assistant/templates/assistant/recipes.html:18
+#: assistant/templates/assistant/recipes.html:19
+msgid "Any"
+msgstr "Egal"
+
+#: assistant/templates/assistant/recipes.html:19
+msgid "Time"
+msgstr "Kochzeit"
+
+#: assistant/templates/assistant/recipes.html:19
+#, python-format
+msgid "up to %(n)s minutes"
+msgstr "bis %(n)s Minuten"
+
+#: assistant/templates/assistant/recipes.html:20
+msgid "Wish"
+msgstr "Wunsch"
+
+#: assistant/templates/assistant/recipes.html:20
+msgid "For example vegetarian, for children"
+msgstr "Zum Beispiel vegetarisch, für Kinder"
+
+#: assistant/templates/assistant/recipes.html:21
+msgid "Get ideas"
+msgstr "Ideen holen"
+
+#: assistant/templates/assistant/recipes.html:22
+#, python-format
+msgid ""
+"Everything is optional. %(ai)s suggests two dishes, by itself from what "
+"should be used first."
+msgstr ""
+"Alle Angaben sind freiwillig. %(ai)s schlägt zwei Gerichte vor, ohne Auswahl "
+"aus dem, was zuerst weg sollte."
+
+#: assistant/templates/assistant/recipes.html:23
+msgid "Your stock list stays at home. This can take a few minutes."
+msgstr "Deine Vorratsliste bleibt zu Hause. Das kann ein paar Minuten dauern."
+
+#: assistant/templates/assistant/recipes.html:23
+#, python-format
+msgid ""
+"Your stock list is sent to %(company)s for this. Each time counts as one "
+"request."
+msgstr ""
+"Dafür geht deine Vorratsliste an %(company)s. Jeder Abruf zählt als eine "
+"Anfrage."
+
+#: assistant/templates/assistant/recipes.html:27
+msgid "More ideas"
+msgstr "Weitere Ideen"
+
+#: assistant/templates/assistant/settings.html:3
+#: household/templates/household/manage.html:11
+msgid "AI"
+msgstr "KI"
+
+#: assistant/templates/assistant/settings.html:5
+msgid ""
+"An AI recognises products in photos, adds brand, category and tags, suggests "
+"recipes and draws symbols. Everything else works without it. Choose who does "
+"this for you:"
+msgstr ""
+"Eine KI erkennt Produkte auf Fotos, ergänzt Marke, Kategorie und Tags, "
+"schlägt Rezepte vor und zeichnet Symbole. Alles andere geht auch ohne. "
+"Wähle, wer das für dich macht:"
+
+#: assistant/templates/assistant/settings.html:10
+#, python-format
+msgid "Used today: %(used)s, left: %(left)s."
+msgstr "Heute benutzt: %(used)s, noch frei: %(left)s."
+
+#: assistant/templates/assistant/settings.html:11
+#, python-format
+msgid "%(n)s request since %(since)s, about $%(cost)s."
+msgid_plural "%(n)s requests since %(since)s, about $%(cost)s."
+msgstr[0] "%(n)s Anfrage seit %(since)s, etwa %(cost)s $."
+msgstr[1] "%(n)s Anfragen seit %(since)s, etwa %(cost)s $."
+
+#: assistant/templates/assistant/settings.html:12
+#: household/templates/household/form_page.html:5
+#: stock/templates/stock/home.html:75
+msgid "Save"
+msgstr "Speichern"
+
+#: assistant/templates/assistant/settings.html:13
+msgid "Use no AI"
+msgstr "Keine KI benutzen"
+
+#: assistant/views.py:57
+msgid "The AI is off."
+msgstr "Die KI ist aus."
+
+#: assistant/views.py:65 assistant/views.py:107 household/views.py:188
+#: household/views.py:228 household/views.py:279 stock/views.py:147
+#: stock/views.py:206
+msgid "Saved."
+msgstr "Gespeichert."
+
+#: assistant/views.py:91
+msgid "The key has been removed."
+msgstr "Der Schlüssel ist entfernt."
+
+#: assistant/views.py:94 assistant/views.py:159
+#, python-format
+msgid "%(ai)s is in use now."
+msgstr "%(ai)s wird jetzt benutzt."
+
+#: assistant/views.py:101
+msgid "The key works and has been saved."
+msgstr "Der Schlüssel funktioniert und ist gespeichert."
+
+#: household/countries.py:9
+msgid "Austria"
+msgstr "Österreich"
+
+#: household/countries.py:10
+msgid "Belgium"
+msgstr "Belgien"
+
+#: household/countries.py:11
+msgid "Canada"
+msgstr "Kanada"
+
+#: household/countries.py:12
+msgid "Switzerland"
+msgstr "Schweiz"
+
+#: household/countries.py:13
+msgid "Czechia"
+msgstr "Tschechien"
+
+#: household/countries.py:14
+msgid "Germany"
+msgstr "Deutschland"
+
+#: household/countries.py:15
+msgid "Denmark"
+msgstr "Dänemark"
+
+#: household/countries.py:16
+msgid "Spain"
+msgstr "Spanien"
+
+#: household/countries.py:17
+msgid "Finland"
+msgstr "Finnland"
+
+#: household/countries.py:18
+msgid "France"
+msgstr "Frankreich"
+
+#: household/countries.py:19
+msgid "United Kingdom"
+msgstr "Vereinigtes Königreich"
+
+#: household/countries.py:20
+msgid "Ireland"
+msgstr "Irland"
+
+#: household/countries.py:21
+msgid "Italy"
+msgstr "Italien"
+
+#: household/countries.py:22
+msgid "Luxembourg"
+msgstr "Luxemburg"
+
+#: household/countries.py:23
+msgid "Netherlands"
+msgstr "Niederlande"
+
+#: household/countries.py:24
+msgid "Norway"
+msgstr "Norwegen"
+
+#: household/countries.py:25
+msgid "Poland"
+msgstr "Polen"
+
+#: household/countries.py:26
+msgid "Portugal"
+msgstr "Portugal"
+
+#: household/countries.py:27
+msgid "Sweden"
+msgstr "Schweden"
+
+#: household/countries.py:28
+msgid "United States"
+msgstr "Vereinigte Staaten"
+
+#: household/countries.py:35
+msgid "Any, names in the language of the app"
+msgstr "Beliebig, Namen in der Sprache der App"
+
+#: household/forms.py:21
+msgid "Email address or password is wrong."
+msgstr "E-Mail-Adresse oder Passwort ist falsch."
+
+#: household/forms.py:22
+msgid "Too many attempts. Please try again in 15 minutes."
+msgstr "Zu viele Versuche. Bitte in 15 Minuten noch einmal probieren."
+
+#: household/forms.py:41 stock/forms.py:143
+msgid "Password"
+msgstr "Passwort"
+
+#: household/forms.py:77 household/models.py:22
+msgid "Where you shop"
+msgstr "Wo du einkaufst"
+
+#: household/forms.py:81
+msgid ""
+"Open Food Facts then gives product names as they are on the packages there."
+msgstr ""
+"Open Food Facts nennt Produkte dann so, wie sie dort auf der Packung stehen."
+
+#: household/forms.py:88 household/models.py:21
+msgid "Household name"
+msgstr "Name des Haushalts"
+
+#: household/forms.py:92
+msgid "Do you want to sign in to use the stock?"
+msgstr "Soll man sich für den Vorrat anmelden?"
+
+#: household/forms.py:94
+msgid "Yes, everyone has an account"
+msgstr "Ja, jeder hat ein Konto"
+
+#: household/forms.py:95
+msgid "No, everyone in the home network can use it"
+msgstr "Nein, jeder im Heimnetz kann ihn benutzen"
+
+#: household/forms.py:101
+msgid ""
+"Without signing in, anyone in your network can see and change the stock. "
+"Settings, backups and people always need your account. You can change this "
+"later."
+msgstr ""
+"Ohne Anmeldung kann jeder in deinem Netz den Vorrat sehen und ändern. "
+"Einstellungen, Sicherungen und Personen brauchen immer dein Konto. Du kannst "
+"das später ändern."
+
+#: household/forms.py:124 household/models.py:62
+msgid "Language"
+msgstr "Sprache"
+
+#: household/forms.py:125
+msgid "As on the device"
+msgstr "Wie auf dem Gerät"
+
+#: household/forms.py:129 household/forms.py:165
+msgid "Current password"
+msgstr "Aktuelles Passwort"
+
+#: household/forms.py:133
+msgid "Only needed to change the email address."
+msgstr "Nur nötig, wenn du die E-Mail-Adresse änderst."
+
+#: household/forms.py:148
+msgid "Please enter your current password."
+msgstr "Bitte dein aktuelles Passwort eingeben."
+
+#: household/forms.py:160 household/models.py:61 household/models.py:125
+msgid "Role"
+msgstr "Rolle"
+
+#: household/forms.py:176
+msgid "This password is wrong."
+msgstr "Dieses Passwort stimmt nicht."
+
+#: household/models.py:39
+msgid "Owner"
+msgstr "Besitzer"
+
+#: household/models.py:40
+msgid "Member"
+msgstr "Mitglied"
+
+#: household/models.py:56
+msgid "Email address"
+msgstr "E-Mail-Adresse"
+
+#: household/models.py:58
+msgid "This email address is already in use."
+msgstr "Diese E-Mail-Adresse wird schon verwendet."
+
+#: household/models.py:60 stock/export.py:27 stock/models.py:63
+#: stock/models.py:103 stock/templates/stock/home.html:87
+msgid "Name"
+msgstr "Name"
+
+#: household/templates/403.html:2
+msgid "Only owners can do that"
+msgstr "Das dürfen nur Besitzer"
+
+#: household/templates/403.html:3
+msgid "Ask an owner of your household."
+msgstr "Frag einen Besitzer deines Haushalts."
+
+#: household/templates/403.html:4 household/templates/404.html:4
+#: household/templates/household/csrf_failure.html:4
+msgid "To the start page"
+msgstr "Zur Startseite"
+
+#: household/templates/404.html:2
+msgid "Page not found"
+msgstr "Seite nicht gefunden"
+
+#: household/templates/404.html:3
+msgid "The link is wrong or no longer valid."
+msgstr "Der Link ist falsch oder nicht mehr gültig."
+
+#: household/templates/household/account.html:2
+#: household/templates/household/own_account.html:1
+msgid "Your account"
+msgstr "Dein Konto"
+
+#: household/templates/household/account.html:3
+#: household/templates/household/account_delete.html:2
+msgid "Delete account"
+msgstr "Konto löschen"
+
+#: household/templates/household/account_delete.html:3
+msgid ""
+"Your name, email address and password are deleted right away and you lose "
+"access. The stock stays with the household."
+msgstr ""
+"Dein Name, deine E-Mail-Adresse und dein Passwort werden sofort gelöscht, "
+"und du verlierst den Zugang. Der Vorrat bleibt beim Haushalt."
+
+#: household/templates/household/account_delete.html:4
+msgid "Delete my account"
+msgstr "Mein Konto löschen"
+
+#: household/templates/household/base.html:18
+msgid "Limited over http, not recommended"
+msgstr "Über http nur eingeschränkt, nicht empfohlen"
+
+#: household/templates/household/base.html:19
+msgid ""
+"The live camera does not work here, and passwords and keys travel "
+"unencrypted through your network. For everything to work, open the app with "
+"an https:// address."
+msgstr ""
+"Die Live-Kamera geht hier nicht, und Passwörter und Schlüssel laufen "
+"unverschlüsselt durch dein Netz. Damit alles funktioniert, öffne die App "
+"über eine Adresse mit https://."
+
+#: household/templates/household/base.html:20
+msgid "Understood"
+msgstr "Verstanden"
+
+#: household/templates/household/base.html:25
+msgid "Source code"
+msgstr "Quellcode"
+
+#: household/templates/household/csrf_failure.html:2
+msgid "Please try again"
+msgstr "Bitte noch einmal versuchen"
+
+#: household/templates/household/csrf_failure.html:3
+msgid ""
+"The page was open for too long, or this address is missing from the server "
+"settings (STOCKMYFOOD_URL)."
+msgstr ""
+"Die Seite war zu lange offen, oder diese Adresse fehlt in den Einstellungen "
+"des Servers (STOCKMYFOOD_URL)."
+
+#: household/templates/household/household_edit.html:2
+#: household/templates/household/manage.html:37
+msgid "Household"
+msgstr "Haushalt"
+
+#: household/templates/household/invitation_invalid.html:2
+msgid "This invitation is no longer valid"
+msgstr "Diese Einladung gilt nicht mehr"
+
+#: household/templates/household/invitation_invalid.html:3
+msgid ""
+"It was already used, withdrawn or is older than 7 days. Ask for a new link."
+msgstr ""
+"Sie wurde schon benutzt, zurückgezogen oder ist älter als 7 Tage. Lass dir "
+"einen neuen Link schicken."
+
+#: household/templates/household/invitation_invalid.html:4
+#: household/templates/household/login.html:2
+#: household/templates/household/login.html:3
+#: household/templates/household/manage.html:47
+msgid "Log in"
+msgstr "Anmelden"
+
+#: household/templates/household/invite.html:2
+msgid "Invite"
+msgstr "Einladen"
+
+#: household/templates/household/invite.html:3
+msgid "Create link"
+msgstr "Link anlegen"
+
+#: household/templates/household/invite_link.html:2
+msgid "Invitation"
+msgstr "Einladung"
+
+#: household/templates/household/invite_link.html:3
+#, python-format
+msgid ""
+"Send this link to the person. It works once, until %(date)s, and is only "
+"shown now."
+msgstr ""
+"Schick diesen Link der Person. Er gilt einmal, bis zum %(date)s, und wird "
+"nur jetzt angezeigt."
+
+#: household/templates/household/join.html:2
+#, python-format
+msgid "Join “%(name)s”"
+msgstr "Bei „%(name)s“ mitmachen"
+
+#: household/templates/household/join.html:3
+msgid "Create your own account to use the shared stock."
+msgstr "Leg dein eigenes Konto an, um den gemeinsamen Vorrat zu nutzen."
+
+#: household/templates/household/join.html:4
+msgid "Join"
+msgstr "Mitmachen"
+
+#: household/templates/household/link_box.html:2
+msgid "Link"
+msgstr "Link"
+
+#: household/templates/household/link_box.html:3
+msgid "Copied"
+msgstr "Kopiert"
+
+#: household/templates/household/link_box.html:3
+msgid "Share link"
+msgstr "Link teilen"
+
+#: household/templates/household/login.html:4
+msgid "To the stock without a login"
+msgstr "Ohne Anmeldung zum Vorrat"
+
+#: household/templates/household/manage.html:2
+#: household/templates/household/more.html:10
+msgid "Management and settings"
+msgstr "Verwalten und Einstellungen"
+
+#: household/templates/household/manage.html:4
+msgid "Storage"
+msgstr "Lager"
+
+#: household/templates/household/manage.html:5
+msgid "Storage places and compartments"
+msgstr "Lagerorte und Fächer"
+
+#: household/templates/household/manage.html:6
+#: stock/templates/stock/survey.html:2
+msgid "First stocktaking"
+msgstr "Ersterfassung"
+
+#: household/templates/household/manage.html:6
+msgid "Running at the moment"
+msgstr "Läuft gerade"
+
+#: household/templates/household/manage.html:6
+msgid "Enter what is already in the freezer"
+msgstr "Erfassen, was schon eingefroren ist"
+
+#: household/templates/household/manage.html:7
+#: stock/templates/stock/review.html:3
+msgid "Year in review"
+msgstr "Jahresrückblick"
+
+#: household/templates/household/manage.html:7
+msgid "What was used and how long it was there"
+msgstr "Verbrauch und Lagerdauer"
+
+#: household/templates/household/manage.html:8
+msgid "Print labels"
+msgstr "Etiketten drucken"
+
+#: household/templates/household/manage.html:8
+msgid "For homemade food and compartments"
+msgstr "Für Selbstgemachtes und Fächer"
+
+#: household/templates/household/manage.html:9
+msgid "Stock as a table"
+msgstr "Vorrat als Tabelle"
+
+#: household/templates/household/manage.html:9
+msgid "CSV file for Excel, Numbers and others"
+msgstr "CSV-Datei für Excel, Numbers und andere"
+
+#: household/templates/household/manage.html:10
+#: household/templates/household/manage.html:39
+msgid "Share with Open Food Facts"
+msgstr "Mit Open Food Facts teilen"
+
+#: household/templates/household/manage.html:10
+msgid "Add products that are missing there"
+msgstr "Fehlende Produkte dort ergänzen"
+
+#: household/templates/household/manage.html:13
+msgid "Brand, category and tags"
+msgstr "Marke, Kategorie und Tags"
+
+#: household/templates/household/manage.html:15
+msgid "People"
+msgstr "Personen"
+
+#: household/templates/household/manage.html:18
+msgid "you"
+msgstr "du"
+
+#: household/templates/household/manage.html:24
+msgid "Invite someone"
+msgstr "Jemanden einladen"
+
+#: household/templates/household/manage.html:25
+msgid "Open invitations"
+msgstr "Offene Einladungen"
+
+#: household/templates/household/manage.html:29
+#, python-format
+msgid "From %(name)s, valid until %(date)s"
+msgstr "Von %(name)s, gültig bis %(date)s"
+
+#: household/templates/household/manage.html:30
+msgid "Withdraw"
+msgstr "Zurückziehen"
+
+#: household/templates/household/manage.html:34
+msgid "Administration"
+msgstr "Verwaltung"
+
+#: household/templates/household/manage.html:35
+msgid "Only with the account of an owner."
+msgstr "Nur mit dem Konto eines Besitzers."
+
+#: household/templates/household/manage.html:35
+msgid "Applies to the whole household. Only owners see it."
+msgstr "Gilt für den ganzen Haushalt. Nur Besitzer sehen es."
+
+#: household/templates/household/manage.html:38
+msgid "AI account"
+msgstr "KI-Konto"
+
+#: household/templates/household/manage.html:38
+#, python-format
+msgid "%(ai)s is in use"
+msgstr "%(ai)s wird benutzt"
+
+#: household/templates/household/manage.html:38
+#, python-format
+msgid "%(ai)s, %(left)s of %(limit)s requests left today"
+msgstr "%(ai)s, heute noch %(left)s von %(limit)s Anfragen frei"
+
+#: household/templates/household/manage.html:38
+msgid "Claude, ChatGPT or a model of your own"
+msgstr "Claude, ChatGPT oder ein eigenes Modell"
+
+#: household/templates/household/manage.html:39
+msgid "Open Food Facts account"
+msgstr "Open-Food-Facts-Konto"
+
+#: household/templates/household/manage.html:39
+msgid "Off"
+msgstr "Aus"
+
+#: household/templates/household/manage.html:39
+msgid "On"
+msgstr "An"
+
+#: household/templates/household/manage.html:40
+#: household/templates/household/open_access.html:2
+msgid "Login"
+msgstr "Anmeldung"
+
+#: household/templates/household/manage.html:40
+msgid "Off, everyone in the network can use the stock"
+msgstr "Aus, jeder im Netz kann den Vorrat nutzen"
+
+#: household/templates/household/manage.html:40
+msgid "On, everyone needs an account"
+msgstr "An, jeder braucht ein Konto"
+
+#: household/templates/household/manage.html:41
+#: stock/templates/stock/backups.html:2
+msgid "Backups"
+msgstr "Sicherungen"
+
+#: household/templates/household/manage.html:41
+msgid "Download, restore or start over"
+msgstr "Herunterladen, wiederherstellen oder neu anfangen"
+
+#: household/templates/household/manage.html:42
+msgid "Import data from another server"
+msgstr "Daten von einem anderen Server importieren"
+
+#: household/templates/household/manage.html:42
+msgid "Stock, compartments, pictures and history"
+msgstr "Vorrat, Fächer, Bilder und Verlauf"
+
+#: household/templates/household/manage.html:44
+msgid "Help"
+msgstr "Hilfe"
+
+#: household/templates/household/manage.html:45
+#: stock/templates/stock/tutorial.html:4
+msgid "Tutorial"
+msgstr "Tutorial"
+
+#: household/templates/household/manage.html:45
+msgid "Practise with made-up stock"
+msgstr "Üben mit ausgedachtem Vorrat"
+
+#: household/templates/household/manage.html:46
+msgid "Settings"
+msgstr "Einstellungen"
+
+#: household/templates/household/manage.html:47
+msgid "For AI, backups and other settings"
+msgstr "Für KI, Sicherungen und andere Einstellungen"
+
+#: household/templates/household/member.html:5
+msgid "Link for a new password"
+msgstr "Link für neues Passwort"
+
+#: household/templates/household/member.html:6
+#: household/templates/household/member_remove.html:2
+msgid "Remove from household"
+msgstr "Aus dem Haushalt entfernen"
+
+#: household/templates/household/member_remove.html:3
+#, python-format
+msgid ""
+"%(name)s loses access right away and the account is deleted. The stock stays."
+msgstr ""
+"%(name)s verliert sofort den Zugang, und das Konto wird gelöscht. Der Vorrat "
+"bleibt."
+
+#: household/templates/household/member_remove.html:4
+msgid "Remove"
+msgstr "Entfernen"
+
+#: household/templates/household/member_remove.html:5
+#: stock/templates/stock/home.html:75 stock/templates/stock/home.html:123
+msgid "Cancel"
+msgstr "Abbrechen"
+
+#: household/templates/household/more.html:2
+#: household/templates/household/nav.html:5
+msgid "More"
+msgstr "Mehr"
+
+#: household/templates/household/more.html:5
+#: stock/templates/stock/shopping.html:3
+msgid "Shopping list"
+msgstr "Nachkaufliste"
+
+#: household/templates/household/more.html:7 stock/templates/stock/home.html:81
+msgid "Move"
+msgstr "Umlagern"
+
+#: household/templates/household/more.html:8
+#: stock/templates/stock/history.html:2
+msgid "Recently taken out"
+msgstr "Zuletzt entnommen"
+
+#: household/templates/household/more.html:10
+msgid "Storage places, labels, review, household"
+msgstr "Lagerorte, Etiketten, Rückblick, Haushalt"
+
+#: household/templates/household/nav.html:1
+msgid "Main menu"
+msgstr "Hauptmenü"
+
+#: household/templates/household/nav.html:2
+msgid "Stock"
+msgstr "Vorrat"
+
+#: household/templates/household/nav.html:3
+msgid "Store"
+msgstr "Einlagern"
+
+#: household/templates/household/nav.html:4
+msgid "Take out"
+msgstr "Entnehmen"
+
+#: household/templates/household/open_access.html:4
+msgid ""
+"The stock works without a login at the moment. Anyone in your network can "
+"see and change it."
+msgstr ""
+"Der Vorrat ist gerade ohne Anmeldung nutzbar. Jeder in deinem Netz kann ihn "
+"sehen und ändern."
+
+#: household/templates/household/open_access.html:5
+msgid ""
+"If you turn the login on, everyone needs an account. The stock and existing "
+"accounts stay as they are. After that you can invite the others under "
+"“More”, “Management and settings”."
+msgstr ""
+"Schaltest du die Anmeldung ein, braucht jeder ein Konto. Der Vorrat und "
+"vorhandene Konten bleiben, wie sie sind. Danach kannst du die anderen unter "
+"„Mehr“, „Verwalten und Einstellungen“ einladen."
+
+#: household/templates/household/open_access.html:6
+msgid "Turn the login on"
+msgstr "Anmeldung einschalten"
+
+#: household/templates/household/open_access.html:7
+msgid "Everyone needs an account at the moment."
+msgstr "Zurzeit braucht jeder ein Konto."
+
+#: household/templates/household/open_access.html:8
+msgid ""
+"Without a login, anyone in your network can see and change the stock, also "
+"guests in your Wi-Fi. If an AI is set up, they can use it too, up to the "
+"daily limit. Only do this at home, never on a server that can be reached "
+"from the internet."
+msgstr ""
+"Ohne Anmeldung kann jeder in deinem Netz den Vorrat sehen und ändern, auch "
+"Gäste in deinem WLAN. Ist eine KI eingerichtet, können sie auch die nutzen, "
+"bis zum Tageslimit. Mach das nur zu Hause, nie auf einem Server, der aus dem "
+"Internet erreichbar ist."
+
+#: household/templates/household/open_access.html:9
+msgid ""
+"Settings, AI keys, people and backups still need the account of an owner. "
+"Accounts stay, so you can turn the login on again at any time."
+msgstr ""
+"Einstellungen, KI-Schlüssel, Personen und Sicherungen brauchen weiterhin das "
+"Konto eines Besitzers. Die Konten bleiben, du kannst die Anmeldung also "
+"jederzeit wieder einschalten."
+
+#: household/templates/household/open_access.html:10
+msgid "Use without a login"
+msgstr "Ohne Anmeldung nutzen"
+
+#: household/templates/household/open_access.html:13
+msgid ""
+"This account protects the administration. After logging out, it asks for the "
+"password again."
+msgstr ""
+"Dieses Konto schützt die Verwaltung. Nach dem Abmelden fragt sie wieder nach "
+"dem Passwort."
+
+#: household/templates/household/own_account.html:1
+msgid "Account of the owner"
+msgstr "Konto des Besitzers"
+
+#: household/templates/household/own_account.html:3
+msgid "Name, language and email address"
+msgstr "Name, Sprache und E-Mail-Adresse"
+
+#: household/templates/household/own_account.html:4
+#: household/templates/household/password_change.html:2
+#: household/templates/household/password_reset.html:3
+msgid "Change password"
+msgstr "Passwort ändern"
+
+#: household/templates/household/own_account.html:6
+msgid "Log out"
+msgstr "Abmelden"
+
+#: household/templates/household/password_reset.html:2
+msgid "Choose a new password"
+msgstr "Neues Passwort wählen"
+
+#: household/templates/household/password_reset.html:2
+msgid "This link is no longer valid"
+msgstr "Dieser Link gilt nicht mehr"
+
+#: household/templates/household/password_reset.html:4
+msgid "It was already used or is older than 24 hours. Ask for a new link."
+msgstr ""
+"Er wurde schon benutzt oder ist älter als 24 Stunden. Lass dir einen neuen "
+"Link schicken."
+
+#: household/templates/household/reset_link.html:2
+msgid "New password"
+msgstr "Neues Passwort"
+
+#: household/templates/household/reset_link.html:3
+#, python-format
+msgid ""
+"Send this link to %(name)s. It works once, for 24 hours, and lets them "
+"choose a new password."
+msgstr ""
+"Schick diesen Link an %(name)s. Er gilt einmal und 24 Stunden lang. Damit "
+"lässt sich ein neues Passwort wählen."
+
+#: household/templates/household/roles.html:1
+msgid ""
+"Members use the stock. Owners also invite people and manage the household."
+msgstr ""
+"Mitglieder nutzen den Vorrat. Besitzer laden außerdem Personen ein und "
+"verwalten den Haushalt."
+
+#: household/templates/household/setup.html:2
+msgid "Set up your household"
+msgstr "Haushalt einrichten"
+
+#: household/templates/household/setup.html:3
+msgid "You become the owner and can invite others afterwards."
+msgstr "Du wirst Besitzer und kannst danach andere einladen."
+
+#: household/templates/household/setup.html:4
+msgid "Get started"
+msgstr "Los geht’s"
+
+#: household/templates/household/setup_needed.html:2
+msgid "Not set up yet"
+msgstr "Noch nicht eingerichtet"
+
+#: household/templates/household/setup_needed.html:3
+msgid ""
+"Please open the setup link. The server shows it when it starts, or with this "
+"command:"
+msgstr ""
+"Bitte öffne den Link zum Einrichten. Der Server zeigt ihn beim Start an oder "
+"mit diesem Befehl:"
+
+#: household/views.py:124
+msgid "You already belong to this household."
+msgstr "Du gehörst schon zu diesem Haushalt."
+
+#: household/views.py:149
+msgid "Password changed. You can log in now."
+msgstr "Passwort geändert. Du kannst dich jetzt anmelden."
+
+#: household/views.py:201
+msgid "You are the only owner. Make somebody else an owner first."
+msgstr "Du bist der einzige Besitzer. Mach zuerst jemand anderen zum Besitzer."
+
+#: household/views.py:204
+msgid "Your account is deleted."
+msgstr "Dein Konto ist gelöscht."
+
+#: household/views.py:214
+msgid "Password changed. Other devices have to log in again."
+msgstr "Passwort geändert. Andere Geräte müssen sich neu anmelden."
+
+#: household/views.py:241
+msgid "The stock works without a login now."
+msgstr "Der Vorrat ist jetzt ohne Anmeldung nutzbar."
+
+#: household/views.py:241
+msgid "A login is needed now."
+msgstr "Jetzt ist eine Anmeldung nötig."
+
+#: household/views.py:265
+msgid "Invitation withdrawn."
+msgstr "Einladung zurückgezogen."
+
+#: household/views.py:277 household/views.py:302
+msgid "The household needs at least one owner."
+msgstr "Der Haushalt braucht mindestens einen Besitzer."
+
+#: household/views.py:304
+#, python-format
+msgid "%(name)s was removed."
+msgstr "%(name)s wurde entfernt."
+
+#: stock/api.py:34
+msgid "Please reload the page."
+msgstr "Bitte lade die Seite neu."
+
+#: stock/api.py:145 stock/services.py:168
+msgid "This compartment no longer exists."
+msgstr "Dieses Fach gibt es nicht mehr."
+
+#: stock/backup.py:32
+msgid "Automatic"
+msgstr "Automatisch"
+
+#: stock/backup.py:33
+msgid "By hand"
+msgstr "Von Hand"
+
+#: stock/backup.py:34
+msgid "Before an update"
+msgstr "Vor einem Update"
+
+#: stock/backup.py:35
+msgid "Before restoring"
+msgstr "Vor dem Wiederherstellen"
+
+#: stock/backup.py:36
+msgid "Before an import"
+msgstr "Vor einem Import"
+
+#: stock/backup.py:37
+msgid "Before the AI made changes"
+msgstr "Vor Änderungen durch die KI"
+
+#: stock/backup.py:38
+msgid "Before emptying"
+msgstr "Vor dem Leeren"
+
+#: stock/export.py:28 stock/forms.py:160 stock/templates/stock/home.html:63
+#: stock/templates/stock/home.html:106
+msgid "Brand"
+msgstr "Marke"
+
+#: stock/export.py:29 stock/templates/stock/home.html:64
+#: stock/templates/stock/home.html:107
+msgid "Category"
+msgstr "Kategorie"
+
+#: stock/export.py:30 stock/templates/stock/home.html:65
+msgid "Tags"
+msgstr "Tags"
+
+#: stock/export.py:31 stock/templates/stock/home.html:91
+msgid "Amount"
+msgstr "Menge"
+
+#: stock/export.py:32 stock/templates/stock/home.html:93
+msgid "Unit"
+msgstr "Einheit"
+
+#: stock/export.py:33 stock/templates/stock/home.html:16
+#: stock/templates/stock/home.html:35 stock/templates/stock/home.html:80
+#: stock/templates/stock/review.html:6
+msgid "Storage place"
+msgstr "Lagerort"
+
+#: stock/export.py:34 stock/templates/stock/home.html:55
+#: stock/templates/stock/home.html:62
+msgid "Compartment"
+msgstr "Fach"
+
+#: stock/export.py:35
+msgid "In stock since"
+msgstr "Im Vorrat seit"
+
+#: stock/export.py:36
+msgid "Date is"
+msgstr "Datum ist"
+
+#: stock/export.py:37 stock/templates/stock/home.html:61
+#: stock/templates/stock/home.html:102
+msgid "Best before"
+msgstr "Haltbar bis"
+
+#: stock/export.py:38 stock/templates/stock/home.html:66
+#: stock/templates/stock/home.html:109
+msgid "Note"
+msgstr "Notiz"
+
+#: stock/export.py:39
+msgid "Code"
+msgstr "Code"
+
+#: stock/forms.py:31 stock/forms.py:77
+#, python-format
+msgid "Please enter a number from 1 to %(highest)s."
+msgstr "Bitte eine Zahl von 1 bis %(highest)s eingeben."
+
+#: stock/forms.py:53
+msgid "Please enter a name, for example “Drawer 1”."
+msgstr "Bitte einen Namen eingeben, zum Beispiel „Schublade 1“."
+
+#: stock/forms.py:56 stock/models.py:111
+msgid "This compartment already exists here."
+msgstr "Dieses Fach gibt es hier schon."
+
+#: stock/forms.py:64
+msgid "Label sheet"
+msgstr "Etikettenbogen"
+
+#: stock/forms.py:67
+msgid "First free label on the sheet"
+msgstr "Erstes freies Etikett auf dem Bogen"
+
+#: stock/forms.py:68
+msgid "Counted row by row. This way you can use up a sheet you have started."
+msgstr ""
+"Zeile für Zeile gezählt. So kannst du einen angefangenen Bogen aufbrauchen."
+
+#: stock/forms.py:83
+msgid "How many"
+msgstr "Anzahl"
+
+#: stock/forms.py:85
+msgid "Print again from number (optional)"
+msgstr "Noch einmal drucken ab Nummer (freiwillig)"
+
+#: stock/forms.py:86
+msgid "Leave this empty for new numbers. No number is ever given out twice."
+msgstr "Für neue Nummern leer lassen. Keine Nummer wird je zweimal vergeben."
+
+#: stock/forms.py:96 stock/templates/stock/import_done.html:7
+msgid "Compartments"
+msgstr "Fächer"
+
+#: stock/forms.py:99
+msgid "Please choose at least one compartment."
+msgstr "Bitte wähle mindestens ein Fach."
+
+#: stock/forms.py:110
+msgid "Backup (ZIP)"
+msgstr "Sicherung (ZIP)"
+
+#: stock/forms.py:114
+msgid "Delete the current stock and replace it with the backup"
+msgstr "Aktuellen Vorrat löschen und durch die Sicherung ersetzen"
+
+#: stock/forms.py:125
+msgid "What should be deleted?"
+msgstr "Was soll gelöscht werden?"
+
+#: stock/forms.py:127
+msgid "Stock and history"
+msgstr "Vorrat und Verlauf"
+
+#: stock/forms.py:128
+msgid "Also favorites and what the app knows about products"
+msgstr "Auch Favoriten und bekannte Produkte"
+
+#: stock/forms.py:133
+msgid "Yes, delete this for everyone in the household"
+msgstr "Ja, für alle im Haushalt löschen"
+
+#: stock/forms.py:140
+msgid "User name"
+msgstr "Benutzername"
+
+#: stock/forms.py:152
+msgid "Please enter the user name, not the email address."
+msgstr "Bitte gib den Benutzernamen ein, nicht die E-Mail-Adresse."
+
+#: stock/forms.py:159
+msgid "Name on the package"
+msgstr "Name auf der Packung"
+
+#: stock/forms.py:162
+msgid "Contents"
+msgstr "Inhalt"
+
+#: stock/forms.py:167
+msgid "Language on the package"
+msgstr "Sprache auf der Packung"
+
+#: stock/forms.py:169
+msgid "Send the photo too. I took it myself, and anyone may use it (CC BY-SA)."
+msgstr ""
+"Foto mitsenden. Ich habe es selbst gemacht, und jeder darf es verwenden (CC "
+"BY-SA)."
+
+#: stock/icons.py:11
+msgid "Upright freezer"
+msgstr "Gefrierschrank"
+
+#: stock/icons.py:19 stock/services.py:47
+msgid "Chest freezer"
+msgstr "Gefriertruhe"
+
+#: stock/icons.py:23
+msgid "Snowflake"
+msgstr "Schneeflocke"
+
+#: stock/icons.py:30 stock/services.py:53
+msgid "Fridge"
+msgstr "Kühlschrank"
+
+#: stock/icons.py:37
+msgid "Shelf"
+msgstr "Regal"
+
+#: stock/icons.py:40 stock/services.py:60
+msgid "Kitchen cupboard"
+msgstr "Küchenschrank"
+
+#: stock/icons.py:42
+msgid "Drawer"
+msgstr "Schublade"
+
+#: stock/icons.py:45
+msgid "Crate"
+msgstr "Kiste"
+
+#: stock/icons.py:46
+msgid "Basket"
+msgstr "Korb"
+
+#: stock/icons.py:48
+msgid "Storage jar"
+msgstr "Vorratsglas"
+
+#: stock/icons.py:54
+msgid "Bottle"
+msgstr "Flasche"
+
+#: stock/icons.py:56
+msgid "House or garage"
+msgstr "Haus oder Garage"
+
+#: stock/icons.py:59 stock/services.py:65
+msgid "Cellar"
+msgstr "Keller"
+
+#: stock/labels.py:47
+msgid "A4, 24 labels, 70 × 37 mm"
+msgstr "A4, 24 Etiketten, 70 × 37 mm"
+
+#: stock/labels.py:48
+msgid "A4, 14 labels, 105 × 42.3 mm"
+msgstr "A4, 14 Etiketten, 105 × 42,3 mm"
+
+#: stock/labels.py:49
+msgid "A4, 40 labels, 52.5 × 29.7 mm"
+msgstr "A4, 40 Etiketten, 52,5 × 29,7 mm"
+
+#: stock/labels.py:50
+msgid "Letter, 30 labels, 2⅝ × 1 in"
+msgstr "US-Letter, 30 Etiketten, 2⅝ × 1 Zoll"
+
+#: stock/models.py:14
+msgid "Frozen"
+msgstr "Gefroren"
+
+#: stock/models.py:15
+msgid "Chilled"
+msgstr "Gekühlt"
+
+#: stock/models.py:16
+msgid "Unchilled"
+msgstr "Ungekühlt"
+
+#: stock/models.py:20
+msgid "Blue"
+msgstr "Blau"
+
+#: stock/models.py:21
+msgid "Teal"
+msgstr "Türkis"
+
+#: stock/models.py:22
+msgid "Green"
+msgstr "Grün"
+
+#: stock/models.py:23
+msgid "Yellow"
+msgstr "Gelb"
+
+#: stock/models.py:24
+msgid "Orange"
+msgstr "Orange"
+
+#: stock/models.py:25
+msgid "Red"
+msgstr "Rot"
+
+#: stock/models.py:26
+msgid "Pink"
+msgstr "Rosa"
+
+#: stock/models.py:27
+msgid "Purple"
+msgstr "Lila"
+
+#: stock/models.py:28
+msgid "Gray"
+msgstr "Grau"
+
+#: stock/models.py:32
+msgid "Piece"
+msgstr "Stück"
+
+#: stock/models.py:33
+msgid "Bag"
+msgstr "Beutel"
+
+#: stock/models.py:34
+msgid "Pack"
+msgstr "Packung"
+
+#: stock/models.py:35
+msgid "Portion"
+msgstr "Portion"
+
+#: stock/models.py:36
+msgid "Can"
+msgstr "Dose"
+
+#: stock/models.py:37
+msgid "Jar"
+msgstr "Glas"
+
+#: stock/models.py:38
+msgid "Cup"
+msgstr "Becher"
+
+#: stock/models.py:64
+msgid "Temperature"
+msgstr "Temperatur"
+
+#: stock/models.py:65
+msgid "Color"
+msgstr "Farbe"
+
+#: stock/models.py:67
+msgid "Point out after"
+msgstr "Hinweisfrist"
+
+#: stock/models.py:68
+msgid "Frozen: months in storage. Otherwise: days before the best-before date."
+msgstr "Gefroren: Monate im Lager. Sonst: Tage vor dem Haltbarkeitsdatum."
+
+#: stock/models.py:74
+msgid "Location or note"
+msgstr "Standort oder Notiz"
+
+#: stock/models.py:75
+msgid "Use for recipe ideas"
+msgstr "Für Rezeptideen berücksichtigen"
+
+#: stock/models.py:83
+msgid "There already is a storage place with this name."
+msgstr "Einen Lagerort mit diesem Namen gibt es schon."
+
+#: stock/models.py:229
+msgid "Exact date"
+msgstr "Genaues Datum"
+
+#: stock/models.py:230
+msgid "Estimated"
+msgstr "Geschätzt"
+
+#: stock/models.py:231
+msgid "Unknown"
+msgstr "Unbekannt"
+
+#: stock/practice.py:25
+#, python-format
+msgid "Drawer %(n)s"
+msgstr "Schublade %(n)s"
+
+#: stock/practice.py:30
+msgid "Vegetable soup"
+msgstr "Gemüsesuppe"
+
+#: stock/practice.py:37
+msgid "Homemade"
+msgstr "Selbst gekocht"
+
+#: stock/practice.py:41
+msgid "Chopped tomatoes, 400 g"
+msgstr "Gehackte Tomaten, 400 g"
+
+#: stock/practice.py:50
+msgid "Peas, 450 g"
+msgstr "Erbsen, 450 g"
+
+#: stock/services.py:45
+msgid "Freezer"
+msgstr "Gefrierschrank"
+
+#: stock/services.py:58
+msgid "Pantry"
+msgstr "Vorratsraum"
+
+#: stock/services.py:102
+msgid "This date is not valid."
+msgstr "Dieses Datum ist ungültig."
+
+#: stock/services.py:124
+msgid "This unit does not exist."
+msgstr "Diese Einheit gibt es nicht."
+
+#: stock/services.py:135
+msgid "Please enter a number."
+msgstr "Bitte eine Zahl eingeben."
+
+#: stock/services.py:137
+msgid "Pieces and portions need a whole number."
+msgstr "Bei Stück und Portionen bitte eine ganze Zahl eingeben."
+
+#: stock/services.py:141
+#, python-format
+msgid "The amount must be more than 0 and at most %(highest)s."
+msgstr "Die Menge muss größer als 0 und höchstens %(highest)s sein."
+
+#: stock/services.py:156
+msgid "This storage place no longer exists."
+msgstr "Diesen Lagerort gibt es nicht mehr."
+
+#: stock/services.py:171
+#, python-format
+msgid "The compartment “%(shelf)s” belongs to “%(area)s”."
+msgstr "Das Fach „%(shelf)s“ gehört zu „%(area)s“."
+
+#: stock/services.py:195
+msgid "This age does not exist."
+msgstr "Dieses Alter gibt es nicht."
+
+#: stock/services.py:228
+msgid "The photo is too large."
+msgstr "Das Foto ist zu groß."
+
+#: stock/services.py:241
+msgid "This entry is no longer in stock."
+msgstr "Dieser Eintrag ist nicht mehr im Vorrat."
+
+#: stock/services.py:273
+msgid "This is not one of your own labels. Their numbers start with GT."
+msgstr "Das ist kein eigenes Etikett. Die Nummer beginnt mit GT."
+
+#: stock/services.py:276
+#, python-format
+msgid "Label %(code)s is already in use: %(name)s."
+msgstr "Etikett %(code)s ist schon belegt: %(name)s."
+
+#: stock/services.py:289
+msgid "This is the code of a compartment, not of a product."
+msgstr "Das ist der Code eines Fachs, nicht eines Produkts."
+
+#: stock/services.py:354
+msgid "This entry already has a code."
+msgstr "Dieser Eintrag hat schon einen Code."
+
+#: stock/services.py:392 stock/services.py:436
+msgid "There is not that much left."
+msgstr "So viel ist nicht mehr da."
+
+#: stock/services.py:412
+msgid "This has already been put back."
+msgstr "Das wurde schon zurückgelegt."
+
+#: stock/services.py:415
+msgid "The unit has changed since. Please correct the amount yourself."
+msgstr "Die Einheit wurde inzwischen geändert. Bitte pass die Menge selbst an."
+
+#: stock/services.py:417
+msgid "Its storage place no longer exists. Please store it again."
+msgstr "Den Lagerort dazu gibt es nicht mehr. Bitte lagere es neu ein."
+
+#: stock/services.py:433
+msgid "It is already there."
+msgstr "Dort liegt es schon."
+
+#: stock/sharing.py:124 stock/sharing.py:133
+msgid "Open Food Facts does not accept this user name and password."
+msgstr ""
+"Open Food Facts nimmt diesen Benutzernamen mit diesem Passwort nicht an."
+
+#: stock/sharing.py:141
+msgid "Open Food Facts did not answer. Please try again later."
+msgstr ""
+"Open Food Facts hat nicht geantwortet. Bitte versuche es später noch einmal."
+
+#: stock/sharing.py:166
+msgid "Open Food Facts does not answer. The app tries again by itself."
+msgstr ""
+"Open Food Facts antwortet nicht. Die App versucht es von selbst noch einmal."
+
+#: stock/sharing.py:172
+msgid "Sent. Thank you for helping!"
+msgstr "Gesendet. Danke fürs Mithelfen!"
+
+#: stock/sharing.py:208
+msgid "Someone else has added it in the meantime, so nothing was sent."
+msgstr ""
+"Jemand anders hat es inzwischen ergänzt, deshalb wurde nichts gesendet."
+
+#: stock/sharing.py:218
+msgid "Open Food Facts did not accept the product."
+msgstr "Open Food Facts hat das Produkt nicht angenommen."
+
+#: stock/sharing.py:233 stock/sharing.py:236
+msgid "The details have arrived, but Open Food Facts did not take the photo."
+msgstr ""
+"Die Angaben sind angekommen, aber das Foto hat Open Food Facts nicht "
+"angenommen."
+
+#: stock/templates/stock/area_form.html:8 stock/templates/stock/areas.html:13
+msgid "New storage place"
+msgstr "Neuer Lagerort"
+
+#: stock/templates/stock/area_form.html:10
+msgid "Symbol"
+msgstr "Symbol"
+
+#: stock/templates/stock/area_form.html:14
+#, python-format
+msgid "Or let %(ai)s draw one"
+msgstr "Oder von %(ai)s zeichnen lassen"
+
+#: stock/templates/stock/area_form.html:15
+msgid "Wish, optional, for example wine rack"
+msgstr "Wunsch, freiwillig, z. B. Weinregal"
+
+#: stock/templates/stock/area_form.html:16
+msgid "Draw three symbols"
+msgstr "Drei Symbole zeichnen"
+
+#: stock/templates/stock/area_form.html:17
+#, python-format
+msgid "Counts as one request. %(left)s of %(limit)s are left today."
+msgstr "Zählt als eine Anfrage. Heute sind noch %(left)s von %(limit)s frei."
+
+#: stock/templates/stock/area_form.html:19
+msgid "Delete storage place"
+msgstr "Lagerort löschen"
+
+#: stock/templates/stock/area_form.html:20
+msgid "Only possible when nothing is in it. Its compartments are deleted too."
+msgstr "Geht nur, wenn nichts mehr drin ist. Die Fächer werden mitgelöscht."
+
+#: stock/templates/stock/areas.html:2 stock/templates/stock/import_done.html:6
+msgid "Storage places"
+msgstr "Lagerorte"
+
+#: stock/templates/stock/areas.html:7 stock/templates/stock/backups.html:8
+#: stock/templates/stock/shelves.html:6
+#, python-format
+msgid "%(n)s entry"
+msgid_plural "%(n)s entries"
+msgstr[0] "%(n)s Eintrag"
+msgstr[1] "%(n)s Einträge"
+
+#: stock/templates/stock/areas.html:8
+#, python-format
+msgid "Move %(name)s up"
+msgstr "%(name)s nach oben"
+
+#: stock/templates/stock/areas.html:9
+msgid "Edit"
+msgstr "Bearbeiten"
+
+#: stock/templates/stock/areas.html:12
+msgid "Tap a storage place to see its compartments."
+msgstr "Tippe auf einen Lagerort, um seine Fächer zu sehen."
+
+#: stock/templates/stock/backup.html:2
+msgid "Backup"
+msgstr "Sicherung"
+
+#: stock/templates/stock/backup.html:5
+msgid "From"
+msgstr "Vom"
+
+#: stock/templates/stock/backup.html:6
+msgid "Reason"
+msgstr "Anlass"
+
+#: stock/templates/stock/backup.html:7
+msgid "Entries in the backup"
+msgstr "Einträge in der Sicherung"
+
+#: stock/templates/stock/backup.html:8
+msgid "Entries in stock now"
+msgstr "Einträge jetzt im Vorrat"
+
+#: stock/templates/stock/backup.html:10
+msgid "Download"
+msgstr "Herunterladen"
+
+#: stock/templates/stock/backup.html:11
+msgid ""
+"The file holds the stock, its history and the pictures. Accounts, passwords "
+"and AI keys are not in it."
+msgstr ""
+"Die Datei enthält Vorrat, Verlauf und Bilder. Konten, Passwörter und KI-"
+"Schlüssel sind nicht darin."
+
+#: stock/templates/stock/backup.html:12
+msgid "Restore"
+msgstr "Wiederherstellen"
+
+#: stock/templates/stock/backup.html:13
+msgid ""
+"The current stock is replaced by the one from this backup, for everyone in "
+"the household. Before that, the app saves the current one."
+msgstr ""
+"Der jetzige Vorrat wird für alle im Haushalt durch den aus dieser Sicherung "
+"ersetzt. Vorher sichert die App den jetzigen."
+
+#: stock/templates/stock/backup.html:14
+msgid "Restore this backup"
+msgstr "Diese Sicherung wiederherstellen"
+
+#: stock/templates/stock/backup.html:15
+msgid "Delete this backup"
+msgstr "Diese Sicherung löschen"
+
+#: stock/templates/stock/backups.html:4
+msgid "Back up now"
+msgstr "Jetzt sichern"
+
+#: stock/templates/stock/backups.html:5
+#, python-format
+msgid ""
+"The app saves a backup every night and before larger changes. It keeps the "
+"last %(keep_daily)s automatic ones and %(keep_other)s others."
+msgstr ""
+"Die App sichert jede Nacht und vor größeren Änderungen von selbst. Sie "
+"behält die letzten %(keep_daily)s automatischen Sicherungen und "
+"%(keep_other)s andere."
+
+#: stock/templates/stock/backups.html:10
+msgid ""
+"The backups are on the same disk as the app. Download one from time to time "
+"and keep it somewhere else."
+msgstr ""
+"Die Sicherungen liegen auf derselben Festplatte wie die App. Lade ab und zu "
+"eine herunter und bewahre sie woanders auf."
+
+#: stock/templates/stock/backups.html:11
+msgid "Restore from a file"
+msgstr "Aus einer Datei wiederherstellen"
+
+#: stock/templates/stock/backups.html:11
+msgid "A downloaded backup, also on a new server"
+msgstr "Eine heruntergeladene Sicherung, auch auf einem neuen Server"
+
+#: stock/templates/stock/backups.html:12 stock/templates/stock/empty.html:2
+#: stock/templates/stock/empty.html:5
+msgid "Empty the stock"
+msgstr "Vorrat leeren"
+
+#: stock/templates/stock/backups.html:12
+msgid "To start over"
+msgstr "Um neu anzufangen"
+
+#: stock/templates/stock/empty.html:4
+#, python-format
+msgid "There is %(n)s entry in stock."
+msgid_plural "There are %(n)s entries in stock."
+msgstr[0] "Im Vorrat ist %(n)s Eintrag."
+msgstr[1] "Im Vorrat sind %(n)s Einträge."
+
+#: stock/templates/stock/empty.html:4
+msgid ""
+"Storage places, compartments and the numbers of printed labels stay. Before "
+"that, the app saves a backup."
+msgstr ""
+"Lagerorte, Fächer und die Nummern gedruckter Etiketten bleiben. Vorher legt "
+"die App eine Sicherung an."
+
+#: stock/templates/stock/first_areas.html:5
+msgid "Where do you keep your food?"
+msgstr "Wo lagerst du deine Vorräte?"
+
+#: stock/templates/stock/first_areas.html:6
+msgid ""
+"Choose everything you have. You can rename them later, add others and divide "
+"them into compartments."
+msgstr ""
+"Wähle alles aus, was du hast. Umbenennen, weitere anlegen und in Fächer "
+"aufteilen kannst du später."
+
+#: stock/templates/stock/first_areas.html:10 stock/templates/stock/home.html:48
+#: stock/templates/stock/tutorial.html:5
+msgid "Next"
+msgstr "Weiter"
+
+#: stock/templates/stock/first_areas.html:11
+#, python-format
+msgid ""
+"Do you already use StockMyFood on another server? Then <a "
+"href=\"%(import_url)s\">import your data</a>."
+msgstr ""
+"Du hast schon Daten auf einem anderen Server? Dann <a "
+"href=\"%(import_url)s\">importiere sie</a>."
+
+#: stock/templates/stock/history.html:5 stock/templates/stock/review.html:15
+#, python-format
+msgid "taken out on %(date)s"
+msgstr "entnommen am %(date)s"
+
+#: stock/templates/stock/history.html:5
+#, python-format
+msgid "stored on %(date)s"
+msgstr "eingelagert am %(date)s"
+
+#: stock/templates/stock/history.html:5
+#, python-format
+msgid "stored around %(date)s"
+msgstr "eingelagert etwa am %(date)s"
+
+#: stock/templates/stock/history.html:6
+#, python-format
+msgid "Put %(name)s back"
+msgstr "%(name)s zurücklegen"
+
+#: stock/templates/stock/history.html:6
+msgid "Put back"
+msgstr "Zurück"
+
+#: stock/templates/stock/history.html:8
+msgid "Nothing has been taken out yet."
+msgstr "Bisher wurde nichts entnommen."
+
+#: stock/templates/stock/home.html:11
+msgid "New here?"
+msgstr "Neu hier?"
+
+#: stock/templates/stock/home.html:12
+msgid ""
+"Practise storing and taking out with made-up stock. It takes two minutes."
+msgstr ""
+"Übe Einlagern und Entnehmen mit einem ausgedachten Vorrat. Das dauert zwei "
+"Minuten."
+
+#: stock/templates/stock/home.html:13
+msgid "Start the tutorial"
+msgstr "Tutorial starten"
+
+#: stock/templates/stock/home.html:13
+msgid "No, thanks"
+msgstr "Nein, danke"
+
+#: stock/templates/stock/home.html:15
+msgid "First stocktaking is running: stop"
+msgstr "Ersterfassung läuft: beenden"
+
+#: stock/templates/stock/home.html:20
+msgid "Search"
+msgstr "Suchen"
+
+#: stock/templates/stock/home.html:21
+msgid "View and filters"
+msgstr "Ansicht und Filter"
+
+#: stock/templates/stock/home.html:26
+msgid "Choose storage places"
+msgstr "Lagerorte auswählen"
+
+#: stock/templates/stock/home.html:32
+msgid "Open Food Facts does not know it yet. Do you want to add it there?"
+msgstr "Open Food Facts kennt es noch nicht. Möchtest du es dort ergänzen?"
+
+#: stock/templates/stock/home.html:33
+msgid "Look and send"
+msgstr "Ansehen und senden"
+
+#: stock/templates/stock/home.html:33 stock/templates/stock/survey.html:10
+msgid "Not now"
+msgstr "Jetzt nicht"
+
+#: stock/templates/stock/home.html:36 stock/templates/stock/home.html:95
+#: stock/templates/stock/home.html:129
+msgid "Compartment (optional)"
+msgstr "Fach (freiwillig)"
+
+#: stock/templates/stock/home.html:39
+msgid "Light"
+msgstr "Licht"
+
+#: stock/templates/stock/home.html:41
+msgid "Favorites"
+msgstr "Favoriten"
+
+#: stock/templates/stock/home.html:43
+msgid "Photograph the barcode"
+msgstr "Barcode fotografieren"
+
+#: stock/templates/stock/home.html:44
+msgid "Save without a label"
+msgstr "Ohne Etikett speichern"
+
+#: stock/templates/stock/home.html:45 stock/templates/stock/home.html:83
+#, python-format
+msgid "Photo with %(ai)s"
+msgstr "Foto mit %(ai)s"
+
+#: stock/templates/stock/home.html:46
+msgid "Without barcode"
+msgstr "Ohne Barcode"
+
+#: stock/templates/stock/home.html:48
+msgid "Number below the code"
+msgstr "Nummer unter dem Code"
+
+#: stock/templates/stock/home.html:54
+msgid "Show only"
+msgstr "Nur zeigen"
+
+#: stock/templates/stock/home.html:55
+msgid "Tag"
+msgstr "Tag"
+
+#: stock/templates/stock/home.html:56
+msgid "Display"
+msgstr "Darstellung"
+
+#: stock/templates/stock/home.html:56
+msgid "With pictures"
+msgstr "Mit Bildern"
+
+#: stock/templates/stock/home.html:56
+msgid "Without pictures"
+msgstr "Ohne Bilder"
+
+#: stock/templates/stock/home.html:57
+msgid "Sort"
+msgstr "Sortieren"
+
+#: stock/templates/stock/home.html:57
+msgid "Newest first"
+msgstr "Neueste zuerst"
+
+#: stock/templates/stock/home.html:57
+msgid "By name"
+msgstr "Nach Name"
+
+#: stock/templates/stock/home.html:57 stock/templates/stock/home.html:58
+msgid "By category"
+msgstr "Nach Kategorie"
+
+#: stock/templates/stock/home.html:58
+msgid "Group"
+msgstr "Gruppieren"
+
+#: stock/templates/stock/home.html:58
+msgid "By compartment"
+msgstr "Nach Fach"
+
+#: stock/templates/stock/home.html:58
+msgid "Do not group"
+msgstr "Nicht gruppieren"
+
+#: stock/templates/stock/home.html:59
+msgid "Show these details"
+msgstr "Diese Angaben zeigen"
+
+#: stock/templates/stock/home.html:60
+msgid "In here since"
+msgstr "Seit wann drin"
+
+#: stock/templates/stock/home.html:67
+msgid "Label number"
+msgstr "Etikettennummer"
+
+#: stock/templates/stock/home.html:68
+msgid "Reset"
+msgstr "Zurücksetzen"
+
+#: stock/templates/stock/home.html:69
+msgid ""
+"The view applies to this device only, separately for each storage place."
+msgstr "Die Ansicht gilt nur für dieses Gerät, für jeden Lagerort einzeln."
+
+#: stock/templates/stock/home.html:78
+msgid "Take a photo"
+msgstr "Foto aufnehmen"
+
+#: stock/templates/stock/home.html:78
+msgid "Set up an AI"
+msgstr "KI einrichten"
+
+#: stock/templates/stock/home.html:81
+msgid "Take a part"
+msgstr "Teilmenge entnehmen"
+
+#: stock/templates/stock/home.html:82
+msgid "Enlarge the picture"
+msgstr "Bild vergrößern"
+
+#: stock/templates/stock/home.html:82 stock/templates/stock/home.html:136
+#: stock/templates/stock/share.html:8
+msgid "Picture of the product"
+msgstr "Bild des Produkts"
+
+#: stock/templates/stock/home.html:85
+msgid "Remove photo"
+msgstr "Foto entfernen"
+
+#: stock/templates/stock/home.html:88
+msgid "Own label"
+msgstr "Eigenes Etikett"
+
+#: stock/templates/stock/home.html:89
+msgid "None"
+msgstr "Ohne"
+
+#: stock/templates/stock/home.html:89
+msgid "Scan a label"
+msgstr "Etikett scannen"
+
+#: stock/templates/stock/home.html:90
+msgid ""
+"Print the labels beforehand, under “More”, “Management and settings”, “Print "
+"labels”."
+msgstr ""
+"Etiketten druckst du vorab unter „Mehr“, „Verwalten und Einstellungen“, "
+"„Etiketten drucken“."
+
+#: stock/templates/stock/home.html:92 stock/templates/stock/home.html:127
+msgid "Less"
+msgstr "Weniger"
+
+#: stock/templates/stock/home.html:92 stock/templates/stock/home.html:127
+msgid "More of it"
+msgstr "Mehr"
+
+#: stock/templates/stock/home.html:97
+msgid "New compartment"
+msgstr "Neues Fach"
+
+#: stock/templates/stock/home.html:97
+msgid "Or type a new one"
+msgstr "Oder ein neues eintippen"
+
+#: stock/templates/stock/home.html:101
+msgid "Only roughly known"
+msgstr "Nur ungefähr bekannt"
+
+#: stock/templates/stock/home.html:103
+msgid "More details"
+msgstr "Weitere Angaben"
+
+#: stock/templates/stock/home.html:104
+msgid "Always keep at least"
+msgstr "Mindestens vorrätig haben"
+
+#: stock/templates/stock/home.html:105
+msgid ""
+"If there is less in all storage places together, it appears on the shopping "
+"list. Empty means never."
+msgstr ""
+"Ist an allen Lagerorten zusammen weniger da, erscheint es auf der "
+"Nachkaufliste. Leer heißt nie."
+
+#: stock/templates/stock/home.html:108
+msgid "Tags, separated by commas"
+msgstr "Tags, mit Komma getrennt"
+
+#: stock/templates/stock/home.html:112
+msgid "Delete entry"
+msgstr "Eintrag löschen"
+
+#: stock/templates/stock/home.html:117 stock/templates/stock/home.html:135
+msgid "Close"
+msgstr "Schließen"
+
+#: stock/templates/stock/home.html:128
+msgid "Where to?"
+msgstr "Wohin?"
+
+#: stock/templates/stock/home.html:130
+msgid "Scan the compartment code"
+msgstr "Fachcode scannen"
+
+#: stock/templates/stock/import.html:2
+msgid "Import data"
+msgstr "Daten importieren"
+
+#: stock/templates/stock/import.html:4
+msgid ""
+"Choose a backup you have downloaded here or on another server. Everything "
+"arrives as it is, and printed codes stay valid. The other server does not "
+"change."
+msgstr ""
+"Wähle eine Sicherung, die du hier oder auf einem anderen Server "
+"heruntergeladen hast. Alles kommt so an, wie es ist, und gedruckte Codes "
+"bleiben gültig. Der andere Server ändert sich nicht."
+
+#: stock/templates/stock/import.html:5
+msgid "Storage places and compartments you created here are replaced."
+msgstr "Lagerorte und Fächer, die du hier angelegt hast, werden ersetzt."
+
+#: stock/templates/stock/import.html:6
+msgid "Import"
+msgstr "Importieren"
+
+#: stock/templates/stock/import_done.html:2
+msgid "Imported"
+msgstr "Importiert"
+
+#: stock/templates/stock/import_done.html:3
+msgid "Please compare with the other server:"
+msgstr "Bitte vergleiche mit dem anderen Server:"
+
+#: stock/templates/stock/import_done.html:5
+msgid "Entries in stock"
+msgstr "Einträge im Vorrat"
+
+#: stock/templates/stock/import_done.html:8
+msgid "Known products"
+msgstr "Bekannte Produkte"
+
+#: stock/templates/stock/import_done.html:9
+msgid "Pictures"
+msgstr "Bilder"
+
+#: stock/templates/stock/import_done.html:11
+#: stock/templates/stock/shopping.html:10
+msgid "To the stock"
+msgstr "Zum Vorrat"
+
+#: stock/templates/stock/labels.html:5
+msgid "Open the sheet to print"
+msgstr "Bogen zum Drucken öffnen"
+
+#: stock/templates/stock/labels.html:6
+msgid ""
+"It opens as a PDF. Print it in its “actual size”, otherwise the labels do "
+"not fit the sheet. On an iPhone, tap the share symbol, then “Print”."
+msgstr ""
+"Er öffnet sich als PDF. Drucke ihn in „Tatsächlicher Größe“, sonst passen "
+"die Etiketten nicht auf den Bogen. Am iPhone tippst du auf das Teilen-Symbol "
+"und dann auf „Drucken“."
+
+#: stock/templates/stock/number_labels.html:3
+msgid "Labels"
+msgstr "Etiketten"
+
+#: stock/templates/stock/number_labels.html:4
+msgid ""
+"For everything without a barcode. Print a sheet ahead and stick a label on "
+"the box when you store it. On the first scan the app asks what is inside. "
+"Once the box is empty, you can use its label again."
+msgstr ""
+"Für alles ohne Barcode. Drucke einen Bogen auf Vorrat und klebe beim "
+"Einlagern ein Etikett auf die Dose. Beim ersten Scan fragt die App, was drin "
+"ist. Ist die Dose leer, kannst du das Etikett wieder verwenden."
+
+#: stock/templates/stock/number_labels.html:5
+#: stock/templates/stock/shelf_labels.html:3
+msgid "Codes for compartments"
+msgstr "Codes für Fächer"
+
+#: stock/templates/stock/review.html:5
+msgid "Year"
+msgstr "Jahr"
+
+#: stock/templates/stock/review.html:6
+msgid "All"
+msgstr "Alle"
+
+#: stock/templates/stock/review.html:8
+msgid "Taken out"
+msgstr "Entnommen"
+
+#: stock/templates/stock/review.html:8
+#, python-format
+msgid "%(n)s time"
+msgid_plural "%(n)s times"
+msgstr[0] "%(n)s Mal"
+msgstr[1] "%(n)s Mal"
+
+#: stock/templates/stock/review.html:9
+msgid "Different products"
+msgstr "Verschiedene Produkte"
+
+#: stock/templates/stock/review.html:10
+msgid "In stock on average"
+msgstr "Im Schnitt im Vorrat"
+
+#: stock/templates/stock/review.html:10 stock/templates/stock/review.html:15
+#: stock/templates/stock/review.html:18
+msgid "approx."
+msgstr "ca."
+
+#: stock/templates/stock/review.html:10 stock/templates/stock/review.html:15
+#, python-format
+msgid "%(n)s day"
+msgid_plural "%(n)s days"
+msgstr[0] "%(n)s Tag"
+msgstr[1] "%(n)s Tage"
+
+#: stock/templates/stock/review.html:12
+msgid "Used most"
+msgstr "Am meisten verbraucht"
+
+#: stock/templates/stock/review.html:14
+msgid "In stock longest before it was used"
+msgstr "Lag am längsten, bevor es verbraucht wurde"
+
+#: stock/templates/stock/review.html:16
+msgid "Nothing has been taken out in this year yet."
+msgstr "In diesem Jahr wurde noch nichts entnommen."
+
+#: stock/templates/stock/review.html:17
+msgid "In stock longest right now"
+msgstr "Liegt jetzt am längsten"
+
+#: stock/templates/stock/share.html:3
+msgid "Share"
+msgstr "Teilen"
+
+#: stock/templates/stock/share.html:3
+msgid "Send"
+msgstr "Senden"
+
+#: stock/templates/stock/share.html:5
+msgid ""
+"This is sent to Open Food Facts and is public from then on. Please compare "
+"it with the package."
+msgstr ""
+"Das geht an Open Food Facts und ist danach öffentlich. Bitte vergleiche es "
+"mit der Packung."
+
+#: stock/templates/stock/share.html:6
+msgid ""
+"An AI may have filled in some of this. Only send what is on the package."
+msgstr ""
+"Einiges davon kann eine KI ausgefüllt haben. Sende nur, was auf der Packung "
+"steht."
+
+#: stock/templates/stock/share.html:7
+msgid "Barcode"
+msgstr "Barcode"
+
+#: stock/templates/stock/share.html:9
+msgid ""
+"The photo should show the front of the package, and no people or anything "
+"private."
+msgstr ""
+"Das Foto sollte die Vorderseite der Packung zeigen, keine Personen und "
+"nichts Privates."
+
+#: stock/templates/stock/share.html:11
+msgid "Do not share this one"
+msgstr "Dieses nicht teilen"
+
+#: stock/templates/stock/share.html:12
+msgid "Your stock, dates, places and names of people are not sent."
+msgstr "Dein Vorrat, Daten, Orte und Namen von Personen werden nicht gesendet."
+
+#: stock/templates/stock/share_list.html:5
+msgid "Sharing is off. An owner can turn it on in the administration."
+msgstr ""
+"Das Teilen ist aus. Ein Besitzer kann es in der Verwaltung einschalten."
+
+#: stock/templates/stock/share_list.html:6
+msgid ""
+"Open Food Facts does not know these products yet. Tap one to see what would "
+"be sent. Nothing is sent before you confirm it."
+msgstr ""
+"Diese Produkte kennt Open Food Facts noch nicht. Tippe eins an und sieh, was "
+"gesendet würde. Nichts geht raus, bevor du es bestätigst."
+
+#: stock/templates/stock/share_list.html:9
+msgid "Share none of these"
+msgstr "Keins davon teilen"
+
+#: stock/templates/stock/share_list.html:10
+msgid ""
+"Nothing to share at the moment. When you store something Open Food Facts "
+"does not know, it appears here."
+msgstr ""
+"Im Moment gibt es nichts zu teilen. Lagerst du etwas ein, das Open Food "
+"Facts nicht kennt, erscheint es hier."
+
+#: stock/templates/stock/share_settings.html:5
+msgid ""
+"Names and pictures of most products come from Open Food Facts, a free "
+"database that people all over the world fill together. If it does not know a "
+"product, you can add it there."
+msgstr ""
+"Namen und Bilder der meisten Produkte kommen von Open Food Facts, einer "
+"freien Datenbank, die Menschen weltweit gemeinsam füllen. Kennt sie ein "
+"Produkt nicht, kannst du es dort ergänzen."
+
+#: stock/templates/stock/share_settings.html:6
+msgid ""
+"The app only offers it. You see each product first and send it yourself."
+msgstr ""
+"Die App bietet es nur an. Du siehst jedes Produkt vorher und sendest es "
+"selbst."
+
+#: stock/templates/stock/share_settings.html:7
+msgid ""
+"Barcode, name, brand, contents and, if you like, your photo are sent. They "
+"are public then, and anyone may use them."
+msgstr ""
+"Gesendet werden Barcode, Name, Marke, Inhalt und auf Wunsch dein Foto. Das "
+"ist danach öffentlich, und jeder darf es verwenden."
+
+#: stock/templates/stock/share_settings.html:8
+msgid "Your stock and the names of people stay here."
+msgstr "Dein Vorrat und die Namen von Personen bleiben hier."
+
+#: stock/templates/stock/share_settings.html:9
+msgid "Sharing is on."
+msgstr "Das Teilen ist an."
+
+#: stock/templates/stock/share_settings.html:9
+#, python-format
+msgid "Sharing is on, with the account %(user)s."
+msgstr "Das Teilen ist an, mit dem Konto %(user)s."
+
+#: stock/templates/stock/share_settings.html:10
+msgid "Turn off"
+msgstr "Ausschalten"
+
+#: stock/templates/stock/share_settings.html:10
+msgid "Turn off and forget the account"
+msgstr "Ausschalten und Konto vergessen"
+
+#: stock/templates/stock/share_settings.html:12
+#, python-format
+msgid ""
+"You need an <a href=\"%(url)s\" target=\"_blank\" rel=\"noopener "
+"noreferrer\">account at Open Food Facts</a>. It is free. The whole household "
+"shares with it, and its user name is visible to everyone beside what is "
+"added."
+msgstr ""
+"Du brauchst ein <a href=\"%(url)s\" target=\"_blank\" rel=\"noopener "
+"noreferrer\">Konto bei Open Food Facts</a>. Es ist kostenlos. Der ganze "
+"Haushalt teilt damit, und der Benutzername steht für alle sichtbar bei dem, "
+"was ergänzt wird."
+
+#: stock/templates/stock/share_settings.html:14
+msgid "Turn on"
+msgstr "Einschalten"
+
+#: stock/templates/stock/share_settings.html:14
+msgid "Check and turn on"
+msgstr "Prüfen und einschalten"
+
+#: stock/templates/stock/share_settings.html:15
+msgid ""
+"The test server of Open Food Facts is in use. It has accounts of its own."
+msgstr ""
+"Der Testserver von Open Food Facts ist in Gebrauch. Er hat eigene Konten."
+
+#: stock/templates/stock/shelf_form.html:4
+msgid "Print code"
+msgstr "Code drucken"
+
+#: stock/templates/stock/shelf_form.html:5
+msgid "Delete compartment"
+msgstr "Fach löschen"
+
+#: stock/templates/stock/shelf_form.html:6
+msgid "Only possible when nothing is in it."
+msgstr "Geht nur, wenn nichts mehr drin ist."
+
+#: stock/templates/stock/shelf_labels.html:4
+msgid ""
+"Stick its code on each compartment. While storing, scan the compartment "
+"first and then the products. The code stays valid when you rename it."
+msgstr ""
+"Klebe jedem Fach seinen Code auf. Beim Einlagern scannst du erst das Fach "
+"und dann die Produkte. Der Code gilt weiter, wenn du das Fach umbenennst."
+
+#: stock/templates/stock/shelf_labels.html:5
+msgid "There are no compartments yet."
+msgstr "Es gibt noch keine Fächer."
+
+#: stock/templates/stock/shelf_labels.html:6
+msgid "To the storage places"
+msgstr "Zu den Lagerorten"
+
+#: stock/templates/stock/shelves.html:7
+msgid ""
+"No compartments yet. You do not need any, but they help you find things."
+msgstr ""
+"Noch keine Fächer. Du brauchst keine, aber sie helfen beim Wiederfinden."
+
+#: stock/templates/stock/shelves.html:8
+msgid "Print codes"
+msgstr "Codes drucken"
+
+#: stock/templates/stock/shelves.html:9
+msgid "Add compartment"
+msgstr "Fach anlegen"
+
+#: stock/templates/stock/shopping.html:5
+msgid "Nothing to buy, there is enough of everything."
+msgstr "Nichts nachzukaufen, von allem ist genug da."
+
+#: stock/templates/stock/shopping.html:6
+msgid "Enough in stock"
+msgstr "Genug da"
+
+#: stock/templates/stock/shopping.html:8
+msgid "No product has a minimum yet."
+msgstr "Noch hat kein Produkt einen Mindestbestand."
+
+#: stock/templates/stock/shopping.html:9
+msgid ""
+"Tap a product with a barcode in your stock and enter under “More details” "
+"how much you always want to have. Once there is less, it appears here."
+msgstr ""
+"Tippe im Vorrat auf ein Produkt mit Barcode und trag unter „Weitere Angaben“ "
+"ein, wie viel du immer dahaben willst. Ist weniger da, erscheint es hier."
+
+#: stock/templates/stock/shopping.html:11
+msgid ""
+"The number in the middle is the minimum. At 0 the product leaves the list."
+msgstr ""
+"Die Zahl in der Mitte ist der Mindestbestand. Bei 0 verschwindet das Produkt "
+"von der Liste."
+
+#: stock/templates/stock/shopping_rows.html:2
+#, python-format
+msgid "buy %(amount)s"
+msgstr "%(amount)s nachkaufen"
+
+#: stock/templates/stock/shopping_rows.html:3
+#, python-format
+msgid "%(amount)s there"
+msgstr "%(amount)s da"
+
+#: stock/templates/stock/shopping_rows.html:5
+#, python-format
+msgid "Lower the minimum of %(name)s"
+msgstr "Mindestbestand von %(name)s senken"
+
+#: stock/templates/stock/shopping_rows.html:7
+#, python-format
+msgid "Raise the minimum of %(name)s"
+msgstr "Mindestbestand von %(name)s erhöhen"
+
+#: stock/templates/stock/survey.html:4
+msgid "Is there something in the freezer already?"
+msgstr "Liegt schon etwas im Gefrierfach?"
+
+#: stock/templates/stock/survey.html:5
+msgid ""
+"The app is asking for the age whenever something is stored in a freezer. "
+"Once you stop, today’s date counts again. Everything entered so far stays as "
+"it is."
+msgstr ""
+"Die App fragt beim Einlagern ins Gefrorene gerade nach dem Alter. Nach dem "
+"Beenden gilt wieder das heutige Datum. Alles Erfasste bleibt so, wie es ist."
+
+#: stock/templates/stock/survey.html:6
+msgid "Stop the first stocktaking"
+msgstr "Ersterfassung beenden"
+
+#: stock/templates/stock/survey.html:7
+msgid ""
+"The first stocktaking is for everything that is already frozen. While it is "
+"on, the app asks how old something is, roughly, whenever you store it. This "
+"applies to all phones in the household."
+msgstr ""
+"Die Ersterfassung ist für alles, was schon eingefroren ist. Solange sie "
+"läuft, fragt die App beim Einlagern, wie alt etwas ungefähr ist. Das gilt "
+"auf allen Handys im Haushalt."
+
+#: stock/templates/stock/survey.html:8
+msgid ""
+"Estimates are always shown as estimates. What you enter with “Don’t know” "
+"appears under “Use first”."
+msgstr ""
+"Geschätztes bleibt als geschätzt erkennbar. Was du mit „Weiß nicht“ erfasst, "
+"steht unter „Zuerst verbrauchen“."
+
+#: stock/templates/stock/survey.html:9
+msgid "Start the first stocktaking"
+msgstr "Ersterfassung starten"
+
+#: stock/templates/stock/survey.html:11
+msgid "You can also start it later under “More”, “Management and settings”."
+msgstr ""
+"Du kannst sie auch später unter „Mehr“, „Verwalten und Einstellungen“ "
+"starten."
+
+#: stock/templates/stock/tutorial.html:4
+msgid "Quit"
+msgstr "Beenden"
+
+#: stock/templates/stock/tutorial.html:7
+msgid "Good to know"
+msgstr "Gut zu wissen"
+
+#: stock/templates/stock/tutorial.html:9
+msgid ""
+"The coloured note on an entry shows what should be used first. “Use first” "
+"above the list shows only that."
+msgstr ""
+"Der farbige Hinweis am Eintrag zeigt, was zuerst weg sollte. „Zuerst "
+"verbrauchen“ über der Liste zeigt nur das."
+
+#: stock/templates/stock/tutorial.html:10
+msgid ""
+"Compartments have codes of their own. Scan one while storing, and everything "
+"after it goes in there."
+msgstr ""
+"Fächer haben eigene Codes. Scanne beim Einlagern einen, dann kommt alles "
+"Weitere in dieses Fach."
+
+#: stock/templates/stock/tutorial.html:11
+msgid ""
+"Leftovers and homemade food have no barcode. Tap “Without barcode” for them."
+msgstr ""
+"Reste und Selbstgekochtes haben keinen Barcode. Tippe dafür auf „Ohne "
+"Barcode“."
+
+#: stock/templates/stock/tutorial.html:12
+#, python-format
+msgid ""
+"“Photo with %(ai)s” recognises things in a picture and fills in the rest."
+msgstr ""
+"„Foto mit %(ai)s“ erkennt Produkte auf einem Bild und füllt den Rest aus."
+
+#: stock/templates/stock/tutorial.html:14
+msgid "To my own stock"
+msgstr "Zu meinem Vorrat"
+
+#: stock/templates/stock/tutorial.html:15
+msgid "Start again"
+msgstr "Noch einmal"
+
+#: stock/templates/stock/tutorial.html:18
+msgid "Practice pack, tap to scan"
+msgstr "Übungspackung, zum Scannen antippen"
+
+#: stock/templatetags/amounts.py:15
+msgid "piece"
+msgid_plural "pieces"
+msgstr[0] "Stück"
+msgstr[1] "Stück"
+
+#: stock/templatetags/amounts.py:16
+msgid "bag"
+msgid_plural "bags"
+msgstr[0] "Beutel"
+msgstr[1] "Beutel"
+
+#: stock/templatetags/amounts.py:17
+msgid "pack"
+msgid_plural "packs"
+msgstr[0] "Packung"
+msgstr[1] "Packungen"
+
+#: stock/templatetags/amounts.py:18
+msgid "portion"
+msgid_plural "portions"
+msgstr[0] "Portion"
+msgstr[1] "Portionen"
+
+#: stock/templatetags/amounts.py:19
+msgid "can"
+msgid_plural "cans"
+msgstr[0] "Dose"
+msgstr[1] "Dosen"
+
+#: stock/templatetags/amounts.py:20
+msgid "jar"
+msgid_plural "jars"
+msgstr[0] "Glas"
+msgstr[1] "Gläser"
+
+#: stock/templatetags/amounts.py:21
+msgid "cup"
+msgid_plural "cups"
+msgstr[0] "Becher"
+msgstr[1] "Becher"
+
+#: stock/transfer.py:276
+msgid ""
+"This backup comes from a newer version of StockMyFood. Please update first."
+msgstr ""
+"Diese Sicherung stammt aus einer neueren Version von StockMyFood. Bitte "
+"aktualisiere zuerst."
+
+#: stock/transfer.py:293
+msgid "This file is not a usable backup. Nothing was changed."
+msgstr "Diese Datei ist keine brauchbare Sicherung. Es wurde nichts geändert."
+
+#: stock/views.py:132
+msgid "More storage places are not possible."
+msgstr "Mehr Lagerorte gehen nicht."
+
+#: stock/views.py:174 stock/views.py:216
+msgid "There is still something in here. Move or take it first."
+msgstr "Hier liegt noch etwas drin. Lagere es erst um oder entnimm es."
+
+#: stock/views.py:177
+msgid "Storage place deleted."
+msgstr "Lagerort gelöscht."
+
+#: stock/views.py:219
+msgid "Compartment deleted."
+msgstr "Fach gelöscht."
+
+#: stock/views.py:244
+#, python-format
+msgid "%(name)s is back in stock."
+msgstr "%(name)s liegt wieder im Vorrat."
+
+#: stock/views.py:397
+msgid "Backup saved."
+msgstr "Sicherung gespeichert."
+
+#: stock/views.py:425
+msgid "Restored. The stock from before is the newest backup."
+msgstr "Wiederhergestellt. Der Vorrat von vorher ist die neueste Sicherung."
+
+#: stock/views.py:443
+msgid "Backup deleted."
+msgstr "Sicherung gelöscht."
+
+#: stock/views.py:458
+msgid "The stock is empty. There is a backup from before."
+msgstr "Der Vorrat ist leer. Von vorher gibt es eine Sicherung."
+
+#: stock/views.py:521
+msgid "Sharing is off."
+msgstr "Das Teilen ist aus."

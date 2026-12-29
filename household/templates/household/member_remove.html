@@ -1,0 +1,5 @@
+{% extends "household/base.html" %}{% load i18n %}
+{% block header %}<div class="bar"><h1>{% translate "Remove from household" %}</h1></div>{% endblock %}
+{% block content %}<p>{% blocktranslate with name=person.name %}{{ name }} loses access right away and the account is deleted. The stock stays.{% endblocktranslate %}</p>
+<form method="post">{% csrf_token %}<button class="danger wide">{% translate "Remove" %}</button></form>
+<a class="button wide" href="{% url 'member' person.pk %}">{% translate "Cancel" %}</a>{% endblock %}

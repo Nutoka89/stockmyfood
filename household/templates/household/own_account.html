@@ -1,0 +1,6 @@
+{% load i18n %}<h2>{% if is_open %}{% translate "Account of the owner" %}{% else %}{% translate "Your account" %}{% endif %}</h2>
+<ul class="rows">
+<li><a href="{% url 'account' %}">{% include "household/icon.html" with name="person" %}<span class="text"><strong>{% translate "Name, language and email address" %}</strong><small>{{ user.email }}</small></span><span class="arrow" aria-hidden="true">›</span></a></li>
+<li><a href="{% url 'password_change' %}">{% include "household/icon.html" with name="lock" %}<span class="text"><strong>{% translate "Change password" %}</strong></span><span class="arrow" aria-hidden="true">›</span></a></li>
+</ul>
+<form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="wide">{% translate "Log out" %}</button></form>

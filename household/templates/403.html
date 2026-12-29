@@ -1,0 +1,5 @@
+{% extends "household/entry_page.html" %}{% load i18n %}
+{% block heading %}{% translate "Only owners can do that" %}{% endblock %}
+{% block intro %}<p>{% translate "Ask an owner of your household." %}</p>
+<a class="button wide" href="{% url 'home' %}">{% translate "To the start page" %}</a>{% endblock %}
+{% block form %}{% endblock %}

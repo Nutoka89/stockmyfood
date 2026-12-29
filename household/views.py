@@ -1,0 +1,306 @@
+from functools import wraps
+
+from django.conf import settings
+from django.contrib import messages
+from django.contrib.auth import login, logout
+from django.contrib.auth import views as auth_views
+from django.contrib.auth.decorators import login_not_required
+from django.contrib.auth.views import redirect_to_login
+from django.core.exceptions import PermissionDenied
+from django.db import connection, transaction
+from django.http import Http404, HttpResponse
+from django.shortcuts import get_object_or_404, redirect, render
+from django.urls import reverse_lazy
+from django.utils import translation
+from django.utils.decorators import method_decorator
+from django.utils.translation import gettext as _
+from django.views.decorators.cache import never_cache
+from django.views.decorators.http import require_POST, require_safe
+from django.views.i18n import set_language
+
+from assistant import services as assistant
+from stock import sharing, shopping
+from stock.models import Lookup
+
+from .access import can_be_open, is_open, only_with_account
+from .forms import (
+    AccountForm,
+    DeleteAccountForm,
+    HouseholdForm,
+    InvitationForm,
+    LoginForm,
+    NewUserForm,
+    RoleForm,
+    SetupForm,
+)
+from .links import absolute_url, is_setup_code, reset_url
+from .models import Household, Invitation, LastOwnerError, Role, User
+
+BACKEND = "django.contrib.auth.backends.ModelBackend"
+
+
+def owner_required(view):
+    @wraps(view)
+    def wrapper(request, *args, **kwargs):
+        if request.user.pk is None:
+            return redirect_to_login(request.get_full_path())
+        if not request.user.is_owner:
+            raise PermissionDenied
+        return view(request, *args, **kwargs)
+
+    return wrapper
+
+
+# Without login
+
+
+@login_not_required
+@require_safe
+def health(request):
+    connection.ensure_connection()
+    return HttpResponse("ok", content_type="text/plain")
+
+
+choose_language = login_not_required(set_language)
+
+
+def chosen_language(request):
+    """What was tapped before there was an account, otherwise empty."""
+    language = request.COOKIES.get(settings.LANGUAGE_COOKIE_NAME, "")
+    return language if language in dict(settings.LANGUAGES) else ""
+
+
+@login_not_required
+def csrf_failure(request, reason=""):
+    return render(request, "household/csrf_failure.html", status=403)
+
+
+@login_not_required
+@never_cache
+def setup(request, code=None):
+    """Create the household and its first owner. Works once, on servers only with the code."""
+    allowed = settings.SETUP == "browser" if code is None else is_setup_code(code)
+    if Household.objects.exists() or not allowed:
+        raise Http404
+    form = SetupForm(request.POST or None)
+    if request.method == "POST" and form.is_valid():
+        with transaction.atomic():
+            if Household.objects.exists():
+                raise Http404
+            Household.objects.create(
+                name=form.cleaned_data["household_name"],
+                country=form.cleaned_data["country"],
+                open_access=bool(form.cleaned_data.get("open_access")),
+            )
+            user = form.create(Role.OWNER, chosen_language(request))
+        login(request, user, backend=BACKEND)
+        request.session["setting_up"] = True
+        return redirect("first_areas")
+    return render(request, "household/setup.html", {"form": form})
+
+
+@method_decorator(login_not_required, name="dispatch")
+class LoginView(auth_views.LoginView):
+    template_name = "household/login.html"
+    authentication_form = LoginForm
+    redirect_authenticated_user = True
+
+    def get_context_data(self, **kwargs):
+        return super().get_context_data(**kwargs, open_access=is_open())
+
+    def dispatch(self, request, *args, **kwargs):
+        if not Household.objects.exists():
+            if settings.SETUP == "browser":
+                return redirect("setup_in_browser")
+            return render(request, "household/setup_needed.html")
+        return super().dispatch(request, *args, **kwargs)
+
+
+@login_not_required
+@never_cache
+def join(request, token):
+    """Accept an invitation. The role comes from the invitation, never from the request."""
+    if request.user.is_authenticated:
+        messages.info(request, _("You already belong to this household."))
+        return redirect("home")
+    invitations = Invitation.objects.for_token(token)
+    if not invitations.exists():
+        return render(request, "household/invitation_invalid.html", status=404)
+    form = NewUserForm(request.POST or None)
+    if request.method == "POST" and form.is_valid():
+        with transaction.atomic():
+            # Read and delete in one transaction, so that a link works only once.
+            invitation = invitations.first()
+            if invitation is None:
+                return render(request, "household/invitation_invalid.html", status=404)
+            invitation.delete()
+            user = form.create(invitation.role, chosen_language(request))
+        login(request, user, backend=BACKEND)
+        return redirect("home")
+    return render(request, "household/join.html", {"form": form})
+
+
+@method_decorator(login_not_required, name="dispatch")
+class PasswordResetConfirmView(auth_views.PasswordResetConfirmView):
+    template_name = "household/password_reset.html"
+    success_url = reverse_lazy("login")
+
+    def form_valid(self, form):
+        messages.success(self.request, _("Password changed. You can log in now."))
+        return super().form_valid(form)
+
+
+# For everyone in the household
+
+
+@require_safe
+def more(request):
+    to_buy = sum(1 for product in shopping.rules() if product.missing)
+    context = {"claude": assistant.status(), "to_buy": to_buy}
+    return render(request, "household/more.html", context)
+
+
+@require_safe
+def manage(request):
+    context = {
+        "members": User.objects.order_by("created_at"),
+        "claude": assistant.status(),
+        "sharing_on": sharing.load().is_on,
+        "open_access": is_open(),
+        "can_be_open": can_be_open(),
+        "claude_settings": request.user.is_owner and not settings.ASSISTANT_FROM_SERVER,
+    }
+    if request.user.is_owner:
+        context["sharing_from_server"] = bool(settings.FOOD_FACTS_ACCOUNT)
+        context["sharing_account"] = sharing.load().user
+        context["invitations"] = Invitation.objects.valid().select_related("created_by")
+    return render(request, "household/manage.html", context)
+
+
+@only_with_account
+def account(request):
+    # A separate copy, so that rejected input does not show up as the signed-in user.
+    form = AccountForm(request.POST or None, instance=User.objects.get(pk=request.user.pk))
+    if request.method == "POST" and form.is_valid():
+        form.save()
+        if form.instance.language:
+            translation.activate(form.instance.language)  # for the message below
+        messages.success(request, _("Saved."))
+        return redirect("manage")
+    return render(request, "household/account.html", {"form": form})
+
+
+@only_with_account
+def account_delete(request):
+    form = DeleteAccountForm(request.user, request.POST or None)
+    if request.method == "POST" and form.is_valid():
+        person = User.objects.get(pk=request.user.pk)
+        try:
+            person.remove()
+        except LastOwnerError:
+            form.add_error(None, _("You are the only owner. Make somebody else an owner first."))
+        else:
+            logout(request)
+            messages.success(request, _("Your account is deleted."))
+            return redirect("login")
+    return render(request, "household/account_delete.html", {"form": form})
+
+
+class PasswordChangeView(auth_views.PasswordChangeView):
+    template_name = "household/password_change.html"
+    success_url = reverse_lazy("manage")
+
+    def form_valid(self, form):
+        messages.success(self.request, _("Password changed. Other devices have to log in again."))
+        return super().form_valid(form)
+
+
+# Only for owners
+
+
+@owner_required
+def household_edit(request):
+    form = HouseholdForm(request.POST or None, instance=Household.objects.get())
+    if request.method == "POST" and form.is_valid():
+        form.save()
+        if "country" in form.changed_data:
+            Lookup.objects.filter(found=True).delete()  # ask again for names in the other language
+        messages.success(request, _("Saved."))
+        return redirect("manage")
+    return render(request, "household/household_edit.html", {"form": form})
+
+
+@owner_required
+def open_access(request):
+    """Whether the stock needs a login. Accounts stay as they are either way."""
+    if not can_be_open():
+        raise Http404
+    if request.method == "POST":
+        wanted = request.POST.get("open") == "1"
+        Household.objects.update(open_access=wanted)
+        text = _("The stock works without a login now.") if wanted else _("A login is needed now.")
+        messages.success(request, text)
+        return redirect("manage")
+    return render(request, "household/open_access.html", {"is_open": is_open()})
+
+
+@owner_required
+@never_cache
+def invite(request):
+    form = InvitationForm(request.POST or None)
+    if request.method == "POST" and form.is_valid():
+        invitation, token = Invitation.issue(request.user, form.cleaned_data["role"])
+        context = {
+            "invitation": invitation,
+            "link": absolute_url("join", token, request=request),
+        }
+        return render(request, "household/invite_link.html", context)
+    return render(request, "household/invite.html", {"form": form})
+
+
+@owner_required
+@require_POST
+def invitation_revoke(request, pk):
+    get_object_or_404(Invitation, pk=pk).delete()
+    messages.success(request, _("Invitation withdrawn."))
+    return redirect("manage")
+
+
+@owner_required
+def member(request, pk):
+    person = get_object_or_404(User, pk=pk)
+    form = RoleForm(request.POST or None, initial={"role": person.role})
+    if request.method == "POST" and form.is_valid():
+        try:
+            person.change_role(form.cleaned_data["role"])
+        except LastOwnerError:
+            form.add_error("role", _("The household needs at least one owner."))
+        else:
+            messages.success(request, _("Saved."))
+            return redirect("manage")
+    return render(request, "household/member.html", {"person": person, "form": form})
+
+
+@owner_required
+@require_POST
+@never_cache
+def member_reset_link(request, pk):
+    # Owners cannot reset each other, otherwise one could take over the other's account.
+    person = get_object_or_404(User, pk=pk, role=Role.MEMBER)
+    context = {"person": person, "link": reset_url(person, request)}
+    return render(request, "household/reset_link.html", context)
+
+
+@owner_required
+def member_remove(request, pk):
+    person = get_object_or_404(User, pk=pk)
+    if request.method == "POST":
+        name = person.name
+        try:
+            person.remove()
+        except LastOwnerError:
+            messages.error(request, _("The household needs at least one owner."))
+        else:
+            messages.success(request, _("%(name)s was removed.") % {"name": name})
+        return redirect("manage")
+    return render(request, "household/member_remove.html", {"person": person})

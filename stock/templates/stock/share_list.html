@@ -1,0 +1,11 @@
+{% extends "household/base.html" %}{% load i18n static %}
+{% block head %}<link rel="stylesheet" href="{% static 'stock/stock.css' %}">{% endblock %}
+{% block header %}<div class="bar"><a class="plain" href="{% url 'manage' %}">{% translate "Back" %}</a><h1>Open Food Facts</h1><span></span></div>{% endblock %}
+{% block content %}
+{% if not on %}<p>{% translate "Sharing is off. An owner can turn it on in the administration." %}</p>
+{% elif products %}<p>{% translate "Open Food Facts does not know these products yet. Tap one to see what would be sent. Nothing is sent before you confirm it." %}</p>
+<ul class="rows">{% for product in products %}<li><a href="{% url 'share_product' product.code %}"><span class="text"><strong>{{ product.name }}</strong><small>{{ product.code }}</small></span><span class="arrow" aria-hidden="true">›</span></a></li>
+{% endfor %}</ul>
+<form method="post">{% csrf_token %}<button class="wide">{% translate "Share none of these" %}</button></form>
+{% else %}<p>{% translate "Nothing to share at the moment. When you store something Open Food Facts does not know, it appears here." %}</p>{% endif %}
+{% endblock %}

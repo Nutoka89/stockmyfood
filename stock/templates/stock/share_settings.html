@@ -1,0 +1,16 @@
+{% extends "household/base.html" %}{% load i18n static %}
+{% block head %}<link rel="stylesheet" href="{% static 'stock/stock.css' %}">{% endblock %}
+{% block header %}<div class="bar"><a class="plain" href="{% url 'manage' %}">{% translate "Back" %}</a><h1>Open Food Facts</h1><span></span></div>{% endblock %}
+{% block content %}
+<p>{% translate "Names and pictures of most products come from Open Food Facts, a free database that people all over the world fill together. If it does not know a product, you can add it there." %}</p>
+<ul class="tips"><li>{% translate "The app only offers it. You see each product first and send it yourself." %}</li>
+<li>{% translate "Barcode, name, brand, contents and, if you like, your photo are sent. They are public then, and anyone may use them." %}</li>
+<li>{% translate "Your stock and the names of people stay here." %}</li></ul>
+{% if config.is_on %}<p class="message">{% if from_server %}{% translate "Sharing is on." %}{% else %}{% blocktranslate with user=config.user %}Sharing is on, with the account {{ user }}.{% endblocktranslate %}{% endif %}</p>
+<form method="post">{% csrf_token %}<button class="wide" name="action" value="off">{% if from_server %}{% translate "Turn off" %}{% else %}{% translate "Turn off and forget the account" %}{% endif %}</button></form>
+{% else %}<form method="post">{% csrf_token %}
+{% if not from_server %}<p>{% blocktranslate with url=account_url %}You need an <a href="{{ url }}" target="_blank" rel="noopener noreferrer">account at Open Food Facts</a>. It is free. The whole household shares with it, and its user name is visible to everyone beside what is added.{% endblocktranslate %}</p>
+{% include "household/fields.html" %}{% endif %}
+<button class="primary wide" name="action" value="on">{% if from_server %}{% translate "Turn on" %}{% else %}{% translate "Check and turn on" %}{% endif %}</button></form>{% endif %}
+{% if test %}<p class="message warn">{% translate "The test server of Open Food Facts is in use. It has accounts of its own." %}</p>{% endif %}
+{% endblock %}

@@ -1,0 +1,107 @@
+<p align="right"><a href="../README.de.md">Startseite</a> · <a href="guide.md">English</a> · <b>Deutsch</b></p>
+
+# StockMyFood benutzen
+
+Die Installation und die Einstellungen des Servers stehen in [install.de.md](install.de.md).
+
+## Übersicht
+
+Oben wählst du den Lagerort. „Zuerst verbrauchen“ zeigt nur, was bald wegmuss, das Dringendste oben. Die Suche beachtet Umlaute und andere Wörter für dasselbe („Möhren“ findet auch Karotten) und nennt Treffer an anderen Lagerorten.
+
+- Tippst du auf einen Eintrag, siehst und änderst du alle Angaben.
+- Tippst du auf die Menge oder wischst den Eintrag kurz nach links, erscheint der Knopf zum Entnehmen. Weites Wischen entnimmt sofort. „Rückgängig“ legt es zurück.
+- Unter „Mehr“ steht „Zuletzt entnommen“. Dort legst du auch später noch etwas zurück. „Umlagern“ scannt ein Produkt, Etikett oder Fach und fragt nach dem neuen Platz.
+- Der Knopf neben der Suche öffnet die Ansicht: nach Fach oder Tag filtern, sortieren, gruppieren (nach Kategorie, Fach, Alter oder Haltbarkeit) und wählen, welche Angaben zu sehen sind. Jeder Lagerort merkt sich seine Ansicht, nur auf diesem Gerät. Am Anfang ist überall nach Kategorie gruppiert.
+
+## Einlagern
+
+1. Barcode scannen. Kennt dein Haushalt das Produkt schon, gelten eure eigenen Angaben. Sonst fragt die App bei Open Food Facts nach.
+2. Ist es dort bekannt, stehen Name und Bild gleich da. Mit KI kommen Marke, Kategorie und Tags dazu, das lässt sich unter „KI-Konto“ abschalten. Fehlt das Bild, fragt die App, ob du eins aufnehmen möchtest.
+3. Kennt Open Food Facts den Barcode nicht oder antwortet es nicht, fragt die App, ob du die KI verwenden möchtest. Sie erkennt das Produkt auf einem Foto und füllt den Rest aus. Ist keine KI eingerichtet oder das Tageslimit erreicht, sagt die App das, und du trägst den Namen einmal von Hand ein. Lässt sich ein Barcode nicht lesen, weist die App nach zehn Sekunden auf das Foto mit der KI hin.
+4. Nach dem Speichern fragt die App, ob du ein dort unbekanntes Produkt bei Open Food Facts ergänzen möchtest, wenn das Teilen eingeschaltet ist.
+
+Speichern geht immer, auch ohne eine dieser Fragen zu beantworten. Selbstgemachtes und Loses lagerst du über „Ohne Barcode“ ein. Wer mag, klebt ein vorab gedrucktes Etikett darauf und scannt es dabei. Von selbst vergibt die App keine Nummer.
+
+## KI
+
+Freiwillig. Ein Besitzer öffnet „Mehr“, „Verwalten und Einstellungen“, „KI-Konto“ und wählt eine aus. Sie gilt für den ganzen Haushalt:
+
+- **Claude** mit einem Schlüssel aus der [Claude Console](https://platform.claude.com)
+- **ChatGPT** mit einem Schlüssel von der [OpenAI-Plattform](https://platform.openai.com)
+- **Ein eigenes Modell** auf einem Rechner zu Hause, siehe unten
+
+Sie
+
+- erkennt Produkte auf Fotos und schlägt Name, Marke, Kategorie und Schlagwörter vor,
+- ergänzt fehlende Angaben nach einem Scan (abschaltbar) oder für den ganzen Vorrat,
+- schlägt Rezepte vor, passend zu dem, was zuerst verbraucht werden sollte,
+- zeichnet Symbole für Lagerorte.
+
+Die Nutzung bezahlst du bei Anthropic oder OpenAI. Die Seiten zeigen Schätzungen, und es gibt ein Tageslimit, am Anfang 30 Anfragen. Ohne KI, nach Erreichen des Limits oder ohne Internet geht alles andere weiter.
+
+Gesendet werden die Fotos, die du für die KI machst, und der dazu gescannte Barcode, außerdem Namen, Angaben und Bilder von Produkten und für Rezepte die Vorratsliste. Eigene Fotos werden sonst nur gesendet, wenn du „Angaben ergänzen“ startest. Schlüssel liegen in `assistant.json` im Datenordner, sind nur für die App lesbar und werden nie wieder angezeigt. Bevor die KI den Vorrat durchgeht, legt die App eine Sicherung an, höchstens einmal am Tag.
+
+Betreibst du die App für andere, blendet `STOCKMYFOOD_ASSISTANT=server` diese Einstellungen aus. Der Schlüssel für Claude kommt dann aus `STOCKMYFOOD_CLAUDE_KEY` und das Tageslimit aus `STOCKMYFOOD_CLAUDE_LIMIT`. Gib beides selbst an den Container weiter, `compose.yaml` tut das nicht.
+
+### Ein eigenes Modell
+
+Trage die Adresse des Rechners ein, auf dem es läuft, zum Beispiel `http://192.168.1.10:11434`, und wähle ein Modell. Es gibt kein Tageslimit, und nichts verlässt dein Netz.
+
+- **Ollama** braucht `OLLAMA_HOST=0.0.0.0`, um anderen Rechnern zu antworten. Es hat kein Passwort, mach es also nicht von außen erreichbar.
+- **LM Studio, llama.cpp, vLLM** und andere laufen über das OpenAI-Protokoll (`/v1/chat/completions`). Gib dem Modell dort Platz für mindestens 8192 Token. Bei Ollama macht die App das selbst.
+- Welches Modell zu welchem Rechner passt: [Empfehlungen](local-models.de.md).
+- Für Fotos muss das Modell Bilder sehen können. Kleine Modelle machen mehr Fehler. Mit Gemma 3 (4B) auf vier Prozessorkernen und ohne Grafikkarte dauerte ein Foto etwa eine Minute.
+- Antworten dürfen bis zu zehn Minuten dauern. Die App hält die Verbindung nicht so lange offen, ein Reverse Proxy braucht also keine besondere Einstellung.
+
+## Tutorial
+
+Wer neu ist, findet zwei Wochen lang ein Tutorial über der Vorratsliste, später unter „Mehr“, „Verwalten und Einstellungen“. Es zeigt die echten Seiten mit ausgedachtem Vorrat im Browser: etwas einlagern, ansehen, entnehmen und die Liste filtern. Nichts davon wird gespeichert.
+
+## Nachkaufliste
+
+Produkte mit Barcode können einen Mindestbestand haben. Du legst ihn beim Einlagern oder Bearbeiten unter „Weitere Angaben“ fest. Die App zählt alle Lagerorte zusammen und listet auf, was darunter gefallen ist.
+
+## Ersterfassung, Favoriten, Jahresrückblick und Tabelle
+
+- Einen Eintrag kannst du dir als Favorit merken. Favoriten werden beim Einlagern angeboten, für alles, was du immer wieder kaufst oder kochst.
+- Die „Ersterfassung“ ist für das, was schon im Gefrierschrank liegt. Solange sie läuft, fragt das Einlagern auf allen Handys nach dem ungefähren Alter. Die Einrichtung bietet sie am Ende an, später steht sie unter „Mehr“, „Verwalten und Einstellungen“. Für ein einzelnes Stück tippst du beim Einlagern auf „Nur ungefähr bekannt“. Schätzungen sind immer als solche zu erkennen.
+- „Mehr“, „Verwalten und Einstellungen“, „Jahresrückblick“ zeigt, was am meisten verbraucht wurde und was am längsten lag. „Vorrat als Tabelle“ lädt eine CSV-Datei herunter.
+
+## Etiketten
+
+Unter „Mehr“, „Verwalten und Einstellungen“, „Etiketten drucken“ erstellt die App PDF-Bögen mit QR-Codes: Nummern (`GT-0001`) für Essen ohne Barcode und Codes für Fächer (`FACH-0001`). Die Nummern werden beim Erstellen eines Bogens reserviert und nie doppelt vergeben, du kannst also auf Vorrat drucken.
+
+## Sprachen und Land
+
+Die App spricht Deutsch, Englisch und Französisch. Sie richtet sich nach der Sprache des Geräts, und jede Person kann für ihr Konto eine andere wählen. Das Land, in dem der Haushalt einkauft, steht getrennt davon unter „Mehr“, „Verwalten und Einstellungen“, „Haushalt“. Es bestimmt, in welcher Sprache Open Food Facts die Produkte nennt. So bekommt ein deutschsprachiger Haushalt in Frankreich die Namen von französischen Packungen.
+
+## Bei Open Food Facts ergänzen
+
+Kennt Open Food Facts ein Produkt nicht, kann der Haushalt es dort ergänzen. Das ist aus, bis ein Besitzer es unter „Mehr“, „Verwalten und Einstellungen“, „Open-Food-Facts-Konto“ einschaltet, mit einem kostenlosen Konto dort, das der ganze Haushalt nutzt. Nach dem Einlagern bietet die Liste dann neue Produkte an. Jemand sieht sich jedes an und sendet es, von selbst wird nichts gesendet. Antwortet Open Food Facts nicht, versucht es die App eine Woche lang weiter.
+
+- Gesendet werden Barcode, Name, Marke, Inhalt und Sprache auf der Packung, und das Foto, wenn der Haken gesetzt ist. Ort, Zeit und Kamera werden vorher aus dem Foto entfernt. Eine zufällig wirkende Nummer je Person geht mit, damit Moderatoren eine einzelne Person sperren können statt aller. Beiträge sind unter den Lizenzen von Open Food Facts öffentlich.
+- Benutzername und Passwort liegen in `openfoodfacts.json` im Datenordner, sind nur für die App lesbar und nicht in den Sicherungen.
+- `STOCKMYFOOD_FOOD_FACTS_TEST=1` nutzt zum Nachschlagen und Ergänzen den Testserver von Open Food Facts. Er hat eigene Konten.
+
+Betreibst du die App für andere, bringen `STOCKMYFOOD_FOOD_FACTS_USER` und `STOCKMYFOOD_FOOD_FACTS_PASSWORD` ein Konto für alle Haushalte mit. Diese sehen dann nur einen Schalter. Gib beides selbst an den Container weiter, `compose.yaml` tut das nicht.
+
+## Sicherungen
+
+Die App legt jede Nacht eine Sicherung an, außerdem vor einem Update, einem Import, dem Wiederherstellen, dem Leeren des Vorrats und Änderungen durch die KI. Sie behält die letzten 7 nächtlichen und 10 andere. Besitzer finden sie unter „Mehr“, „Verwalten und Einstellungen“, „Sicherungen“ und können dort auch welche anlegen, herunterladen, wiederherstellen und löschen.
+
+- Eine Sicherung ist eine ZIP-Datei mit dem Vorrat, seinem Verlauf und den Bildern. Konten, Passwörter, KI-Schlüssel und `secret_key` sind nicht darin.
+- Das Wiederherstellen ersetzt den Vorrat und lässt die Konten in Ruhe. Gedruckte Codes gelten weiter, und Etikettennummern werden nie neu vergeben.
+- Die Dateien liegen in `backups` im Datenordner, also auf derselben Festplatte wie die App. Sollen sie woanders liegen, binde dort einen eigenen Ordner ein. Er muss dem Benutzer 1000 gehören:
+
+  ```yaml
+      volumes:
+        - data:/data
+        - /pfad/zu/sicherungen:/data/backups
+  ```
+
+- Auf der Kommandozeile: `docker compose exec stockmyfood python manage.py backup`
+- Auf einem neuen Server richtest du den Haushalt ein und wählst die heruntergeladene Datei unter „Mehr“, „Verwalten und Einstellungen“, „Daten von einem anderen Server importieren“. Die anderen lädst du danach neu ein.
+
+## Daten von einem anderen Server importieren
+
+In StockMyFood öffnet ein Besitzer „Mehr“, „Verwalten und Einstellungen“, „Daten von einem anderen Server importieren“ und wählt eine Sicherung. Das geht mit Sicherungen eines anderen StockMyFood und von FoodStock, dem Vorgänger dieser App. Codes von Fächern und Etiketten gelten weiter. Du kannst das wiederholen, um mit einer neueren Sicherung neu anzufangen. Sie ersetzt den ganzen Vorrat.

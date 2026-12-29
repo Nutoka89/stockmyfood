@@ -1,0 +1,10 @@
+{% extends "household/base.html" %}{% load i18n %}
+{% block header %}<div class="bar"><a class="plain" href="{% url 'areas' %}">{% translate "Back" %}</a><h1>{{ area.name }}</h1><span></span></div>{% endblock %}
+{% block content %}
+{% if shelves %}<ul class="rows">
+{% for shelf in shelves %}<li><a href="{% url 'shelf_edit' shelf.pk %}"><span class="text"><strong>{{ shelf.name }}</strong>
+<small>{{ shelf.code }} · {% blocktranslate count n=shelf.count %}{{ n }} entry{% plural %}{{ n }} entries{% endblocktranslate %}</small></span><span class="arrow" aria-hidden="true">›</span></a></li>
+{% endfor %}</ul>{% else %}<p class="muted">{% translate "No compartments yet. You do not need any, but they help you find things." %}</p>{% endif %}
+{% if shelves %}<a class="button wide" href="{% url 'shelf_labels' %}?area={{ area.pk }}">{% translate "Print codes" %}</a>{% endif %}
+<form method="post">{% csrf_token %}{% include "household/fields.html" %}<button class="primary wide">{% translate "Add compartment" %}</button></form>
+{% endblock %}

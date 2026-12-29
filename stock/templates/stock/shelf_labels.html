@@ -1,0 +1,6 @@
+{% extends "stock/labels.html" %}{% load i18n %}
+{% block back %}{% url 'number_labels' %}{% endblock %}
+{% block heading %}{% translate "Codes for compartments" %}{% endblock %}
+{% block intro %}<p class="muted">{% translate "Stick its code on each compartment. While storing, scan the compartment first and then the products. The code stays valid when you rename it." %}</p>{% endblock %}
+{% block content %}{% if has_shelves %}{{ block.super }}{% else %}<p>{% translate "There are no compartments yet." %}</p>
+<a class="button primary wide" href="{% url 'areas' %}">{% translate "To the storage places" %}</a>{% endif %}{% endblock %}

@@ -1,0 +1,6 @@
+{% load i18n %}{% url 'home' as home %}<nav aria-label="{% translate 'Main menu' %}">
+<a href="{{ home }}"{% if request.path == home %} aria-current="page"{% endif %}><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 3h12v18H6zM6 10h12M9 6v1.5M9 13v3"/></svg>{% translate "Stock" %}</a>
+<a class="act" href="{{ home }}#in"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v11M7.5 9.500 12 14l4.500-4.500M4 15v6h16v-6"/></svg>{% translate "Store" %}</a>
+<a class="act" href="{{ home }}#out"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 14V3M7.500 7.500 12 3l4.500 4.500M4 15v6h16v-6"/></svg>{% translate "Take out" %}</a>
+<a href="{% url 'more' %}"{% if request.path != home %} aria-current="true"{% endif %}><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg>{% translate "More" %}</a>
+</nav>

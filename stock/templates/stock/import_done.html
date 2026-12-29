@@ -1,0 +1,11 @@
+{% extends "household/done_page.html" %}{% load i18n %}
+{% block heading %}{% translate "Imported" %}{% endblock %}
+{% block content %}<p>{% translate "Please compare with the other server:" %}</p>
+<ul class="rows">
+<li><div><span class="text">{% translate "Entries in stock" %}</span><strong>{{ entries }}</strong></div></li>
+<li><div><span class="text">{% translate "Storage places" %}</span><strong>{{ areas }}</strong></div></li>
+<li><div><span class="text">{% translate "Compartments" %}</span><strong>{{ shelves }}</strong></div></li>
+<li><div><span class="text">{% translate "Known products" %}</span><strong>{{ products }}</strong></div></li>
+<li><div><span class="text">{% translate "Pictures" %}</span><strong>{{ images }}</strong></div></li>
+</ul>
+<a class="button primary wide" href="{% url 'home' %}">{% translate "To the stock" %}</a>{% endblock %}

@@ -1,0 +1,14 @@
+{% extends "household/base.html" %}{% load i18n %}
+{% block header %}<div class="bar"><a class="plain" href="{% url 'manage' %}">{% translate "Back" %}</a><h1>{% translate "Storage places" %}</h1><span></span></div>{% endblock %}
+{% block content %}
+<ul class="rows">
+{% for area in areas %}<li><div>{% include "stock/symbol.html" with lines=area.lines color=area.color %}
+<a class="text" href="{% url 'shelves' area.pk %}"><strong>{{ area.name }}</strong>
+<small>{{ area.get_kind_display }} · {% blocktranslate count n=area.count %}{{ n }} entry{% plural %}{{ n }} entries{% endblocktranslate %}{% if area.note %} · {{ area.note }}{% endif %}</small></a>
+{% if user.is_owner %}{% if not forloop.first %}<form method="post" action="{% url 'area_up' area.pk %}">{% csrf_token %}<button aria-label="{% blocktranslate with name=area.name %}Move {{ name }} up{% endblocktranslate %}">↑</button></form>{% endif %}
+<a class="button" href="{% url 'area_edit' area.pk %}">{% translate "Edit" %}</a>{% endif %}
+</div></li>
+{% endfor %}</ul>
+<p class="muted">{% translate "Tap a storage place to see its compartments." %}</p>
+{% if user.is_owner %}<a class="button primary wide" href="{% url 'area_add' %}">{% translate "New storage place" %}</a>{% endif %}
+{% endblock %}

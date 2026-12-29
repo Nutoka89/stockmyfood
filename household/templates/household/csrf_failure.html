@@ -1,0 +1,5 @@
+{% extends "household/entry_page.html" %}{% load i18n %}
+{% block heading %}{% translate "Please try again" %}{% endblock %}
+{% block intro %}<p>{% translate "The page was open for too long, or this address is missing from the server settings (STOCKMYFOOD_URL)." %}</p>
+<a class="button wide" href="{% url 'home' %}">{% translate "To the start page" %}</a>{% endblock %}
+{% block form %}{% endblock %}

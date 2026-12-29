@@ -1,0 +1,183 @@
+import hashlib
+import secrets
+from datetime import timedelta
+
+from django.contrib.auth.base_user import AbstractBaseUser, BaseUserManager
+from django.db import models, transaction
+from django.utils import timezone
+from django.utils.translation import gettext_lazy as _
+
+
+class LastOwnerError(Exception):
+    """The change would leave the household without an owner."""
+
+
+class Household(models.Model):
+    """The one household of this installation. A second row is refused by the database."""
+
+    ONLY_ID = 1
+
+    id = models.PositiveSmallIntegerField(primary_key=True, default=ONLY_ID, editable=False)
+    name = models.CharField(_("Household name"), max_length=60)
+    country = models.CharField(_("Where you shop"), max_length=2, blank=True)
+    # While the household enters what is already frozen, storing asks for the age.
+    survey = models.BooleanField(default=False)
+    # The stock can be used without signing in, see access.py.
+    open_access = models.BooleanField(default=False)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        constraints = [
+            models.CheckConstraint(condition=models.Q(id=1), name="only_one_household"),
+        ]
+
+    def __str__(self):
+        return self.name
+
+
+class Role(models.TextChoices):
+    OWNER = "owner", _("Owner")
+    MEMBER = "member", _("Member")
+
+
+class UserManager(BaseUserManager):
+    def get_by_natural_key(self, email):
+        return self.get(email=email.strip().lower())
+
+    def create_user(self, email, name, password, role=Role.MEMBER):
+        user = self.model(email=email, name=name, role=role)
+        user.set_password(password)
+        user.save(using=self._db)
+        return user
+
+
+class User(AbstractBaseUser):
+    email = models.EmailField(
+        _("Email address"),
+        unique=True,
+        error_messages={"unique": _("This email address is already in use.")},
+    )
+    name = models.CharField(_("Name"), max_length=60)
+    role = models.CharField(_("Role"), max_length=10, choices=Role, default=Role.MEMBER)
+    language = models.CharField(_("Language"), max_length=5, blank=True)  # empty: of the device
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    objects = UserManager()
+
+    USERNAME_FIELD = "email"
+    REQUIRED_FIELDS = ["name"]
+
+    class Meta:
+        constraints = [
+            models.CheckConstraint(condition=models.Q(role__in=Role.values), name="known_role"),
+        ]
+
+    def __str__(self):
+        return self.name
+
+    def save(self, *args, **kwargs):
+        self.email = self.email.strip().lower()
+        super().save(*args, **kwargs)
+
+    @property
+    def is_owner(self):
+        return self.role == Role.OWNER
+
+    def _ensure_other_owner(self):
+        if not User.objects.filter(role=Role.OWNER).exclude(pk=self.pk).exists():
+            raise LastOwnerError
+
+    @transaction.atomic
+    def change_role(self, role):
+        self.refresh_from_db()
+        if self.is_owner and role != Role.OWNER:
+            self._ensure_other_owner()
+            self.invitations.all().delete()
+        self.role = role
+        self.save(update_fields=["role"])
+
+    @transaction.atomic
+    def remove(self):
+        self.refresh_from_db()
+        if self.is_owner:
+            self._ensure_other_owner()
+        self.delete()
+
+
+def hash_token(token):
+    return hashlib.sha256(token.encode()).hexdigest()
+
+
+class InvitationQuerySet(models.QuerySet):
+    def valid(self):
+        return self.filter(expires_at__gt=timezone.now())
+
+    def for_token(self, token):
+        return self.valid().filter(token_hash=hash_token(token))
+
+
+class Invitation(models.Model):
+    """A link that lets one person join. Only a hash is stored, using it deletes the row."""
+
+    LIFETIME = timedelta(days=7)
+
+    token_hash = models.CharField(max_length=64, unique=True)
+    role = models.CharField(_("Role"), max_length=10, choices=Role, default=Role.MEMBER)
+    created_by = models.ForeignKey(User, on_delete=models.CASCADE, related_name="invitations")
+    created_at = models.DateTimeField(auto_now_add=True)
+    expires_at = models.DateTimeField()
+
+    objects = InvitationQuerySet.as_manager()
+
+    class Meta:
+        ordering = ["created_at"]
+
+    def __str__(self):
+        return f"{self.role}, {self.expires_at:%Y-%m-%d}"
+
+    @classmethod
+    def issue(cls, created_by, role):
+        """Return the new invitation and its token. The token cannot be shown again later."""
+        cls.objects.filter(expires_at__lte=timezone.now()).delete()
+        token = secrets.token_urlsafe(32)
+        invitation = cls.objects.create(
+            token_hash=hash_token(token),
+            role=role,
+            created_by=created_by,
+            expires_at=timezone.now() + cls.LIFETIME,
+        )
+        return invitation, token
+
+
+class LoginAttempt(models.Model):
+    """Recent failed logins, kept only as long as they count towards the limit."""
+
+    WINDOW = timedelta(minutes=15)
+    MAX_PER_ACCOUNT = 10  # same account from the same address
+    MAX_PER_ADDRESS = 50
+
+    email = models.CharField(max_length=254)
+    address = models.CharField(max_length=45)
+    created_at = models.DateTimeField(auto_now_add=True, db_index=True)
+
+    def __str__(self):
+        return f"{self.address}, {self.created_at:%H:%M}"
+
+    @classmethod
+    @transaction.atomic
+    def allow(cls, email, address):
+        """Count this attempt before the password is checked. False means: too many."""
+        email = email.strip().lower()[:254]
+        cls.objects.filter(created_at__lte=timezone.now() - cls.WINDOW).delete()
+        from_address = cls.objects.filter(address=address)
+        if (
+            from_address.count() >= cls.MAX_PER_ADDRESS
+            or from_address.filter(email=email).count() >= cls.MAX_PER_ACCOUNT
+        ):
+            return False
+        cls.objects.create(email=email, address=address)
+        return True
+
+    @classmethod
+    def clear(cls, email, address):
+        cls.objects.filter(email=email.strip().lower(), address=address).delete()

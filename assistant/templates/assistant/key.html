@@ -1,0 +1,28 @@
+{% extends "household/base.html" %}{% load i18n static %}
+{% block head %}<link rel="stylesheet" href="{% static 'assistant/assistant.css' %}">{% endblock %}
+{% block header %}<div class="bar"><a class="plain" href="{% if request.session.setting_up %}{% url 'first_ai' %}{% else %}{% url 'ai' %}{% endif %}">{% translate "Back" %}</a><h1>{{ provider.name }}</h1><span></span></div>{% endblock %}
+{% block nav %}{% if not request.session.setting_up %}{{ block.super }}{% endif %}{% endblock %}
+{% block content %}
+{% if key_end %}<p class="message">{% if in_use %}{% blocktranslate with ai=provider.name %}{{ ai }} is in use, with the key ending in {{ key_end }}.{% endblocktranslate %}{% else %}{% blocktranslate with ai=provider.name %}{{ ai }} is set up with the key ending in {{ key_end }}, but not in use.{% endblocktranslate %}{% endif %}</p>
+{% if not in_use %}<form method="post">{% csrf_token %}<button class="primary wide" name="action" value="use">{% blocktranslate with ai=provider.name %}Use {{ ai }}{% endblocktranslate %}</button></form>{% endif %}
+{% else %}<h2>{% translate "How to get a key" %}</h2>
+<ol>
+<li>{% blocktranslate with ai=provider.name company=provider.company %}Create an account at {{ company }} for developers. A subscription to {{ ai }} does not include it.{% endblocktranslate %}</li>
+<li>{% blocktranslate with url=provider.billing_url %}Load some credit under <a href="{{ url }}" target="_blank" rel="noopener noreferrer">Billing</a>. A few dollars last long, a photo costs far less than a cent with the recommended model.{% endblocktranslate %}</li>
+<li>{% blocktranslate with url=provider.keys_url %}Create a key under <a href="{{ url }}" target="_blank" rel="noopener noreferrer">API keys</a> and copy it right away. It is only shown once.{% endblocktranslate %}</li>
+<li>{% translate "Paste it here. The app checks it free of charge and never shows it again." %}</li>
+</ol>{% endif %}
+
+<form method="post">{% csrf_token %}
+{% include "household/fields.html" with form=key_form %}
+{% if key_end %}<p class="muted">{% translate "Until a new key works, the current one stays." %}</p>{% endif %}
+<button class="{% if not key_end %}primary {% endif %}wide" name="action" value="key">{% translate "Check and save" %}</button></form>
+<p class="muted">{% blocktranslate with company=provider.company %}Photos you take for it and the names, pictures and stock list of your products are sent to {{ company }}. Names and email addresses of people are never sent. You pay {{ company }} directly for the use.{% endblocktranslate %}</p>
+{% if key_end %}
+<form method="post">{% csrf_token %}
+{% include "household/fields.html" with form=model_form %}
+<p class="muted">{% blocktranslate with company=provider.company prices_from=prices_from|date:"SHORT_DATE_FORMAT" %}Estimates in US cents with prices from {{ prices_from }}. Your invoice from {{ company }} is what counts.{% endblocktranslate %}</p>
+<button class="wide" name="action" value="model">{% translate "Use this model" %}</button></form>
+<form method="post">{% csrf_token %}<button class="danger wide" name="action" value="remove">{% translate "Remove the key" %}</button></form>
+{% endif %}
+{% endblock %}

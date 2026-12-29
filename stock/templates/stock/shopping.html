@@ -1,0 +1,12 @@
+{% extends "household/base.html" %}{% load i18n static %}
+{% block head %}<link rel="stylesheet" href="{% static 'stock/stock.css' %}">{% endblock %}
+{% block header %}<div class="bar"><a class="plain" href="{% url 'more' %}">{% translate "Back" %}</a><h1>{% translate "Shopping list" %}</h1><span></span></div>{% endblock %}
+{% block content %}
+{% if missing %}<ul class="rows">{% include "stock/shopping_rows.html" with products=missing %}</ul>{% elif enough %}<p>{% translate "Nothing to buy, there is enough of everything." %}</p>{% endif %}
+{% if enough %}<h2>{% translate "Enough in stock" %}</h2>
+<ul class="rows">{% include "stock/shopping_rows.html" with products=enough %}</ul>{% endif %}
+{% if not missing and not enough %}<p>{% translate "No product has a minimum yet." %}</p>
+<p class="muted">{% translate "Tap a product with a barcode in your stock and enter under “More details” how much you always want to have. Once there is less, it appears here." %}</p>
+<a class="button primary wide" href="{% url 'home' %}">{% translate "To the stock" %}</a>
+{% else %}<p class="muted">{% translate "The number in the middle is the minimum. At 0 the product leaves the list." %}</p>{% endif %}
+{% endblock %}

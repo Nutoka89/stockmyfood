@@ -1,0 +1,6 @@
+{% extends "household/form_page.html" %}{% load i18n %}
+{% block back %}{% url 'shelves' shelf.area_id %}{% endblock %}
+{% block heading %}{{ shelf.code }}{% endblock %}
+{% block after %}<a class="button wide" href="{% url 'shelf_labels' %}?shelf={{ shelf.pk }}">{% translate "Print code" %}</a>
+<form method="post" action="{% url 'shelf_delete' shelf.pk %}">{% csrf_token %}<button class="danger wide">{% translate "Delete compartment" %}</button></form>
+<p class="muted">{% translate "Only possible when nothing is in it." %}</p>{% endblock %}

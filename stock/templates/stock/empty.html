@@ -1,0 +1,6 @@
+{% extends "household/base.html" %}{% load i18n %}
+{% block header %}<div class="bar"><a class="plain" href="{% url 'backups' %}">{% translate "Back" %}</a><h1>{% translate "Empty the stock" %}</h1><span></span></div>{% endblock %}
+{% block content %}
+<p>{% blocktranslate count n=entries %}There is {{ n }} entry in stock.{% plural %}There are {{ n }} entries in stock.{% endblocktranslate %} {% translate "Storage places, compartments and the numbers of printed labels stay. Before that, the app saves a backup." %}</p>
+<form method="post">{% csrf_token %}{% include "household/fields.html" %}<button class="danger wide">{% translate "Empty the stock" %}</button></form>
+{% endblock %}

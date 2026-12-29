@@ -1,0 +1,16 @@
+{% extends "household/base.html" %}{% load i18n %}
+{% block header %}<div class="bar"><a class="plain" href="{% url 'backups' %}">{% translate "Back" %}</a><h1>{% translate "Backup" %}</h1><span></span></div>{% endblock %}
+{% block content %}
+<ul class="rows">
+<li><div><span class="text">{% translate "From" %}</span><strong>{{ backup.created|date:"SHORT_DATETIME_FORMAT" }}</strong></div></li>
+<li><div><span class="text">{% translate "Reason" %}</span><strong>{{ backup.title }}</strong></div></li>
+<li><div><span class="text">{% translate "Entries in the backup" %}</span><strong>{{ backup.entries|default_if_none:"?" }}</strong></div></li>
+<li><div><span class="text">{% translate "Entries in stock now" %}</span><strong>{{ entries }}</strong></div></li>
+</ul>
+<a class="button primary wide" href="{% url 'backup_download' backup.name %}">{% translate "Download" %}</a>
+<p class="muted">{% translate "The file holds the stock, its history and the pictures. Accounts, passwords and AI keys are not in it." %}</p>
+<h2>{% translate "Restore" %}</h2>
+<p>{% translate "The current stock is replaced by the one from this backup, for everyone in the household. Before that, the app saves the current one." %}</p>
+<form method="post">{% csrf_token %}<button class="wide">{% translate "Restore this backup" %}</button></form>
+<form method="post" action="{% url 'backup_delete' backup.name %}">{% csrf_token %}<button class="danger wide">{% translate "Delete this backup" %}</button></form>
+{% endblock %}

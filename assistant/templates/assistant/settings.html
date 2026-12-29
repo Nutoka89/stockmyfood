@@ -1,0 +1,15 @@
+{% extends "household/base.html" %}{% load i18n static %}
+{% block head %}<link rel="stylesheet" href="{% static 'assistant/assistant.css' %}">{% endblock %}
+{% block header %}<div class="bar"><a class="plain" href="{% url 'manage' %}">{% translate "Back" %}</a><h1>{% translate "AI" %}</h1><span></span></div>{% endblock %}
+{% block content %}
+<p>{% translate "An AI recognises products in photos, adds brand, category and tags, suggests recipes and draws symbols. Everything else works without it. Choose who does this for you:" %}</p>
+{% include "assistant/providers.html" %}
+{% if ready %}
+<form method="post">{% csrf_token %}
+{% include "household/fields.html" with form=form %}
+<p class="muted">{% blocktranslate %}Used today: {{ used }}, left: {{ left }}.{% endblocktranslate %}
+{% if month.since %}{% blocktranslate count n=month.requests with cost=month.cost|floatformat:"2" since=month.since|date:"SHORT_DATE_FORMAT" %}{{ n }} request since {{ since }}, about ${{ cost }}.{% plural %}{{ n }} requests since {{ since }}, about ${{ cost }}.{% endblocktranslate %}{% endif %}</p>
+<button class="primary wide" name="action" value="options">{% translate "Save" %}</button></form>
+{% if current.enabled %}<form method="post">{% csrf_token %}<button class="wide" name="action" value="off">{% translate "Use no AI" %}</button></form>{% endif %}
+{% endif %}
+{% endblock %}

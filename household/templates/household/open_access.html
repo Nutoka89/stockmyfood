@@ -1,0 +1,13 @@
+{% extends "household/base.html" %}{% load i18n %}
+{% block header %}<div class="bar"><a class="plain" href="{% url 'manage' %}">{% translate "Back" %}</a><h1>{% translate "Login" %}</h1><span></span></div>{% endblock %}
+{% block content %}<form method="post">{% csrf_token %}
+{% if is_open %}<p>{% translate "The stock works without a login at the moment. Anyone in your network can see and change it." %}</p>
+<p>{% translate "If you turn the login on, everyone needs an account. The stock and existing accounts stay as they are. After that you can invite the others under “More”, “Management and settings”." %}</p>
+<button class="primary wide">{% translate "Turn the login on" %}</button>
+{% else %}<p>{% translate "Everyone needs an account at the moment." %}</p>
+<p class="message warn">{% translate "Without a login, anyone in your network can see and change the stock, also guests in your Wi-Fi. If an AI is set up, they can use it too, up to the daily limit. Only do this at home, never on a server that can be reached from the internet." %}</p>
+<p>{% translate "Settings, AI keys, people and backups still need the account of an owner. Accounts stay, so you can turn the login on again at any time." %}</p>
+<button class="wide" name="open" value="1">{% translate "Use without a login" %}</button>{% endif %}
+</form>
+{% if is_open %}{% include "household/own_account.html" %}
+<p class="muted">{% translate "This account protects the administration. After logging out, it asks for the password again." %}</p>{% endif %}{% endblock %}

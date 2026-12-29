@@ -1,0 +1,19 @@
+{% extends "household/base.html" %}{% load i18n static %}
+{% block head %}<link rel="stylesheet" href="{% static 'assistant/assistant.css' %}">{% endblock %}
+{% block header %}<div class="bar"><a class="plain" href="{% if request.session.setting_up %}{% url 'first_ai' %}{% else %}{% url 'ai' %}{% endif %}">{% translate "Back" %}</a><h1>{% translate "A model of your own" %}</h1><span></span></div>{% endblock %}
+{% block nav %}{% if not request.session.setting_up %}{{ block.super }}{% endif %}{% endblock %}
+{% block content %}
+<p>{% translate "A language model on a computer of your own can do all of this. Photos and stock lists then stay at home, and it costs nothing per request." %}</p>
+<p class="muted">{% translate "Small models make more mistakes than Claude or ChatGPT, and without a good graphics card an answer takes minutes. For photos the model has to see pictures." %}</p>
+
+<form method="post">{% csrf_token %}
+{% include "household/fields.html" with form=address_form %}
+<p class="muted">{% translate "Works with Ollama, LM Studio, llama.cpp and others that understand the OpenAI protocol. Ollama only answers other computers once OLLAMA_HOST=0.0.0.0 is set there. It asks for no password, so leave it in your home network." %}</p>
+<button class="{% if not reached %}primary {% endif %}wide" name="action" value="address">{% translate "Find models" %}</button></form>
+
+{% if models %}<form method="post">{% csrf_token %}
+{% include "household/fields.html" with form=model_form %}
+<button class="primary wide" name="action" value="model">{% translate "Use this model" %}</button></form>
+{% elif reached %}<p class="message">{% translate "There is no model on this computer yet. Load one there first." %}</p>{% endif %}
+
+{% endblock %}

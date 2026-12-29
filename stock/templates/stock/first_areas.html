@@ -1,0 +1,12 @@
+{% extends "household/base.html" %}{% load i18n static %}
+{% block head %}<link rel="stylesheet" href="{% static 'stock/stock.css' %}">{% endblock %}
+{% block header %}<p class="brand">{% include "household/brand.html" %}</p>{% endblock %}
+{% block nav %}{% endblock %}
+{% block content %}<h1>{% translate "Where do you keep your food?" %}</h1>
+<p class="muted">{% translate "Choose everything you have. You can rename them later, add others and divide them into compartments." %}</p>
+<form method="post">{% csrf_token %}
+<div class="tiles">{% for area in choices %}<label><input type="checkbox" name="area" value="{{ area.icon }}">{% include "stock/symbol.html" with lines=area.lines color=area.color %}<span>{{ area.name }}</span></label>
+{% endfor %}</div>
+<button class="primary wide">{% translate "Next" %}</button></form>
+<p class="muted">{% url 'import' as import_url %}{% blocktranslate %}Do you already use StockMyFood on another server? Then <a href="{{ import_url }}">import your data</a>.{% endblocktranslate %}</p>
+{% endblock %}

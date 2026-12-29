@@ -1,0 +1,5 @@
+{% extends "household/entry_page.html" %}{% load i18n %}
+{% block heading %}{% translate "Not set up yet" %}{% endblock %}
+{% block intro %}<p>{% translate "Please open the setup link. The server shows it when it starts, or with this command:" %}</p>
+<p><code>docker compose exec stockmyfood python manage.py setup_link</code></p>{% endblock %}
+{% block form %}{% endblock %}

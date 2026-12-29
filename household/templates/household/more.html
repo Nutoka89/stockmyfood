@@ -1,0 +1,11 @@
+{% extends "household/base.html" %}{% load i18n %}
+{% block header %}<div class="bar"><h1>{% translate "More" %}</h1></div>{% endblock %}
+{% block content %}
+<div class="tiles">
+<a class="tile" href="{% url 'shopping' %}">{% include "household/icon.html" with name="cart" %}<span>{% translate "Shopping list" %}</span>{% if to_buy %}<b class="badge">{{ to_buy }}</b>{% endif %}</a>
+{% if claude.enabled %}<a class="tile" href="{% url 'recipes' %}">{% include "household/icon.html" with name="pot" %}<span>{% translate "Recipe ideas" %}</span></a>{% endif %}
+<a class="tile" href="{% url 'home' %}#move">{% include "household/icon.html" with name="move" %}<span>{% translate "Move" %}</span></a>
+<a class="tile" href="{% url 'history' %}">{% include "household/icon.html" with name="clock" %}<span>{% translate "Recently taken out" %}</span></a>
+</div>
+<ul class="rows"><li><a href="{% url 'manage' %}">{% include "household/icon.html" with name="sliders" %}<span class="text"><strong>{% translate "Management and settings" %}</strong><small>{% translate "Storage places, labels, review, household" %}</small></span><span class="arrow" aria-hidden="true">›</span></a></li></ul>
+{% endblock %}

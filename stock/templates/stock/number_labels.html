@@ -1,0 +1,5 @@
+{% extends "stock/labels.html" %}{% load i18n %}
+{% block back %}{% url 'manage' %}{% endblock %}
+{% block heading %}{% translate "Labels" %}{% endblock %}
+{% block intro %}<p class="muted">{% translate "For everything without a barcode. Print a sheet ahead and stick a label on the box when you store it. On the first scan the app asks what is inside. Once the box is empty, you can use its label again." %}</p>
+<ul class="rows"><li><a href="{% url 'shelf_labels' %}"><span class="text"><strong>{% translate "Codes for compartments" %}</strong></span><span class="arrow" aria-hidden="true">›</span></a></li></ul>{% endblock %}

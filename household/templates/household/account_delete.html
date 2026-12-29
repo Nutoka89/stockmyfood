@@ -1,0 +1,5 @@
+{% extends "household/base.html" %}{% load i18n %}
+{% block header %}<div class="bar"><a class="plain" href="{% url 'account' %}">{% translate "Back" %}</a><h1>{% translate "Delete account" %}</h1><span></span></div>{% endblock %}
+{% block content %}<p>{% translate "Your name, email address and password are deleted right away and you lose access. The stock stays with the household." %}</p>
+<form method="post">{% csrf_token %}{% include "household/fields.html" %}<button class="danger wide">{% translate "Delete my account" %}</button></form>
+{% endblock %}

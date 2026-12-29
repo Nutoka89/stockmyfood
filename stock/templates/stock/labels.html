@@ -1,0 +1,7 @@
+{% extends "household/base.html" %}{% load i18n %}
+{% block header %}<div class="bar"><a class="plain" href="{% block back %}{% endblock %}">{% translate "Back" %}</a><h1>{% block heading %}{% endblock %}</h1><span></span></div>{% endblock %}
+{% block content %}{% block intro %}{% endblock %}
+<form method="post" target="_blank">{% csrf_token %}{% include "household/fields.html" %}
+<button class="primary wide">{% translate "Open the sheet to print" %}</button></form>
+<p class="muted">{% translate "It opens as a PDF. Print it in its “actual size”, otherwise the labels do not fit the sheet. On an iPhone, tap the share symbol, then “Print”." %}</p>
+{% endblock %}

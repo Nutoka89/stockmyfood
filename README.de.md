@@ -1,0 +1,118 @@
+<p align="right"><a href="README.md">English</a> · <b>Deutsch</b></p>
+
+<p align="center"><img src="docs/images/de/hero.webp" alt="StockMyFood. Immer wissen, was in Gefrierschrank, Kühlschrank und Vorrat liegt." width="100%"></p>
+
+<p align="center"><b>Rein scannen, raus scannen und nie wieder Suppe von vor drei Wintern finden.</b><br>
+Läuft zu Hause auf deinem eigenen Server und auf jedem Handy im Haushalt, ganz ohne App Store.</p>
+
+<p align="center"><a href="#schnellstart">Schnellstart</a> · <a href="#funktionen">Funktionen</a> · <a href="docs/guide.de.md">Handbuch</a> · <a href="docs/install.de.md">Installation</a> · <a href="docs/develop.de.md">Entwicklung</a></p>
+
+## So sieht es aus
+
+<p align="center"><img src="docs/images/de/demo.webp" alt="Animation: einen Beutel Erbsen scannen, Menge und Fach wählen, speichern und in der Liste finden" width="300"></p>
+
+<p align="center">„Einlagern“ öffnen, Packung vor die Kamera halten, speichern. Entnehmen geht genauso.</p>
+
+## Funktionen
+
+<table>
+<tr>
+<td width="33%" valign="top" align="center">
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/de/fridge-dark.webp"><img src="docs/images/de/fridge-light.webp" alt="Liste des Kühlschranks mit verbleibenden Tagen" width="100%"></picture>
+
+**Was muss weg?**<br>Sieh, was bald abläuft und zuerst weg sollte.
+
+</td>
+<td width="33%" valign="top" align="center">
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/de/editor-dark.webp"><img src="docs/images/de/editor-light.webp" alt="Formular zum Einlagern mit Name, Bild und Menge" width="100%"></picture>
+
+**Schnell drin**<br>Name und Bild kommen mit dem Barcode.
+
+</td>
+<td width="33%" valign="top" align="center">
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/de/shopping-dark.webp"><img src="docs/images/de/shopping-light.webp" alt="Nachkaufliste mit Mindestmengen" width="100%"></picture>
+
+**Nie mehr leer**<br>Was knapp wird, kommt auf die Liste.
+
+</td>
+</tr>
+<tr>
+<td width="33%" valign="top" align="center">
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/de/recipe-dark.webp"><img src="docs/images/de/recipe-light.webp" alt="Rezeptidee aus dem Vorrat" width="100%"></picture>
+
+**Rezepte**<br>Aus dem, was da ist, wenn du eine KI nutzt.
+
+</td>
+<td width="33%" valign="top" align="center">
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/de/review-dark.webp"><img src="docs/images/de/review-light.webp" alt="Jahresrückblick mit den meistverbrauchten Produkten" width="100%"></picture>
+
+**Dein Jahr**<br>Was du oft isst und was zu lange liegt.
+
+</td>
+<td width="33%" valign="top" align="center">
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/de/admin-dark.webp"><img src="docs/images/de/admin-light.webp" alt="Verwaltung mit KI-Konto, Anmeldung und Sicherungen" width="100%"></picture>
+
+**Alles deins**<br>Konten und Backups an einem Ort.
+
+</td>
+</tr>
+</table>
+
+**Einlagern und finden**
+- 📷 Barcode-Scanner im Browser. Das Handy liest den Code selbst, das Live-Bild wird weder gesendet noch gespeichert.
+- 🗂️ Eine Liste je Lagerort, nach Kategorie geordnet, mit Filtern, Sortierung und einer Suche, die auch „Möhren“ findet, wenn „Karotten“ dasteht.
+- 👆 Entnehmen mit einem Wisch, Umlagern per Scan, und versehentlich Entnommenes liegt schnell wieder drin.
+- 🌍 Namen und Bilder von [Open Food Facts](https://world.openfoodfacts.org). Fehlt dort ein Produkt, kannst du es auf Wunsch aus der App ergänzen.
+- 🧊 Gefrierschränke, Kühlschränke, Regale und Keller, mit Fächern, die eigene Codes haben.
+- 🍲 Etiketten mit QR-Code für Selbstgemachtes, bogenweise auf Vorrat gedruckt.
+- ⭐ Favoriten für alles, was du immer wieder kaufst oder kochst.
+
+**Gemeinsam**
+- 👨‍👩‍👧 Alle kommen über einen Einladungslink dazu. Zu Hause geht es auch ganz ohne Anmeldung.
+- 🗣️ Deutsch, Englisch und Französisch, für jede Person einzeln.
+- 🎓 Ein Tutorial mit ausgedachtem Vorrat für alle, die neu sind.
+
+**KI, wenn du willst**
+- ✨ Erkennt Produkte auf Fotos, ergänzt Marke und Kategorie und schlägt Rezepte vor. Ist ein Barcode unbekannt, fragt die App von selbst, ob die KI helfen soll.
+- 🔑 Mit eigenem Schlüssel für Claude oder ChatGPT oder mit [einem Modell auf deinem eigenen Rechner](docs/local-models.de.md).
+- 🚦 Ein Tageslimit hält die Kosten im Griff. Alles andere geht auch ohne KI.
+
+**Deine Daten**
+- 🏠 Dein Vorrat und deine Produktfotos liegen auf deinem eigenen Server. Neue Barcodes werden bei Open Food Facts nachgeschlagen, und die KI deiner Wahl bekommt [nur, was sie braucht](docs/guide.de.md#ki), etwa ein Foto, das du für sie machst.
+- 💾 Jede Nacht eine Sicherung, mit wenigen Klicks wiederhergestellt. Den Vorrat gibt es auch als Tabelle.
+- 🌙 Hell und dunkel, wie dein Handy.
+
+## Schnellstart
+
+Du brauchst Docker mit Compose.
+
+```sh
+git clone https://github.com/nutoka89/stockmyfood.git
+cd stockmyfood
+docker compose up -d --build
+```
+
+Öffne dann `http://ADRESSE-DES-RECHNERS:8000` und lege gleich den Haushalt an, denn wer zuerst kommt, wird Besitzer. Die Einrichtung führt dich durch die ersten Lagerorte und die KI.
+
+> **Hinweis:** Mit http geht alles außer der Live-Kamera, den Barcode fotografierst du dann. Handys erlauben die Live-Kamera nur auf Adressen mit `https://`. [https einrichten und weitere Einstellungen](docs/install.de.md)
+
+## Mehr
+
+| | |
+| --- | --- |
+| [Installation](docs/install.de.md) | https, Einstellungen, Betrieb im Internet, Anmeldung, Updates |
+| [Handbuch](docs/guide.de.md) | KI, Etiketten, Nachkaufliste, Sicherungen, Import |
+| [Modelle für die eigene KI](docs/local-models.de.md) | Welches zu welchem Rechner passt |
+| [Entwicklung](docs/develop.de.md) | Aufbau, Tests, Übersetzungen |
+
+Der Zweig `main` ist die veröffentlichte Version. Neues wird zuerst im Zweig `dev` ausprobiert, mehr dazu unter [Entwicklung](docs/develop.de.md#zweige).
+
+## Lizenz
+
+[AGPL-3.0-or-later](LICENSE). Produktdaten kommen von Open Food Facts unter der ODbL, Produktbilder unter CC BY-SA. Die Produkte und das Rezept auf den Bildern hier sind ausgedacht, die Zeichnungen sind [Fluent Emoji](https://github.com/microsoft/fluentui-emoji) von Microsoft (MIT).

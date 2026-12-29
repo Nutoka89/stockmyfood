@@ -1,0 +1,20 @@
+{% extends "household/form_page.html" %}{% load i18n static %}
+{% block head %}{{ by_kind|json_script:"by-kind" }}<link rel="stylesheet" href="{% static 'stock/stock.css' %}">
+<script src="{% url 'texts' %}" defer></script>
+<script src="{% static 'stock/basics.js' %}" defer></script>
+<script src="{% static 'stock/area.js' %}" defer></script>
+{% endblock %}
+{% block back %}{% url 'areas' %}{% endblock %}
+{% block heading %}{% if area %}{{ area.name }}{% else %}{% translate "New storage place" %}{% endif %}{% endblock %}
+{% block after %}
+<fieldset data-api="" data-claude="{% url 'ai' %}api/" data-ai="{{ claude.name }}" data-company="{{ claude.company }}" data-token="{{ csrf_token }}"><legend>{% translate "Symbol" %}</legend>
+<div class="symbols" id="symbols">{% for name, icon in icons.items %}<button type="button" data-icon="{{ name }}" aria-label="{{ icon.0 }}">{% include "stock/symbol.html" with lines=icon.1 %}</button>
+{% endfor %}</div>
+<div class="symbols" id="drawn"></div>
+{% if claude.enabled %}<div class="field"><label for="wish">{% blocktranslate with ai=claude.name %}Or let {{ ai }} draw one{% endblocktranslate %}</label>
+<input id="wish" maxlength="100" autocomplete="off" placeholder="{% translate 'Wish, optional, for example wine rack' %}"></div>
+<button type="button" class="wide" id="draw">{% translate "Draw three symbols" %}</button>
+<p class="muted" id="draw-message" role="status">{% if not claude.local %}{% blocktranslate with left=claude.left limit=claude.limit %}Counts as one request. {{ left }} of {{ limit }} are left today.{% endblocktranslate %}{% endif %}</p>{% endif %}
+</fieldset>
+{% if area %}<form method="post" action="{% url 'area_delete' area.pk %}">{% csrf_token %}<button class="danger wide">{% translate "Delete storage place" %}</button></form>
+<p class="muted">{% translate "Only possible when nothing is in it. Its compartments are deleted too." %}</p>{% endif %}{% endblock %}

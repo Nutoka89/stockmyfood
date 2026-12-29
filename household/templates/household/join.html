@@ -1,0 +1,4 @@
+{% extends "household/entry_page.html" %}{% load i18n %}
+{% block heading %}{% blocktranslate with name=household.name %}Join “{{ name }}”{% endblocktranslate %}{% endblock %}
+{% block intro %}<p class="muted">{% translate "Create your own account to use the shared stock." %}</p>{% endblock %}
+{% block submit %}{% translate "Join" %}{% endblock %}

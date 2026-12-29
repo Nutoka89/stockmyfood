@@ -1,0 +1,18 @@
+{% extends "stock/home.html" %}{% load i18n static %}
+{% block practice %}<script src="{% static 'stock/tutorial.js' %}" defer></script>
+{% endblock %}
+{% block header %}<div class="bar"><h1>{% translate "Tutorial" %}</h1><a class="plain" href="{% url 'home' %}">{% translate "Quit" %}</a></div>{% endblock %}
+{% block guide %}<div id="guide" class="message" role="status"><small></small><p></p><button type="button" class="primary wide" hidden>{% translate "Next" %}</button></div>
+<div id="guide-end" hidden>
+<h2>{% translate "Good to know" %}</h2>
+<ul class="tips">
+<li>{% translate "The coloured note on an entry shows what should be used first. “Use first” above the list shows only that." %}</li>
+<li>{% translate "Compartments have codes of their own. Scan one while storing, and everything after it goes in there." %}</li>
+<li>{% translate "Leftovers and homemade food have no barcode. Tap “Without barcode” for them." %}</li>
+{% if assistant.enabled %}<li>{% blocktranslate with ai=assistant.name %}“Photo with {{ ai }}” recognises things in a picture and fills in the rest.{% endblocktranslate %}</li>{% endif %}
+</ul>
+<a class="button primary wide" href="{% url 'home' %}">{% translate "To my own stock" %}</a>
+<a class="button wide" href="{% url 'tutorial' %}">{% translate "Start again" %}</a>
+</div>
+{{ practice|json_script:"practice" }}
+<button type="button" id="practice-pack" hidden aria-label="{% translate 'Practice pack, tap to scan' %}"><img src="{{ practice.product.image }}" alt=""></button>{% endblock %}

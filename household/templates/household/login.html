@@ -1,0 +1,4 @@
+{% extends "household/entry_page.html" %}{% load i18n %}
+{% block heading %}{% translate "Log in" %}{% endblock %}
+{% block submit %}{% translate "Log in" %}{% endblock %}
+{% block after %}{% if open_access %}<a class="button wide" href="{% url 'home' %}">{% translate "To the stock without a login" %}</a>{% endif %}{% endblock %}

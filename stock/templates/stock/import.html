@@ -1,0 +1,7 @@
+{% extends "household/base.html" %}{% load i18n %}
+{% block header %}<div class="bar"><a class="plain" href="{% url 'manage' %}">{% translate "Back" %}</a><h1>{% translate "Import data" %}</h1><span></span></div>{% endblock %}
+{% block content %}
+<p>{% translate "Choose a backup you have downloaded here or on another server. Everything arrives as it is, and printed codes stay valid. The other server does not change." %}</p>
+<p class="muted">{% translate "Storage places and compartments you created here are replaced." %}</p>
+<form method="post" enctype="multipart/form-data">{% csrf_token %}{% include "household/fields.html" %}<button class="primary wide">{% translate "Import" %}</button></form>
+{% endblock %}

@@ -1,0 +1,5 @@
+{% extends "household/entry_page.html" %}{% load i18n %}
+{% block heading %}{% translate "This invitation is no longer valid" %}{% endblock %}
+{% block intro %}<p>{% translate "It was already used, withdrawn or is older than 7 days. Ask for a new link." %}</p>
+<a class="button wide" href="{% url 'login' %}">{% translate "Log in" %}</a>{% endblock %}
+{% block form %}{% endblock %}

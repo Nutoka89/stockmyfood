@@ -1,0 +1,49 @@
+<p align="right"><a href="../README.md">Start page</a> · <b>English</b> · <a href="install.de.md">Deutsch</a></p>
+
+# Installing StockMyFood
+
+You need Docker with Compose.
+
+```sh
+git clone https://github.com/nutoka89/stockmyfood.git
+cd stockmyfood
+docker compose up -d --build
+```
+
+Then open `http://ADDRESS-OF-THIS-MACHINE:8000` in the browser and create the household. Whoever does this first becomes its owner, so do it right away. Everyone else joins with an invitation link from the app.
+
+**http or https?** At home, http works. But phones only allow the live camera on `https://` addresses, so with http you photograph each barcode instead. Passwords also travel unencrypted through your network. For https, put a reverse proxy with a certificate in front, copy `.env.example` to `.env` and enter the address in `STOCKMYFOOD_URL`.
+
+**On the internet?** Set `STOCKMYFOOD_SETUP=link` before the first start. Then the household can only be created with the link that `docker compose logs stockmyfood` shows. Never offer the app on the internet without https.
+
+| Setting | Meaning |
+| --- | --- |
+| `STOCKMYFOOD_URL` | Address in the browser, several separated by commas. If all of them use https, the app only answers there and cookies are only sent over https. Otherwise plain addresses from your home network, like `http://192.0.2.10:8000`, always work too. |
+| `STOCKMYFOOD_SETUP` | `browser` (default in `compose.yaml`) or `link` |
+| `STOCKMYFOOD_PORT` | Port on this machine, normally 8000 |
+| `STOCKMYFOOD_TRUSTED_PROXIES` | Address or network of your reverse proxy. Only from there the app believes the visitor address in `X-Forwarded-For`. |
+| `STOCKMYFOOD_SOURCE_URL` | Link to the source code. If you change the app and let others use it, the license asks you to point this to your version. |
+| `TZ` | Time zone |
+
+Locked out? This shows a link to choose a new password:
+
+```sh
+docker compose exec stockmyfood python manage.py reset_link you@example.com
+```
+
+## With or without a login
+
+During setup and later under "More", "Management and settings", "Login", an owner decides whether using the stock needs a login. Without one, everyone in the home network can see and change the stock, share products and use the AI up to its daily limit. Settings, keys, people, imports and backups still need the account of an owner. Switching keeps all accounts and the stock. Without a login the app shows no people and no invitations, and the account of the owner is under "Login".
+
+Only use this at home. It is not available with `STOCKMYFOOD_SETUP=link` or `STOCKMYFOOD_ASSISTANT=server`, even if it was on before. Visitors with a public address have to log in anyway. For that to work behind a reverse proxy, set `STOCKMYFOOD_TRUSTED_PROXIES`.
+
+## Update
+
+In the folder of the app:
+
+```sh
+git pull
+docker compose up -d --build
+```
+
+Accounts and stock are kept. The app saves a backup before it changes the database.

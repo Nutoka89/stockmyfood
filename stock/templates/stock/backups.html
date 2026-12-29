@@ -1,0 +1,13 @@
+{% extends "household/base.html" %}{% load i18n %}
+{% block header %}<div class="bar"><a class="plain" href="{% url 'manage' %}">{% translate "Back" %}</a><h1>{% translate "Backups" %}</h1><span></span></div>{% endblock %}
+{% block content %}
+<form method="post">{% csrf_token %}<button class="primary wide">{% translate "Back up now" %}</button></form>
+<p class="muted">{% blocktranslate %}The app saves a backup every night and before larger changes. It keeps the last {{ keep_daily }} automatic ones and {{ keep_other }} others.{% endblocktranslate %}</p>
+<ul class="rows">
+{% for backup in backups %}<li><a href="{% url 'backup' backup.name %}"><span class="text"><strong>{{ backup.created|date:"SHORT_DATETIME_FORMAT" }}</strong>
+<small>{{ backup.title }}{% if backup.entries is not None %} · {% blocktranslate count n=backup.entries %}{{ n }} entry{% plural %}{{ n }} entries{% endblocktranslate %}{% endif %} · {{ backup.size|filesizeformat }}</small></span><span class="arrow" aria-hidden="true">›</span></a></li>
+{% endfor %}</ul>
+<p>{% translate "The backups are on the same disk as the app. Download one from time to time and keep it somewhere else." %}</p>
+<ul class="rows"><li><a href="{% url 'import' %}"><span class="text"><strong>{% translate "Restore from a file" %}</strong><small>{% translate "A downloaded backup, also on a new server" %}</small></span><span class="arrow" aria-hidden="true">›</span></a></li>
+<li><a href="{% url 'empty_stock' %}"><span class="text"><strong>{% translate "Empty the stock" %}</strong><small>{% translate "To start over" %}</small></span><span class="arrow" aria-hidden="true">›</span></a></li></ul>
+{% endblock %}

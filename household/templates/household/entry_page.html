@@ -1,0 +1,8 @@
+{% extends "household/base.html" %}{% load i18n %}
+{% block header %}<p class="brand">{% include "household/brand.html" %}</p>{% endblock %}
+{% block content %}<h1>{% block heading %}{% endblock %}</h1>
+{% block intro %}{% endblock %}
+{% block form %}<form method="post">{% csrf_token %}{% include "household/fields.html" %}
+{% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
+<button class="primary wide">{% block submit %}{% endblock %}</button></form>{% endblock %}
+{% block after %}{% endblock %}{% endblock %}
