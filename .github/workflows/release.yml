@@ -1,0 +1,20 @@
+name: Release
+
+# Adds the package for downloading to a release as soon as it is published.
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: write
+
+jobs:
+  package:
+    runs-on: ubuntu-24.04
+    env:
+      TAG: ${{ github.event.release.tag_name }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: sh package.sh "$TAG"
+      - run: gh release upload "$TAG" stockmyfood.tar.gz --clobber

@@ -21,6 +21,8 @@ So probierst du Neues aus, am besten in einer eigenen Installation, denn nach ei
 git clone -b dev https://github.com/nutoka89/stockmyfood.git stockmyfood-dev
 ```
 
+Für ein Release wandert `dev` nach `main`, dann wird auf GitHub ein Release mit einem neuen Tag wie `v1.0.0` auf `main` veröffentlicht. Ein Workflow packt daraufhin mit `package.sh` die Datei `stockmyfood.tar.gz` und hängt sie an, das dauert etwa eine Minute. Die Installationsanleitung zeigt immer auf das neueste Release.
+
 ## Entwickeln
 
 ```sh

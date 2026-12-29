@@ -2,7 +2,7 @@
 msgid ""
 msgstr ""
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-29 08:32+0100\n"
+"POT-Creation-Date: 2026-12-29 20:55+0100\n"
 "Language: de\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -1269,6 +1269,11 @@ msgstr "Einstellungen"
 #: household/templates/household/manage.html:47
 msgid "For AI, backups and other settings"
 msgstr "Für KI, Sicherungen und andere Einstellungen"
+
+#: household/templates/household/manage.html:49
+#, python-format
+msgid "Version %(version)s"
+msgstr "Version %(version)s"
 
 #: household/templates/household/member.html:5
 msgid "Link for a new password"

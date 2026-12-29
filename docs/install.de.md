@@ -2,10 +2,10 @@
 
 # StockMyFood installieren
 
-Du brauchst Docker mit Compose.
+Du brauchst Docker mit Compose und curl.
 
 ```sh
-git clone https://github.com/nutoka89/stockmyfood.git
+curl -fL https://github.com/nutoka89/stockmyfood/releases/latest/download/stockmyfood.tar.gz | tar xz
 cd stockmyfood
 docker compose up -d --build
 ```
@@ -39,11 +39,14 @@ Nutze das nur zu Hause. Mit `STOCKMYFOOD_SETUP=link` oder `STOCKMYFOOD_ASSISTANT
 
 ## Aktualisieren
 
-Im Ordner der App:
+Geh in den Ordner, in dem `stockmyfood` liegt, und führ dieselben Befehle aus wie bei der Installation:
 
 ```sh
-git pull
+curl -fL https://github.com/nutoka89/stockmyfood/releases/latest/download/stockmyfood.tar.gz | tar xz
+cd stockmyfood
 docker compose up -d --build
 ```
 
-Konten und Vorrat bleiben erhalten. Bevor die App die Datenbank ändert, legt sie eine Sicherung an.
+Konten, Vorrat und deine `.env` bleiben erhalten. Bevor die App die Datenbank ändert, legt sie eine Sicherung an. Welche Version läuft, steht unter „Mehr“, „Verwalten und Einstellungen“ ganz unten. Was neu ist, steht auf der [Release-Seite](https://github.com/nutoka89/stockmyfood/releases).
+
+Hast du mit `git clone` installiert, nimm statt der ersten Zeile `git pull` im Ordner der App.

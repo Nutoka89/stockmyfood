@@ -91,6 +91,10 @@ elif not all(FOOD_FACTS_ACCOUNT):
 # Their test server instead of the real one, for looking up and for adding.
 FOOD_FACTS_TEST = os.environ.get("STOCKMYFOOD_FOOD_FACTS_TEST") == "1"
 
+# Only the packages of a release have this file, see package.sh.
+VERSION_FILE = BASE_DIR / "VERSION"
+VERSION = VERSION_FILE.read_text().strip() if VERSION_FILE.exists() else ""
+
 SOURCE_URL = os.environ.get("STOCKMYFOOD_SOURCE_URL", "https://github.com/nutoka89/stockmyfood")
 
 INSTALLED_APPS = [

@@ -90,10 +90,10 @@ Läuft zu Hause auf deinem eigenen Server und auf jedem Handy im Haushalt, ganz 
 
 ## Schnellstart
 
-Du brauchst Docker mit Compose.
+Du brauchst Docker mit Compose und curl.
 
 ```sh
-git clone https://github.com/nutoka89/stockmyfood.git
+curl -fL https://github.com/nutoka89/stockmyfood/releases/latest/download/stockmyfood.tar.gz | tar xz
 cd stockmyfood
 docker compose up -d --build
 ```

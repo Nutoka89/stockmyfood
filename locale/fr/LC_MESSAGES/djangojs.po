@@ -1,7 +1,7 @@
 # French translation of StockMyFood.
 msgid ""
 msgstr ""
-"POT-Creation-Date: 2026-12-29 08:32+0100\n"
+"POT-Creation-Date: 2026-12-29 20:55+0100\n"
 "Language: fr\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -20,13 +20,13 @@ msgstr "Catégorie"
 msgid "Tags"
 msgstr "Mots-clés"
 
-#: assistant/static/assistant/details.js:3 stock/static/stock/list.js:316
+#: assistant/static/assistant/details.js:3 stock/static/stock/list.js:317
 msgid "%(n)s entry"
 msgid_plural "%(n)s entries"
 msgstr[0] "%(n)s entrée"
 msgstr[1] "%(n)s entrées"
 
-#: assistant/static/assistant/details.js:4 stock/static/stock/list.js:298
+#: assistant/static/assistant/details.js:4 stock/static/stock/list.js:299
 msgid "%(n)s product"
 msgid_plural "%(n)s products"
 msgstr[0] "%(n)s produit"
@@ -283,191 +283,191 @@ msgid_plural "%(n)s days left"
 msgstr[0] "encore %(n)s jour"
 msgstr[1] "encore %(n)s jours"
 
-#: stock/static/stock/basics.js:159 stock/static/stock/list.js:185
+#: stock/static/stock/basics.js:159 stock/static/stock/list.js:186
 msgid "best before %(date)s"
 msgstr "à consommer avant le %(date)s"
 
-#: stock/static/stock/list.js:88
+#: stock/static/stock/list.js:89
 msgid "View: %(name)s"
 msgstr "Affichage : %(name)s"
 
-#: stock/static/stock/list.js:89
+#: stock/static/stock/list.js:90
 msgid "Oldest first"
 msgstr "Les plus anciens d’abord"
 
-#: stock/static/stock/list.js:89
+#: stock/static/stock/list.js:90
 msgid "What runs out first"
 msgstr "Ce qui périme d’abord"
 
-#: stock/static/stock/list.js:90
+#: stock/static/stock/list.js:91
 msgid "By age"
 msgstr "Par ancienneté"
 
-#: stock/static/stock/list.js:90
+#: stock/static/stock/list.js:91
 msgid "By best-before date"
 msgstr "Par date de péremption"
 
-#: stock/static/stock/list.js:119
+#: stock/static/stock/list.js:120
 msgid "All compartments"
 msgstr "Tous les compartiments"
 
-#: stock/static/stock/list.js:120
+#: stock/static/stock/list.js:121
 msgid "All tags"
 msgstr "Tous les mots-clés"
 
-#: stock/static/stock/list.js:135
+#: stock/static/stock/list.js:136
 msgid "In here for over a year"
 msgstr "Là depuis plus d’un an"
 
-#: stock/static/stock/list.js:136
+#: stock/static/stock/list.js:137
 msgid "In here for over %(n)s month"
 msgid_plural "In here for over %(n)s months"
 msgstr[0] "Là depuis plus de %(n)s mois"
 msgstr[1] "Là depuis plus de %(n)s mois"
 
-#: stock/static/stock/list.js:137 stock/static/stock/list.js:282
+#: stock/static/stock/list.js:138 stock/static/stock/list.js:283
 msgid "Past the date"
 msgstr "Date dépassée"
 
-#: stock/static/stock/list.js:137
+#: stock/static/stock/list.js:138
 msgid "Runs out within %(n)s day"
 msgid_plural "Runs out within %(n)s days"
 msgstr[0] "Périme d’ici %(n)s jour"
 msgstr[1] "Périme d’ici %(n)s jours"
 
-#: stock/static/stock/list.js:138 stock/static/stock/list.js:273
+#: stock/static/stock/list.js:139 stock/static/stock/list.js:274
 msgid "Age unknown"
 msgstr "Ancienneté inconnue"
 
-#: stock/static/stock/list.js:157
+#: stock/static/stock/list.js:158
 msgid "Take"
 msgstr "Prendre"
 
-#: stock/static/stock/list.js:158
+#: stock/static/stock/list.js:159
 msgid "Take the rest"
 msgstr "Prendre le reste"
 
-#: stock/static/stock/list.js:158
+#: stock/static/stock/list.js:159
 msgid "Take 1"
 msgstr "Prendre 1"
 
-#: stock/static/stock/list.js:201
+#: stock/static/stock/list.js:202
 msgid "%(name)s, %(amount)s: offer to take it out"
 msgstr "%(name)s, %(amount)s : proposer de sortir"
 
-#: stock/static/stock/list.js:265
+#: stock/static/stock/list.js:266
 msgid "Choose first where you keep your food."
 msgstr "Choisissez d’abord où vous gardez vos provisions."
 
-#: stock/static/stock/list.js:265
+#: stock/static/stock/list.js:266
 msgid "There is no storage place yet. An owner can create one."
 msgstr "Il n’y a pas encore d’emplacement. Un propriétaire peut en créer un."
 
-#: stock/static/stock/list.js:273
+#: stock/static/stock/list.js:274
 msgid "Over a year"
 msgstr "Plus d’un an"
 
-#: stock/static/stock/list.js:273 stock/static/stock/stock.js:134
+#: stock/static/stock/list.js:274 stock/static/stock/stock.js:134
 msgid "Over 6 months"
 msgstr "Plus de 6 mois"
 
-#: stock/static/stock/list.js:273 stock/static/stock/stock.js:133
+#: stock/static/stock/list.js:274 stock/static/stock/stock.js:133
 msgid "3 to 6 months"
 msgstr "3 à 6 mois"
 
-#: stock/static/stock/list.js:273
+#: stock/static/stock/list.js:274
 msgid "Under 3 months"
 msgstr "Moins de 3 mois"
 
-#: stock/static/stock/list.js:280
+#: stock/static/stock/list.js:281
 msgid "Up to 3 days left"
 msgstr "Encore 3 jours au plus"
 
-#: stock/static/stock/list.js:280
+#: stock/static/stock/list.js:281
 msgid "4 to 7 days left"
 msgstr "Encore 4 à 7 jours"
 
-#: stock/static/stock/list.js:280
+#: stock/static/stock/list.js:281
 msgid "1 to 2 weeks left"
 msgstr "Encore 1 à 2 semaines"
 
-#: stock/static/stock/list.js:280
+#: stock/static/stock/list.js:281
 msgid "More than 2 weeks left"
 msgstr "Encore plus de 2 semaines"
 
-#: stock/static/stock/list.js:281
+#: stock/static/stock/list.js:282
 msgid "Up to 1 month left"
 msgstr "Encore 1 mois au plus"
 
-#: stock/static/stock/list.js:281
+#: stock/static/stock/list.js:282
 msgid "1 to 3 months left"
 msgstr "Encore 1 à 3 mois"
 
-#: stock/static/stock/list.js:281
+#: stock/static/stock/list.js:282
 msgid "3 to 12 months left"
 msgstr "Encore 3 à 12 mois"
 
-#: stock/static/stock/list.js:281
+#: stock/static/stock/list.js:282
 msgid "More than a year left"
 msgstr "Encore plus d’un an"
 
-#: stock/static/stock/list.js:282
+#: stock/static/stock/list.js:283
 msgid "Without a best-before date"
 msgstr "Sans date de péremption"
 
-#: stock/static/stock/list.js:295
+#: stock/static/stock/list.js:296
 msgid "No category"
 msgstr "Sans catégorie"
 
-#: stock/static/stock/list.js:295
+#: stock/static/stock/list.js:296
 msgid "No compartment"
 msgstr "Sans compartiment"
 
-#: stock/static/stock/list.js:307
+#: stock/static/stock/list.js:308
 msgid "Remove the filter %(name)s"
 msgstr "Retirer le filtre %(name)s"
 
-#: stock/static/stock/list.js:315
+#: stock/static/stock/list.js:316
 msgid "%(n)s piece in here"
 msgid_plural "%(n)s pieces in here"
 msgstr[0] "%(n)s pièce en stock"
 msgstr[1] "%(n)s pièces en stock"
 
-#: stock/static/stock/list.js:317
+#: stock/static/stock/list.js:318
 msgid "%(n)s runs out soon or has already"
 msgid_plural "%(n)s run out soon or have already"
 msgstr[0] "%(n)s bientôt ou déjà périmé"
 msgstr[1] "%(n)s bientôt ou déjà périmés"
 
-#: stock/static/stock/list.js:323
+#: stock/static/stock/list.js:324
 msgid "Buy again: %(name)s"
 msgstr "À racheter : %(name)s"
 
-#: stock/static/stock/list.js:324
+#: stock/static/stock/list.js:325
 msgid "Buy again: %(n)s product"
 msgid_plural "Buy again: %(n)s products"
 msgstr[0] "À racheter : %(n)s produit"
 msgstr[1] "À racheter : %(n)s produits"
 
-#: stock/static/stock/list.js:326
+#: stock/static/stock/list.js:327
 msgid "Share %(n)s new product with Open Food Facts?"
 msgid_plural "Share %(n)s new products with Open Food Facts?"
 msgstr[0] "Partager %(n)s nouveau produit avec Open Food Facts ?"
 msgstr[1] "Partager %(n)s nouveaux produits avec Open Food Facts ?"
 
-#: stock/static/stock/list.js:346
+#: stock/static/stock/list.js:347
 msgid "Use first (%(n)s)"
 msgstr "À utiliser en premier (%(n)s)"
 
-#: stock/static/stock/list.js:364
+#: stock/static/stock/list.js:365
 msgid "Nothing in here yet. Tap “Store” to begin."
 msgstr "Encore rien ici. Touchez « Ranger » pour commencer."
 
-#: stock/static/stock/list.js:364
+#: stock/static/stock/list.js:365
 msgid "Nothing found."
 msgstr "Rien trouvé."
 
-#: stock/static/stock/list.js:373
+#: stock/static/stock/list.js:374
 msgid "%(n)s match"
 msgid_plural "%(n)s matches"
 msgstr[0] "%(n)s résultat"

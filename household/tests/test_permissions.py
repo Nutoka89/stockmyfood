@@ -166,6 +166,13 @@ class AccessTest(HouseholdTestCase):
             with self.subTest(name=name):
                 self.assertEqual(self.client.get(self.url(name)).status_code, 200)
 
+    def test_version_of_a_release(self):
+        self.client.force_login(self.member)
+        page = reverse("manage")
+        self.assertNotContains(self.client.get(page), "Version")
+        with override_settings(VERSION="1.2.3"):
+            self.assertContains(self.client.get(page), "Version 1.2.3")
+
     def test_member_sees_no_owner_controls(self):
         self.client.force_login(self.member)
         response = self.client.get(reverse("manage"))

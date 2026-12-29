@@ -21,6 +21,8 @@ To try out what is new, best on a separate installation, because going back afte
 git clone -b dev https://github.com/nutoka89/stockmyfood.git stockmyfood-dev
 ```
 
+For a release, merge `dev` into `main` and publish a release on GitHub with a new tag such as `v1.0.0` on `main`. A workflow then packs `stockmyfood.tar.gz` with `package.sh` and adds it, which takes about a minute. The installation guide always points to the newest release.
+
 ## Develop
 
 ```sh

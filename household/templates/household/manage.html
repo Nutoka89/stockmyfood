@@ -46,4 +46,5 @@
 {% if user.is_guest %}<h2>{% translate "Settings" %}</h2>
 <ul class="rows"><li><a href="{% url 'login' %}?next={% url 'manage' %}">{% include "household/icon.html" with name="lock" %}<span class="text"><strong>{% translate "Log in" %}</strong><small>{% translate "For AI, backups and other settings" %}</small></span><span class="arrow" aria-hidden="true">›</span></a></li></ul>
 {% elif not open_access or not user.is_owner %}{% include "household/own_account.html" %}{% endif %}
+{% if version %}<p class="muted">{% blocktranslate %}Version {{ version }}{% endblocktranslate %}</p>{% endif %}
 {% endblock %}
