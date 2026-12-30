@@ -11,7 +11,9 @@ urlpatterns = [
     path("setup/", views.setup, name="setup_in_browser"),
     path("setup/<str:code>/", views.setup, name="setup"),
     path("login/", views.LoginView.as_view(), name="login"),
+    path("login/code/", views.login_code, name="login_code"),
     path("logout/", views.LogoutView.as_view(), name="logout"),
+    path("password/", views.forgotten_password, name="forgotten_password"),
     path("join/<str:token>/", views.join, name="join"),
     path(
         "reset/<uidb64>/<token>/",

@@ -83,6 +83,7 @@ EVENTS = {
     "account_deleted": (CHANGE, gettext_lazy("Own account deleted")),
     "password_changed": (CHANGE, gettext_lazy("Password changed")),
     "password_reset": (CHANGE, gettext_lazy("Password set with a link")),
+    "reset_mail": (CHANGE, gettext_lazy("Link for a new password requested by email")),
     "invited": (CHANGE, gettext_lazy("Invitation created")),
     "invitation_withdrawn": (CHANGE, gettext_lazy("Invitation withdrawn")),
     "role_changed": (CHANGE, gettext_lazy("Role of %(name)s changed")),

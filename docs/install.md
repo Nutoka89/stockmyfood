@@ -22,6 +22,8 @@ Then open `http://ADDRESS-OF-THIS-MACHINE:8000` in the browser and create the ho
 | `STOCKMYFOOD_SETUP` | `browser` (default in `compose.yaml`) or `link` |
 | `STOCKMYFOOD_PORT` | Port on this machine, normally 8000 |
 | `STOCKMYFOOD_TRUSTED_PROXIES` | Address or network of your reverse proxy. Only from there the app believes the visitor address in `X-Forwarded-For`. |
+| `STOCKMYFOOD_MAIL_HOST`, `_PORT`, `_USER`, `_PASSWORD`, `_FROM` | Mail server, for example of your email provider. With it, the login page offers a link for a new password by email. Port 465 is the default, any other port uses STARTTLS. The link starts with the first address in `STOCKMYFOOD_URL`, so set that too. |
+| `STOCKMYFOOD_LOGIN_CODE` | `1` asks for a code by email when somebody logs in on a new device. Known devices stay as they are. Needs the mail server above. If no email arrives, a link from `docker compose exec stockmyfood python manage.py reset_link EMAIL` helps, the device you open it on is known afterwards. |
 | `STOCKMYFOOD_SOURCE_URL` | Link to the source code. If you change the app and let others use it, the license asks you to point this to your version. |
 | `TZ` | Time zone |
 

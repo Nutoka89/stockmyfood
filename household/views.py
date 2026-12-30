@@ -23,19 +23,22 @@ from log.record import note
 from stock import sharing, shopping
 from stock.models import Lookup, Unit
 
+from . import devices, mail
 from .access import can_be_open, is_open, only_with_account
 from .forms import (
     AccountForm,
     DeleteAccountForm,
+    ForgottenPasswordForm,
     HouseholdForm,
     InvitationForm,
+    LoginCodeForm,
     LoginForm,
     NewUserForm,
     RoleForm,
     SetupForm,
 )
-from .links import absolute_url, is_setup_code, reset_url
-from .models import Household, Invitation, LastOwnerError, Role, User
+from .links import absolute_url, client_address, is_setup_code, reset_url
+from .models import Household, Invitation, LastOwnerError, LoginCode, Role, User
 
 BACKEND = "django.contrib.auth.backends.ModelBackend"
 
@@ -108,7 +111,9 @@ class LoginView(auth_views.LoginView):
     redirect_authenticated_user = True
 
     def get_context_data(self, **kwargs):
-        return super().get_context_data(**kwargs, open_access=is_open())
+        return super().get_context_data(
+            **kwargs, open_access=is_open(), by_mail=mail.is_available()
+        )
 
     def dispatch(self, request, *args, **kwargs):
         if not Household.objects.exists():
@@ -118,6 +123,12 @@ class LoginView(auth_views.LoginView):
         return super().dispatch(request, *args, **kwargs)
 
     def form_valid(self, form):
+        user = form.get_user()
+        if devices.is_code_needed(self.request, user):
+            if problem := send_login_code(self.request, user, self.get_success_url()):
+                form.add_error(None, problem)
+                return self.form_invalid(form)
+            return redirect("login_code")
         response = super().form_valid(form)
         note(self.request, "login")
         return response
@@ -129,10 +140,57 @@ class LoginView(auth_views.LoginView):
         return super().form_invalid(form)
 
 
+def send_login_code(request, user, target):
+    """Return what went wrong, or None."""
+    issued = LoginCode.issue(user)
+    if issued is None:
+        return LoginForm.error_messages["too_many"]
+    key, code = issued
+    if not mail.send_code(user, code):
+        return _("The email with the code could not be sent. Please try again later.")
+    request.session["login_code"] = {"key": key, "target": target}
+    return None
+
+
+@login_not_required
+@never_cache
+def login_code(request):
+    """The second step of a login on a device that this account has not used before."""
+    if request.user.is_authenticated:
+        return redirect("home")
+    waiting = request.session.get("login_code") or {"key": "", "target": ""}
+    entry = LoginCode.open(waiting["key"]).select_related("user").first()
+    if entry is None:
+        messages.error(request, _("The code is no longer valid. Please log in again."))
+        return redirect("login")
+    form = LoginCodeForm(request.POST if "code" in request.POST else None)
+    if "again" in request.POST:
+        if problem := send_login_code(request, entry.user, waiting["target"]):
+            messages.error(request, problem)
+        else:
+            messages.success(request, _("A new code is on its way. The old one no longer works."))
+            LoginCode.objects.filter(pk=entry.pk).update(tries=0)
+        return redirect("login_code")
+    if form.is_valid():
+        if user := LoginCode.use(waiting["key"], form.cleaned_data["code"]):
+            del request.session["login_code"]
+            login(request, user, backend=BACKEND)
+            note(request, "login")
+            return devices.remember(request, redirect(waiting["target"]), user)
+        note(request, "login_failed", failed=True)
+        if not LoginCode.open(waiting["key"]).exists():
+            messages.error(request, _("The code is no longer valid. Please log in again."))
+            return redirect("login")
+        form.add_error("code", _("This code is not right."))
+    return render(request, "household/login_code.html", {"form": form, "email": entry.user.email})
+
+
 class LogoutView(auth_views.LogoutView):
     def post(self, request, *args, **kwargs):
         note(request, "logout")
-        return super().post(request, *args, **kwargs)
+        user = request.user if request.user.pk else None
+        response = super().post(request, *args, **kwargs)
+        return devices.remember(request, response, user) if user else response
 
 
 @login_not_required
@@ -160,6 +218,20 @@ def join(request, token):
     return render(request, "household/join.html", {"form": form})
 
 
+@login_not_required
+@never_cache
+def forgotten_password(request):
+    if not mail.is_available():
+        raise Http404
+    form = ForgottenPasswordForm(request.POST or None)
+    if form.is_valid():
+        if mail.send_reset_link(form.cleaned_data["email"], client_address(request)):
+            note(request, "reset_mail")
+            return render(request, "household/forgotten_password_sent.html")
+        form.add_error(None, LoginForm.error_messages["too_many"])
+    return render(request, "household/forgotten_password.html", {"form": form})
+
+
 @method_decorator(login_not_required, name="dispatch")
 class PasswordResetConfirmView(auth_views.PasswordResetConfirmView):
     template_name = "household/password_reset.html"
@@ -168,7 +240,7 @@ class PasswordResetConfirmView(auth_views.PasswordResetConfirmView):
     def form_valid(self, form):
         note(self.request, "password_reset")
         messages.success(self.request, _("Password changed. You can log in now."))
-        return super().form_valid(form)
+        return devices.remember(self.request, super().form_valid(form), self.user)
 
 
 # For everyone in the household
@@ -237,7 +309,7 @@ class PasswordChangeView(auth_views.PasswordChangeView):
     def form_valid(self, form):
         note(self.request, "password_changed")
         messages.success(self.request, _("Password changed. Other devices have to log in again."))
-        return super().form_valid(form)
+        return devices.remember(self.request, super().form_valid(form), form.user)
 
 
 # Only for owners

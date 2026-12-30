@@ -31,7 +31,9 @@ class AccessTest(HouseholdTestCase):
         "setup",
         "setup_in_browser",
         "login",
+        "login_code",
         "join",
+        "forgotten_password",
         "password_reset_confirm",
     }
     EVERYONE = {

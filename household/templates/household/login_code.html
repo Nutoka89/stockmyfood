@@ -1,0 +1,5 @@
+{% extends "household/entry_page.html" %}{% load i18n %}
+{% block heading %}{% translate "New device" %}{% endblock %}
+{% block intro %}<p>{% blocktranslate %}We have sent a code to {{ email }}. It is valid for 10 minutes. If nothing arrives, look into the spam folder.{% endblocktranslate %}</p><p>{% translate "This device then stays known, so you need the code only once here." %}</p>{% endblock %}
+{% block submit %}{% translate "Log in" %}{% endblock %}
+{% block after %}<form method="post">{% csrf_token %}<button class="wide" name="again" value="1">{% translate "Send a new code" %}</button></form><p><a href="{% url 'login' %}">{% translate "Back to the login" %}</a></p>{% endblock %}

@@ -5,6 +5,7 @@ from datetime import timedelta
 from django.contrib.auth.base_user import AbstractBaseUser, BaseUserManager
 from django.db import models, transaction
 from django.utils import timezone
+from django.utils.crypto import constant_time_compare, salted_hmac
 from django.utils.translation import gettext_lazy as _
 
 
@@ -181,3 +182,57 @@ class LoginAttempt(models.Model):
     @classmethod
     def clear(cls, email, address):
         cls.objects.filter(email=email.strip().lower(), address=address).delete()
+
+
+class LoginCode(models.Model):
+    """A code that was sent by email. The browser that asked for it holds the key."""
+
+    LIFETIME = timedelta(minutes=10)
+    WINDOW = timedelta(minutes=15)
+    MAX_PER_ACCOUNT = 5  # within WINDOW
+    TRIES = 5
+
+    key = models.CharField(max_length=64, unique=True)
+    user = models.ForeignKey(User, on_delete=models.CASCADE, related_name="login_codes")
+    code_hash = models.CharField(max_length=64)
+    tries = models.PositiveSmallIntegerField(default=TRIES)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return f"{self.user_id}, {self.created_at:%H:%M}"
+
+    @staticmethod
+    def hash(user, key, code):
+        # With the password in it, so that a new password also ends open codes.
+        value = f"{key} {code} {user.password}"
+        return salted_hmac("household.code", value, algorithm="sha256").hexdigest()
+
+    @classmethod
+    @transaction.atomic
+    def issue(cls, user):
+        """Return the key and the code, or None after too many."""
+        cls.objects.filter(created_at__lte=timezone.now() - cls.WINDOW).delete()
+        if cls.objects.filter(user=user).count() >= cls.MAX_PER_ACCOUNT:
+            return None
+        key, code = secrets.token_urlsafe(32), f"{secrets.randbelow(1_000_000):06}"
+        cls.objects.create(key=key, user=user, code_hash=cls.hash(user, key, code))
+        return key, code
+
+    @classmethod
+    def open(cls, key):
+        """Still waiting for the right code"""
+        since = timezone.now() - cls.LIFETIME
+        return cls.objects.filter(key=key, tries__gt=0, created_at__gt=since)
+
+    @classmethod
+    def use(cls, key, code):
+        """Return the user if the code is right. Counted first, so that many at once do not help."""
+        if not cls.open(key).update(tries=models.F("tries") - 1):
+            return None
+        entry = cls.objects.select_related("user").get(key=key)
+        if not constant_time_compare(entry.code_hash, cls.hash(entry.user, key, code)):
+            return None
+        # The row stays until the end of WINDOW, because it counts towards MAX_PER_ACCOUNT.
+        return (
+            entry.user if cls.objects.filter(key=key, tries=entry.tries).update(tries=0) else None
+        )

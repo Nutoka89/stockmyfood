@@ -34,6 +34,25 @@ class LoginForm(AuthenticationForm):
         return self.cleaned_data
 
 
+class ForgottenPasswordForm(forms.Form):
+    email = forms.EmailField(
+        label=_("Email address"), widget=forms.EmailInput(attrs={"autocomplete": "username"})
+    )
+
+
+class LoginCodeForm(forms.Form):
+    code = forms.CharField(
+        label=_("Code from the email"),
+        max_length=20,
+        widget=forms.TextInput(
+            attrs={"autocomplete": "one-time-code", "inputmode": "numeric", "autofocus": True}
+        ),
+    )
+
+    def clean_code(self):
+        return "".join(self.cleaned_data["code"].split())
+
+
 class NewUserForm(forms.ModelForm):
     """Creates an account. The role never comes from the form, only from the calling view."""
 

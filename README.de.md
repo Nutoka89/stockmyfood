@@ -76,6 +76,7 @@ Läuft zu Hause auf deinem eigenen Server und auf jedem Handy im Haushalt, ganz 
 
 **Gemeinsam**
 - 👨‍👩‍👧 Alle kommen über einen Einladungslink dazu. Zu Hause geht es auch ganz ohne Anmeldung.
+- ✉️ Passwort vergessen? Mit deinem eigenen Mailserver kommt ein Link per E-Mail und auf Wunsch ein Code für jedes neue Gerät. [So richtest du es ein](docs/install.de.md)
 - 🗣️ Deutsch, Englisch und Französisch, für jede Person einzeln.
 - 🎓 Ein Tutorial mit ausgedachtem Vorrat für alle, die neu sind.
 

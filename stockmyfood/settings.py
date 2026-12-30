@@ -175,14 +175,30 @@ LOGIN_REDIRECT_URL = "home"
 LOGOUT_REDIRECT_URL = "home"
 PASSWORD_RESET_TIMEOUT = 24 * 60 * 60
 
+# With a mail server, people who forgot their password get a link by email. Without one, the login
+# page does not offer it.
+EMAIL_HOST = os.environ.get("STOCKMYFOOD_MAIL_HOST", "")
+EMAIL_PORT = int(os.environ.get("STOCKMYFOOD_MAIL_PORT") or 465)
+EMAIL_HOST_USER = os.environ.get("STOCKMYFOOD_MAIL_USER", "")
+EMAIL_HOST_PASSWORD = os.environ.get("STOCKMYFOOD_MAIL_PASSWORD", "")
+EMAIL_USE_SSL = EMAIL_PORT == 465
+EMAIL_USE_TLS = not EMAIL_USE_SSL
+EMAIL_TIMEOUT = 20
+DEFAULT_FROM_EMAIL = os.environ.get("STOCKMYFOOD_MAIL_FROM") or EMAIL_HOST_USER
+
+# "1" asks for a code by email when an account logs in on a new device. Needs the mail server above.
+LOGIN_CODE = os.environ.get("STOCKMYFOOD_LOGIN_CODE", "") == "1"
+
 # Phones stay signed in for a year so that scanning starts right away.
 SESSION_COOKIE_AGE = 365 * 24 * 60 * 60
 SESSION_COOKIE_NAME = "stockmyfood_session"
 CSRF_COOKIE_NAME = "stockmyfood_csrf"
+DEVICE_COOKIE_NAME = "stockmyfood_device"
 if HTTPS_ONLY:
     # "__Host-" keeps a neighbouring subdomain from planting its own cookies here.
     SESSION_COOKIE_NAME = f"__Host-{SESSION_COOKIE_NAME}"
     CSRF_COOKIE_NAME = f"__Host-{CSRF_COOKIE_NAME}"
+    DEVICE_COOKIE_NAME = f"__Host-{DEVICE_COOKIE_NAME}"
     SESSION_COOKIE_SECURE = True
     CSRF_COOKIE_SECURE = True
 CSRF_COOKIE_HTTPONLY = True
