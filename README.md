@@ -5,8 +5,11 @@
 <p align="center"><b>Scan it in, scan it out, and stop finding soup from three winters ago.</b><br>
 Runs at home on your own server, on every phone in the household, without an app store.</p>
 
-<p align="center"><a href="https://demo.stockmy.food"><img src="docs/images/try-demo.svg" alt="Try the live demo" width="300"></a><br>
+<p align="center"><a href="https://demo.stockmy.food"><img src="docs/images/try-demo.svg" alt="Try the live demo" width="300"></a>&nbsp;
+<a href="https://stockmyfood.com"><img src="docs/images/website.svg" alt="Website" width="220"></a><br>
 <sub>Right in the browser, with made-up stock. Nothing to install.</sub></p>
+
+<p align="center">No server of your own? In our cloud you get <a href="https://stockmyfood.com">your own instance for free</a>.</p>
 
 <p align="center"><a href="#quick-start">Quick start</a> · <a href="#features">Features</a> · <a href="docs/guide.md">Guide</a> · <a href="docs/install.md">Installation</a> · <a href="docs/develop.md">Development</a></p>
 
