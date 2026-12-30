@@ -1,7 +1,7 @@
 # French translation of StockMyFood.
 msgid ""
 msgstr ""
-"POT-Creation-Date: 2026-12-29 20:55+0100\n"
+"POT-Creation-Date: 2026-12-30 08:24+0100\n"
 "Language: fr\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -689,7 +689,7 @@ msgstr "Vous pouvez quand même le ranger."
 
 #: stock/static/stock/stock.js:490
 msgid "Picture"
-msgstr "Photo"
+msgstr "Image"
 
 #: stock/static/stock/stock.js:507
 msgid "Just stored. For one more, take it away briefly and hold it up again."

@@ -104,6 +104,8 @@ class AccessTest(HouseholdTestCase):
         "member",
         "member_reset_link",
         "member_remove",
+        "log",
+        "log_settings",
     }
 
     def setUp(self):
@@ -212,6 +214,9 @@ class OpenAccessTest(AccessTest):
         response = self.client.get(reverse("manage"))
         for name in ("ai", "share_settings", "household_edit", "open_access", "import"):
             self.assertNotContains(response, f'href="{reverse(name)}"')
+
+    def test_guests_can_choose_the_usual_packaging(self):
+        self.assertContains(self.client.get(reverse("manage")), 'data-memory="usual-unit"')
 
     def test_guests_see_no_people(self):
         response = self.client.get(reverse("manage"))

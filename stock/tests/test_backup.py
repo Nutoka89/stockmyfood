@@ -14,6 +14,7 @@ from django.test import SimpleTestCase, TransactionTestCase, override_settings
 from django.urls import reverse
 
 from household.models import Household, Role, User
+from log.models import Entry
 from stock import backup, services
 from stock.models import Area, Item, LabelCounter, Product, Shelf, Withdrawal
 from stock.restore import ALIAS
@@ -100,6 +101,18 @@ class BackupTest(TransactionTestCase):
         session = self.client.session.session_key.encode()
         for secret in (b"owner@example.com", b"Olli", b"pbkdf2", b"Secret household", session):
             self.assertNotIn(secret, content)
+
+    def test_the_log_stays_out(self):
+        self.client.get(reverse("backups"))
+        path = backup.make("manual")
+        with zipfile.ZipFile(path) as archive:
+            copy = self.data / "copy.sqlite3"
+            copy.write_bytes(archive.read("stockmyfood.sqlite3"))
+        with closing(sqlite3.connect(copy)) as database:
+            self.assertEqual(database.execute("SELECT count(*) FROM log_entry").fetchone()[0], 0)
+        self.assertTrue(Entry.objects.exists())
+        self.restore(path.name)
+        self.assertEqual(Entry.objects.latest("pk").event, "backup_restored")
 
     def test_on_another_server(self):
         content = backup.make("manual").read_bytes()

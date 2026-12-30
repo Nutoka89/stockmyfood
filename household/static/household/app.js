@@ -26,3 +26,16 @@ if (!window.isSecureContext) {
     box.hidden = true;
   });
 }
+
+// Filters apply as soon as something is chosen.
+document.querySelectorAll("form[data-auto] select").forEach((select) => {
+  select.addEventListener("change", () => select.form.requestSubmit());
+});
+
+// Choices for this device only, read by the page with the stock.
+document.querySelectorAll("select[data-memory]").forEach((select) => {
+  const key = `stockmyfood-${select.dataset.memory}`;
+  select.value = localStorage.getItem(key) || "";
+  if (select.selectedIndex < 0) select.value = "";
+  select.addEventListener("change", () => localStorage.setItem(key, select.value));
+});

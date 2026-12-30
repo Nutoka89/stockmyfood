@@ -24,6 +24,8 @@ from django.utils import timezone
 from django.utils.crypto import salted_hmac
 from django.utils.translation import gettext_lazy as _
 
+from log import record
+
 logger = logging.getLogger(__name__)
 
 FORMAT = "stockmyfood"
@@ -175,6 +177,7 @@ def run_daily():
             now = timezone.localtime()
             if is_due(now, last) and has_stock():
                 make("daily")
+                record.system("backup_daily")
                 last = now.date()
         except Exception:
             logger.exception("Daily backup failed")

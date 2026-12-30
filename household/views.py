@@ -6,7 +6,7 @@ from django.contrib.auth import login, logout
 from django.contrib.auth import views as auth_views
 from django.contrib.auth.decorators import login_not_required
 from django.contrib.auth.views import redirect_to_login
-from django.core.exceptions import PermissionDenied
+from django.core.exceptions import NON_FIELD_ERRORS, PermissionDenied
 from django.db import connection, transaction
 from django.http import Http404, HttpResponse
 from django.shortcuts import get_object_or_404, redirect, render
@@ -19,8 +19,9 @@ from django.views.decorators.http import require_POST, require_safe
 from django.views.i18n import set_language
 
 from assistant import services as assistant
+from log.record import note
 from stock import sharing, shopping
-from stock.models import Lookup
+from stock.models import Lookup, Unit
 
 from .access import can_be_open, is_open, only_with_account
 from .forms import (
@@ -94,6 +95,7 @@ def setup(request, code=None):
             )
             user = form.create(Role.OWNER, chosen_language(request))
         login(request, user, backend=BACKEND)
+        note(request, "setup")
         request.session["setting_up"] = True
         return redirect("first_areas")
     return render(request, "household/setup.html", {"form": form})
@@ -114,6 +116,23 @@ class LoginView(auth_views.LoginView):
                 return redirect("setup_in_browser")
             return render(request, "household/setup_needed.html")
         return super().dispatch(request, *args, **kwargs)
+
+    def form_valid(self, form):
+        response = super().form_valid(form)
+        note(self.request, "login")
+        return response
+
+    def form_invalid(self, form):
+        # Once there are too many attempts, they no longer fill the log either.
+        if form.has_error(NON_FIELD_ERRORS, "invalid_login"):
+            note(self.request, "login_failed", failed=True)
+        return super().form_invalid(form)
+
+
+class LogoutView(auth_views.LogoutView):
+    def post(self, request, *args, **kwargs):
+        note(request, "logout")
+        return super().post(request, *args, **kwargs)
 
 
 @login_not_required
@@ -136,6 +155,7 @@ def join(request, token):
             invitation.delete()
             user = form.create(invitation.role, chosen_language(request))
         login(request, user, backend=BACKEND)
+        note(request, "joined")
         return redirect("home")
     return render(request, "household/join.html", {"form": form})
 
@@ -146,6 +166,7 @@ class PasswordResetConfirmView(auth_views.PasswordResetConfirmView):
     success_url = reverse_lazy("login")
 
     def form_valid(self, form):
+        note(self.request, "password_reset")
         messages.success(self.request, _("Password changed. You can log in now."))
         return super().form_valid(form)
 
@@ -166,6 +187,7 @@ def manage(request):
         "members": User.objects.order_by("created_at"),
         "claude": assistant.status(),
         "sharing_on": sharing.load().is_on,
+        "units": [unit for unit in Unit if not unit.is_measured],
         "open_access": is_open(),
         "can_be_open": can_be_open(),
         "claude_settings": request.user.is_owner and not settings.ASSISTANT_FROM_SERVER,
@@ -183,6 +205,7 @@ def account(request):
     form = AccountForm(request.POST or None, instance=User.objects.get(pk=request.user.pk))
     if request.method == "POST" and form.is_valid():
         form.save()
+        note(request, "account_changed")
         if form.instance.language:
             translation.activate(form.instance.language)  # for the message below
         messages.success(request, _("Saved."))
@@ -200,6 +223,7 @@ def account_delete(request):
         except LastOwnerError:
             form.add_error(None, _("You are the only owner. Make somebody else an owner first."))
         else:
+            note(request, "account_deleted")
             logout(request)
             messages.success(request, _("Your account is deleted."))
             return redirect("login")
@@ -211,6 +235,7 @@ class PasswordChangeView(auth_views.PasswordChangeView):
     success_url = reverse_lazy("manage")
 
     def form_valid(self, form):
+        note(self.request, "password_changed")
         messages.success(self.request, _("Password changed. Other devices have to log in again."))
         return super().form_valid(form)
 
@@ -223,6 +248,7 @@ def household_edit(request):
     form = HouseholdForm(request.POST or None, instance=Household.objects.get())
     if request.method == "POST" and form.is_valid():
         form.save()
+        note(request, "household_changed")
         if "country" in form.changed_data:
             Lookup.objects.filter(found=True).delete()  # ask again for names in the other language
         messages.success(request, _("Saved."))
@@ -238,6 +264,7 @@ def open_access(request):
     if request.method == "POST":
         wanted = request.POST.get("open") == "1"
         Household.objects.update(open_access=wanted)
+        note(request, "open_access_on" if wanted else "open_access_off")
         text = _("The stock works without a login now.") if wanted else _("A login is needed now.")
         messages.success(request, text)
         return redirect("manage")
@@ -250,6 +277,7 @@ def invite(request):
     form = InvitationForm(request.POST or None)
     if request.method == "POST" and form.is_valid():
         invitation, token = Invitation.issue(request.user, form.cleaned_data["role"])
+        note(request, "invited")
         context = {
             "invitation": invitation,
             "link": absolute_url("join", token, request=request),
@@ -262,6 +290,7 @@ def invite(request):
 @require_POST
 def invitation_revoke(request, pk):
     get_object_or_404(Invitation, pk=pk).delete()
+    note(request, "invitation_withdrawn")
     messages.success(request, _("Invitation withdrawn."))
     return redirect("manage")
 
@@ -276,6 +305,7 @@ def member(request, pk):
         except LastOwnerError:
             form.add_error("role", _("The household needs at least one owner."))
         else:
+            note(request, "role_changed", name=person.name)
             messages.success(request, _("Saved."))
             return redirect("manage")
     return render(request, "household/member.html", {"person": person, "form": form})
@@ -288,6 +318,7 @@ def member_reset_link(request, pk):
     # Owners cannot reset each other, otherwise one could take over the other's account.
     person = get_object_or_404(User, pk=pk, role=Role.MEMBER)
     context = {"person": person, "link": reset_url(person, request)}
+    note(request, "reset_link", name=person.name)
     return render(request, "household/reset_link.html", context)
 
 
@@ -301,6 +332,7 @@ def member_remove(request, pk):
         except LastOwnerError:
             messages.error(request, _("The household needs at least one owner."))
         else:
+            note(request, "member_removed", name=name)
             messages.success(request, _("%(name)s was removed.") % {"name": name})
         return redirect("manage")
     return render(request, "household/member_remove.html", {"person": person})

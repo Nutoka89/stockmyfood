@@ -67,6 +67,10 @@ Products with a barcode can have a minimum, set under "More details" when storin
 - "First stocktaking" is for what is already in the freezer. While it is on, storing asks for the rough age on all phones. The setup offers it at the end, later it is under "More", "Management and settings". For a single thing, tap "Only roughly known" when storing. Estimates are always shown as such.
 - "More", "Management and settings", "Year in review" shows what was used most and what stayed longest. "Stock as a table" downloads a CSV file.
 
+## Packaging to begin with
+
+New products start with the packaging you used last. If you nearly always store bags, set "Packaging when storing" under "More", "Management and settings" to "Bag". It counts for this device, with and without a login. Products the app already knows keep their own packaging.
+
 ## Labels
 
 Under "More", "Management and settings", "Print labels" the app makes PDF sheets with QR codes: numbers (`GT-0001`) for food without a barcode, and codes for compartments (`FACH-0001`). Numbers are reserved when a sheet is made and never given out twice, so sheets can be printed ahead.
@@ -101,6 +105,14 @@ The app saves a backup every night, and before an update, an import, restoring, 
 
 - From the command line: `docker compose exec stockmyfood python manage.py backup`
 - On a new server, set up the household, then choose the downloaded file under "More", "Management and settings", "Import data from another server". Invite the others again.
+
+## Log
+
+"More", "Management and settings", "Log" shows owners who opened or changed something, when, and with which device. Without a login it shows devices only. You can filter by kind and device, search, and tap an entry for details.
+
+- "Settings" on that page decides what is recorded (nothing, only changes, visits and changes, or every request) and for how long, 30 days to begin with. The app keeps at most 20,000 entries.
+- Passwords, keys, photos and the text of notes are never in the log. No backup contains it, and restoring one leaves it alone.
+- Behind a reverse proxy, the log only shows the addresses of the devices if `STOCKMYFOOD_TRUSTED_PROXIES` is set, see [installation](install.md).
 
 ## Import data from another server
 

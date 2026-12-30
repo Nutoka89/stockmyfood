@@ -9,6 +9,7 @@ from django.views.decorators.cache import never_cache
 from django.views.decorators.http import require_safe
 
 from household.views import owner_required
+from log.record import note
 from stock.services import StockError
 
 from . import config, local, services
@@ -54,6 +55,7 @@ def after_choice(request, page):
 def ai_settings(request, current, action):
     if action == "off":
         config.save(provider="none")
+        note(request, "ai_off")
         messages.success(request, _("The AI is off."))
         return redirect("ai")
     form = OptionsForm(
@@ -62,6 +64,7 @@ def ai_settings(request, current, action):
     )
     if form.is_valid():
         config.save(**form.cleaned_data)
+        note(request, "ai_options", limit=form.cleaned_data["limit"])
         messages.success(request, _("Saved."))
         return redirect("ai")
     used = services.used_today()
@@ -88,9 +91,11 @@ def key_settings(request, current, action, name):
     done = ""
     if action == "remove":
         config.save(**{provider.key_field: ""})
+        note(request, "ai_key_removed", name=provider.name)
         done = _("The key has been removed.")
     elif action == "use" and key:
         config.save(provider=name)
+        note(request, "ai_used", name=provider.name)
         done = _("%(ai)s is in use now.") % {"ai": provider.name}
     try:
         # Whatever is new only counts once the provider has accepted it.
@@ -98,12 +103,14 @@ def key_settings(request, current, action, name):
             key = key_form.cleaned_data["key"]
             provider.module.check(key, model)
             config.save(**{provider.key_field: key}, provider=name)
+            note(request, "ai_key", name=provider.name)
             done = _("The key works and has been saved.")
         elif model_form.is_valid():
             model = model_form.cleaned_data["model"]
             if key:
                 provider.module.check(key, model)
             config.save(**{provider.model_field: model})
+            note(request, "ai_model", name=provider.module.NAMES[model])
             done = _("Saved.")
     except StockError as error:
         (key_form if action == "key" else model_form).add_error(None, str(error))
@@ -156,6 +163,7 @@ def local_settings(request, current, action):
             local_model=chosen.name,
             local_vision=chosen.vision,
         )
+        note(request, "ai_used", name=chosen.name)
         messages.success(request, _("%(ai)s is in use now.") % {"ai": chosen.name})
         return after_choice(request, "local")
     context = {

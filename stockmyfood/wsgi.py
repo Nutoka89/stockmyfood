@@ -6,7 +6,14 @@ os.environ.setdefault("DJANGO_SETTINGS_MODULE", "stockmyfood.settings")
 
 application = get_wsgi_application()
 
-from stock import backup, sharing  # noqa: E402  (needs the line above)
+from django.conf import settings  # noqa: E402  (needs the line above)
+
+from log import record  # noqa: E402
+from stock import backup, sharing  # noqa: E402
 
 backup.start_daily()
 sharing.start()
+if settings.VERSION:
+    record.system("started_version", version=settings.VERSION)
+else:
+    record.system("started")

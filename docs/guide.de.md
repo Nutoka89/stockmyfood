@@ -67,6 +67,10 @@ Produkte mit Barcode können einen Mindestbestand haben. Du legst ihn beim Einla
 - Die „Ersterfassung“ ist für das, was schon im Gefrierschrank liegt. Solange sie läuft, fragt das Einlagern auf allen Handys nach dem ungefähren Alter. Die Einrichtung bietet sie am Ende an, später steht sie unter „Mehr“, „Verwalten und Einstellungen“. Für ein einzelnes Stück tippst du beim Einlagern auf „Nur ungefähr bekannt“. Schätzungen sind immer als solche zu erkennen.
 - „Mehr“, „Verwalten und Einstellungen“, „Jahresrückblick“ zeigt, was am meisten verbraucht wurde und was am längsten lag. „Vorrat als Tabelle“ lädt eine CSV-Datei herunter.
 
+## Vorausgewählte Verpackungsart
+
+Neue Produkte beginnen mit der Verpackungsart, die du zuletzt gewählt hast. Lagerst du fast immer Beutel ein, stellst du unter „Mehr“, „Verwalten und Einstellungen“ die „Verpackungsart beim Einlagern“ auf „Beutel“. Das gilt für dieses Gerät, mit und ohne Anmeldung. Ist ein Produkt schon bekannt, bleibt seine eigene Verpackungsart.
+
 ## Etiketten
 
 Unter „Mehr“, „Verwalten und Einstellungen“, „Etiketten drucken“ erstellt die App PDF-Bögen mit QR-Codes: Nummern (`GT-0001`) für Essen ohne Barcode und Codes für Fächer (`FACH-0001`). Die Nummern werden beim Erstellen eines Bogens reserviert und nie doppelt vergeben, du kannst also auf Vorrat drucken.
@@ -101,6 +105,14 @@ Die App legt jede Nacht eine Sicherung an, außerdem vor einem Update, einem Imp
 
 - Auf der Kommandozeile: `docker compose exec stockmyfood python manage.py backup`
 - Auf einem neuen Server richtest du den Haushalt ein und wählst die heruntergeladene Datei unter „Mehr“, „Verwalten und Einstellungen“, „Daten von einem anderen Server importieren“. Die anderen lädst du danach neu ein.
+
+## Protokoll
+
+„Mehr“, „Verwalten und Einstellungen“, „Protokoll“ zeigt Besitzern, wer wann mit welchem Gerät etwas geöffnet oder geändert hat. Ohne Anmeldung stehen dort nur Geräte. Du kannst nach Art und Gerät filtern und suchen, und ein Tipp auf einen Eintrag zeigt Einzelheiten.
+
+- Unter „Einstellungen“ auf dieser Seite legst du fest, was aufgezeichnet wird (nichts, nur Änderungen, Besuche und Änderungen oder jede Abfrage) und wie lange, anfangs 30 Tage. Mehr als 20.000 Einträge hebt die App nicht auf.
+- Passwörter, Schlüssel, Fotos und der Text von Notizen stehen nie im Protokoll. Es steckt in keiner Sicherung, und das Wiederherstellen lässt es in Ruhe.
+- Hinter einem Reverse Proxy zeigt das Protokoll die Adressen der Geräte nur, wenn `STOCKMYFOOD_TRUSTED_PROXIES` gesetzt ist, siehe [Installation](install.de.md).
 
 ## Daten von einem anderen Server importieren
 

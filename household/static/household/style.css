@@ -202,3 +202,18 @@ nav ~ footer { padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
 @media (prefers-reduced-motion: reduce) { .spinner { animation-duration: 4s; } }
 .languages { display: flex; justify-content: center; gap: 4px; margin-bottom: 8px; }
 .languages [aria-current] { color: var(--ink); }
+
+.log-filter { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.log-filter > * { min-width: 0; margin: 0 !important; }
+.log { border-radius: 16px; background: var(--card); overflow: hidden; }
+.log details + details { border-top: 1px solid var(--line); }
+.log summary { display: flex; gap: 12px; min-height: 48px; padding: 10px 16px; cursor: pointer; list-style: none; }
+.log summary::-webkit-details-marker { display: none; }
+.log summary span { flex: 1; min-width: 0; line-height: 1.35; }
+.log small { display: block; }
+.log time, .log small, .log dt { color: var(--muted); }
+.log time { flex: none; font-variant-numeric: tabular-nums; }
+.log .failed span { color: var(--bad); }
+.log dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; margin: 0; padding: 0 16px 12px; font-size: .9rem; }
+.log dd { min-width: 0; margin: 0; }
+.log :focus-visible { outline-offset: -3px; }

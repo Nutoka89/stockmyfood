@@ -329,6 +329,7 @@ def fill_done(data):
     if item.is_packaged:
         Item.objects.filter(code=item.code).update(asked=Asked.DONE)
         Product.objects.filter(code=item.code).update(asked=Asked.DONE)
+    return item
 
 
 # Right after a scan
@@ -465,7 +466,7 @@ def decide(data):
         if fields:
             raise StockError(_("This request is incomplete. Please reload the page."))
         Item.objects.update(proposal={})
-        return
+        return None
     chosen = get_item(data)
     if not chosen.proposal:
         raise StockError(_("This proposal is no longer there."), 409)
@@ -483,6 +484,7 @@ def decide(data):
             if not new:  # emptied on purpose, so do not ask for it again
                 Item.objects.filter(pk=item.pk).update(asked=Asked.DONE)
                 products.update(asked=Asked.DONE)
+    return chosen
 
 
 def overview():

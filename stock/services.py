@@ -449,7 +449,9 @@ def move(user, data):
 @transaction.atomic
 def delete(user, data):
     """For mistakes. Unlike taking something out, this leaves no trace in the history."""
-    get_item(data).delete()
+    item = get_item(data)
+    item.delete()
+    return item
 
 
 @transaction.atomic
@@ -479,3 +481,4 @@ def remove_favorite(user, data):
     if favorite:
         favorite.delete()
         drop_later(favorite.image)
+    return favorite

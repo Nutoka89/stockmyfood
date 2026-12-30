@@ -1,0 +1,26 @@
+{% extends "household/base.html" %}{% load i18n %}
+{% block header %}<div class="bar"><a class="plain" href="{% url 'manage' %}">{% translate "Back" %}</a><h1>{% translate "Log" %}</h1><a class="plain" href="{% url 'log_settings' %}">{% translate "Settings" %}</a></div>{% endblock %}
+{% block content %}
+{% if off %}<p class="message warn">{% translate "Nothing is recorded at the moment. You can change this in the settings." %}</p>{% endif %}
+<form class="log-filter" data-auto>
+<select name="kind" aria-label="{% translate 'What' %}"><option value="">{% translate "Everything" %}</option>
+<option value="changes"{% if kind == "changes" %} selected{% endif %}>{% translate "Changes" %}</option>
+<option value="visits"{% if kind == "visits" %} selected{% endif %}>{% translate "Visits" %}</option>
+<option value="failed"{% if kind == "failed" %} selected{% endif %}>{% translate "Errors" %}</option></select>
+<select name="who" aria-label="{% translate 'Device' %}"><option value="">{% translate "All devices" %}</option>
+{% for sender in senders %}<option value="{{ sender.newest|stringformat:'s' }}"{% if sender.chosen %} selected{% endif %}>{{ sender.text }}</option>
+{% endfor %}</select>
+<input type="search" name="q" value="{{ words }}" maxlength="100" placeholder="{% translate 'for example peas' %}" aria-label="{% translate 'Search the log' %}" autocomplete="off">
+<button>{% translate "Search" %}</button>
+</form>
+{% regroup entries by day as days %}{% for day in days %}<h2>{{ day.grouper|date:"l" }}, {{ day.grouper|date:"DATE_FORMAT" }}</h2>
+<div class="log">{% for entry in day.list %}<details{% if entry.failed %} class="failed"{% endif %}><summary><time datetime="{{ entry.at|date:'c' }}">{{ entry.at|time:"TIME_FORMAT" }}</time><span>{{ entry.text }}<small>{{ entry.who }}</small></span></summary>
+<dl><dt>{% translate "Time of day" %}</dt><dd>{{ entry.at|date:"H:i:s" }}</dd>
+{% if entry.path %}<dt>{% translate "Address" %}</dt><dd>{{ entry.path }}</dd>
+<dt>{% translate "Answer" %}</dt><dd>{{ entry.status }}, {{ entry.milliseconds }} ms</dd>{% endif %}
+{% if entry.agent %}<dt>{% translate "Browser" %}</dt><dd>{{ entry.agent }}</dd>{% endif %}</dl></details>
+{% endfor %}</div>
+{% empty %}<p>{% if filtered %}{% translate "There is no entry for this." %}{% else %}{% translate "Nothing has been recorded yet." %}{% endif %}</p>{% endfor %}
+{% if older %}<a class="button wide" href="?{{ older }}">{% translate "Older entries" %}</a>{% endif %}
+{% if entries %}<p class="muted">{% blocktranslate count n=total %}{{ n }} entry in total. Tap one for details.{% plural %}{{ n }} entries in total. Tap one for details.{% endblocktranslate %}</p>{% endif %}
+{% endblock %}

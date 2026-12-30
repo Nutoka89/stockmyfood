@@ -1,7 +1,7 @@
 # French translation of StockMyFood.
 msgid ""
 msgstr ""
-"POT-Creation-Date: 2026-12-29 20:55+0100\n"
+"POT-Creation-Date: 2026-12-30 08:24+0100\n"
 "Language: fr\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -113,7 +113,7 @@ msgstr ""
 "automatiquement. Cela fait une demande par nouveau produit. Prendre une "
 "photo pour cela reste toujours possible."
 
-#: assistant/forms.py:82
+#: assistant/forms.py:82 log/templates/log/log.html:19
 msgid "Address"
 msgstr "Adresse"
 
@@ -285,50 +285,50 @@ msgstr ""
 msgid "The photo could not be read."
 msgstr "La photo n’a pas pu être lue."
 
-#: assistant/services.py:299 stock/views.py:371
+#: assistant/services.py:299 stock/views.py:396
 msgid ""
 "The backup could not be saved, so nothing was changed. Is the disk full?"
 msgstr ""
 "La sauvegarde n’a pas pu être enregistrée, rien n’a donc été modifié. Le "
 "disque est-il plein ?"
 
-#: assistant/services.py:374 stock/services.py:109
+#: assistant/services.py:375 stock/services.py:109
 msgid "This code cannot be read."
 msgstr "Ce code est illisible."
 
-#: assistant/services.py:463 assistant/services.py:466
-#: assistant/services.py:555 assistant/services.py:566 stock/services.py:91
+#: assistant/services.py:464 assistant/services.py:467
+#: assistant/services.py:557 assistant/services.py:568 stock/services.py:91
 msgid "This request is incomplete. Please reload the page."
 msgstr "Cette demande est incomplète. Rechargez la page."
 
-#: assistant/services.py:471
+#: assistant/services.py:472
 msgid "This proposal is no longer there."
 msgstr "Cette proposition n’existe plus."
 
-#: assistant/services.py:578
+#: assistant/services.py:580
 msgid "The chosen ingredients are gone. Please choose again."
 msgstr "Les ingrédients choisis ne sont plus là. Choisissez à nouveau."
 
-#: assistant/services.py:580 assistant/templates/assistant/recipes.html:10
+#: assistant/services.py:582 assistant/templates/assistant/recipes.html:10
 msgid "There is nothing in stock for a recipe yet."
 msgstr "Il n’y a encore rien en stock pour une recette."
 
-#: assistant/services.py:605
+#: assistant/services.py:607
 #, python-format
 msgid "%(ai)s had no usable idea right now. Please try again."
 msgstr "%(ai)s n’a pas eu d’idée utilisable cette fois. Réessayez."
 
-#: assistant/services.py:610
+#: assistant/services.py:612
 #, python-format
 msgid "%(ai)s has no other idea right now. Change the wish or try again."
 msgstr ""
 "%(ai)s n’a pas d’autre idée pour le moment. Changez le souhait ou réessayez."
 
-#: assistant/services.py:623 stock/services.py:210
+#: assistant/services.py:625 stock/services.py:210
 msgid "Please enter a name."
 msgstr "Saisissez un nom."
 
-#: assistant/services.py:630
+#: assistant/services.py:632
 #, python-format
 msgid "%(ai)s has not managed a usable symbol. Please try again."
 msgstr "%(ai)s n’a pas réussi à dessiner un symbole utilisable. Réessayez."
@@ -342,6 +342,7 @@ msgstr "%(ai)s n’a pas réussi à dessiner un symbole utilisable. Réessayez."
 #: household/templates/household/form_page.html:3
 #: household/templates/household/manage.html:2
 #: household/templates/household/open_access.html:2
+#: log/templates/log/log.html:2 log/templates/log/settings.html:2
 #: stock/templates/stock/areas.html:2 stock/templates/stock/backup.html:2
 #: stock/templates/stock/backups.html:2 stock/templates/stock/empty.html:2
 #: stock/templates/stock/history.html:2 stock/templates/stock/import.html:2
@@ -354,7 +355,7 @@ msgid "Back"
 msgstr "Retour"
 
 #: assistant/templates/assistant/details.html:7
-#: household/templates/household/manage.html:13
+#: household/templates/household/manage.html:16 log/texts.py:119
 msgid "Add missing details"
 msgstr "Compléter les informations"
 
@@ -626,7 +627,7 @@ msgid "On a computer at home, for example with Ollama"
 msgstr "Sur un ordinateur chez vous, par exemple avec Ollama"
 
 #: assistant/templates/assistant/recipes.html:7
-#: household/templates/household/more.html:6
+#: household/templates/household/more.html:6 log/texts.py:124
 msgid "Recipe ideas"
 msgstr "Idées de recettes"
 
@@ -697,7 +698,7 @@ msgid "More ideas"
 msgstr "D’autres idées"
 
 #: assistant/templates/assistant/settings.html:3
-#: household/templates/household/manage.html:11
+#: household/templates/household/manage.html:14
 msgid "AI"
 msgstr "IA"
 
@@ -725,7 +726,7 @@ msgstr[1] "%(n)s demandes depuis le %(since)s, environ $%(cost)s."
 
 #: assistant/templates/assistant/settings.html:12
 #: household/templates/household/form_page.html:5
-#: stock/templates/stock/home.html:75
+#: log/templates/log/settings.html:7 stock/templates/stock/home.html:75
 msgid "Save"
 msgstr "Enregistrer"
 
@@ -733,26 +734,26 @@ msgstr "Enregistrer"
 msgid "Use no AI"
 msgstr "Ne pas utiliser d’IA"
 
-#: assistant/views.py:57
+#: assistant/views.py:59
 msgid "The AI is off."
 msgstr "L’IA est désactivée."
 
-#: assistant/views.py:65 assistant/views.py:107 household/views.py:188
-#: household/views.py:228 household/views.py:279 stock/views.py:147
-#: stock/views.py:206
+#: assistant/views.py:68 assistant/views.py:114 household/views.py:211
+#: household/views.py:254 household/views.py:309 log/views.py:102
+#: stock/views.py:155 stock/views.py:219
 msgid "Saved."
 msgstr "Enregistré."
 
-#: assistant/views.py:91
+#: assistant/views.py:95
 msgid "The key has been removed."
 msgstr "La clé a été supprimée."
 
-#: assistant/views.py:94 assistant/views.py:159
+#: assistant/views.py:99 assistant/views.py:167
 #, python-format
 msgid "%(ai)s is in use now."
 msgstr "%(ai)s est maintenant utilisé."
 
-#: assistant/views.py:101
+#: assistant/views.py:107
 msgid "The key works and has been saved."
 msgstr "La clé fonctionne et a été enregistrée."
 
@@ -933,8 +934,8 @@ msgstr "Adresse e-mail"
 msgid "This email address is already in use."
 msgstr "Cette adresse e-mail est déjà utilisée."
 
-#: household/models.py:60 stock/export.py:27 stock/models.py:63
-#: stock/models.py:103 stock/templates/stock/home.html:87
+#: household/models.py:60 log/texts.py:134 stock/export.py:27
+#: stock/models.py:63 stock/models.py:103 stock/templates/stock/home.html:87
 msgid "Name"
 msgstr "Nom"
 
@@ -951,7 +952,7 @@ msgstr "Demandez à un propriétaire de votre foyer."
 msgid "To the start page"
 msgstr "Vers la page d’accueil"
 
-#: household/templates/404.html:2
+#: household/templates/404.html:2 log/texts.py:108
 msgid "Page not found"
 msgstr "Page introuvable"
 
@@ -960,7 +961,7 @@ msgid "The link is wrong or no longer valid."
 msgstr "Le lien est incorrect ou n’est plus valable."
 
 #: household/templates/household/account.html:2
-#: household/templates/household/own_account.html:1
+#: household/templates/household/own_account.html:1 log/texts.py:115
 msgid "Your account"
 msgstr "Votre compte"
 
@@ -1016,7 +1017,7 @@ msgstr ""
 "configuration du serveur (STOCKMYFOOD_URL)."
 
 #: household/templates/household/household_edit.html:2
-#: household/templates/household/manage.html:37
+#: household/templates/household/manage.html:40
 msgid "Household"
 msgstr "Foyer"
 
@@ -1034,7 +1035,7 @@ msgstr ""
 #: household/templates/household/invitation_invalid.html:4
 #: household/templates/household/login.html:2
 #: household/templates/household/login.html:3
-#: household/templates/household/manage.html:47
+#: household/templates/household/manage.html:51
 msgid "Log in"
 msgstr "Se connecter"
 
@@ -1089,7 +1090,7 @@ msgid "To the stock without a login"
 msgstr "Vers le stock sans connexion"
 
 #: household/templates/household/manage.html:2
-#: household/templates/household/more.html:10
+#: household/templates/household/more.html:10 log/texts.py:122
 msgid "Management and settings"
 msgstr "Gestion et réglages"
 
@@ -1114,7 +1115,7 @@ msgstr "En cours"
 msgid "Enter what is already in the freezer"
 msgstr "Saisir ce qui est déjà au congélateur"
 
-#: household/templates/household/manage.html:7
+#: household/templates/household/manage.html:7 log/texts.py:125
 #: stock/templates/stock/review.html:3
 msgid "Year in review"
 msgstr "Bilan de l’année"
@@ -1123,7 +1124,7 @@ msgstr "Bilan de l’année"
 msgid "What was used and how long it was there"
 msgstr "Consommation et durée de stockage"
 
-#: household/templates/household/manage.html:8
+#: household/templates/household/manage.html:8 log/texts.py:123
 msgid "Print labels"
 msgstr "Imprimer des étiquettes"
 
@@ -1140,7 +1141,7 @@ msgid "CSV file for Excel, Numbers and others"
 msgstr "Fichier CSV pour Excel, Numbers et autres"
 
 #: household/templates/household/manage.html:10
-#: household/templates/household/manage.html:39
+#: household/templates/household/manage.html:42 log/texts.py:126
 msgid "Share with Open Food Facts"
 msgstr "Partager avec Open Food Facts"
 
@@ -1148,129 +1149,153 @@ msgstr "Partager avec Open Food Facts"
 msgid "Add products that are missing there"
 msgstr "Ajouter les produits qui y manquent"
 
+#: household/templates/household/manage.html:11
+msgid "Packaging when storing"
+msgstr "Emballage lors du rangement"
+
+#: household/templates/household/manage.html:12
+msgid "Last one used"
+msgstr "Dernier choix"
+
 #: household/templates/household/manage.html:13
+msgid ""
+"Only for this device. Products the app already knows keep their own "
+"packaging."
+msgstr ""
+"Uniquement sur cet appareil. Les produits déjà connus gardent leur propre "
+"emballage."
+
+#: household/templates/household/manage.html:16
 msgid "Brand, category and tags"
 msgstr "Marque, catégorie et mots-clés"
 
-#: household/templates/household/manage.html:15
+#: household/templates/household/manage.html:18
 msgid "People"
 msgstr "Personnes"
 
-#: household/templates/household/manage.html:18
+#: household/templates/household/manage.html:21
 msgid "you"
 msgstr "vous"
 
-#: household/templates/household/manage.html:24
+#: household/templates/household/manage.html:27
 msgid "Invite someone"
 msgstr "Inviter quelqu’un"
 
-#: household/templates/household/manage.html:25
+#: household/templates/household/manage.html:28
 msgid "Open invitations"
 msgstr "Invitations en attente"
 
-#: household/templates/household/manage.html:29
+#: household/templates/household/manage.html:32
 #, python-format
 msgid "From %(name)s, valid until %(date)s"
 msgstr "De %(name)s, valable jusqu’au %(date)s"
 
-#: household/templates/household/manage.html:30
+#: household/templates/household/manage.html:33
 msgid "Withdraw"
 msgstr "Annuler l’invitation"
 
-#: household/templates/household/manage.html:34
+#: household/templates/household/manage.html:37
 msgid "Administration"
 msgstr "Administration"
 
-#: household/templates/household/manage.html:35
+#: household/templates/household/manage.html:38
 msgid "Only with the account of an owner."
 msgstr "Seulement avec le compte d’un propriétaire."
 
-#: household/templates/household/manage.html:35
+#: household/templates/household/manage.html:38
 msgid "Applies to the whole household. Only owners see it."
 msgstr "Vaut pour tout le foyer. Seuls les propriétaires le voient."
 
-#: household/templates/household/manage.html:38
+#: household/templates/household/manage.html:41 log/texts.py:116
 msgid "AI account"
 msgstr "Compte IA"
 
-#: household/templates/household/manage.html:38
+#: household/templates/household/manage.html:41
 #, python-format
 msgid "%(ai)s is in use"
 msgstr "%(ai)s est utilisé"
 
-#: household/templates/household/manage.html:38
+#: household/templates/household/manage.html:41
 #, python-format
 msgid "%(ai)s, %(left)s of %(limit)s requests left today"
 msgstr "%(ai)s, encore %(left)s demandes sur %(limit)s aujourd’hui"
 
-#: household/templates/household/manage.html:38
+#: household/templates/household/manage.html:41
 msgid "Claude, ChatGPT or a model of your own"
 msgstr "Claude, ChatGPT ou votre propre modèle"
 
-#: household/templates/household/manage.html:39
+#: household/templates/household/manage.html:42
 msgid "Open Food Facts account"
 msgstr "Compte Open Food Facts"
 
-#: household/templates/household/manage.html:39
+#: household/templates/household/manage.html:42
 msgid "Off"
 msgstr "Désactivé"
 
-#: household/templates/household/manage.html:39
+#: household/templates/household/manage.html:42
 msgid "On"
 msgstr "Activé"
 
-#: household/templates/household/manage.html:40
+#: household/templates/household/manage.html:43
 #: household/templates/household/open_access.html:2
 msgid "Login"
 msgstr "Connexion"
 
-#: household/templates/household/manage.html:40
+#: household/templates/household/manage.html:43
 msgid "Off, everyone in the network can use the stock"
 msgstr "Désactivée, toute personne sur le réseau peut utiliser le stock"
 
-#: household/templates/household/manage.html:40
+#: household/templates/household/manage.html:43
 msgid "On, everyone needs an account"
 msgstr "Activée, chacun a besoin d’un compte"
 
-#: household/templates/household/manage.html:41
+#: household/templates/household/manage.html:44 log/texts.py:118
 #: stock/templates/stock/backups.html:2
 msgid "Backups"
 msgstr "Sauvegardes"
 
-#: household/templates/household/manage.html:41
+#: household/templates/household/manage.html:44
 msgid "Download, restore or start over"
 msgstr "Télécharger, restaurer ou recommencer"
 
-#: household/templates/household/manage.html:42
+#: household/templates/household/manage.html:45 log/templates/log/log.html:2
+msgid "Log"
+msgstr "Journal"
+
+#: household/templates/household/manage.html:45
+msgid "Who opened or changed what, and when"
+msgstr "Qui a ouvert ou modifié quoi, et quand"
+
+#: household/templates/household/manage.html:46 log/texts.py:121
 msgid "Import data from another server"
 msgstr "Importer les données d’un autre serveur"
 
-#: household/templates/household/manage.html:42
+#: household/templates/household/manage.html:46
 msgid "Stock, compartments, pictures and history"
 msgstr "Stock, compartiments, images et historique"
 
-#: household/templates/household/manage.html:44
+#: household/templates/household/manage.html:48
 msgid "Help"
 msgstr "Aide"
 
-#: household/templates/household/manage.html:45
+#: household/templates/household/manage.html:49 log/texts.py:129
 #: stock/templates/stock/tutorial.html:4
 msgid "Tutorial"
 msgstr "Tutoriel"
 
-#: household/templates/household/manage.html:45
+#: household/templates/household/manage.html:49
 msgid "Practise with made-up stock"
 msgstr "S’exercer avec un stock fictif"
 
-#: household/templates/household/manage.html:46
+#: household/templates/household/manage.html:50 log/templates/log/log.html:2
 msgid "Settings"
 msgstr "Réglages"
 
-#: household/templates/household/manage.html:47
+#: household/templates/household/manage.html:51
 msgid "For AI, backups and other settings"
 msgstr "Pour l’IA, les sauvegardes et d’autres réglages"
 
-#: household/templates/household/manage.html:49
+#: household/templates/household/manage.html:53
 #, python-format
 msgid "Version %(version)s"
 msgstr "Version %(version)s"
@@ -1306,7 +1331,7 @@ msgstr "Annuler"
 msgid "More"
 msgstr "Plus"
 
-#: household/templates/household/more.html:5
+#: household/templates/household/more.html:5 log/texts.py:128
 #: stock/templates/stock/shopping.html:3
 msgid "Shopping list"
 msgstr "Liste de courses"
@@ -1315,7 +1340,7 @@ msgstr "Liste de courses"
 msgid "Move"
 msgstr "Déplacer"
 
-#: household/templates/household/more.html:8
+#: household/templates/household/more.html:8 log/texts.py:120
 #: stock/templates/stock/history.html:2
 msgid "Recently taken out"
 msgstr "Derniers retraits"
@@ -1475,101 +1500,683 @@ msgstr ""
 "Ouvrez le lien de configuration. Le serveur l’affiche au démarrage, ou avec "
 "cette commande :"
 
-#: household/views.py:124
+#: household/views.py:143
 msgid "You already belong to this household."
 msgstr "Vous faites déjà partie de ce foyer."
 
-#: household/views.py:149
+#: household/views.py:170
 msgid "Password changed. You can log in now."
 msgstr "Mot de passe changé. Vous pouvez maintenant vous connecter."
 
-#: household/views.py:201
+#: household/views.py:224
 msgid "You are the only owner. Make somebody else an owner first."
 msgstr ""
 "Vous êtes le seul propriétaire. Donnez d’abord ce rôle à quelqu’un d’autre."
 
-#: household/views.py:204
+#: household/views.py:228
 msgid "Your account is deleted."
 msgstr "Votre compte est supprimé."
 
-#: household/views.py:214
+#: household/views.py:239
 msgid "Password changed. Other devices have to log in again."
 msgstr "Mot de passe changé. Les autres appareils devront se reconnecter."
 
-#: household/views.py:241
+#: household/views.py:268
 msgid "The stock works without a login now."
 msgstr "Le stock est maintenant utilisable sans connexion."
 
-#: household/views.py:241
+#: household/views.py:268
 msgid "A login is needed now."
 msgstr "Une connexion est maintenant nécessaire."
 
-#: household/views.py:265
+#: household/views.py:294
 msgid "Invitation withdrawn."
 msgstr "Invitation annulée."
 
-#: household/views.py:277 household/views.py:302
+#: household/views.py:306 household/views.py:333
 msgid "The household needs at least one owner."
 msgstr "Le foyer a besoin d’au moins un propriétaire."
 
-#: household/views.py:304
+#: household/views.py:336
 #, python-format
 msgid "%(name)s was removed."
 msgstr "%(name)s a été retiré du foyer."
 
-#: stock/api.py:34
-msgid "Please reload the page."
-msgstr "Rechargez la page."
+#: log/devices.py:43
+msgid "Unknown device"
+msgstr "Appareil inconnu"
 
-#: stock/api.py:145 stock/services.py:168
-msgid "This compartment no longer exists."
-msgstr "Ce compartiment n’existe plus."
+#: log/devices.py:44
+msgid "from the home screen"
+msgstr "depuis l’écran d’accueil"
 
-#: stock/backup.py:32
-msgid "Automatic"
-msgstr "Automatique"
+#: log/forms.py:9
+msgid "Keep for"
+msgstr "Conserver pendant"
 
-#: stock/backup.py:33
-msgid "By hand"
-msgstr "À la main"
+#: log/forms.py:11
+msgid "7 days"
+msgstr "7 jours"
 
-#: stock/backup.py:34
-msgid "Before an update"
-msgstr "Avant une mise à jour"
+#: log/forms.py:11
+msgid "30 days"
+msgstr "30 jours"
 
-#: stock/backup.py:35
-msgid "Before restoring"
-msgstr "Avant une restauration"
+#: log/forms.py:11
+msgid "90 days"
+msgstr "90 jours"
 
-#: stock/backup.py:36
-msgid "Before an import"
-msgstr "Avant une importation"
+#: log/forms.py:11
+msgid "1 year"
+msgstr "1 an"
 
-#: stock/backup.py:37
-msgid "Before the AI made changes"
-msgstr "Avant des modifications par l’IA"
+#: log/forms.py:17
+msgid "What is recorded"
+msgstr "Ce qui est enregistré"
 
-#: stock/backup.py:38
-msgid "Before emptying"
-msgstr "Avant de vider le stock"
+#: log/forms.py:21
+msgid "Yes, delete all entries of the log"
+msgstr "Oui, supprimer toutes les entrées du journal"
 
-#: stock/export.py:28 stock/forms.py:160 stock/templates/stock/home.html:63
-#: stock/templates/stock/home.html:106
+#: log/models.py:11
+msgid "Nothing"
+msgstr "Rien"
+
+#: log/models.py:12
+msgid "Only changes"
+msgstr "Seulement les modifications"
+
+#: log/models.py:13
+msgid "Visits and changes"
+msgstr "Visites et modifications"
+
+#: log/models.py:14
+msgid "Everything, also single requests"
+msgstr "Tout, y compris chaque requête"
+
+#: log/templates/log/log.html:4
+msgid "Nothing is recorded at the moment. You can change this in the settings."
+msgstr ""
+"Rien n’est enregistré pour le moment. Vous pouvez le changer dans les "
+"réglages."
+
+#: log/templates/log/log.html:6
+msgid "What"
+msgstr "Quoi"
+
+#: log/templates/log/log.html:6
+msgid "Everything"
+msgstr "Tout"
+
+#: log/templates/log/log.html:7
+msgid "Changes"
+msgstr "Modifications"
+
+#: log/templates/log/log.html:8
+msgid "Visits"
+msgstr "Visites"
+
+#: log/templates/log/log.html:9
+msgid "Errors"
+msgstr "Erreurs"
+
+#: log/templates/log/log.html:10
+msgid "Device"
+msgstr "Appareil"
+
+#: log/templates/log/log.html:10
+msgid "All devices"
+msgstr "Tous les appareils"
+
+#: log/templates/log/log.html:13
+msgid "for example peas"
+msgstr "p. ex. petits pois"
+
+#: log/templates/log/log.html:13
+msgid "Search the log"
+msgstr "Rechercher dans le journal"
+
+#: log/templates/log/log.html:14 stock/templates/stock/home.html:20
+msgid "Search"
+msgstr "Rechercher"
+
+#: log/templates/log/log.html:18
+msgid "Time of day"
+msgstr "Heure"
+
+#: log/templates/log/log.html:20
+msgid "Answer"
+msgstr "Réponse"
+
+#: log/templates/log/log.html:21
+msgid "Browser"
+msgstr "Navigateur"
+
+#: log/templates/log/log.html:23
+msgid "There is no entry for this."
+msgstr "Aucune entrée ne correspond."
+
+#: log/templates/log/log.html:23
+msgid "Nothing has been recorded yet."
+msgstr "Rien n’a encore été enregistré."
+
+#: log/templates/log/log.html:24
+msgid "Older entries"
+msgstr "Entrées plus anciennes"
+
+#: log/templates/log/log.html:25
+#, python-format
+msgid "%(n)s entry in total. Tap one for details."
+msgid_plural "%(n)s entries in total. Tap one for details."
+msgstr[0] "%(n)s entrée au total. Touchez-la pour les détails."
+msgstr[1] "%(n)s entrées au total. Touchez-en une pour les détails."
+
+#: log/templates/log/settings.html:2
+msgid "Log settings"
+msgstr "Réglages du journal"
+
+#: log/templates/log/settings.html:4
+msgid ""
+"The log shows who opened or changed something, when, and with which device. "
+"Only owners see it."
+msgstr ""
+"Le journal montre qui a ouvert ou modifié quelque chose, quand et avec quel "
+"appareil. Seuls les propriétaires le voient."
+
+#: log/templates/log/settings.html:8
+#, python-format
+msgid ""
+"Passwords, keys, photos and the text of notes are never in the log, and no "
+"backup contains it. The app keeps at most %(most)s entries, the oldest go "
+"first."
+msgstr ""
+"Les mots de passe, les clés, les photos et le texte des notes ne figurent "
+"jamais dans le journal, et aucune sauvegarde ne le contient. L’application "
+"garde au plus %(most)s entrées, les plus anciennes disparaissent d’abord."
+
+#: log/templates/log/settings.html:9 log/templates/log/settings.html:12
+msgid "Clear the log"
+msgstr "Vider le journal"
+
+#: log/texts.py:19
+#, python-format
+msgid "Stored: %(amount)s %(name)s, %(place)s"
+msgstr "Rangé : %(amount)s %(name)s, %(place)s"
+
+#: log/texts.py:20
+#, python-format
+msgid "Edited: %(name)s (%(changes)s)"
+msgstr "Modifié : %(name)s (%(changes)s)"
+
+#: log/texts.py:21
+#, python-format
+msgid "Taken out: %(amount)s %(name)s"
+msgstr "Sorti : %(amount)s %(name)s"
+
+#: log/texts.py:22
+#, python-format
+msgid "Taken out: %(amount)s %(name)s, %(left)s left"
+msgstr "Sorti : %(amount)s %(name)s, reste %(left)s"
+
+#: log/texts.py:23
+#, python-format
+msgid "Put back: %(amount)s %(name)s"
+msgstr "Remis : %(amount)s %(name)s"
+
+#: log/texts.py:24
+#, python-format
+msgid "Moved: %(amount)s %(name)s to %(place)s"
+msgstr "Déplacé : %(amount)s %(name)s vers %(place)s"
+
+#: log/texts.py:25
+#, python-format
+msgid "Entry deleted: %(amount)s %(name)s"
+msgstr "Entrée supprimée : %(amount)s %(name)s"
+
+#: log/texts.py:26
+#, python-format
+msgid "Favorite added: %(name)s"
+msgstr "Favori ajouté : %(name)s"
+
+#: log/texts.py:27
+#, python-format
+msgid "Favorite removed: %(name)s"
+msgstr "Favori supprimé : %(name)s"
+
+#: log/texts.py:28
+#, python-format
+msgid "Minimum of %(name)s: %(amount)s"
+msgstr "Stock minimum de %(name)s : %(amount)s"
+
+#: log/texts.py:29
+#, python-format
+msgid "%(name)s taken off the shopping list"
+msgstr "%(name)s retiré de la liste de courses"
+
+#: log/texts.py:30
+#, python-format
+msgid "Scanned: %(code)s (%(name)s)"
+msgstr "Scanné : %(code)s (%(name)s)"
+
+#: log/texts.py:31
+#, python-format
+msgid "Scanned: %(code)s (unknown)"
+msgstr "Scanné : %(code)s (inconnu)"
+
+#: log/texts.py:33
+msgid "First storage places created"
+msgstr "Premiers lieux de rangement créés"
+
+#: log/texts.py:34
+#, python-format
+msgid "Storage place “%(name)s” added"
+msgstr "Lieu de rangement « %(name)s » ajouté"
+
+#: log/texts.py:35
+#, python-format
+msgid "Storage place “%(name)s” changed"
+msgstr "Lieu de rangement « %(name)s » modifié"
+
+#: log/texts.py:36
+#, python-format
+msgid "Storage place “%(old)s” renamed to “%(name)s”"
+msgstr "Lieu de rangement « %(old)s » renommé en « %(name)s »"
+
+#: log/texts.py:37
+#, python-format
+msgid "Storage place “%(name)s” deleted"
+msgstr "Lieu de rangement « %(name)s » supprimé"
+
+#: log/texts.py:38
+msgid "Order of the storage places changed"
+msgstr "Ordre des lieux de rangement modifié"
+
+#: log/texts.py:39
+#, python-format
+msgid "Compartment “%(name)s” added in “%(area)s”"
+msgstr "Compartiment « %(name)s » ajouté dans « %(area)s »"
+
+#: log/texts.py:40
+#, python-format
+msgid "Compartment “%(old)s” renamed to “%(name)s”"
+msgstr "Compartiment « %(old)s » renommé en « %(name)s »"
+
+#: log/texts.py:41
+#, python-format
+msgid "Compartment “%(name)s” deleted"
+msgstr "Compartiment « %(name)s » supprimé"
+
+#: log/texts.py:42
+#, python-format
+msgid "Labels printed: %(first)s to %(last)s"
+msgstr "Étiquettes imprimées : %(first)s à %(last)s"
+
+#: log/texts.py:43
+msgid "Codes for compartments printed"
+msgstr "Codes de compartiments imprimés"
+
+#: log/texts.py:44
+msgid "First stocktaking switched on"
+msgstr "Premier inventaire activé"
+
+#: log/texts.py:45
+msgid "First stocktaking switched off"
+msgstr "Premier inventaire désactivé"
+
+#: log/texts.py:47
+msgid "Backup saved automatically"
+msgstr "Sauvegarde automatique effectuée"
+
+#: log/texts.py:48
+msgid "Backup saved by hand"
+msgstr "Sauvegarde manuelle effectuée"
+
+#: log/texts.py:49
+#, python-format
+msgid "Backup downloaded: %(name)s"
+msgstr "Sauvegarde téléchargée : %(name)s"
+
+#: log/texts.py:50
+#, python-format
+msgid "Backup restored: %(name)s"
+msgstr "Sauvegarde restaurée : %(name)s"
+
+#: log/texts.py:51
+#, python-format
+msgid "Backup deleted: %(name)s"
+msgstr "Sauvegarde supprimée : %(name)s"
+
+#: log/texts.py:52
+msgid "Data from another server imported"
+msgstr "Données d’un autre serveur importées"
+
+#: log/texts.py:53
+msgid "Stock emptied"
+msgstr "Stock vidé"
+
+#: log/texts.py:54
+msgid "Stock downloaded as a table"
+msgstr "Stock téléchargé sous forme de tableau"
+
+#: log/texts.py:56
+#, python-format
+msgid "Sent to Open Food Facts: %(name)s"
+msgstr "Envoyé à Open Food Facts : %(name)s"
+
+#: log/texts.py:57
+#, python-format
+msgid "Not sent to Open Food Facts: %(name)s"
+msgstr "Non envoyé à Open Food Facts : %(name)s"
+
+#: log/texts.py:58
+msgid "Sharing with Open Food Facts switched on"
+msgstr "Partage avec Open Food Facts activé"
+
+#: log/texts.py:59
+msgid "Sharing with Open Food Facts switched off"
+msgstr "Partage avec Open Food Facts désactivé"
+
+#: log/texts.py:61
+msgid "Asked the AI about a photo"
+msgstr "Photo montrée à l’IA"
+
+#: log/texts.py:62
+msgid "Asked the AI for details"
+msgstr "Informations demandées à l’IA"
+
+#: log/texts.py:63
+msgid "Asked for recipe ideas"
+msgstr "Idées de recettes demandées"
+
+#: log/texts.py:64
+msgid "Had symbols drawn"
+msgstr "Symboles dessinés par l’IA"
+
+#: log/texts.py:65
+#, python-format
+msgid "Details checked by the AI, products: %(count)s"
+msgstr "Informations vérifiées par l’IA, produits : %(count)s"
+
+#: log/texts.py:66
+#, python-format
+msgid "Ticked off: %(name)s"
+msgstr "Coché : %(name)s"
+
+#: log/texts.py:67
+#, python-format
+msgid "Proposal of the AI accepted: %(name)s"
+msgstr "Proposition de l’IA acceptée : %(name)s"
+
+#: log/texts.py:68
+#, python-format
+msgid "Proposal of the AI rejected: %(name)s"
+msgstr "Proposition de l’IA refusée : %(name)s"
+
+#: log/texts.py:69
+msgid "All proposals of the AI rejected"
+msgstr "Toutes les propositions de l’IA refusées"
+
+#: log/texts.py:70
+#, python-format
+msgid "Key for %(name)s changed"
+msgstr "Clé pour %(name)s modifiée"
+
+#: log/texts.py:71
+#, python-format
+msgid "Key for %(name)s removed"
+msgstr "Clé pour %(name)s supprimée"
+
+#: log/texts.py:72
+#, python-format
+msgid "AI model set to %(name)s"
+msgstr "Modèle d’IA réglé sur %(name)s"
+
+#: log/texts.py:73
+#, python-format
+msgid "AI switched to %(name)s"
+msgstr "IA changée pour %(name)s"
+
+#: log/texts.py:74
+msgid "AI switched off"
+msgstr "IA désactivée"
+
+#: log/texts.py:75
+#, python-format
+msgid "AI settings changed, at most %(limit)s requests per day"
+msgstr "Réglages de l’IA modifiés, au plus %(limit)s requêtes par jour"
+
+#: log/texts.py:77
+msgid "Household set up"
+msgstr "Foyer configuré"
+
+#: log/texts.py:78
+msgid "Logged in"
+msgstr "Connexion"
+
+#: log/texts.py:79
+msgid "Login refused"
+msgstr "Connexion refusée"
+
+#: log/texts.py:80
+msgid "Logged out"
+msgstr "Déconnexion"
+
+#: log/texts.py:81
+msgid "Joined the household"
+msgstr "A rejoint le foyer"
+
+#: log/texts.py:82
+msgid "Own account changed"
+msgstr "Compte personnel modifié"
+
+#: log/texts.py:83
+msgid "Own account deleted"
+msgstr "Compte personnel supprimé"
+
+#: log/texts.py:84
+msgid "Password changed"
+msgstr "Mot de passe modifié"
+
+#: log/texts.py:85
+msgid "Password set with a link"
+msgstr "Mot de passe défini avec un lien"
+
+#: log/texts.py:86
+msgid "Invitation created"
+msgstr "Invitation créée"
+
+#: log/texts.py:87
+msgid "Invitation withdrawn"
+msgstr "Invitation retirée"
+
+#: log/texts.py:88
+#, python-format
+msgid "Role of %(name)s changed"
+msgstr "Rôle de %(name)s modifié"
+
+#: log/texts.py:89
+#, python-format
+msgid "Link for a new password created for %(name)s"
+msgstr "Lien de nouveau mot de passe créé pour %(name)s"
+
+#: log/texts.py:90
+#, python-format
+msgid "%(name)s removed from the household"
+msgstr "%(name)s retiré du foyer"
+
+#: log/texts.py:91
+msgid "Household changed"
+msgstr "Foyer modifié"
+
+#: log/texts.py:92
+msgid "Login switched off"
+msgstr "Connexion désactivée"
+
+#: log/texts.py:93
+msgid "Login switched on"
+msgstr "Connexion activée"
+
+#: log/texts.py:95
+msgid "Log settings changed"
+msgstr "Réglages du journal modifiés"
+
+#: log/texts.py:96
+msgid "Read the log"
+msgstr "Journal consulté"
+
+#: log/texts.py:97
+msgid "Log cleared"
+msgstr "Journal vidé"
+
+#: log/texts.py:98
+msgid "Started"
+msgstr "Démarrage"
+
+#: log/texts.py:99
+#, python-format
+msgid "Started, version %(version)s"
+msgstr "Démarrage, version %(version)s"
+
+#: log/texts.py:101
+msgid "Opened StockMyFood"
+msgstr "StockMyFood ouvert"
+
+#: log/texts.py:102
+msgid "Came back to StockMyFood"
+msgstr "Retour dans StockMyFood"
+
+#: log/texts.py:103
+#, python-format
+msgid "Opened: %(page)s"
+msgstr "Ouvert : %(page)s"
+
+#: log/texts.py:104
+msgid "Loaded the stock"
+msgstr "Stock chargé"
+
+#: log/texts.py:105
+msgid "Request"
+msgstr "Requête"
+
+#: log/texts.py:107
+#, python-format
+msgid "Did not work: %(message)s"
+msgstr "Non effectué : %(message)s"
+
+#: log/texts.py:109
+msgid "Not allowed"
+msgstr "Non autorisé"
+
+#: log/texts.py:110
+msgid "Error in the app"
+msgstr "Erreur dans l’application"
+
+#: log/texts.py:117 stock/templates/stock/areas.html:2
+#: stock/templates/stock/import_done.html:6
+msgid "Storage places"
+msgstr "Emplacements"
+
+#: log/texts.py:127 stock/forms.py:96 stock/templates/stock/import_done.html:7
+msgid "Compartments"
+msgstr "Compartiments"
+
+#: log/texts.py:133 stock/export.py:31 stock/templates/stock/home.html:91
+msgid "Amount"
+msgstr "Quantité"
+
+#: log/texts.py:135 stock/export.py:28 stock/forms.py:160
+#: stock/templates/stock/home.html:63 stock/templates/stock/home.html:106
 msgid "Brand"
 msgstr "Marque"
 
-#: stock/export.py:29 stock/templates/stock/home.html:64
+#: log/texts.py:136 stock/export.py:29 stock/templates/stock/home.html:64
 #: stock/templates/stock/home.html:107
 msgid "Category"
 msgstr "Catégorie"
 
-#: stock/export.py:30 stock/templates/stock/home.html:65
+#: log/texts.py:137 stock/export.py:34 stock/templates/stock/home.html:55
+#: stock/templates/stock/home.html:62
+msgid "Compartment"
+msgstr "Compartiment"
+
+#: log/texts.py:138
+msgid "Stored on"
+msgstr "Rangé le"
+
+#: log/texts.py:139 stock/export.py:37 stock/templates/stock/home.html:61
+#: stock/templates/stock/home.html:102
+msgid "Best before"
+msgstr "À consommer avant"
+
+#: log/texts.py:140 stock/export.py:30 stock/templates/stock/home.html:65
 msgid "Tags"
 msgstr "Mots-clés"
 
-#: stock/export.py:31 stock/templates/stock/home.html:91
-msgid "Amount"
-msgstr "Quantité"
+#: log/texts.py:141 stock/export.py:38 stock/templates/stock/home.html:66
+#: stock/templates/stock/home.html:109
+msgid "Note"
+msgstr "Note"
+
+#: log/texts.py:142
+msgid "Picture"
+msgstr "Image"
+
+#: log/texts.py:143
+msgid "Label"
+msgstr "Étiquette"
+
+#: log/texts.py:156
+msgid "empty"
+msgstr "vide"
+
+#: log/texts.py:170
+#, python-format
+msgid "%(field)s: %(new)s instead of %(old)s"
+msgstr "%(field)s : %(new)s au lieu de %(old)s"
+
+#: log/texts.py:176
+msgid "nothing changed"
+msgstr "rien de modifié"
+
+#: log/views.py:107
+msgid "The log is empty."
+msgstr "Le journal est vide."
+
+#: stock/api.py:46
+msgid "Please reload the page."
+msgstr "Rechargez la page."
+
+#: stock/api.py:158 stock/services.py:168
+msgid "This compartment no longer exists."
+msgstr "Ce compartiment n’existe plus."
+
+#: stock/backup.py:34
+msgid "Automatic"
+msgstr "Automatique"
+
+#: stock/backup.py:35
+msgid "By hand"
+msgstr "À la main"
+
+#: stock/backup.py:36
+msgid "Before an update"
+msgstr "Avant une mise à jour"
+
+#: stock/backup.py:37
+msgid "Before restoring"
+msgstr "Avant une restauration"
+
+#: stock/backup.py:38
+msgid "Before an import"
+msgstr "Avant une importation"
+
+#: stock/backup.py:39
+msgid "Before the AI made changes"
+msgstr "Avant des modifications par l’IA"
+
+#: stock/backup.py:40
+msgid "Before emptying"
+msgstr "Avant de vider le stock"
 
 #: stock/export.py:32 stock/templates/stock/home.html:93
 msgid "Unit"
@@ -1581,11 +2188,6 @@ msgstr "Unité"
 msgid "Storage place"
 msgstr "Emplacement"
 
-#: stock/export.py:34 stock/templates/stock/home.html:55
-#: stock/templates/stock/home.html:62
-msgid "Compartment"
-msgstr "Compartiment"
-
 #: stock/export.py:35
 msgid "In stock since"
 msgstr "En stock depuis"
@@ -1593,16 +2195,6 @@ msgstr "En stock depuis"
 #: stock/export.py:36
 msgid "Date is"
 msgstr "Date"
-
-#: stock/export.py:37 stock/templates/stock/home.html:61
-#: stock/templates/stock/home.html:102
-msgid "Best before"
-msgstr "À consommer avant"
-
-#: stock/export.py:38 stock/templates/stock/home.html:66
-#: stock/templates/stock/home.html:109
-msgid "Note"
-msgstr "Note"
 
 #: stock/export.py:39
 msgid "Code"
@@ -1646,10 +2238,6 @@ msgstr "Réimprimer à partir du numéro (facultatif)"
 msgid "Leave this empty for new numbers. No number is ever given out twice."
 msgstr ""
 "Laissez vide pour de nouveaux numéros. Aucun numéro n’est attribué deux fois."
-
-#: stock/forms.py:96 stock/templates/stock/import_done.html:7
-msgid "Compartments"
-msgstr "Compartiments"
 
 #: stock/forms.py:99
 msgid "Please choose at least one compartment."
@@ -2064,10 +2652,6 @@ msgid "Only possible when nothing is in it. Its compartments are deleted too."
 msgstr ""
 "Possible seulement s’il est vide. Ses compartiments sont aussi supprimés."
 
-#: stock/templates/stock/areas.html:2 stock/templates/stock/import_done.html:6
-msgid "Storage places"
-msgstr "Emplacements"
-
 #: stock/templates/stock/areas.html:7 stock/templates/stock/backups.html:8
 #: stock/templates/stock/shelves.html:6
 #, python-format
@@ -2271,10 +2855,6 @@ msgstr "Non merci"
 #: stock/templates/stock/home.html:15
 msgid "First stocktaking is running: stop"
 msgstr "Premier inventaire en cours : terminer"
-
-#: stock/templates/stock/home.html:20
-msgid "Search"
-msgstr "Rechercher"
 
 #: stock/templates/stock/home.html:21
 msgid "View and filters"
@@ -3020,43 +3600,43 @@ msgstr ""
 msgid "This file is not a usable backup. Nothing was changed."
 msgstr "Ce fichier n’est pas une sauvegarde utilisable. Rien n’a été modifié."
 
-#: stock/views.py:132
+#: stock/views.py:135
 msgid "More storage places are not possible."
 msgstr "Impossible d’ajouter d’autres emplacements."
 
-#: stock/views.py:174 stock/views.py:216
+#: stock/views.py:183 stock/views.py:229
 msgid "There is still something in here. Move or take it first."
 msgstr "Il y a encore quelque chose dedans. Déplacez-le ou sortez-le d’abord."
 
-#: stock/views.py:177
+#: stock/views.py:187
 msgid "Storage place deleted."
 msgstr "Emplacement supprimé."
 
-#: stock/views.py:219
+#: stock/views.py:233
 msgid "Compartment deleted."
 msgstr "Compartiment supprimé."
 
-#: stock/views.py:244
+#: stock/views.py:260
 #, python-format
 msgid "%(name)s is back in stock."
 msgstr "%(name)s est de nouveau en stock."
 
-#: stock/views.py:397
+#: stock/views.py:424
 msgid "Backup saved."
 msgstr "Sauvegarde enregistrée."
 
-#: stock/views.py:425
+#: stock/views.py:453
 msgid "Restored. The stock from before is the newest backup."
 msgstr "Restauré. Le stock d’avant est la sauvegarde la plus récente."
 
-#: stock/views.py:443
+#: stock/views.py:473
 msgid "Backup deleted."
 msgstr "Sauvegarde supprimée."
 
-#: stock/views.py:458
+#: stock/views.py:489
 msgid "The stock is empty. There is a backup from before."
 msgstr "Le stock est vide. Il existe une sauvegarde d’avant."
 
-#: stock/views.py:521
+#: stock/views.py:555
 msgid "Sharing is off."
 msgstr "Le partage est désactivé."

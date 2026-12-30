@@ -18,6 +18,7 @@ from assistant import services as assistant
 from household.countries import package_languages
 from household.models import Household
 from household.views import owner_required
+from log.record import note
 
 from . import (
     backup,
@@ -31,6 +32,7 @@ from . import (
     sharing,
     shopping,
 )
+from .api import note_put_back
 from .forms import (
     AreaForm,
     EmptyForm,
@@ -119,6 +121,7 @@ def first_areas(request):
             ]
             return render(request, "stock/first_areas.html", {"choices": choices})
         services.create_first_areas(request.POST.getlist("area"))
+        note(request, "areas_first")
     return redirect("first_ai" if request.session.get("setting_up") else "home")
 
 
@@ -134,6 +137,7 @@ def area_add(request):
             last = Area.objects.last()
             form.instance.position = last.position + 1 if last else 0
             form.save()
+        note(request, "area_added", name=form.instance.name)
         return redirect("areas")
     return render(request, "stock/area_form.html", {"form": form, **symbols()})
 
@@ -144,6 +148,10 @@ def area_edit(request, pk):
     form = AreaForm(request.POST or None, instance=Area.objects.get(pk=pk))
     if request.method == "POST" and form.is_valid():
         form.save()
+        if "name" in form.changed_data:
+            note(request, "area_renamed", name=form.instance.name, old=area.name)
+        else:
+            note(request, "area_changed", name=area.name)
         messages.success(request, _("Saved."))
         return redirect("areas")
     return render(request, "stock/area_form.html", {"form": form, "area": area, **symbols()})
@@ -162,6 +170,7 @@ def area_up(request, pk):
         for position, area in enumerate(order):
             area.position = position
         Area.objects.bulk_update(order, ["position"])
+    note(request, "area_order")
     return redirect("areas")
 
 
@@ -174,6 +183,7 @@ def area_delete(request, pk):
             messages.error(request, _("There is still something in here. Move or take it first."))
         else:
             area.delete()
+            note(request, "area_deleted", name=area.name)
             messages.success(request, _("Storage place deleted."))
     return redirect("areas")
 
@@ -186,6 +196,7 @@ def shelves(request, area_pk):
     form = ShelfForm(request.POST or None, instance=Shelf(area=area))
     if request.method == "POST" and form.is_valid():
         form.save()
+        note(request, "shelf_added", name=form.instance.name, area=area.name)
         return redirect("shelves", area.pk)
     # Numbers in names in their natural order: 2 before 10.
     listed = sorted(
@@ -200,9 +211,11 @@ def shelves(request, area_pk):
 
 def shelf_edit(request, pk):
     shelf = get_object_or_404(Shelf.objects.select_related("area"), pk=pk)
+    old = shelf.name
     form = ShelfForm(request.POST or None, instance=shelf)
     if request.method == "POST" and form.is_valid():
         form.save()
+        note(request, "shelf_renamed", name=shelf.name, old=old)
         messages.success(request, _("Saved."))
         return redirect("shelves", shelf.area_id)
     return render(request, "stock/shelf_form.html", {"form": form, "shelf": shelf})
@@ -216,6 +229,7 @@ def shelf_delete(request, pk):
             messages.error(request, _("There is still something in here. Move or take it first."))
         else:
             shelf.delete()
+            note(request, "shelf_deleted", name=shelf.name)
             messages.success(request, _("Compartment deleted."))
     return redirect("shelves", shelf.area_id)
 
@@ -225,6 +239,7 @@ def survey(request):
     if request.method == "POST":
         on = request.POST.get("on") == "1"
         Household.objects.update(survey=on)
+        note(request, "survey_on" if on else "survey_off")
         return redirect("home")
     setting_up = request.session.pop("setting_up", False)
     if setting_up and not Area.objects.filter(kind=Kind.FREEZER).exists():
@@ -241,6 +256,7 @@ def history(request):
         except services.StockError as error:
             messages.error(request, str(error))
         else:
+            note_put_back(request, request.POST["withdrawal"])
             messages.success(request, _("%(name)s is back in stock.") % {"name": item.name})
         return redirect("history")
     taken = (
@@ -262,6 +278,11 @@ def shopping_list(request):
                 messages.error(request, str(error))
             else:
                 product.save(update_fields=["minimum"])
+                if product.minimum:
+                    amounts = {"quantity": product.minimum, "unit": product.unit}
+                    note(request, "minimum", name=product.name, **amounts)
+                else:
+                    note(request, "minimum_removed", name=product.name)
         return redirect("shopping")
     products = shopping.rules()
     for product in products:
@@ -299,6 +320,7 @@ def year_review(request):
 
 @require_safe
 def export_csv(request):
+    note(request, "exported")
     response = HttpResponse(export.stock_csv(), content_type="text/csv; charset=utf-8")
     name = f"stockmyfood-{timezone.localdate()}.csv"
     response.headers["Content-Disposition"] = f'attachment; filename="{name}"'
@@ -334,6 +356,8 @@ def number_labels(request):
             else:
                 first = LabelCounter.take(count)
         numbers = range(first, first + count)
+        ends = {"first": f"GT-{first:04d}", "last": f"GT-{numbers[-1]:04d}"}
+        note(request, "labels", **ends)
         return labels_file(form, [(f"GT-{number:04d}", "", "") for number in numbers])
     return render(request, "stock/number_labels.html", {"form": form})
 
@@ -348,6 +372,7 @@ def shelf_labels(request):
     form = ShelfLabelsForm(request.POST or None, initial=initial)
     if request.method == "POST" and form.is_valid():
         found = form.cleaned_data["shelves"]
+        note(request, "shelf_labels")
         return labels_file(form, [(shelf.code, shelf.name, shelf.area.name) for shelf in found])
     context = {"form": form, "has_shelves": Shelf.objects.exists()}
     return render(request, "stock/shelf_labels.html", context)
@@ -382,6 +407,7 @@ def import_data(request):
         except backup.BackupFailed:
             form.add_error("backup", no_space())
         else:
+            note(request, "imported")
             return import_done(request)
     return render(request, "stock/import.html", {"form": form})
 
@@ -394,6 +420,7 @@ def backups(request):
         except backup.BackupFailed:
             messages.error(request, no_space())
         else:
+            note(request, "backup_made")
             messages.success(request, _("Backup saved."))
         return redirect("backups")
     context = {
@@ -422,6 +449,7 @@ def backup_detail(request, name):
         except backup.BackupFailed:
             messages.error(request, no_space())
         else:
+            note(request, "backup_restored", name=name)
             messages.success(request, _("Restored. The stock from before is the newest backup."))
             return redirect("home")
         return redirect("backup", name)
@@ -433,6 +461,7 @@ def backup_detail(request, name):
 @require_safe
 def backup_download(request, name):
     file = find_backup(name).path.open("rb")
+    note(request, "backup_downloaded", name=name)
     return FileResponse(file, as_attachment=True, filename=f"stockmyfood-{name}")
 
 
@@ -440,6 +469,7 @@ def backup_download(request, name):
 @require_POST
 def backup_delete(request, name):
     find_backup(name).path.unlink(missing_ok=True)
+    note(request, "backup_deleted", name=name)
     messages.success(request, _("Backup deleted."))
     return redirect("backups")
 
@@ -455,6 +485,7 @@ def empty_stock(request):
         else:
             empty(also_products=form.cleaned_data["what"] == "all")
             images.drop_all_unused()
+            note(request, "emptied")
             messages.success(request, _("The stock is empty. There is a backup from before."))
             return redirect("home")
     context = {"form": form, "entries": Item.objects.in_stock().count()}
@@ -495,6 +526,8 @@ def share_product(request, code):
         contribution = sharing.confirm(request.user, product, **details)
         message = sharing.deliver(contribution)
         failed = contribution.status == Contribution.Status.FAILED
+        event = "share_failed" if failed else "share_sent"
+        note(request, event, failed=failed, name=product.name)
         (messages.error if failed else messages.success)(request, message)
         return after_sharing()
     context = {
@@ -518,6 +551,7 @@ def share_settings(request):
     if action == "off":
         sharing.save(sharing.Config())
         sharing.take_back_all()
+        note(request, "share_off")
         messages.success(request, _("Sharing is off."))
         return redirect("share_settings")
     form = FoodFactsAccountForm(request.POST if action == "on" and not from_server else None)
@@ -530,6 +564,7 @@ def share_settings(request):
         else:
             account = {} if from_server else form.cleaned_data
             sharing.save(sharing.Config(enabled=True, **account))
+            note(request, "share_on")
             return redirect("share_settings")
     context = {"form": form, "from_server": from_server, "config": sharing.load()}
     context["account_url"] = openfoodfacts.address("/cgi/user.pl")

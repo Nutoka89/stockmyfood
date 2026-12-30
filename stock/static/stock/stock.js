@@ -181,7 +181,7 @@ function openEditor({ item = null, product = null, favorite = null, code = "", h
   // A photo may replace what came from the last answer, but nothing typed in.
   editing.prefill = item ? {} : { name: source.name, brand: source.brand, category: source.category, tags: source.tags };
   for (const key of ["name", "brand", "category", "tags", "note", "use_by"]) form.elements[key].value = source[key] || "";
-  form.elements.unit.value = source.unit || memory.get("unit") || "piece";
+  form.elements.unit.value = source.unit || memory.get("usual-unit") || memory.get("unit") || "piece";
   if (state.units[form.elements.unit.value].measured && !item && !favorite) form.elements.quantity.value = "";
   else form.elements.quantity.value = showAmount((item || favorite)?.quantity || 1);
   form.elements.shelf.value = item ? item.shelf : roundShelf;

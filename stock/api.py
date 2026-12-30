@@ -13,9 +13,21 @@ from assistant import services as assistant
 from assistant.prompts import translated
 from household.countries import package_languages
 from household.models import Household
+from log.record import differences, note, refuse
 
 from . import openfoodfacts, services, sharing, shopping
-from .models import SHELF_CODE, Area, Favorite, Item, Product, Shelf, Unit, is_own_label, plain
+from .models import (
+    SHELF_CODE,
+    Area,
+    Favorite,
+    Item,
+    Product,
+    Shelf,
+    Unit,
+    Withdrawal,
+    is_own_label,
+    plain,
+)
 from .services import StockError
 
 
@@ -35,6 +47,7 @@ def json_post(view):
         try:
             return JsonResponse(view(request, data))
         except StockError as error:
+            refuse(request, error)
             return JsonResponse({"error": str(error)}, status=error.status)
 
     return wrapper
@@ -143,6 +156,7 @@ def scan(request, data):
         shelf = Shelf.objects.filter(pk=int(match[1])).first()
         if not shelf:
             raise StockError(_("This compartment no longer exists."), 404)
+        note(request, "scanned", code=code, name=shelf.name)
         return {
             "code": code,
             "shelf": shelf.name,
@@ -168,12 +182,29 @@ def scan(request, data):
         else:
             result["lookup"] = "found" if answer.found else "missing"
             result["product"] = product_json(answer) if answer.found else None
+    known = result["product"] or next(iter(result["items"]), None)
+    if known:
+        note(request, "scanned", code=code, name=known["name"])
+    else:
+        note(request, "scanned_unknown", code=code)
     return result
+
+
+def place(item):
+    return {"area": item.area.name, "shelf": item.shelf.name if item.shelf else ""}
 
 
 @json_post
 def add(request, data):
     item = services.add(request.user, data)
+    note(
+        request,
+        "stored",
+        name=item.name,
+        quantity=item.quantity,
+        unit=item.unit,
+        **place(item),
+    )
     assistant.fill_later(item)
     return {
         "id": item.pk,
@@ -184,7 +215,9 @@ def add(request, data):
 
 @json_post
 def edit(request, data):
+    before = services.get_item(data)
     item = services.edit(request.user, data)
+    note(request, "edited", name=item.name, changes=differences(before, item))
     return {"id": item.pk, "code": item.code}
 
 
@@ -192,6 +225,11 @@ def edit(request, data):
 def take(request, data):
     withdrawal = services.take(request.user, data)
     item = withdrawal.item
+    amounts = {"quantity": withdrawal.quantity, "unit": item.unit}
+    if item.quantity:
+        note(request, "taken_some", name=item.name, left=item.quantity, **amounts)
+    else:
+        note(request, "taken", name=item.name, **amounts)
     return {
         "withdrawal": withdrawal.pk,
         "left": plain(item.quantity),
@@ -201,26 +239,40 @@ def take(request, data):
 
 @json_post
 def undo(request, data):
-    return {"id": services.undo(request.user, data).pk}
+    item = services.undo(request.user, data)
+    note_put_back(request, data["withdrawal"])
+    return {"id": item.pk}
+
+
+def note_put_back(request, withdrawal):
+    taken = Withdrawal.objects.select_related("item").get(pk=withdrawal)
+    note(request, "put_back", name=taken.item.name, quantity=taken.quantity, unit=taken.unit)
 
 
 @json_post
 def move(request, data):
-    return {"id": services.move(request.user, data).pk}
+    item = services.move(request.user, data)
+    amounts = {"quantity": item.quantity, "unit": item.unit}
+    note(request, "moved", name=item.name, **amounts, **place(item))
+    return {"id": item.pk}
 
 
 @json_post
 def delete(request, data):
-    services.delete(request.user, data)
+    item = services.delete(request.user, data)
+    note(request, "deleted", name=item.name, quantity=item.quantity, unit=item.unit)
     return {}
 
 
 @json_post
 def favorite(request, data):
-    return {"id": services.add_favorite(request.user, data).pk}
+    saved = services.add_favorite(request.user, data)
+    note(request, "favorite_added", name=saved.name)
+    return {"id": saved.pk}
 
 
 @json_post
 def favorite_remove(request, data):
-    services.remove_favorite(request.user, data)
+    if removed := services.remove_favorite(request.user, data):
+        note(request, "favorite_removed", name=removed.name)
     return {}
