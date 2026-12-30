@@ -56,9 +56,9 @@ Läuft zu Hause auf deinem eigenen Server und auf jedem Handy im Haushalt, ganz 
 </td>
 <td width="33%" valign="top" align="center">
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/de/admin-dark.webp"><img src="docs/images/de/admin-light.webp" alt="Verwaltung mit KI-Konto, Anmeldung und Sicherungen" width="100%"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/de/admin-dark.webp"><img src="docs/images/de/admin-light.webp" alt="Verwaltung mit KI-Konto, Anmeldung, Sicherungen und Protokoll" width="100%"></picture>
 
-**Alles deins**<br>Konten und Backups an einem Ort.
+**Alles deins**<br>Konten, Backups und Protokoll an einem Ort.
 
 </td>
 </tr>
@@ -71,6 +71,7 @@ Läuft zu Hause auf deinem eigenen Server und auf jedem Handy im Haushalt, ganz 
 - 🌍 Namen und Bilder von [Open Food Facts](https://world.openfoodfacts.org). Fehlt dort ein Produkt, kannst du es auf Wunsch aus der App ergänzen.
 - 🧊 Gefrierschränke, Kühlschränke, Regale und Keller, mit Fächern, die eigene Codes haben.
 - 🍲 Etiketten mit QR-Code für Selbstgemachtes, bogenweise auf Vorrat gedruckt.
+- 📦 Die Verpackungsart ist schon vorausgewählt: die zuletzt gewählte oder eine feste, auf jedem Gerät anders.
 - ⭐ Favoriten für alles, was du immer wieder kaufst oder kochst.
 
 **Gemeinsam**
@@ -86,6 +87,7 @@ Läuft zu Hause auf deinem eigenen Server und auf jedem Handy im Haushalt, ganz 
 **Deine Daten**
 - 🏠 Dein Vorrat und deine Produktfotos liegen auf deinem eigenen Server. Neue Barcodes werden bei Open Food Facts nachgeschlagen, und die KI deiner Wahl bekommt [nur, was sie braucht](docs/guide.de.md#ki), etwa ein Foto, das du für sie machst.
 - 💾 Jede Nacht eine Sicherung, mit wenigen Klicks wiederhergestellt. Den Vorrat gibt es auch als Tabelle.
+- 🧾 Ein [Protokoll](docs/guide.de.md#protokoll) zeigt Besitzern, wer wann was geöffnet oder geändert hat. Wie viel es aufzeichnet und wie lange, stellst du ein.
 - 🌙 Hell und dunkel, wie dein Handy.
 
 ## Schnellstart
@@ -107,7 +109,7 @@ docker compose up -d --build
 | | |
 | --- | --- |
 | [Installation](docs/install.de.md) | https, Einstellungen, Betrieb im Internet, Anmeldung, Updates |
-| [Handbuch](docs/guide.de.md) | KI, Etiketten, Nachkaufliste, Sicherungen, Import |
+| [Handbuch](docs/guide.de.md) | KI, Etiketten, Nachkaufliste, Sicherungen, Protokoll, Import |
 | [Modelle für die eigene KI](docs/local-models.de.md) | Welches zu welchem Rechner passt |
 | [Entwicklung](docs/develop.de.md) | Aufbau, Tests, Übersetzungen |
 

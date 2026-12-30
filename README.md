@@ -56,9 +56,9 @@ Runs at home on your own server, on every phone in the household, without an app
 </td>
 <td width="33%" valign="top" align="center">
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/admin-dark.webp"><img src="docs/images/admin-light.webp" alt="Administration with AI account, login and backups" width="100%"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/admin-dark.webp"><img src="docs/images/admin-light.webp" alt="Administration with AI account, login, backups and log" width="100%"></picture>
 
-**Yours to run**<br>Accounts and backups in one place.
+**Yours to run**<br>Accounts, backups and log in one place.
 
 </td>
 </tr>
@@ -71,6 +71,7 @@ Runs at home on your own server, on every phone in the household, without an app
 - 🌍 Names and pictures from [Open Food Facts](https://world.openfoodfacts.org). Products missing there can be added from the app if you like.
 - 🧊 Freezers, fridges, shelves and cellars, with compartments that have codes of their own.
 - 🍲 Labels with QR codes for homemade food, printed ahead on sheets.
+- 📦 The packaging is already chosen: the last one you used or a fixed one, different on every device.
 - ⭐ Favorites for what you buy or cook again and again.
 
 **Together**
@@ -86,6 +87,7 @@ Runs at home on your own server, on every phone in the household, without an app
 **Your data**
 - 🏠 Your stock and your product photos are stored on your own server. New barcodes are looked up at Open Food Facts, and the AI you choose gets [only what it needs](docs/guide.md#ai), such as a photo you take for it.
 - 💾 A backup every night, restored with a few taps. The stock is also there as a table.
+- 🧾 A [log](docs/guide.md#log) shows owners who opened or changed what, and when. You decide how much it records and for how long.
 - 🌙 Light and dark, like your phone.
 
 ## Quick start
@@ -108,7 +110,7 @@ Then open `http://ADDRESS-OF-THIS-MACHINE:8000` and create the household right a
 | | |
 | --- | --- |
 | [Installation](docs/install.md) | https, settings, running it on the internet, login, updates |
-| [Guide](docs/guide.md) | AI, labels, shopping list, backups, import |
+| [Guide](docs/guide.md) | AI, labels, shopping list, backups, log, import |
 | [Models for an AI at home](docs/local-models.md) | Which one fits which computer |
 | [Development](docs/develop.md) | How it is built, tests, translations |
 
