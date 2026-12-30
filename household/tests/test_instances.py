@@ -145,8 +145,16 @@ class InstanceIsolationTest(unittest.TestCase):
 
     def test_files_do_not_contain_the_other_household(self):
         files = [file for file in self.b.folder.rglob("*") if file.is_file()]
-        self.assertTrue(files)
-        for file in files:
-            self.assertNotIn(b"a@example.com", file.read_bytes())
+        database = self.b.folder / "stockmyfood.sqlite3"
+        self.assertIn(database, files)
+        # The running server moves what is in "-wal" into the database and deletes the file. So the
+        # database is read last, and it does not matter if one of the two is gone by then.
+        for file in sorted(files, key=lambda file: file == database):
+            try:
+                content = file.read_bytes()
+            except FileNotFoundError:
+                self.assertIn(file.name, (f"{database.name}-wal", f"{database.name}-shm"))
+            else:
+                self.assertNotIn(b"a@example.com", content)
         keys = {(instance.folder / "secret_key").read_text() for instance in self.instances}
         self.assertEqual(len(keys), 2)
