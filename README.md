@@ -118,4 +118,4 @@ The branch `main` is the released version. New things are tried out in the branc
 
 ## License
 
-[AGPL-3.0-or-later](LICENSE). Product data comes from Open Food Facts under the ODbL, product pictures under CC BY-SA. The products and the recipe in the pictures here are made up, the drawings are [Fluent Emoji](https://github.com/microsoft/fluentui-emoji) by Microsoft (MIT).
+[AGPL-3.0-or-later](LICENSE). Product data comes from Open Food Facts under the ODbL, product pictures under CC BY-SA. The products, their packaging and the recipe in the pictures here are made up.

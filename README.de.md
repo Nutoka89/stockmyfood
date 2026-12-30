@@ -117,4 +117,4 @@ Der Zweig `main` ist die veröffentlichte Version. Neues wird zuerst im Zweig `d
 
 ## Lizenz
 
-[AGPL-3.0-or-later](LICENSE). Produktdaten kommen von Open Food Facts unter der ODbL, Produktbilder unter CC BY-SA. Die Produkte und das Rezept auf den Bildern hier sind ausgedacht, die Zeichnungen sind [Fluent Emoji](https://github.com/microsoft/fluentui-emoji) von Microsoft (MIT).
+[AGPL-3.0-or-later](LICENSE). Produktdaten kommen von Open Food Facts unter der ODbL, Produktbilder unter CC BY-SA. Die Produkte, ihre Verpackungen und das Rezept auf den Bildern hier sind ausgedacht.
