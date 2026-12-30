@@ -5,6 +5,9 @@
 <p align="center"><b>Rein scannen, raus scannen und nie wieder Suppe von vor drei Wintern finden.</b><br>
 Läuft zu Hause auf deinem eigenen Server und auf jedem Handy im Haushalt, ganz ohne App Store.</p>
 
+<p align="center"><a href="https://demo.stockmy.food"><img src="docs/images/de/try-demo.svg" alt="Demo ausprobieren" width="300"></a><br>
+<sub>Direkt im Browser, mit ausgedachtem Vorrat. Ganz ohne Installation.</sub></p>
+
 <p align="center"><a href="#schnellstart">Schnellstart</a> · <a href="#funktionen">Funktionen</a> · <a href="docs/guide.de.md">Handbuch</a> · <a href="docs/install.de.md">Installation</a> · <a href="docs/develop.de.md">Entwicklung</a></p>
 
 ## So sieht es aus
