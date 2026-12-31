@@ -600,16 +600,15 @@ def recipes(data):
             "\n\nDiese Gerichte wurden schon vorgeschlagen und passten nicht. Schlage deutlich "
             "andere vor, keine bloßen Abwandlungen davon:\n" + "\n".join(f"- {t}" for t in seen)
         )
-    name = {"ai": config.load().name}
     # Stay below 60 seconds, otherwise a reverse proxy gives up first.
     found = ask([task], prompts.RECIPES_SCHEMA, max_tokens=8000, timeout=55).get("recipes")
     if not found:
-        raise StockError(_("%(ai)s had no usable idea right now. Please try again.") % name, 502)
+        raise StockError(_("The AI had no usable idea right now. Please try again."), 502)
     known = {title.casefold() for title in seen}
     new = [r for r in found if " ".join(r["title"].split()).casefold() not in known][:3]
     if not new:
         raise StockError(
-            _("%(ai)s has no other idea right now. Change the wish or try again.") % name, 502
+            _("The AI has no other idea right now. Change the wish or try again."), 502
         )
     used = " | ".join(use for recipe in new for use in recipe["uses"]).casefold()
     return {"recipes": new, "unused": [name for name in must if name.casefold() not in used]}
@@ -629,6 +628,6 @@ def draw(data):
     drawings = [clean_drawing(drawing.get("lines")) for drawing in found]
     drawings = [drawing for drawing in drawings if drawing][:3]
     if not drawings:
-        text = _("%(ai)s has not managed a usable symbol. Please try again.")
-        raise StockError(text % {"ai": config.load().name}, 502)
+        text = _("The AI has not managed a usable symbol. Please try again.")
+        raise StockError(text, 502)
     return {"drawings": drawings}

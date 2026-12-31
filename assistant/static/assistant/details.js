@@ -54,7 +54,7 @@ function show() {
   $("recheck").hidden = !view.products;
   $("recheck-go").textContent = view.rechecking ? gettext("Continue checking") : gettext("Check everything again");
   $("recheck-go").disabled = !view.left;
-  $("recheck-cost").textContent = !page.company ? count(view.products) : [
+  $("recheck-cost").textContent = !page.remote ? count(view.products) : [
     fill(ngettext("%(products)s cost about %(n)s request.", "%(products)s cost about %(n)s requests.", requests), { products: count(view.products), n: requests }),
     fill(gettext("%(left)s of %(limit)s are left today."), view),
     view.left && requests > view.left ? gettext("The rest continues tomorrow.") : "",
@@ -75,7 +75,7 @@ async function work(name, first) {
   let checked = 0, added = 0, silent = 0, data = first;
   for (const id of ["fill", "proposals", "missing", "recheck"]) $(id).hidden = true;
   $("filled").replaceChildren();
-  say(...waiting(fill(gettext("%(ai)s is looking at the products …"), { ai: page.ai })));
+  say(...waiting(gettext("The AI is looking at the products …")));
   try {
     for (let open = 1; open; data = {}) {
       const result = await askClaude(name, data);

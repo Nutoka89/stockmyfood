@@ -5,22 +5,22 @@
 {% if claude.enabled %}<script src="{% static 'assistant/details.js' %}" defer></script>{% endif %}
 {% endblock %}
 {% block header %}<div class="bar"><a class="plain" href="{% url 'manage' %}">{% translate "Back" %}</a><h1>{% translate "Add missing details" %}</h1><span></span></div>{% endblock %}
-{% block content %}<div data-api="{% url 'home' %}api/" data-claude="{% url 'ai' %}api/" data-ai="{{ claude.name }}" data-company="{{ claude.company }}" data-images="{% url 'home' %}images/" data-token="{{ csrf_token }}" data-stock="{% url 'home' %}">
+{% block content %}<div data-api="{% url 'home' %}api/" data-claude="{% url 'ai' %}api/" data-remote="{% if not claude.local %}1{% endif %}" data-images="{% url 'home' %}images/" data-token="{{ csrf_token }}" data-stock="{% url 'home' %}">
 {% if not claude.enabled %}<p>{% translate "No AI is set up yet." %}</p>{% else %}
-<p>{% blocktranslate with ai=claude.name %}{{ ai }} looks at everything in stock where brand, category or tags are missing, and adds them. What is already there stays. The app keeps a copy of the database first.{% endblocktranslate %}</p>
-<p class="muted">{% if claude.local %}{% translate "Names and pictures of the products stay at home. This can take a while, so keep the page open." %}{% else %}{% blocktranslate with company=claude.company %}Names and pictures of the products, your own photos too, are sent to {{ company }} for this.{% endblocktranslate %}{% endif %}</p>
+<p>{% translate "The AI looks at everything in stock where brand, category or tags are missing, and adds them. What is already there stays. The app keeps a copy of the database first." %}</p>
+<p class="muted">{% if claude.local %}{% translate "Names and pictures of the products stay at home. This can take a while, so keep the page open." %}{% else %}{% translate "Names and pictures of the products, your own photos too, are sent to an AI service for this." %}{% endif %}</p>
 <p class="message" id="message" role="status" hidden></p>
 <button type="button" class="primary wide" id="fill" hidden></button>
 <ul class="rows" id="filled"></ul>
-<section id="proposals" hidden><h2>{% blocktranslate with ai=claude.name %}Proposals from {{ ai }}{% endblocktranslate %}</h2>
+<section id="proposals" hidden><h2>{% translate "Proposals from the AI" %}</h2>
 <p class="muted">{% translate "Only what you accept is changed. Remove the tick where the current value should stay." %}</p>
 <div id="proposal-list"></div>
 <button type="button" class="wide" id="keep-all">{% translate "Keep everything as it is" %}</button></section>
 <section id="missing" hidden><h2>{% translate "Not found" %}</h2>
-<p class="muted">{% blocktranslate with ai=claude.name %}{{ ai }} does not ask about these again by itself. Fill them in under “Edit”, or take a new photo with {{ ai }} there. “Tick off” removes the entry from this list.{% endblocktranslate %}</p>
+<p class="muted">{% translate "The AI does not ask about these again by itself. Fill them in under “Edit”, or take a new photo with AI there. “Tick off” removes the entry from this list." %}</p>
 <ul class="rows" id="missing-list"></ul>
 <button type="button" class="wide" id="again">{% translate "Ask about all of them again" %}</button></section>
 <section id="recheck" hidden><h2>{% translate "Check again" %}</h2>
-<p class="muted">{% blocktranslate with ai=claude.name %}{{ ai }} looks at everything once more, complete entries too. Empty fields are filled. Where {{ ai }} sees something differently, you get a proposal.{% endblocktranslate %}</p>
+<p class="muted">{% translate "The AI looks at everything once more, complete entries too. Empty fields are filled. Where the AI sees something differently, you get a proposal." %}</p>
 <p id="recheck-cost"></p><button type="button" class="wide" id="recheck-go"></button></section>{% endif %}
 </div>{% endblock %}

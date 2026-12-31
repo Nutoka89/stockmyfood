@@ -1,7 +1,8 @@
 # French translation of StockMyFood.
 msgid ""
 msgstr ""
-"POT-Creation-Date: 2026-12-30 08:24+0100\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-31 12:09+0100\n"
 "Language: fr\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -91,8 +92,8 @@ msgid "The rest continues tomorrow."
 msgstr "La suite reprendra demain."
 
 #: assistant/static/assistant/details.js:78
-msgid "%(ai)s is looking at the products …"
-msgstr "%(ai)s examine les produits…"
+msgid "The AI is looking at the products …"
+msgstr "L’IA examine les produits…"
 
 #: assistant/static/assistant/details.js:88
 msgid "%(n)s of %(all)s products checked …"
@@ -142,24 +143,24 @@ msgid "How to"
 msgstr "Préparation"
 
 #: assistant/static/assistant/recipes.js:26
-msgid "%(ai)s is looking for what goes together …"
-msgstr "%(ai)s cherche ce qui va bien ensemble…"
+msgid "The AI is looking for what goes together …"
+msgstr "L’IA cherche ce qui va bien ensemble…"
 
 #: assistant/static/assistant/recipes.js:36
 msgid "Not used: %(names)s"
 msgstr "Non utilisé : %(names)s"
 
 #: assistant/static/assistant/recipes.js:36
-msgid "Suggested by %(ai)s. Please use your own judgement."
-msgstr "Proposé par %(ai)s. Fiez-vous aussi à votre propre jugement."
+msgid "Suggested by the AI. Please use your own judgement."
+msgstr "Proposé par l’IA. Fiez-vous aussi à votre propre jugement."
 
 #: stock/static/stock/area.js:23
 msgid "Drawn symbol %(n)s"
 msgstr "Symbole dessiné %(n)s"
 
 #: stock/static/stock/area.js:37
-msgid "%(ai)s is drawing …"
-msgstr "%(ai)s dessine…"
+msgid "The AI is drawing …"
+msgstr "L’IA dessine…"
 
 #: stock/static/stock/area.js:42
 msgid "Tap one if you like it. “Save” keeps it."
@@ -617,10 +618,10 @@ msgstr "Entrée supprimée"
 
 #: stock/static/stock/stock.js:323
 msgid ""
-"“Photo with %(ai)s” works again tomorrow. All %(n)s requests for today are "
-"used up."
+"“Photo with AI” works again tomorrow. All %(n)s requests for today are used "
+"up."
 msgstr ""
-"« Photo avec %(ai)s » fonctionnera de nouveau demain. Les %(n)s demandes "
+"« Photo avec l’IA » fonctionnera de nouveau demain. Les %(n)s demandes "
 "d’aujourd’hui sont épuisées."
 
 #: stock/static/stock/stock.js:330
@@ -636,8 +637,8 @@ msgid "The photo could not be read."
 msgstr "La photo n’a pas pu être lue."
 
 #: stock/static/stock/stock.js:397
-msgid "%(unit)s, according to %(ai)s. Is that right?"
-msgstr "%(unit)s, selon %(ai)s. Est-ce exact ?"
+msgid "%(unit)s, according to the AI. Is that right?"
+msgstr "%(unit)s, selon l’IA. Est-ce exact ?"
 
 #: stock/static/stock/stock.js:406
 msgid "Yes, %(unit)s"
@@ -648,40 +649,40 @@ msgid "No, %(unit)s"
 msgstr "Non, %(unit)s"
 
 #: stock/static/stock/stock.js:416
-msgid "%(ai)s is looking at the photo …"
-msgstr "%(ai)s examine la photo…"
+msgid "The AI is looking at the photo …"
+msgstr "L’IA examine la photo…"
 
 #: stock/static/stock/stock.js:424
 msgid ""
-"%(ai)s could not recognise the product in the photo. Enter the name yourself "
-"or try another photo."
+"The AI could not recognise the product in the photo. Enter the name yourself"
+" or try another photo."
 msgstr ""
-"%(ai)s n’a pas reconnu le produit sur la photo. Saisissez le nom vous-même "
-"ou essayez une autre photo."
+"L’IA n’a pas reconnu le produit sur la photo. Saisissez le nom vous-même ou "
+"essayez une autre photo."
 
 #: stock/static/stock/stock.js:432
-msgid "Recognised by %(ai)s. Please check briefly, then save."
-msgstr "Reconnu par %(ai)s. Vérifiez rapidement, puis enregistrez."
+msgid "Recognised by the AI. Please check briefly, then save."
+msgstr "Reconnu par l’IA. Vérifiez rapidement, puis enregistrez."
 
 #: stock/static/stock/stock.js:434
 msgid "Enter the name yourself."
 msgstr "Saisissez le nom vous-même."
 
 #: stock/static/stock/stock.js:448
-msgid "%(ai)s is adding brand, category and tags …"
-msgstr "%(ai)s ajoute la marque, la catégorie et les mots-clés…"
+msgid "The AI is adding brand, category and tags …"
+msgstr "L’IA ajoute la marque, la catégorie et les mots-clés…"
 
 #: stock/static/stock/stock.js:454
 msgid ""
-"%(ai)s adds nothing more by itself today. The rest of the daily limit is "
+"The AI adds nothing more by itself today. The rest of the daily limit is "
 "kept for your photos."
 msgstr ""
-"%(ai)s n’ajoute plus rien automatiquement aujourd’hui. Le reste de la limite "
+"L’IA n’ajoute plus rien automatiquement aujourd’hui. Le reste de la limite "
 "est gardé pour vos photos."
 
 #: stock/static/stock/stock.js:462
-msgid "Added by %(ai)s: %(list)s"
-msgstr "Ajouté par %(ai)s : %(list)s"
+msgid "Added by the AI: %(list)s"
+msgstr "Ajouté par l’IA : %(list)s"
 
 #: stock/static/stock/stock.js:464
 msgid "You can store it anyway."
@@ -714,13 +715,13 @@ msgid "Close"
 msgstr "Fermer"
 
 #: stock/static/stock/stock.js:539
-msgid "“Photo with %(ai)s” also works for unpacked things."
+msgid "“Photo with AI” also works for unpacked things."
 msgstr ""
-"« Photo avec %(ai)s » fonctionne aussi pour les produits sans emballage."
+"« Photo avec l’IA » fonctionne aussi pour les produits sans emballage."
 
 #: stock/static/stock/stock.js:539
-msgid "The photo is sent to %(company)s."
-msgstr "La photo est envoyée à %(company)s."
+msgid "The photo is sent to an AI service."
+msgstr "La photo est envoyée à un service d’IA."
 
 #: stock/static/stock/stock.js:539
 msgid "The photo stays at home."
@@ -836,8 +837,8 @@ msgid "This barcode is new."
 msgstr "Ce code-barres est nouveau."
 
 #: stock/static/stock/stock.js:656
-msgid "Photo with %(ai)s"
-msgstr "Photo avec %(ai)s"
+msgid "Photo with AI"
+msgstr "Photo avec l’IA"
 
 #: stock/static/stock/stock.js:656
 msgid "Type it in"
@@ -845,11 +846,10 @@ msgstr "Saisir moi-même"
 
 #: stock/static/stock/stock.js:657
 msgid ""
-"Do you want to use %(ai)s? Take a photo of the product, and the rest is "
+"Do you want to use the AI? Take a photo of the product, and the rest is "
 "filled in."
 msgstr ""
-"Voulez-vous utiliser %(ai)s ? Prenez le produit en photo, le reste est "
-"rempli."
+"Voulez-vous utiliser l’IA ? Prenez le produit en photo, le reste est rempli."
 
 #: stock/static/stock/stock.js:659 stock/static/stock/stock.js:664
 msgid "No photo"
@@ -917,11 +917,11 @@ msgstr "Aucun code-barres trouvé sur la photo. Approchez-vous et réessayez."
 
 #: stock/static/stock/stock.js:727
 msgid ""
-"No barcode recognised. Do you want to use %(ai)s? Tap “Photo with %(ai)s”. "
-"Or type in the number."
+"No barcode recognised. Do you want to use the AI? Tap “Photo with AI”. Or "
+"type in the number."
 msgstr ""
-"Aucun code-barres reconnu. Voulez-vous utiliser %(ai)s ? Touchez « Photo "
-"avec %(ai)s ». Ou saisissez le numéro."
+"Aucun code-barres reconnu. Voulez-vous utiliser l’IA ? Touchez « Photo avec "
+"l’IA ». Ou saisissez le numéro."
 
 #: stock/static/stock/stock.js:728
 msgid ""
@@ -972,8 +972,8 @@ msgstr ""
 #: stock/static/stock/tutorial.js:123
 msgid "Stored. You could scan the next thing right away. Tap “Done”."
 msgstr ""
-"C’est rangé. Vous pourriez scanner tout de suite le produit suivant. Touchez "
-"« Terminé »."
+"C’est rangé. Vous pourriez scanner tout de suite le produit suivant. Touchez"
+" « Terminé »."
 
 #: stock/static/stock/tutorial.js:124
 msgid "This is your list. Tap an entry to see everything about it."
@@ -1012,12 +1012,13 @@ msgid ""
 "the list shows. Try it: choose a compartment under “Show only”."
 msgstr ""
 "Ici, vous filtrez par compartiment ou mot-clé, triez, regroupez et "
-"choisissez les informations affichées dans la liste. Essayez : choisissez un "
-"compartiment sous « Afficher seulement »."
+"choisissez les informations affichées dans la liste. Essayez : choisissez un"
+" compartiment sous « Afficher seulement »."
 
 #: stock/static/stock/tutorial.js:135
 msgid ""
-"The list has changed already. “Reset” brings the usual view back. Tap “Done”."
+"The list has changed already. “Reset” brings the usual view back. Tap "
+"“Done”."
 msgstr ""
 "La liste a déjà changé. « Réinitialiser » rétablit l’affichage habituel. "
 "Touchez « Terminé »."
@@ -1044,8 +1045,8 @@ msgid ""
 "Only what matches the filter is shown now. Tap the filter above the list to "
 "remove it."
 msgstr ""
-"Seul ce qui correspond au filtre est affiché. Touchez le filtre au-dessus de "
-"la liste pour le retirer."
+"Seul ce qui correspond au filtre est affiché. Touchez le filtre au-dessus de"
+" la liste pour le retirer."
 
 #: stock/static/stock/tutorial.js:141
 msgid "That is all you need. Have fun with your stock!"

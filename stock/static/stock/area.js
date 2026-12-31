@@ -34,7 +34,7 @@ if ($("draw")) {
   $("draw").onclick = async () => {
     if (!form.name.reportValidity()) return;
     $("draw").disabled = true;
-    $("draw-message").replaceChildren(...waiting(fill(gettext("%(ai)s is drawing …"), { ai: page.ai })));
+    $("draw-message").replaceChildren(...waiting(gettext("The AI is drawing …")));
     try {
       const data = { name: form.name.value, kind: form.kind.value, wish: $("wish").value };
       ({ drawings } = await askClaude("draw", data));

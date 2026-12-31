@@ -38,9 +38,9 @@ def explain(status, code):
     if code == "insufficient_quota":
         return _("There is no credit left at OpenAI.")
     if status == 429:
-        return _("OpenAI takes no more requests right now. Please try again later.")
+        return _("The AI service takes no more requests right now. Please try again later.")
     if status >= 500:
-        return _("OpenAI has a disruption right now. Please try again later.")
+        return _("The AI service has a disruption right now. Please try again later.")
     return _("OpenAI refused the request.")
 
 
@@ -61,7 +61,7 @@ def call(key, path, body, timeout, retries):
             if left:
                 continue
             logger.warning("OpenAI did not answer: %s", type(error).__name__)
-            message = _("OpenAI cannot be reached.")
+            message = _("The AI service cannot be reached.")
         raise StockError(message, 502)
 
 

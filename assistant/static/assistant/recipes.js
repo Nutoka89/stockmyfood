@@ -23,7 +23,7 @@ function card(recipe, persons) {
 
 async function getIdeas() {
   $("get").disabled = $("more").disabled = true;
-  $("message").replaceChildren(...waiting(fill(gettext("%(ai)s is looking for what goes together …"), { ai: page.ai })));
+  $("message").replaceChildren(...waiting(gettext("The AI is looking for what goes together …")));
   try {
     const persons = Number($("persons").value);
     const { recipes, unused } = await askClaude("recipes", {
@@ -33,7 +33,7 @@ async function getIdeas() {
     const cards = recipes.map((recipe) => card(recipe, persons));
     shown.push(...recipes.map((recipe) => recipe.title));
     $("list").append(...cards);
-    $("message").textContent = unused.length ? fill(gettext("Not used: %(names)s"), { names: unused.join(", ") }) : fill(gettext("Suggested by %(ai)s. Please use your own judgement."), { ai: page.ai });
+    $("message").textContent = unused.length ? fill(gettext("Not used: %(names)s"), { names: unused.join(", ") }) : gettext("Suggested by the AI. Please use your own judgement.");
     $("more").hidden = false;
     cards[0].scrollIntoView({ block: "start" });
   } catch (error) {

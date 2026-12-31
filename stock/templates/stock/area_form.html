@@ -7,11 +7,11 @@
 {% block back %}{% url 'areas' %}{% endblock %}
 {% block heading %}{% if area %}{{ area.name }}{% else %}{% translate "New storage place" %}{% endif %}{% endblock %}
 {% block after %}
-<fieldset data-api="" data-claude="{% url 'ai' %}api/" data-ai="{{ claude.name }}" data-company="{{ claude.company }}" data-token="{{ csrf_token }}"><legend>{% translate "Symbol" %}</legend>
+<fieldset data-api="" data-claude="{% url 'ai' %}api/" data-remote="{% if not claude.local %}1{% endif %}" data-token="{{ csrf_token }}"><legend>{% translate "Symbol" %}</legend>
 <div class="symbols" id="symbols">{% for name, icon in icons.items %}<button type="button" data-icon="{{ name }}" aria-label="{{ icon.0 }}">{% include "stock/symbol.html" with lines=icon.1 %}</button>
 {% endfor %}</div>
 <div class="symbols" id="drawn"></div>
-{% if claude.enabled %}<div class="field"><label for="wish">{% blocktranslate with ai=claude.name %}Or let {{ ai }} draw one{% endblocktranslate %}</label>
+{% if claude.enabled %}<div class="field"><label for="wish">{% translate "Or let the AI draw one" %}</label>
 <input id="wish" maxlength="100" autocomplete="off" placeholder="{% translate 'Wish, optional, for example wine rack' %}"></div>
 <button type="button" class="wide" id="draw">{% translate "Draw three symbols" %}</button>
 <p class="muted" id="draw-message" role="status">{% if not claude.local %}{% blocktranslate with left=claude.left limit=claude.limit %}Counts as one request. {{ left }} of {{ limit }} are left today.{% endblocktranslate %}{% endif %}</p>{% endif %}

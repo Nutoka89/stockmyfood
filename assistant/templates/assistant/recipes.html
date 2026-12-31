@@ -8,7 +8,7 @@
 {% block content %}
 {% if not claude.enabled %}<p>{% translate "No AI is set up yet." %}</p>
 {% elif not areas %}<p>{% translate "There is nothing in stock for a recipe yet." %}</p>
-{% else %}<form id="recipes" data-api="{% url 'home' %}api/" data-claude="{% url 'ai' %}api/" data-ai="{{ claude.name }}" data-company="{{ claude.company }}" data-token="{{ csrf_token }}">
+{% else %}<form id="recipes" data-api="{% url 'home' %}api/" data-claude="{% url 'ai' %}api/" data-remote="{% if not claude.local %}1{% endif %}" data-token="{{ csrf_token }}">
 <details><summary>{% translate "What has to go?" %} <span id="chosen" class="muted"></span></summary>
 <input id="find" type="search" autocomplete="off" placeholder="{% translate 'Search ingredient' %}" aria-label="{% translate 'Search ingredient' %}">
 {% for entry in areas %}<fieldset><legend>{{ entry.area.name }}</legend>
@@ -19,8 +19,8 @@
 <div class="field"><label for="minutes">{% translate "Time" %}</label><select id="minutes"><option value="0">{% translate "Any" %}</option>{% for n in minutes %}<option value="{{ n }}">{% blocktranslate %}up to {{ n }} minutes{% endblocktranslate %}</option>{% endfor %}</select></div></div>
 <div class="field"><label for="wish">{% translate "Wish" %}</label><input id="wish" maxlength="200" autocomplete="off" placeholder="{% translate 'For example vegetarian, for children' %}"></div>
 <button class="primary wide" id="get">{% translate "Get ideas" %}</button>
-<p class="muted">{% blocktranslate with ai=claude.name %}Everything is optional. {{ ai }} suggests two dishes, by itself from what should be used first.{% endblocktranslate %}
-{% if claude.local %}{% translate "Your stock list stays at home. This can take a few minutes." %}{% else %}{% blocktranslate with company=claude.company %}Your stock list is sent to {{ company }} for this. Each time counts as one request.{% endblocktranslate %}{% endif %}</p>
+<p class="muted">{% translate "Everything is optional. The AI suggests two dishes, by itself from what should be used first." %}
+{% if claude.local %}{% translate "Your stock list stays at home. This can take a few minutes." %}{% else %}{% translate "Your stock list is sent to an AI service for this. Each time counts as one request." %}{% endif %}</p>
 </form>
 <div id="list"></div>
 <p id="message" role="status"></p>

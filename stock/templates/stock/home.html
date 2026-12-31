@@ -11,7 +11,7 @@
 {% block content %}{% block guide %}{% if is_new %}<div id="tutorial-offer" class="message" hidden><strong>{% translate "New here?" %}</strong>
 <p>{% translate "Practise storing and taking out with made-up stock. It takes two minutes." %}</p>
 <div class="pair"><a class="button primary" href="{% url 'tutorial' %}">{% translate "Start the tutorial" %}</a><button type="button">{% translate "No, thanks" %}</button></div></div>{% endif %}{% endblock %}
-<div id="stock" data-api="{% url 'home' %}api/" data-claude="{% url 'ai' %}api/" data-ai="{{ claude.name }}" data-company="{{ claude.company }}" data-images="{% url 'home' %}images/" data-offer="{% url 'share_list' %}" data-token="{{ csrf_token }}">
+<div id="stock" data-api="{% url 'home' %}api/" data-claude="{% url 'ai' %}api/" data-remote="{% if not claude.local %}1{% endif %}" data-images="{% url 'home' %}images/" data-offer="{% url 'share_list' %}" data-token="{{ csrf_token }}">
 <a class="button wide" id="survey" href="{% url 'survey' %}" hidden>{% translate "First stocktaking is running: stop" %}</a>
 <div class="areas" id="areas" role="group" aria-label="{% translate 'Storage place' %}"></div>
 <p id="summary" class="muted"></p>
@@ -42,7 +42,7 @@
 <div class="chips" id="favorites" role="group" aria-labelledby="favorites-title"></div></div>
 <label class="button wide" id="scan-photo-label" hidden>{% translate "Photograph the barcode" %}<input id="scan-photo" class="file" type="file" accept="image/*" capture="environment"></label>
 <button type="button" class="wide" id="scan-no-label" hidden>{% translate "Save without a label" %}</button>
-<label class="button primary wide" id="scan-claude-label" hidden>{% blocktranslate with ai=claude.name %}Photo with {{ ai }}{% endblocktranslate %}<input id="scan-claude" class="file" type="file" accept="image/*" capture="environment"></label>
+<label class="button primary wide" id="scan-claude-label" hidden>{% translate "Photo with AI" %}<input id="scan-claude" class="file" type="file" accept="image/*" capture="environment"></label>
 <button type="button" class="wide" id="scan-no-code">{% translate "Without barcode" %}</button>
 <p class="muted" id="scan-claude-note" hidden></p>
 <form id="scan-form" class="inline"><input id="scan-input" placeholder="{% translate 'Number below the code' %}" aria-label="{% translate 'Number below the code' %}" autocomplete="off" autocapitalize="characters"><button>{% translate "Next" %}</button></form>
@@ -80,7 +80,7 @@
 <div class="areas" id="editor-areas" role="group" aria-label="{% translate 'Storage place' %}"></div>
 <div class="pair" id="editor-actions"><button type="button" id="editor-part">{% translate "Take a part" %}</button><button type="button" id="editor-move">{% translate "Move" %}</button></div>
 <button type="button" id="editor-image" aria-label="{% translate 'Enlarge the picture' %}" hidden><img alt="{% translate 'Picture of the product' %}"></button>
-<div class="photos" id="photos"><label class="button" id="claude-photo-label" hidden>{% blocktranslate with ai=claude.name %}Photo with {{ ai }}{% endblocktranslate %}<input id="claude-photo" class="file" type="file" accept="image/*" capture="environment"></label>
+<div class="photos" id="photos"><label class="button" id="claude-photo-label" hidden>{% translate "Photo with AI" %}<input id="claude-photo" class="file" type="file" accept="image/*" capture="environment"></label>
 <label class="button"><span id="own-photo-text"></span><input id="own-photo" class="file" type="file" accept="image/*" capture="environment"></label>
 <button type="button" class="plain" id="photo-remove">{% translate "Remove photo" %}</button></div>
 <p class="muted" id="claude-limit" hidden></p>

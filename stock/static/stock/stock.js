@@ -320,7 +320,7 @@ for (const button of document.querySelectorAll("[data-step]")) {
 
 // ---------- Pictures and Claude ----------
 
-const limitText = () => fill(gettext("“Photo with %(ai)s” works again tomorrow. All %(n)s requests for today are used up."), { ai: page.ai, n: state.claude.limit });
+const limitText = () => fill(gettext("“Photo with AI” works again tomorrow. All %(n)s requests for today are used up."), { n: state.claude.limit });
 const sentence = (text) => (/[.?!]$/.test(text) ? text : `${text}.`);
 const showHint = (...content) => { $("editor-hint").hidden = false; $("editor-hint").replaceChildren(...content); };
 
@@ -394,7 +394,7 @@ function askUnit(unit) {
   const field = $("editor-form").elements.unit;
   if (!unit || editing.item || editing.unitChosen || state.units[field.value].measured || field.value === unit) return;
   const word = (value) => [...field.options].find((option) => option.value === value).text;
-  $("unit-ask").querySelector("span").textContent = fill(gettext("%(unit)s, according to %(ai)s. Is that right?"), { ai: page.ai, unit: word(unit) });
+  $("unit-ask").querySelector("span").textContent = fill(gettext("%(unit)s, according to the AI. Is that right?"), { unit: word(unit) });
   const answer = (button, text, value) => {
     $(button).textContent = fill(text, { unit: word(value) });
     $(button).onclick = () => {
@@ -413,7 +413,7 @@ async function recognize(file) {
   const context = editing, form = $("editor-form").elements;
   $("editor-error").textContent = "";
   $("claude-photo-label").hidden = $("claude-note").hidden = true;
-  showHint(...waiting(fill(gettext("%(ai)s is looking at the photo …"), { ai: page.ai })));
+  showHint(...waiting(gettext("The AI is looking at the photo …")));
   try {
     const photo = await shrinkPhoto(file);
     if (!isOpen(context)) return;
@@ -421,7 +421,7 @@ async function recognize(file) {
     const { product } = await askClaude("recognize", { photo: photo.large, area: context.area, code: context.code });
     if (!isOpen(context)) return;
     if (!product) {
-      showHint(fill(gettext("%(ai)s could not recognise the product in the photo. Enter the name yourself or try another photo."), { ai: page.ai }));
+      showHint(gettext("The AI could not recognise the product in the photo. Enter the name yourself or try another photo."));
       return;
     }
     for (const key of ["name", "brand", "category", "tags"]) {
@@ -429,7 +429,7 @@ async function recognize(file) {
     }
     Object.assign(context, { prefill: product, seen: true });
     askUnit(product.unit);
-    showHint(fill(gettext("Recognised by %(ai)s. Please check briefly, then save."), { ai: page.ai }));
+    showHint(gettext("Recognised by the AI. Please check briefly, then save."));
   } catch (error) {
     if (isOpen(context)) showHint(`${sentence(error.message)} ${gettext("Enter the name yourself.")}`);
   } finally {
@@ -445,13 +445,13 @@ async function suggest() {
   if (keys.every((key) => form[key].value)) return;
   const open = () => isOpen(context) && !context.seen;
   note.hidden = false;
-  note.replaceChildren(...waiting(fill(gettext("%(ai)s is adding brand, category and tags …"), { ai: page.ai })));
+  note.replaceChildren(...waiting(gettext("The AI is adding brand, category and tags …")));
   try {
     const known = Object.fromEntries(["name", ...keys].map((key) => [key, form[key].value]));
     const { product } = await askClaude("suggest", { ...known, code: context.code });
     if (!open()) return;
     if (!product) {
-      note.textContent = fill(gettext("%(ai)s adds nothing more by itself today. The rest of the daily limit is kept for your photos."), { ai: page.ai });
+      note.textContent = gettext("The AI adds nothing more by itself today. The rest of the daily limit is kept for your photos.");
       return;
     }
     const added = keys.filter((key) => !form[key].value && product[key]);
@@ -459,7 +459,7 @@ async function suggest() {
     context.seen = true;
     askUnit(product.unit);
     note.hidden = !added.length;
-    note.textContent = fill(gettext("Added by %(ai)s: %(list)s"), { ai: page.ai, list: added.map((key) => `${labels[key]} ${product[key]}`).join(" · ") });
+    note.textContent = fill(gettext("Added by the AI: %(list)s"), { list: added.map((key) => `${labels[key]} ${product[key]}`).join(" · ") });
   } catch (error) {
     if (open()) note.textContent = `${sentence(error.message)} ${gettext("You can store it anyway.")}`;
   }
@@ -536,7 +536,7 @@ async function openScan(which, then = null) {
   $("scan-claude-label").hidden = mode !== "in" || !state.claude.left;
   $("scan-claude-note").hidden = mode !== "in" || !state.claude.enabled;
   $("scan-claude-note").textContent = state.claude.left
-    ? `${fill(gettext("“Photo with %(ai)s” also works for unpacked things."), { ai: page.ai })} ${page.company ? fill(gettext("The photo is sent to %(company)s."), page) : gettext("The photo stays at home.")}` : limitText();
+    ? `${gettext("“Photo with AI” also works for unpacked things.")} ${page.remote ? gettext("The photo is sent to an AI service.") : gettext("The photo stays at home.")}` : limitText();
   $("scan-photo-label").hidden = $("torch").hidden = true;
   $("camera").hidden = false;
   $("scan-input").value = "";
@@ -653,8 +653,8 @@ function photoQuestion({ own, product, lookup }) {
   if (!product && !own) {
     const reason = { missing: gettext("Open Food Facts does not know this barcode."), failed: gettext("Open Food Facts did not answer.") }[lookup] || gettext("This barcode is new.");
     if (state.claude.left) {
-      return { input: "claude-photo", yes: fill(gettext("Photo with %(ai)s"), { ai: page.ai }), no: gettext("Type it in"),
-        text: `${reason} ${fill(gettext("Do you want to use %(ai)s? Take a photo of the product, and the rest is filled in."), { ai: page.ai })}` };
+      return { input: "claude-photo", yes: gettext("Photo with AI"), no: gettext("Type it in"),
+        text: `${reason} ${gettext("Do you want to use the AI? Take a photo of the product, and the rest is filled in.")}` };
     }
     return { input: "own-photo", no: gettext("No photo"), setup: !state.claude.enabled,
       text: [reason, state.claude.enabled ? limitText() : gettext("No AI is set up that could recognise it."),
@@ -724,7 +724,7 @@ $("scan-photo").onchange = async (event) => {
 
 // The camera has been looking for a while without finding a barcode.
 const unreadable = () => (state.claude.left
-  ? fill(gettext("No barcode recognised. Do you want to use %(ai)s? Tap “Photo with %(ai)s”. Or type in the number."), { ai: page.ai })
+  ? gettext("No barcode recognised. Do you want to use the AI? Tap “Photo with AI”. Or type in the number.")
   : gettext("No barcode recognised. Go closer, look for more light or type in the number."));
 
 function endRound() {

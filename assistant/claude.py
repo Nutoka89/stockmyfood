@@ -9,6 +9,7 @@ import logging
 from dataclasses import dataclass
 from datetime import date
 
+from django.conf import settings
 from django.utils.translation import gettext as _
 
 from stock.services import StockError
@@ -36,6 +37,17 @@ class Answer:
     tokens_out: int
 
 
+def explain_key(status):
+    """Only somebody with a key of their own can do something about it."""
+    if settings.ASSISTANT_FROM_SERVER:
+        return _("The AI service refused the request.")
+    if status == 401:
+        return _("The Claude key is not accepted.")
+    if status == 403:
+        return _("The Claude key may not use this model.")
+    return _("This Claude model is not available for the key.")
+
+
 def call(key, action, timeout, retries):
     """Run a request and translate its errors. The key appears in no message."""
     import anthropic  # takes a while to load and is not needed without a key
@@ -43,23 +55,25 @@ def call(key, action, timeout, retries):
     try:
         with anthropic.Anthropic(api_key=key, timeout=timeout, max_retries=retries) as client:
             return action(client)
-    except anthropic.AuthenticationError:
-        message = _("The Claude key is not accepted.")
-    except anthropic.PermissionDeniedError:
-        message = _("The Claude key may not use this model.")
-    except anthropic.NotFoundError:
-        message = _("This Claude model is not available for the key.")
+    except (
+        anthropic.AuthenticationError,
+        anthropic.PermissionDeniedError,
+        anthropic.NotFoundError,
+    ) as error:
+        message = explain_key(error.status_code)
     except anthropic.RateLimitError:
-        message = _("Claude takes no more requests right now. Please try again later.")
+        message = _("The AI service takes no more requests right now. Please try again later.")
     except anthropic.APIStatusError as error:
         logger.warning("Claude answered with status %s: %s", error.status_code, error.message)
         if error.status_code >= 500:
-            message = _("Claude has a disruption right now. Please try again later.")
+            message = _("The AI service has a disruption right now. Please try again later.")
+        elif settings.ASSISTANT_FROM_SERVER:
+            message = _("The AI service refused the request.")
         else:
             message = _("Claude refused the request. Is there credit left in the Claude Console?")
     except anthropic.APIError as error:
         logger.warning("Claude did not answer: %s", type(error).__name__)
-        message = _("Claude cannot be reached.")
+        message = _("The AI service cannot be reached.")
     raise StockError(message, 502)
 
 
