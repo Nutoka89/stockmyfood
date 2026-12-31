@@ -40,4 +40,4 @@ These suggestions follow from the sizes and abilities given in the Ollama librar
 2. In the app, open "More", "Management and settings", "AI account", "A model of your own", and choose it.
 3. Photograph three or four packages you know. Are name, brand and size right? If not, try the next larger model.
 
-Look over what a small model suggests before you save it. If it is too slow or too often wrong, Claude or ChatGPT with a key of your own is the easier way.
+Look over what a small model suggests before you save it. If it is too slow or too often wrong, an [AI service](guide.md#ai) with a key of your own is the easier way.

@@ -7,7 +7,7 @@
 - Jede Seite braucht eine Anmeldung, außer ihre View sagt etwas anderes oder der Haushalt verzichtet darauf, siehe `household/access.py`. `AccessTest` schlägt bei einer neuen Seite fehl, bis jemand entscheidet, wer sie öffnen darf.
 - Neue Barcodes werden einmal bei [Open Food Facts](https://world.openfoodfacts.org) nachgeschlagen (Daten unter ODbL, Bilder unter CC BY-SA). Gesendet wird nur der Barcode, außer jemand ergänzt dort ein Produkt. Die Antworten liegen in einer eigenen Tabelle.
 - Beim Scannen bleibt das Kamerabild auf dem Handy, dort liest [zxing-wasm](https://github.com/Sec-ant/zxing-wasm) (MIT) den Barcode.
-- `assistant/claude.py` ist das einzige Modul, das mit Claude spricht, über das offizielle SDK. Alles andere gibt ihm Texte und Bilder und bekommt JSON in einem festen Format zurück. So kann ein anderes Modell seinen Platz einnehmen, zum Beispiel eines zu Hause.
+- `assistant/claude.py` ist das einzige Modul, das mit dem Dienst dahinter spricht, über das offizielle SDK. Alles andere gibt ihm Texte und Bilder und bekommt JSON in einem festen Format zurück. So kann ein anderes Modell seinen Platz einnehmen, zum Beispiel eines zu Hause.
 - Die Views melden mit `note()` aus `log/record.py`, was passiert ist. Ein Eintrag im Protokoll enthält nur das Ereignis und seine Werte, den Satz dazu baut `log/texts.py` in der Sprache der Person, die ihn liest. Schlüssel, Passwörter und geheime Teile von Links gehören nie hinein.
 - Python mit Django, kein JavaScript-Framework. Code und Texte sind auf Englisch, in `locale` liegen die deutschen und französischen Übersetzungen.
 

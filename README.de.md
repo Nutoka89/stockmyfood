@@ -88,7 +88,7 @@ Läuft zu Hause auf deinem eigenen Server und auf jedem Handy im Haushalt, ganz 
 
 **KI, wenn du willst**
 - ✨ Erkennt Produkte auf Fotos, ergänzt Marke und Kategorie und schlägt Rezepte vor. Ist ein Barcode unbekannt, fragt die App von selbst, ob die KI helfen soll.
-- 🔑 Mit eigenem Schlüssel für Claude oder ChatGPT oder mit [einem Modell auf deinem eigenen Rechner](docs/local-models.de.md).
+- 🔑 Mit eigenem Schlüssel für einen [KI-Dienst](docs/guide.de.md#ki) oder mit [einem Modell auf deinem eigenen Rechner](docs/local-models.de.md).
 - 🚦 Ein Tageslimit hält die Kosten im Griff. Alles andere geht auch ohne KI.
 
 **Deine Daten**

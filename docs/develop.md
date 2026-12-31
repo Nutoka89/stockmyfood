@@ -7,7 +7,7 @@
 - Every page needs a login unless its view says otherwise or the household does without, see `household/access.py`. `AccessTest` fails for a new page until someone decides who may open it.
 - New barcodes are looked up once at [Open Food Facts](https://world.openfoodfacts.org) (data under ODbL, pictures under CC BY-SA). Only the barcode is sent, unless someone adds a product there. The answers are kept in a table of their own.
 - While scanning, the camera picture stays on the phone, where [zxing-wasm](https://github.com/Sec-ant/zxing-wasm) (MIT) reads the barcode.
-- `assistant/claude.py` is the only module that talks to Claude, through the official SDK. Everything else hands it texts and pictures and gets JSON in a fixed format, so another model, for example one running at home, can take its place.
+- `assistant/claude.py` is the only module that talks to the service behind it, through the official SDK. Everything else hands it texts and pictures and gets JSON in a fixed format, so another model, for example one running at home, can take its place.
 - Views report what has happened with `note()` from `log/record.py`. An entry of the log only holds the event and its values, and `log/texts.py` builds the sentence in the language of whoever reads it. Keys, passwords and the secret parts of links never belong in there.
 - Python with Django, no JavaScript framework. Code and texts are in English, `locale` holds the German and French translations.
 

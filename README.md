@@ -88,7 +88,7 @@ Runs at home on your own server, on every phone in the household, without an app
 
 **Optional AI**
 - ✨ Recognises products in photos, fills in brand and category, suggests recipes. If a barcode is unknown, the app asks by itself whether the AI should help.
-- 🔑 With your own key for Claude or ChatGPT, or [a model on your own computer](docs/local-models.md).
+- 🔑 With your own key for an [AI service](docs/guide.md#ai), or [a model on your own computer](docs/local-models.md).
 - 🚦 A daily limit keeps the costs in check. Everything else works without an AI.
 
 **Your data**
