@@ -165,8 +165,6 @@ class SetupForm(NewUserForm):
         super().__init__(*args, **kwargs)
         if not can_be_open():
             del self.fields["open_access"]
-        if settings.HOUSEHOLD_NAME:
-            del self.fields["household_name"]
 
 
 class HouseholdForm(forms.ModelForm):

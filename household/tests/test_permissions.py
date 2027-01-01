@@ -288,6 +288,7 @@ class SetupTest(TestCase):
         "name": "Olli",
         "email": "Owner@Example.com",
         "password": PASSWORD,
+        "password_again": PASSWORD,
     }
 
     def test_creates_household_and_owner_once(self):

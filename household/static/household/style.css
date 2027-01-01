@@ -201,12 +201,6 @@ nav ~ footer { padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
 .spinner { display: inline-block; width: 1em; height: 1em; border: 2px solid var(--line); border-top-color: var(--accent); border-radius: 50%; vertical-align: -.15em; animation: spin 1s linear infinite; }
 @keyframes spin { to { transform: rotate(1turn); } }
 @media (prefers-reduced-motion: reduce) { .spinner { animation-duration: 4s; } }
-.demo-bar { display: flex; gap: 8px; max-width: 680px; margin-inline: auto; padding: max(8px, env(safe-area-inset-top)) 16px 0; }
-.demo-bar a { flex: 1 1 auto; min-height: 44px; padding: 8px 10px; font-size: .95rem; text-align: center; line-height: 1.2; }
-.demo-bar + header { padding-top: 8px; }
-.demo-note { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 24px; }
-.demo-note button { flex: none; }
-.demo #photos, .demo #photo-ask { display: none; }
 .languages { display: flex; justify-content: center; gap: 4px; margin-bottom: 8px; }
 .languages [aria-current] { color: var(--ink); }
 

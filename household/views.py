@@ -31,9 +31,9 @@ from .forms import (
     ForgottenPasswordForm,
     HouseholdForm,
     InvitationForm,
+    JoinForm,
     LoginCodeForm,
     LoginForm,
-    NewUserForm,
     RoleForm,
     SetupForm,
 )
@@ -203,7 +203,7 @@ def join(request, token):
     invitations = Invitation.objects.for_token(token)
     if not invitations.exists():
         return render(request, "household/invitation_invalid.html", status=404)
-    form = NewUserForm(request.POST or None)
+    form = JoinForm(request.POST or None)
     if request.method == "POST" and form.is_valid():
         with transaction.atomic():
             # Read and delete in one transaction, so that a link works only once.
