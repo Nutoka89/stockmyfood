@@ -33,7 +33,7 @@ Optional. An owner opens "More", "Management and settings", "AI account" and cho
 It then
 
 - recognises products in photos and suggests name, brand, category and tags,
-- reads the best-before date from the photo of the product or from one of its own. You compare it with the package, then save it. If the photo of the product shows none, the app says so and offers a second photo, which counts as another request,
+- reads the best-before date from the photo of the product or from one of its own. You compare it with the package, then save it. If the photo of the product shows none, the app says so and offers a second photo, which counts as another request. If there is still no date when you save, it asks again,
 - adds missing details after a scan (can be switched off) or for the whole stock,
 - suggests recipes from what should be used first,
 - draws symbols for storage places.

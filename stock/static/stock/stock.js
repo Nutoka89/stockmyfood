@@ -245,23 +245,25 @@ function wantsDate() {
   return !item && !date && !undated && !isHomemade && wish !== "never" && (wish === "all" || !isFreezer(area));
 }
 
-// Before saving, or as soon as the photo of the product shows no date. Either way it asks only once.
-function askDate(hasPhoto = false) {
+// As soon as a photo shows no date, and again when saving. Only tapping an answer settles it.
+function askDate(isSaving = false) {
+  const hasPhoto = Boolean(editing.dateless);
   const left = state.claude.enabled && state.claude.left;
   $("date-ask").hidden = false;
-  $("date-ask").querySelector("p").textContent = hasPhoto
-    ? gettext("The photo shows no best-before date. Maybe it is on the back or on the lid.") : gettext("There is no best-before date yet.");
+  $("date-ask").className = isSaving ? "message signal" : "message";
+  $("date-ask").querySelector("p").textContent = !hasPhoto ? gettext("There is no best-before date yet.")
+    : isSaving ? gettext("No best-before date has been entered, and the AI found none in the photo.")
+      : gettext("The photo shows no best-before date. Maybe it is on the back or on the lid.");
   $("date-read").textContent = hasPhoto ? gettext("Another photo") : gettext("Read it from a photo");
   $("date-read").hidden = !left;
-  $("date-none").textContent = hasPhoto ? gettext("Leave it empty") : gettext("Store without a date");
+  $("date-none").textContent = isSaving ? gettext("Store without a date") : gettext("Leave it empty");
   $("date-cost").hidden = !page.remote || (!left && !state.claude.used_up);
   $("date-cost").textContent = !left ? gettext("Reading it from a photo works again tomorrow. The AI requests for today are used up.") : fill(ngettext("The photo is one more AI request, %(n)s is left today.", "The photo is one more AI request, %(n)s are left today.", left), { n: left });
   $("date-none").onclick = () => {
     $("date-ask").hidden = true;
     editing.undated = true;
-    if (!hasPhoto) save();
+    if (isSaving) save();
   };
-  if (hasPhoto) editing.undated = true; // saving is an answer, too
   $("date-ask").scrollIntoView({ block: "center" });
 }
 
@@ -286,8 +288,8 @@ async function save() {
     return;
   }
   if (wantsDate()) {
-    askDate();
-    $("date-type").focus();
+    askDate(true);
+    $("date-type").focus({ preventScroll: true });
     return;
   }
   if (label === "scan") { // the label comes last and saves without another tap
@@ -475,7 +477,6 @@ function askUnit(unit) {
 // The form is open right away. Everything else can be filled in while Claude looks at the photo.
 async function recognize(file) {
   const context = editing, form = $("editor-form").elements, before = form.use_by.value;
-  let undated = false;
   $("editor-error").textContent = "";
   $("claude-photo-label").hidden = $("claude-note").hidden = $("date-note").hidden = true;
   showHint(...waiting(gettext("The AI is looking at the photo …")));
@@ -486,7 +487,7 @@ async function recognize(file) {
     const { product, date } = await askClaude("recognize", { photo: photo.large, area: context.area, code: context.code });
     if (!isOpen(context)) return;
     if (date) foundDate(date, before);
-    undated = !date;
+    context.dateless = !date;
     if (!product) {
       showHint(gettext("The AI could not recognise the product in the photo. Enter the name yourself or try another photo."));
       return;
@@ -505,7 +506,7 @@ async function recognize(file) {
     await refresh();
     if (isOpen(context)) {
       offerClaude();
-      if (undated && $("date-ask").hidden && wantsDate()) askDate(true);
+      if (context.dateless && $("date-ask").hidden && wantsDate()) askDate();
     }
   }
 }
@@ -567,6 +568,7 @@ async function readDate(file) {
     const { large } = await shrinkPhoto(file);
     const { date } = await askClaude("date", { photo: large });
     if (!isOpen(context)) return;
+    context.dateless = !date;
     if (!date) say(gettext("No date could be read. Go closer and try again, or enter it yourself."));
     else foundDate(date, before);
   } catch (error) {

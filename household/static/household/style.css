@@ -102,6 +102,8 @@ p a { color: var(--accent); }
 .message.signal { background: #ffb020; color: #2b1a00; }
 .photos + .message.signal, button + .message.signal { margin-top: 12px; }
 .message.signal p { margin: 4px 0; }
+.message.signal .muted { color: inherit; }
+.message.signal .primary { border-color: #2b1a00; background: #2b1a00; color: #fff; }
 .message.signal button { margin-top: 8px; border-color: currentColor; background: none; color: inherit; }
 .message.error { background: none; border: 1px solid var(--bad); }
 
