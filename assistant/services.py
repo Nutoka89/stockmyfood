@@ -200,6 +200,10 @@ def last_day(found):
     try:
         day, month, year = (int(found.get(key) or 0) for key in ("day", "month", "year"))
         year += 2000 if 0 < year < 100 else 0
+        # Numbers that are not in the copied text are guessed. No date is better than a wrong one.
+        digits = re.sub(r"\D", "", str(found["text"]))
+        if f"{year % 100:02}" not in digits or (day and str(day) not in digits):
+            return ""
         month = month or 12
         day = day or monthrange(year, month)[1]
         read = date(year, month, day)

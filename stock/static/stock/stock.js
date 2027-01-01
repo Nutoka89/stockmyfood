@@ -221,7 +221,7 @@ function openEditor({ item = null, product = null, favorite = null, code = "", h
   $("editor-delete").textContent = gettext("Delete entry");
   askPhoto(ask);
   showImage(source.image ? page.images + source.image : "");
-  $("claude-note").hidden = $("unit-ask").hidden = $("date-ask").hidden = true;
+  $("claude-note").hidden = $("unit-ask").hidden = $("date-ask").hidden = $("date-note").hidden = true;
   offerClaude();
   $("label-box").hidden = Boolean(editing.code);
   // Only a barcode says that the next one is the same product.
@@ -477,7 +477,7 @@ async function recognize(file) {
   const context = editing, form = $("editor-form").elements, before = form.use_by.value;
   let undated = false;
   $("editor-error").textContent = "";
-  $("claude-photo-label").hidden = $("claude-note").hidden = true;
+  $("claude-photo-label").hidden = $("claude-note").hidden = $("date-note").hidden = true;
   showHint(...waiting(gettext("The AI is looking at the photo …")));
   try {
     const photo = await shrinkPhoto(file);

@@ -195,7 +195,8 @@ class PhotoTest(ClaudeTestCase):
             self.post("api_recognize", 400, area=self.pantry.pk, photo=photo)
         self.assertEqual(self.asked, [])
 
-    def read(self, day, month, year, text="EXP"):
+    def read(self, day, month, year, text=None):
+        text = f"EXP {day:02}.{month:02}.{year}" if text is None else text
         self.answers.append({"text": text, "day": day, "month": month, "year": year})
         return self.post("api_date", photo=PHOTO)["date"]
 
@@ -214,7 +215,9 @@ class PhotoTest(ClaudeTestCase):
         ):
             with self.subTest(printed):
                 self.assertEqual(self.read(*printed), expected)
-        self.assertEqual(self.read(5, 1, year, text=""), "")
+        for guessed in ("", "EXP", "L 4711 B", f"31.01.{year}", "05.01."):
+            self.assertEqual(self.read(5, 1, year, text=guessed), "")
+        self.assertEqual(self.read(5, 1, year, text=f"5 JAN {year % 100}"), f"{year}-01-05")
         self.assertIn("erst der Tag", self.asked[0][-1])
         Household.objects.update(country="US")
         self.read(5, 1, year)
@@ -223,7 +226,7 @@ class PhotoTest(ClaudeTestCase):
 
     def test_date_in_the_photo_of_the_product(self):
         year = timezone.localdate().year + 1
-        printed = {"text": "x", "day": 5, "month": 1, "year": year}
+        printed = {"text": f"05.01.{year}", "day": 5, "month": 1, "year": year}
         for best_before, expected in (
             (printed, f"{year}-01-05"),
             (printed | {"text": ""}, ""),
