@@ -163,7 +163,16 @@ const brandOf = (item) => (item.brand && !fold(item.name).includes(fold(item.bra
 const labelOf = (item) => (item.code.startsWith("GT-") ? item.code : "");
 
 // With a button of its own, for the choice after scanning.
-function itemRow(item, onTake, action = takeText(item)) {
+// Next to the button for taking out, for what ends up in the bin.
+function wasteButton(item, onclick) {
+  const button = el("button", { type: "button", className: "waste", onclick }, symbol(["M4.5 6.5h15M9 6.5V4h6v2.5M6.5 6.5 7.5 20.5h9l1-14M10 10.5v6M14 10.5v6"]));
+  button.title = gettext("Throw away");
+  button.setAttribute("aria-label", `${gettext("Throw away")}: ${item.name}`);
+  return button;
+}
+
+// With an action of its own there is nothing to throw away.
+function itemRow(item, onTake, action = "") {
   const text = stateText(item);
   const details = [brandOf(item), state.areas.length > 1 && areaOf(item.area).name, shelfText(item.shelf), labelOf(item), item.note];
   const open = el("button", { type: "button", className: "open", onclick: () => openEditor({ item }) }, picture(item),
@@ -172,7 +181,9 @@ function itemRow(item, onTake, action = takeText(item)) {
       el("small", { textContent: details.filter(Boolean).join(" · ") })));
   return el("li", { className: `kind-${kindOf(item.category)[0]}` }, el("div", { className: "item" }, open,
     el("span", { className: "quantity", textContent: amountText(item.quantity, item.unit) }),
-    el("button", { type: "button", className: "take", textContent: action, onclick: () => onTake(item) })));
+    el("span", { className: "takes" },
+      el("button", { type: "button", className: "take", textContent: action || takeText(item), onclick: () => onTake(item, false) }),
+      action ? null : wasteButton(item, () => onTake(item, true)))));
 }
 
 function detailsOf(item, by) {
@@ -192,7 +203,7 @@ function detailsOf(item, by) {
   return parts.filter(Boolean).flatMap((part, n) => (n ? [" · ", part] : [part]));
 }
 
-// Swiping to the left or tapping the amount uncovers the button behind the row.
+// Swiping to the left or tapping the amount uncovers the two buttons behind the row.
 function listRow(item, by) {
   const amount = amountText(item.quantity, item.unit);
   const open = el("button", { type: "button", className: "open", onclick: () => openEditor({ item }) },
@@ -203,15 +214,16 @@ function listRow(item, by) {
   const front = el("div", { className: "front" }, open, quantity);
   const take = el("button", { type: "button", className: "take", textContent: takeText(item) });
   take.setAttribute("aria-label", `${takeText(item)}: ${item.name}`);
-  const row = el("li", { className: `entry kind-${kindOf(item.category)[0]}` }, take, front);
-  const run = async () => {
-    take.disabled = true;
-    await takeOut(item);
-    take.disabled = false;
+  const waste = wasteButton(item, () => run(true));
+  const row = el("li", { className: `entry kind-${kindOf(item.category)[0]}` }, take, waste, front);
+  const run = async (wasted = false) => {
+    take.disabled = waste.disabled = true;
+    await takeOut(item, { wasted });
+    take.disabled = waste.disabled = false;
     uncover(null);
   };
-  take.onclick = run;
-  take.onfocus = () => { if (take.matches(":focus-visible")) uncover(row); };
+  take.onclick = () => run();
+  for (const button of [take, waste]) button.onfocus = () => { if (button.matches(":focus-visible")) uncover(row); };
   quantity.onclick = () => uncover(row.classList.contains("open-row") ? null : row);
   swipe(row, front, run);
   return row;
@@ -222,9 +234,9 @@ function uncover(row) {
   if (row) row.classList.add("open-row");
 }
 
-const UNCOVERED = 112; // as wide as in stock.css
+const UNCOVERED = 168; // as wide as in stock.css
 
-// A short swipe uncovers the button, a long one takes out at once. Up and down still scrolls.
+// A short swipe uncovers the buttons, a long one takes out at once. Up and down still scrolls.
 function swipe(row, front, run) {
   let start = null, dx = 0, moved = false;
   front.onpointerdown = (event) => {

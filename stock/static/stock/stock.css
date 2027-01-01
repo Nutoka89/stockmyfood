@@ -55,11 +55,13 @@
 .group span { flex: none; color: var(--muted); font-size: .9rem; }
 .entries { display: grid; gap: 8px; margin: 8px 0 0; padding: 0; list-style: none; }
 .entry { position: relative; overflow: hidden; border-radius: 16px; box-shadow: 0 1px 2px #12262e14, 0 6px 18px #12262e0d; }
-.entry .take { position: absolute; inset: 1px; justify-content: center; min-height: 0; padding: 0 8px 0 calc(100% - 104px); text-align: center; border: 0; border-radius: 16px; background: #17714a; color: #fff; }
+.entry .take { position: absolute; inset: 1px; justify-content: center; min-height: 0; padding: 0 64px 0 calc(100% - 160px); text-align: center; border: 0; border-radius: 16px; background: #17714a; color: #fff; }
+.entry .waste { position: absolute; inset: 1px 1px 1px auto; width: 56px; min-height: 0; padding: 0; border: 0; border-radius: 0 16px 16px 0; background: #8c2f26; color: #fff; }
+.entry.far .waste { visibility: hidden; }
 .entry.far .take { background: #0c5233; }
-.entry .take:focus-visible { outline-color: #fff; outline-offset: -4px; }
+.entry :is(.take, .waste):focus-visible { outline-color: #fff; outline-offset: -4px; }
 .front { position: relative; display: flex; align-items: stretch; min-height: 64px; border-left: 6px solid var(--kind); border-radius: 16px; background: var(--card); touch-action: pan-y; transition: transform .18s; }
-.open-row .front { transform: translateX(-112px); }
+.open-row .front { transform: translateX(-168px); }
 .dragging .front { transition: none; user-select: none; -webkit-user-select: none; }
 .front button { min-height: 0; border: 0; background: none; }
 .front :focus-visible { outline-offset: -3px; }
@@ -90,8 +92,12 @@
   font-weight: 400;
   text-align: left;
 }
+.item strong { hyphens: auto; }
 .item .quantity { justify-self: end; font-weight: 700; }
-.item .take { justify-self: end; min-height: 44px; padding: 6px 12px; }
+.takes { display: flex; justify-self: end; gap: 6px; }
+.takes button { min-height: 44px; padding: 6px 12px; }
+.takes .waste { width: 44px; padding: 6px; }
+.waste .symbol { stroke: currentColor; }
 .state { display: inline-block; padding: 0 8px; border-radius: 8px; background: var(--soft); color: var(--ink); }
 .state.warn { background: var(--warn-soft); color: var(--warn); }
 .state.bad { background: var(--bad-soft); color: var(--bad); }

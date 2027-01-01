@@ -35,13 +35,12 @@ class MoreTest(StockTestCase):
 
 
 class WasteTest(StockTestCase):
-    def take(self, name, quantity="1", **data):
+    def take(self, name, quantity="1", wasted=False, **data):
         item = self.add(name=name, quantity="5", **data)
-        return self.call("take", id=item.pk, quantity=quantity)["withdrawal"]
+        return self.call("take", id=item.pk, quantity=quantity, wasted=wasted)["withdrawal"]
 
     def test_noted_and_taken_back(self):
-        number = self.take("Peas")
-        self.call("waste", withdrawal=number, wasted=True)
+        number = self.take("Peas", wasted=True)
         self.assertTrue(Withdrawal.objects.get().wasted)
         self.assertEqual(Item.objects.get().quantity, 4)
         self.assertContains(self.client.get("/history/"), "· thrown away")
@@ -50,14 +49,15 @@ class WasteTest(StockTestCase):
         self.client.post("/history/", {"wasted": number, "on": "1"})
         self.assertTrue(Withdrawal.objects.get().wasted)
         self.call("undo", withdrawal=number)
-        self.call("waste", 409, withdrawal=number, wasted=True)
+        self.client.post("/history/", {"wasted": number})
+        self.assertTrue(Withdrawal.objects.get().wasted)
         self.assertEqual(self.client.post("/history/", {"wasted": "x"}).status_code, 302)
 
     def test_review(self):
         self.take("Bread", "2")
         self.assertNotContains(self.client.get(reverse("review")), "Thrown away")
-        self.call("waste", withdrawal=self.take("Salad", "3"), wasted=True)
-        self.call("waste", withdrawal=self.take("Bread"), wasted=True)
+        self.take("Salad", "3", wasted=True)
+        self.take("Bread", wasted=True)
         context = self.client.get(reverse("review")).context
         self.assertEqual((context["times"], context["products"], context["wasted"]), (3, 2, 2))
         self.assertEqual([entry["name"] for entry in context["top"]], ["Bread"])

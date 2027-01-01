@@ -24,19 +24,21 @@ function showAge() {
 
 let amountMode = null; // { item, move, area, shelf, resolve }
 
-async function takeOut(item, part = false) {
+async function takeOut(item, { part = false, wasted = false } = {}) {
   let quantity = Math.min(1, item.quantity);
   if (part || state.units[item.unit].measured) {
-    quantity = await askAmount(item);
+    ({ quantity, wasted } = await askAmount(item, wasted));
     if (!quantity) return false;
   }
   try {
-    const result = await api("take", { id: item.id, quantity });
-    const text = result.left ? gettext("%(amount)s %(name)s taken, %(left)s left") : gettext("%(amount)s %(name)s taken");
-    const change = (name, data, message) => async () => {
+    const result = await api("take", { id: item.id, quantity, wasted });
+    const text = wasted
+      ? (result.left ? gettext("%(amount)s %(name)s thrown away, %(left)s left") : gettext("%(amount)s %(name)s thrown away"))
+      : (result.left ? gettext("%(amount)s %(name)s taken, %(left)s left") : gettext("%(amount)s %(name)s taken"));
+    const putBack = async () => {
       try {
-        await api(name, { withdrawal: result.withdrawal, ...data });
-        toast(...message());
+        await api("undo", { withdrawal: result.withdrawal });
+        toast(gettext("Put back"));
       } catch (error) {
         toast(error.message);
       }
@@ -44,9 +46,7 @@ async function takeOut(item, part = false) {
     };
     const short = result.short ? ` ${gettext("It is on the shopping list now.")}` : "";
     toast(fill(text, { amount: amountText(quantity, item.unit), name: item.name, left: amountText(result.left, item.unit) }) + (short && `.${short}`),
-      [gettext("Thrown away"), change("waste", { wasted: true }, () => [gettext("Noted as thrown away"),
-        [gettext("Undo"), change("waste", { wasted: false }, () => [gettext("Noted as eaten")])]])],
-      [gettext("Undo"), change("undo", {}, () => [gettext("Put back")])]);
+      [gettext("Undo"), putBack]);
     return true;
   } catch (error) {
     toast(error.message);
@@ -56,10 +56,11 @@ async function takeOut(item, part = false) {
   }
 }
 
-function openAmount(item, move) {
+function openAmount(item, { move = false, wasted = false } = {}) {
   const unit = state.units[item.unit], whole = unit.whole && Number.isInteger(item.quantity);
-  $("amount-title").textContent = move ? gettext("Move") : gettext("Take out");
-  $("amount-save").textContent = move ? gettext("Move") : gettext("Take out");
+  const action = move ? gettext("Move") : wasted ? gettext("Throw away") : gettext("Take out");
+  $("amount-title").textContent = $("amount-save").textContent = action;
+  $("amount-waste").hidden = move || wasted;
   $("amount-error").textContent = "";
   $("amount-text").textContent = fill(gettext("%(name)s, %(amount)s in stock"), { name: item.name, amount: amountText(item.quantity, item.unit) });
   $("amount-label").textContent = gettext("Amount");
@@ -72,16 +73,16 @@ function openAmount(item, move) {
   openDialog($("amount"));
 }
 
-function askAmount(item) {
+function askAmount(item, wasted) {
   return new Promise((resolve) => {
-    amountMode = { item, resolve };
-    openAmount(item, false);
+    amountMode = { item, resolve, wasted };
+    openAmount(item, { wasted });
   });
 }
 
 function openMove(item) {
   amountMode = { item, move: true, area: item.area, shelf: item.shelf };
-  openAmount(item, true);
+  openAmount(item, { move: true });
   showTarget();
 }
 
@@ -98,7 +99,7 @@ $("target-scan").onclick = () => openScan("shelf", ({ shelf, area }) => {
 
 $("amount-form").onsubmit = async (event) => {
   event.preventDefault();
-  const { item, move, area, shelf, resolve } = amountMode, quantity = parseAmount($("a-quantity").value);
+  const { item, move, area, shelf, resolve, wasted } = amountMode, quantity = parseAmount($("a-quantity").value);
   if (!(quantity > 0) || quantity > item.quantity) {
     $("amount-error").textContent = fill(gettext("Please enter an amount up to %(amount)s."), { amount: amountText(item.quantity, item.unit) });
     return;
@@ -106,7 +107,7 @@ $("amount-form").onsubmit = async (event) => {
   if (!move) {
     amountMode = null;
     closeDialog($("amount"));
-    resolve(quantity);
+    resolve({ quantity, wasted: wasted || event.submitter === $("amount-waste") });
     return;
   }
   try {
@@ -119,7 +120,7 @@ $("amount-form").onsubmit = async (event) => {
   }
 };
 $("amount").addEventListener("close", () => {
-  if (amountMode?.resolve) amountMode.resolve(0);
+  if (amountMode?.resolve) amountMode.resolve({ quantity: 0 });
   amountMode = null;
 });
 
@@ -214,7 +215,7 @@ function openEditor({ item = null, product = null, favorite = null, code = "", h
   $("editor-delete").textContent = gettext("Delete entry");
   askPhoto(ask);
   showImage(source.image ? page.images + source.image : "");
-  $("claude-note").hidden = $("unit-ask").hidden = true;
+  $("claude-note").hidden = $("unit-ask").hidden = $("date-ask").hidden = true;
   offerClaude();
   $("label-box").hidden = Boolean(editing.code);
   // Only a barcode says that the next one is the same product.
@@ -229,6 +230,13 @@ function openEditor({ item = null, product = null, favorite = null, code = "", h
   openDialog($("editor"));
   // The keyboard would cover "Photo with Claude".
   if (!source.name && !ask && $("claude-photo-label").hidden) form.elements.name.focus();
+}
+
+// For homemade and frozen food the day of storing counts, unless somebody wants to be asked there too.
+function wantsDate({ use_by: date, area }) {
+  const { item, code, label, undated } = editing, wish = memory.get("ask-date");
+  const isHomemade = Boolean(label) || code.startsWith("GT-");
+  return !item && !date && !undated && !isHomemade && wish !== "never" && (wish === "all" || !isFreezer(area));
 }
 
 async function save() {
@@ -249,6 +257,13 @@ async function save() {
   if (needsAge() && !data.age && !data.stored_on) {
     $("editor-error").textContent = gettext("Please tap the age or enter a date.");
     $("age-box").scrollIntoView({ block: "center" });
+    return;
+  }
+  if (wantsDate(data)) {
+    $("date-ask").hidden = false;
+    $("date-read").hidden = !state.claude.enabled || !state.claude.left;
+    $("date-ask").scrollIntoView({ block: "center" });
+    $("date-type").focus();
     return;
   }
   if (label === "scan") { // the label comes last and saves without another tap
@@ -283,6 +298,16 @@ async function save() {
 }
 
 $("editor-form").onsubmit = (event) => { event.preventDefault(); save(); };
+$("date-type").onclick = () => {
+  const field = $("f-use-by");
+  $("date-ask").hidden = true;
+  field.scrollIntoView({ block: "center" });
+  field.focus();
+  try { field.showPicker(); } catch { /* older browsers */ }
+};
+$("date-read").onclick = () => { $("date-ask").hidden = true; $("date-photo").click(); };
+$("date-none").onclick = () => { $("date-ask").hidden = true; editing.undated = true; save(); };
+$("f-use-by").addEventListener("change", () => { $("date-ask").hidden = true; });
 $("editor-form").elements.shelf.oninput = fitEditor;
 $("age-ask").onclick = () => { askAge = true; showAges(); };
 $("f-stored").onchange = () => { $("editor-form").elements.age.value = ""; showAges(); };
@@ -306,7 +331,7 @@ $("editor-form").elements.unit.onchange = (event) => {
   if (!editing.item && state.units[event.target.value].measured && field.value === "1") field.value = ""; // 1 g makes no sense
 };
 for (const button of $("label-box").querySelectorAll("button")) button.onclick = () => setLabel(button.dataset.label);
-$("editor-part").onclick = () => { const { item } = editing; closeDialog($("editor")); takeOut(item, true); };
+$("editor-part").onclick = () => { const { item } = editing; closeDialog($("editor")); takeOut(item, { part: true }); };
 $("editor-move").onclick = () => { const { item } = editing; closeDialog($("editor")); openMove(item); };
 $("editor-delete").onclick = async () => {
   const button = $("editor-delete"), sure = gettext("Really delete?");
@@ -494,6 +519,7 @@ async function readDate(file) {
   const context = editing, field = $("f-use-by"), before = field.value;
   const say = (...parts) => { $("date-note").hidden = false; $("date-note").replaceChildren(...parts); };
   say(...waiting(gettext("The AI is reading the date …")));
+  $("date-note").scrollIntoView({ block: "center" });
   $("date-photo-label").hidden = true;
   try {
     const { large } = await shrinkPhoto(file);
@@ -733,12 +759,12 @@ function pick(result, hint = "", title = "") {
   $("picker-hint").textContent = hint || (items.length ? (items.length > 1 ? gettext("What should go first is on top.") : "") : gettext("This is not in stock."));
   $("picker-list").replaceChildren(el("ul", { className: "rows" }, ...items.map((item) => (mode === "move"
     ? itemRow(item, (chosen) => { closeDialog($("picker")); openMove(chosen); }, gettext("Move"))
-    : itemRow(item, async (chosen) => { if (await takeOut(chosen)) closeDialog($("picker")); })))));
+    : itemRow(item, async (chosen, wasted) => { if (await takeOut(chosen, { wasted })) closeDialog($("picker")); })))));
   const actions = [], add = (textContent, onclick) => actions.push(el("button", { type: "button", className: "wide", textContent, onclick }));
   if (mode === "out" && items.length === 1 && !state.units[items[0].unit].measured && items[0].quantity !== 1) {
-    add(gettext("Take another amount"), async () => { if (await takeOut(items[0], true)) closeDialog($("picker")); });
+    add(gettext("Take another amount"), async () => { if (await takeOut(items[0], { part: true })) closeDialog($("picker")); });
   } else if (mode === "out" && items.length === 1 && !state.units[items[0].unit].measured && !state.units[items[0].unit].whole) {
-    add(gettext("Take a part"), async () => { if (await takeOut(items[0], true)) closeDialog($("picker")); });
+    add(gettext("Take a part"), async () => { if (await takeOut(items[0], { part: true })) closeDialog($("picker")); });
   }
   if (mode === "in" && items.length) add(gettext("Store with it anyway"), () => { closeDialog($("picker")); openEditor({ product, code }); });
   add(gettext("Keep scanning"), () => { closeDialog($("picker")); openScan(mode); });

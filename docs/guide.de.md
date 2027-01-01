@@ -80,9 +80,11 @@ Die Erinnerung gibt es nur, wenn auf dem Server ein [Mailserver eingetragen](ins
 
 Neue Produkte beginnen mit der Verpackungsart, die du zuletzt gewählt hast. Lagerst du fast immer Beutel ein, stellst du unter „Mehr“, „Verwalten und Einstellungen“ die „Verpackungsart beim Einlagern“ auf „Beutel“. Das gilt für dieses Gerät, mit und ohne Anmeldung. Ist ein Produkt schon bekannt, bleibt seine eigene Verpackungsart.
 
+Fehlt beim Speichern die Haltbarkeit, fragt die App nach: eintragen, mit der KI vom Foto lesen oder ohne Datum einlagern. Bei Gefrorenem fragt sie am Anfang nicht, bei Selbstgemachtem mit Etikett nie, dort zählt der Tag des Einlagerns. Unter „Nach fehlender Haltbarkeit fragen“ stellst du das für dieses Gerät um oder ab.
+
 ## Gegessen oder weggeworfen
 
-Was du entnimmst, gilt als gegessen. Ist es im Müll gelandet, tippst du in der Meldung danach auf „Weggeworfen“, oder später unter „Mehr“, „Zuletzt entnommen“. Der Jahresrückblick zeigt dann, was oft im Müll landet.
+Was du entnimmst, gilt als gegessen. Für den Müll gibt es direkt neben „1 raus“ den Knopf mit der Mülltonne. Bei Teilmengen heißt er „Wegwerfen“. Hast du dich vertan, änderst du es unter „Mehr“, „Zuletzt entnommen“. Der Jahresrückblick zeigt dann, was oft im Müll landet.
 
 ## Als App aufs Handy
 

@@ -256,7 +256,9 @@ def take(request, data):
     withdrawal = services.take(request.user, data)
     item = withdrawal.item
     amounts = {"quantity": withdrawal.quantity, "unit": item.unit}
-    if item.quantity:
+    if withdrawal.wasted:
+        note(request, "wasted", name=item.name, **amounts)
+    elif item.quantity:
         note(request, "taken_some", name=item.name, left=item.quantity, **amounts)
     else:
         note(request, "taken", name=item.name, **amounts)
@@ -272,12 +274,6 @@ def undo(request, data):
     item = services.undo(request.user, data)
     note_put_back(request, data["withdrawal"])
     return {"id": item.pk}
-
-
-@json_post
-def waste(request, data):
-    note_waste(request, services.waste(request.user, data))
-    return {}
 
 
 def note_waste(request, taken):

@@ -71,7 +71,6 @@ class AccessTest(HouseholdTestCase):
         "api_edit",
         "api_take",
         "api_undo",
-        "api_waste",
         "api_move",
         "api_delete",
         "api_favorite",

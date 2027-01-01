@@ -80,9 +80,11 @@ The reminder only exists when the server has been given a [mail server](install.
 
 New products start with the packaging you used last. If you nearly always store bags, set "Packaging when storing" under "More", "Management and settings" to "Bag". It counts for this device, with and without a login. Products the app already knows keep their own packaging.
 
+If the best-before date is missing when you save, the app asks: enter it, let the AI read it from a photo, or store without a date. At first it does not ask about frozen food, and never about homemade food with a label, where the day of storing counts. Change or switch this off for this device under "Ask for a missing best-before date".
+
 ## Eaten or thrown away
 
-What you take out counts as eaten. If it ended up in the bin, tap "Thrown away" in the message that follows, or later under "More", "Recently taken out". The year in review then shows what often ends up in the bin.
+What you take out counts as eaten. For the bin there is a button with a bin right next to "Take 1". For parts of an amount it says "Throw away". If you tapped the wrong one, change it under "More", "Recently taken out". The year in review then shows what often ends up in the bin.
 
 ## As an app on your phone
 

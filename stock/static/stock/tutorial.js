@@ -34,7 +34,6 @@ const answers = {
     done.taken = true;
     return { withdrawal: { item, quantity }, left: item.quantity, short: false };
   },
-  waste: () => ({}),
   undo: ({ withdrawal: { item, quantity } }) => {
     item.quantity += quantity;
     if (!practice.state.items.includes(item)) practice.state.items.push(item);
@@ -82,7 +81,7 @@ async function api(name, data) {
 }
 
 // What is chosen here must not change the own page.
-const chosen = new Map();
+const chosen = new Map([["ask-date", "never"]]); // the guide does not know that question
 memory.get = (key) => chosen.get(key) ?? null;
 memory.set = (key, value) => chosen.set(key, String(value));
 page.images = "";

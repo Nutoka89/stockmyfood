@@ -401,6 +401,7 @@ def take(user, data):
         unit=item.unit,
         taken_on=timezone.localdate(),
         taken_by=signed_in(user),
+        wasted=data.get("wasted") is True,
     )
 
 
