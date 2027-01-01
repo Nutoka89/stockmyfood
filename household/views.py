@@ -1,3 +1,4 @@
+import json
 from functools import wraps
 
 from django.conf import settings
@@ -8,9 +9,11 @@ from django.contrib.auth.decorators import login_not_required
 from django.contrib.auth.views import redirect_to_login
 from django.core.exceptions import NON_FIELD_ERRORS, PermissionDenied
 from django.db import connection, transaction
-from django.http import Http404, HttpResponse
+from django.http import Http404, HttpResponse, JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
-from django.urls import reverse_lazy
+from django.template import loader
+from django.templatetags.static import static
+from django.urls import reverse, reverse_lazy
 from django.utils import translation
 from django.utils.crypto import constant_time_compare
 from django.utils.decorators import method_decorator
@@ -67,6 +70,64 @@ def owner_required(view):
 def health(request):
     connection.ensure_connection()
     return HttpResponse("ok", content_type="text/plain")
+
+
+@login_not_required
+@require_safe
+def manifest(request):
+    """What a phone needs to put the app on its home screen."""
+    home, icon = reverse("home"), "household/icon-{}.png".format
+    shortcuts = [
+        (_("Store"), f"{home}#in"),
+        (_("Take out"), f"{home}#out"),
+        (_("Shopping list"), reverse("shopping")),
+    ]
+    data = {
+        "id": home,
+        "name": "StockMyFood",
+        "short_name": "StockMyFood",
+        "start_url": home,
+        "scope": home,
+        "display": "standalone",
+        "background_color": "#eef4f6",
+        "theme_color": "#eef4f6",
+        "icons": [
+            {"src": static(icon(192)), "sizes": "192x192", "type": "image/png"},
+            {"src": static(icon(512)), "sizes": "512x512", "type": "image/png"},
+            {
+                "src": static(icon("full")),
+                "sizes": "512x512",
+                "type": "image/png",
+                "purpose": "maskable",
+            },
+        ],
+        "shortcuts": [{"name": name, "url": url} for name, url in shortcuts],
+    }
+    return JsonResponse(data, content_type="application/manifest+json")
+
+
+@login_not_required
+@require_safe
+def worker(request):
+    """Keeps the lists readable without reception. From here it is in charge of all pages."""
+    files = ("household/style.css", "household/app.js", "stock/stock.css", "stock/basics.js")
+    files += ("stock/list.js", "stock/stock.js", "stock/shopping.js")
+    context = {
+        # Changes with every file, so that phones fetch the new ones.
+        "version": " ".join(static(name) for name in files) + f" {settings.VERSION}",
+        "offline": reverse("offline"),
+        "pages": [reverse("home"), reverse("shopping")],
+        "lists": [reverse("api_state"), reverse("api_shopping")],
+        "texts": reverse("texts"),
+        "files": static(""),
+    }
+    code = loader.render_to_string("household/worker.js", {"settings": json.dumps(context)})
+    return HttpResponse(code, content_type="text/javascript")
+
+
+@require_safe
+def offline(request):
+    return render(request, "household/offline.html")
 
 
 choose_language = login_not_required(set_language)
@@ -254,6 +315,11 @@ class PasswordResetConfirmView(auth_views.PasswordResetConfirmView):
 def more(request):
     context = {"claude": assistant.status(), "to_buy": len(shopping.to_buy())}
     return render(request, "household/more.html", context)
+
+
+@require_safe
+def phone_app(request):
+    return render(request, "household/phone_app.html")
 
 
 @require_safe

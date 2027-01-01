@@ -11,20 +11,34 @@ def years(today):
     return sorted({*found.distinct(), today.year}, reverse=True)
 
 
+def ranking(entries, key):
+    first = sorted(entries.items(), key=lambda pair: (-pair[1][key], pair[0]))[:TOP]
+    return [
+        {
+            "name": entry["name"],
+            "times": entry["times"],
+            "amounts": [(plain(quantity), unit) for unit, quantity in entry["amounts"].items()],
+        }
+        for _name, entry in first
+    ]
+
+
 def review(year, today, area=None):
     taken = Withdrawal.objects.filter(undone=False, taken_on__year=year).select_related("item")
     waiting = Item.objects.in_stock().exclude(age=Item.Age.UNKNOWN).select_related("area")
     if area:
         taken, waiting = taken.filter(item__area=area), waiting.filter(area=area)
-    used, stays = {}, []
+    used, thrown, stays = {}, {}, []
     for withdrawal in taken.order_by("pk"):
         item, unit = withdrawal.item, Unit(withdrawal.unit)
-        entry = used.setdefault(
-            item.name.casefold(), {"name": item.name, "amounts": {}, "weight": 0}
+        kind = thrown if withdrawal.wasted else used
+        entry = kind.setdefault(
+            item.name.casefold(), {"name": item.name, "amounts": {}, "weight": 0, "times": 0}
         )
         entry["amounts"][unit] = entry["amounts"].get(unit, 0) + withdrawal.quantity
         # To compare them, a weighed amount counts as one.
         entry["weight"] += 1 if unit.is_measured else withdrawal.quantity
+        entry["times"] += 1
         if item.age != Item.Age.UNKNOWN:
             stays.append(
                 {
@@ -37,19 +51,14 @@ def review(year, today, area=None):
     longest = {}
     for stay in sorted(stays, key=lambda stay: -stay["days"]):
         longest.setdefault(stay["name"].casefold(), stay)
-    top = sorted(used.items(), key=lambda pair: (-pair[1]["weight"], pair[0]))[:TOP]
     return {
         "times": len(taken),
-        "products": len(used),
+        "products": len({*used, *thrown}),
+        "wasted": sum(entry["times"] for entry in thrown.values()),
         "average": round(sum(stay["days"] for stay in stays) / len(stays)) if stays else None,
         "estimated": any(stay["estimated"] for stay in stays),
-        "top": [
-            {
-                "name": entry["name"],
-                "amounts": [(plain(quantity), unit) for unit, quantity in entry["amounts"].items()],
-            }
-            for _name, entry in top
-        ],
+        "top": ranking(used, "weight"),
+        "thrown": ranking(thrown, "times"),
         "longest": list(longest.values())[:LONGEST],
         "waiting": waiting.order_by("stored_on", "pk")[:LONGEST] if year == today.year else [],
     }

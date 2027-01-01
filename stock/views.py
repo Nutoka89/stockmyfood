@@ -33,7 +33,7 @@ from . import (
     sharing,
     shopping,
 )
-from .api import note_put_back
+from .api import note_put_back, note_waste
 from .forms import (
     AreaForm,
     EmptyForm,
@@ -250,7 +250,14 @@ def survey(request):
 
 
 def history(request):
-    """What was taken out last, to put it back."""
+    """What was taken out last, to put it back or to say that it was thrown away."""
+    if request.method == "POST" and "wasted" in request.POST:
+        data = {"withdrawal": request.POST["wasted"], "wasted": request.POST.get("on") == "1"}
+        try:
+            note_waste(request, services.waste(request.user, data))
+        except services.StockError as error:
+            messages.error(request, str(error))
+        return redirect("history")
     if request.method == "POST":
         try:
             item = services.undo(request.user, {"withdrawal": request.POST.get("withdrawal")})

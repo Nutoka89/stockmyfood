@@ -34,6 +34,7 @@ const answers = {
     done.taken = true;
     return { withdrawal: { item, quantity }, left: item.quantity, short: false };
   },
+  waste: () => ({}),
   undo: ({ withdrawal: { item, quantity } }) => {
     item.quantity += quantity;
     if (!practice.state.items.includes(item)) practice.state.items.push(item);

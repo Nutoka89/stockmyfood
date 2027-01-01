@@ -1,0 +1,18 @@
+{% extends "household/base.html" %}{% load i18n %}
+{% block header %}<div class="bar"><a class="plain" href="{% url 'manage' %}">{% translate "Back" %}</a><h1>{% translate "As an app on your phone" %}</h1><span></span></div>{% endblock %}
+{% block content %}
+<p>{% translate "StockMyFood gets its own symbol on the home screen and opens in full screen. There is nothing to download from a store." %}</p>
+<button type="button" class="primary wide" id="install" hidden>{% translate "Install now" %}</button>
+<h2>iPhone, iPad</h2>
+<ol class="steps"><li>{% translate "Open this page in Safari and tap the share symbol, the square with the arrow. It may be behind the three dots." %}</li>
+<li>{% translate "Choose “Add to Home Screen”. You may have to scroll down or tap “More” first." %}</li>
+<li>{% translate "If there is a switch “Open as Web App”, leave it on. Then tap “Add”." %}</li></ol>
+<p class="muted">{% translate "The new app does not know you yet, so you log in once more." %}</p>
+<h2>Android</h2>
+<ol class="steps"><li>{% translate "Open this page in Chrome and tap the three dots." %}</li>
+<li>{% translate "Choose “Add to home screen” and then “Install”." %}</li></ol>
+<h2>{% translate "Without reception" %}</h2>
+<div id="offline-yes"><p>{% translate "The stock and the shopping list can still be read, as they were last time. On the shopping list you can also tick things off, it is passed on later. Everything else needs a connection." %}</p>
+<p class="muted">{% translate "For this, a copy of both lists is kept on this device. It is deleted when you log out." %}</p></div>
+<p class="message warn" id="offline-no" hidden>{% translate "Here this does not work, because the app runs over http. Browsers only keep pages for later when the address starts with https://. The symbol on the home screen works anyway." %}</p>
+{% endblock %}

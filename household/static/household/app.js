@@ -52,3 +52,25 @@ document.querySelectorAll("[data-reveal]").forEach((button) => {
   button.addEventListener("click", () => show(field.type === "password"));
   field.form.addEventListener("submit", () => show(false));
 });
+
+// The worker keeps the two lists on the phone, see worker.js. Browsers want https for it.
+const workerAddress = document.documentElement.dataset.worker;
+if ("serviceWorker" in navigator && workerAddress) {
+  navigator.serviceWorker.register(workerAddress).catch(() => {});
+} else if ("caches" in window && !workerAddress) {
+  caches.delete("stockmyfood"); // signed out
+  localStorage.removeItem("stockmyfood-ticks");
+}
+
+// The page that explains how to put the app on the home screen
+const install = document.getElementById("install");
+if (install) {
+  const offline = "serviceWorker" in navigator;
+  document.getElementById("offline-yes").hidden = !offline;
+  document.getElementById("offline-no").hidden = offline;
+  window.addEventListener("beforeinstallprompt", (event) => {
+    event.preventDefault();
+    install.hidden = false;
+    install.onclick = () => { install.hidden = true; event.prompt(); };
+  });
+}

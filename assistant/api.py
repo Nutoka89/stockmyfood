@@ -18,6 +18,12 @@ def recognize(request, data):
 
 
 @json_post
+def date(request, data):
+    note(request, "ai_date")
+    return jobs.run(lambda: {"date": services.read_date(data)})
+
+
+@json_post
 def suggest(request, data):
     note(request, "ai_suggest")
     return jobs.run(lambda: {"product": services.suggest(data)})

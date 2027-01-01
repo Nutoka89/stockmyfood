@@ -4,6 +4,10 @@ from . import views
 from .access import only_with_account
 
 urlpatterns = [
+    path("manifest.webmanifest", views.manifest, name="manifest"),
+    path("worker.js", views.worker, name="worker"),
+    path("offline/", views.offline, name="offline"),
+    path("app/", views.phone_app, name="phone_app"),
     path("more/", views.more, name="more"),
     path("manage/", views.manage, name="manage"),
     path("language/", views.choose_language, name="choose_language"),

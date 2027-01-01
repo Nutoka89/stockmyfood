@@ -12,6 +12,7 @@ urlpatterns = [
     path("details/", views.details, name="details"),
     path("api/job/", api.job, name="api_job"),
     path("api/recognize/", api.recognize, name="api_recognize"),
+    path("api/date/", api.date, name="api_date"),
     path("api/suggest/", api.suggest, name="api_suggest"),
     path("api/recipes/", api.recipes, name="api_recipes"),
     path("api/details/", api.details, name="api_details"),

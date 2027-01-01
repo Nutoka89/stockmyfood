@@ -78,18 +78,20 @@ Runs at home on your own server, on every phone in the household, without an app
 - 🧊 Freezers, fridges, shelves and cellars, with compartments that have codes of their own.
 - 🍲 Labels with QR codes for homemade food, printed ahead on sheets.
 - 📦 The packaging is already chosen: the last one you used or a fixed one, different on every device.
+- 🗑️ Eaten or thrown away? One tap when taking out, and the year in review shows what often ends up in the bin.
 - ⭐ Favorites for what you buy or cook again and again.
 
 **Together**
 - 👨‍👩‍👧 Everyone joins with an invitation link. Or do without logins at home.
 - 🛒 One shopping list for everyone: what runs low is on it by itself, the rest you write down and tick off in the shop.
+- 📱 An app on your home screen if you like, without a store. Stock and shopping list can be read without reception.
 - ⏰ A short email once a week with everything to use up soon. Everyone switches it on for themselves.
 - ✉️ Forgot your password? With your own mail server you get a link by email and, if you like, a code for every new device. [How to set it up](docs/install.md)
 - 🗣️ English, German and French, for each person.
 - 🎓 A tutorial with made-up stock for everyone who is new.
 
 **Optional AI**
-- ✨ Recognises products in photos, fills in brand and category, suggests recipes. If a barcode is unknown, the app asks by itself whether the AI should help.
+- ✨ Recognises products in photos, reads the best-before date, fills in brand and category, suggests recipes. If a barcode is unknown, the app asks by itself whether the AI should help.
 - 🔑 With your own key for an [AI service](docs/guide.md#ai), or [a model on your own computer](docs/local-models.md).
 - 🚦 A daily limit keeps the costs in check. Everything else works without an AI.
 

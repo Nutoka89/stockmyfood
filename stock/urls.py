@@ -41,6 +41,7 @@ urlpatterns = [
     path("api/add/", api.add, name="api_add"),
     path("api/edit/", api.edit, name="api_edit"),
     path("api/take/", api.take, name="api_take"),
+    path("api/waste/", api.waste, name="api_waste"),
     path("api/undo/", api.undo, name="api_undo"),
     path("api/move/", api.move, name="api_move"),
     path("api/delete/", api.delete, name="api_delete"),

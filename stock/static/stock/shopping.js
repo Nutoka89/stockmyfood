@@ -50,10 +50,15 @@ async function sync() {
   if (busy) return;
   busy = true;
   try {
-    do await passOn(); while (Object.keys(ticks).length);
+    let reached = true;
+    try {
+      while (Object.keys(ticks).length) await passOn();
+    } catch {
+      reached = false; // the list may still be on this device
+    }
     const before = added, news = await api("shopping");
-    if (before === added) ({ entries } = news);
-    $("buy-offline").hidden = true;
+    if (before === added && (reached || !entries.length)) ({ entries } = news);
+    $("buy-offline").hidden = reached && !savedAt;
   } catch (error) {
     if (error.offline) $("buy-offline").hidden = false;
     else toast(error.message);

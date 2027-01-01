@@ -3,9 +3,21 @@ async function refresh() {
   try {
     Object.assign(state, await api("state"));
     render();
+    showAge();
   } catch (error) {
     toast(error.message);
   }
+}
+
+// Without reception the last list is still there to read. Then ask again until it is current.
+let again;
+function showAge() {
+  $("offline").hidden = !savedAt;
+  clearTimeout(again);
+  if (!savedAt) return;
+  const time = new Date(savedAt).toLocaleString(locale, { dateStyle: "short", timeStyle: "short" });
+  $("offline").textContent = fill(gettext("No connection. This is the stock as of %(time)s, to read only."), { time });
+  again = setTimeout(() => { if (!document.querySelector("dialog[open]")) refresh(); else showAge(); }, 10000);
 }
 
 // ---------- Taking out and moving ----------
@@ -21,17 +33,20 @@ async function takeOut(item, part = false) {
   try {
     const result = await api("take", { id: item.id, quantity });
     const text = result.left ? gettext("%(amount)s %(name)s taken, %(left)s left") : gettext("%(amount)s %(name)s taken");
+    const change = (name, data, message) => async () => {
+      try {
+        await api(name, { withdrawal: result.withdrawal, ...data });
+        toast(...message());
+      } catch (error) {
+        toast(error.message);
+      }
+      await refresh();
+    };
     const short = result.short ? ` ${gettext("It is on the shopping list now.")}` : "";
     toast(fill(text, { amount: amountText(quantity, item.unit), name: item.name, left: amountText(result.left, item.unit) }) + (short && `.${short}`),
-      gettext("Undo"), async () => {
-        try {
-          await api("undo", { withdrawal: result.withdrawal });
-          toast(gettext("Put back"));
-        } catch (error) {
-          toast(error.message);
-        }
-        await refresh();
-      });
+      [gettext("Thrown away"), change("waste", { wasted: true }, () => [gettext("Noted as thrown away"),
+        [gettext("Undo"), change("waste", { wasted: false }, () => [gettext("Noted as eaten")])]])],
+      [gettext("Undo"), change("undo", {}, () => [gettext("Put back")])]);
     return true;
   } catch (error) {
     toast(error.message);
@@ -353,6 +368,7 @@ function hasGaps(item) {
 function offerClaude() {
   const { item } = editing, wanted = state.claude.enabled && (!item || hasGaps(item));
   $("claude-photo-label").hidden = !wanted || !state.claude.left;
+  $("date-photo-label").hidden = !state.claude.enabled || !state.claude.left;
   $("claude-photo-label").classList.toggle("primary", !$("editor-form").elements.name.value);
   $("claude-limit").hidden = !wanted || state.claude.left > 0 || !$("photo-ask").hidden;
   $("claude-limit").textContent = limitText();
@@ -472,7 +488,33 @@ function onPhoto(input, use) {
     if (file) use(file);
   };
 }
+
+// The date is filled in, but only saved with the rest of the form.
+async function readDate(file) {
+  const context = editing, field = $("f-use-by"), before = field.value;
+  const say = (...parts) => { $("date-note").hidden = false; $("date-note").replaceChildren(...parts); };
+  say(...waiting(gettext("The AI is reading the date …")));
+  $("date-photo-label").hidden = true;
+  try {
+    const { large } = await shrinkPhoto(file);
+    const { date } = await askClaude("date", { photo: large });
+    if (!isOpen(context)) return;
+    if (!date) say(gettext("No date could be read. Go closer and try again, or enter it yourself."));
+    else if (field.value !== before) say(fill(gettext("In the photo it says %(date)s."), { date: dateText(date) }));
+    else {
+      field.value = date;
+      say(fill(gettext("Read from the photo: %(date)s. Please compare it with the package, then save."), { date: dateText(date) }));
+    }
+  } catch (error) {
+    if (isOpen(context)) say(error.message);
+  } finally {
+    await refresh();
+    if (isOpen(context)) offerClaude();
+  }
+}
+
 onPhoto("claude-photo", recognize);
+onPhoto("date-photo", readDate);
 onPhoto("scan-claude", (file) => { closeScan(); openEditor({}); recognize(file); });
 onPhoto("own-photo", async (file) => {
   const context = editing;

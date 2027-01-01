@@ -274,6 +274,17 @@ def undo(request, data):
     return {"id": item.pk}
 
 
+@json_post
+def waste(request, data):
+    note_waste(request, services.waste(request.user, data))
+    return {}
+
+
+def note_waste(request, taken):
+    event = "wasted" if taken.wasted else "not_wasted"
+    note(request, event, name=taken.item.name, quantity=taken.quantity, unit=taken.unit)
+
+
 def note_put_back(request, withdrawal):
     taken = Withdrawal.objects.select_related("item").get(pk=withdrawal)
     note(request, "put_back", name=taken.item.name, quantity=taken.quantity, unit=taken.unit)

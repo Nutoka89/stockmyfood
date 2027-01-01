@@ -1,5 +1,5 @@
 {% load i18n static %}{% get_current_language as language %}<!doctype html>
-<html lang="{{ language }}">
+<html lang="{{ language }}"{% if user.is_authenticated or user.is_guest %} data-worker="{% url 'worker' %}"{% endif %}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -9,6 +9,9 @@
 <title>{% block title %}StockMyFood{% endblock %}</title>
 <link rel="icon" href="{% static 'household/icon.svg' %}" type="image/svg+xml">
 <link rel="apple-touch-icon" href="{% static 'household/icon-180.png' %}">
+<link rel="manifest" href="{% url 'manifest' %}">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="StockMyFood">
 <link rel="stylesheet" href="{% static 'household/style.css' %}">
 <script src="{% static 'household/app.js' %}" defer></script>
 {% block head %}{% endblock %}</head>

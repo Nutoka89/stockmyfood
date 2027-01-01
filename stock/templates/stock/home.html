@@ -14,6 +14,7 @@
 <div id="stock" data-api="{% url 'home' %}api/" data-claude="{% url 'ai' %}api/" data-remote="{% if not claude.local %}1{% endif %}" data-images="{% url 'home' %}images/" data-offer="{% url 'share_list' %}" data-token="{{ csrf_token }}">
 <a class="button wide" id="survey" href="{% url 'survey' %}" hidden>{% translate "First stocktaking is running: stop" %}</a>
 <div class="areas" id="areas" role="group" aria-label="{% translate 'Storage place' %}"></div>
+<p id="offline" class="message warn" role="status" hidden></p>
 <p id="summary" class="muted"></p>
 <a class="button wide" id="shopping" href="{% url 'shopping' %}" hidden></a>
 <a class="button wide" id="share" href="{% url 'share_list' %}" hidden></a>
@@ -99,7 +100,9 @@
 <div class="chips" id="ages" role="group" aria-labelledby="age-title"></div></div>
 <label for="f-stored" id="stored-label"></label><input id="f-stored" name="stored_on" type="date"><input name="age" type="hidden">
 <button type="button" class="plain" id="age-ask">{% translate "Only roughly known" %}</button></div>
-<div class="field"><label for="f-use-by">{% translate "Best before" %}</label><input id="f-use-by" name="use_by" type="date"></div>
+<div class="field"><label for="f-use-by">{% translate "Best before" %}</label><input id="f-use-by" name="use_by" type="date">
+<label class="button" id="date-photo-label" hidden>{% translate "Read the date from a photo" %}<input id="date-photo" class="file" type="file" accept="image/*" capture="environment"></label>
+<p class="muted" id="date-note" role="status" hidden></p></div>
 <details><summary>{% translate "More details" %}</summary>
 <div class="field" id="minimum-box"><label for="f-minimum">{% translate "Always keep at least" %}</label><input id="f-minimum" name="minimum" inputmode="decimal" autocomplete="off" aria-describedby="minimum-help">
 <div class="help" id="minimum-help">{% translate "If there is less in all storage places together, it appears on the shopping list. Empty means never." %}</div></div>
@@ -135,5 +138,5 @@
 <div class="top"><div class="bar"><h2 id="viewer-title"></h2><button type="button" class="plain" data-close>{% translate "Close" %}</button></div></div>
 <img alt="{% translate 'Picture of the product' %}">
 </dialog>
-<div id="toast" role="status" hidden><span></span><button type="button"></button></div>
+<div id="toast" role="status" hidden></div>
 {% endblock %}

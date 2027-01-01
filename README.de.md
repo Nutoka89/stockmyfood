@@ -78,18 +78,20 @@ Läuft zu Hause auf deinem eigenen Server und auf jedem Handy im Haushalt, ganz 
 - 🧊 Gefrierschränke, Kühlschränke, Regale und Keller, mit Fächern, die eigene Codes haben.
 - 🍲 Etiketten mit QR-Code für Selbstgemachtes, bogenweise auf Vorrat gedruckt.
 - 📦 Die Verpackungsart ist schon vorausgewählt: die zuletzt gewählte oder eine feste, auf jedem Gerät anders.
+- 🗑️ Gegessen oder weggeworfen? Ein Tipp beim Entnehmen, und der Jahresrückblick zeigt, was oft im Müll landet.
 - ⭐ Favoriten für alles, was du immer wieder kaufst oder kochst.
 
 **Gemeinsam**
 - 👨‍👩‍👧 Alle kommen über einen Einladungslink dazu. Zu Hause geht es auch ganz ohne Anmeldung.
 - 🛒 Eine Einkaufsliste für alle: Was knapp wird, steht von selbst darauf, den Rest schreibt ihr dazu und hakt ihn im Laden ab.
+- 📱 Auf Wunsch als App auf dem Startbildschirm, ohne Store. Vorrat und Einkaufsliste sind auch ohne Empfang lesbar.
 - ⏰ Einmal in der Woche eine kurze E-Mail mit allem, was bald wegmuss. Jede Person schaltet sie selbst ein.
 - ✉️ Passwort vergessen? Mit deinem eigenen Mailserver kommt ein Link per E-Mail und auf Wunsch ein Code für jedes neue Gerät. [So richtest du es ein](docs/install.de.md)
 - 🗣️ Deutsch, Englisch und Französisch, für jede Person einzeln.
 - 🎓 Ein Tutorial mit ausgedachtem Vorrat für alle, die neu sind.
 
 **KI, wenn du willst**
-- ✨ Erkennt Produkte auf Fotos, ergänzt Marke und Kategorie und schlägt Rezepte vor. Ist ein Barcode unbekannt, fragt die App von selbst, ob die KI helfen soll.
+- ✨ Erkennt Produkte auf Fotos, liest das Ablaufdatum ab, ergänzt Marke und Kategorie und schlägt Rezepte vor. Ist ein Barcode unbekannt, fragt die App von selbst, ob die KI helfen soll.
 - 🔑 Mit eigenem Schlüssel für einen [KI-Dienst](docs/guide.de.md#ki) oder mit [einem Modell auf deinem eigenen Rechner](docs/local-models.de.md).
 - 🚦 Ein Tageslimit hält die Kosten im Griff. Alles andere geht auch ohne KI.
 

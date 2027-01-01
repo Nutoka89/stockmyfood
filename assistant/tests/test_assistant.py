@@ -5,9 +5,11 @@ from unittest.mock import patch
 
 from django.test import override_settings
 from django.urls import reverse
+from django.utils import timezone
 
 from assistant import chatgpt, claude, config, services
 from assistant.models import Usage
+from household.models import Household
 from stock.icons import clean_drawing
 from stock.models import Asked, Favorite, Item, Product
 from stock.services import StockError
@@ -173,6 +175,32 @@ class PhotoTest(ClaudeTestCase):
         for photo in ("", "%%", base64.b64encode(b"GIF89a").decode()):
             self.post("api_recognize", 400, area=self.pantry.pk, photo=photo)
         self.assertEqual(self.asked, [])
+
+    def read(self, day, month, year, text="EXP"):
+        self.answers.append({"text": text, "day": day, "month": month, "year": year})
+        return self.post("api_date", photo=PHOTO)["date"]
+
+    def test_date(self):
+        year = timezone.localdate().year + 1
+        for printed, expected in (
+            ((5, 1, year), f"{year}-01-05"),
+            ((5, 1, year - 2000), f"{year}-01-05"),
+            ((0, 11, year), f"{year}-11-30"),
+            ((0, 0, year), f"{year}-12-31"),
+            ((31, 2, year), ""),
+            ((1, 13, year), ""),
+            ((0, 13, year), ""),
+            ((1, 1, 1999), ""),
+            ((0, 0, 0), ""),
+        ):
+            with self.subTest(printed):
+                self.assertEqual(self.read(*printed), expected)
+        self.assertEqual(self.read(5, 1, year, text=""), "")
+        self.assertIn("erst der Tag", self.asked[0][-1])
+        Household.objects.update(country="US")
+        self.read(5, 1, year)
+        self.assertIn("erst der Monat", self.asked[-1][-1])
+        self.post("api_date", 400, photo="nonsense")
 
     def test_photo_becomes_the_picture(self):
         item = self.add(photo=PHOTO, ai_seen=True)

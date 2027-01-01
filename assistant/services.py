@@ -9,13 +9,16 @@ import logging
 import re
 import threading
 import time
+from calendar import monthrange
 from concurrent.futures import Future, ThreadPoolExecutor
+from datetime import date
 
 from django.db import connection, transaction
 from django.db.models import Case, F, Sum, Value, When
 from django.utils import timezone, translation
 from django.utils.translation import gettext as _
 
+from household.models import Household
 from stock import backup
 from stock.icons import clean_drawing
 from stock.images import decode_jpeg, read_image
@@ -177,16 +180,45 @@ def known_categories():
 # A photo of the product
 
 
-def recognize(data):
+def photo_to_look_at(data):
     current = require_model()
     if current.is_local and not current.local_vision:
         text = _("%(model)s cannot see pictures. An owner can choose another model.")
         raise StockError(text % {"model": current.local_model}, 409)
-    area = read_area(data)
     try:
-        photo = decode_jpeg(data.get("photo"))
+        return decode_jpeg(data.get("photo"))
     except ValueError:
         raise StockError(_("The photo could not be read.")) from None
+
+
+def last_day(found):
+    """The printed date. No day means the end of the month, no month the end of the year."""
+    try:
+        day, month, year = (int(found.get(key) or 0) for key in ("day", "month", "year"))
+        year += 2000 if 0 < year < 100 else 0
+        month = month or 12
+        day = day or monthrange(year, month)[1]
+        read = date(year, month, day)
+    except (TypeError, ValueError, OverflowError):  # also an impossible month
+        return None
+    # Anything else has been misread.
+    return read if abs(read.year - timezone.localdate().year) <= 20 else None
+
+
+def read_date(data):
+    """The best-before date in a photo. It is only shown, the person still has to save it."""
+    photo = photo_to_look_at(data)
+    country = Household.objects.get().country
+    order = prompts.DATE_ORDER.get(country, prompts.USUAL_ORDER)
+    task = prompts.DATE.replace("{order}", order)
+    found = ask([photo, task], prompts.DATE_SCHEMA, max_tokens=4000, timeout=30, retries=1)
+    read = last_day(found) if found.get("text") else None
+    return read.isoformat() if read else ""
+
+
+def recognize(data):
+    photo = photo_to_look_at(data)
+    area = read_area(data)
     task = prompts.localized(prompts.PHOTO_OF[area.kind] + "\n" + prompts.PHOTO) + used_tags()
     if is_product_code(code := str(data.get("code") or "")):
         task += "\n\n" + prompts.BARCODE.format(code=code)

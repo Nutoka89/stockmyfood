@@ -33,6 +33,7 @@ Optional. An owner opens "More", "Management and settings", "AI account" and cho
 It then
 
 - recognises products in photos and suggests name, brand, category and tags,
+- reads the best-before date from a photo. You compare it with the package, then save it,
 - adds missing details after a scan (can be switched off) or for the whole stock,
 - suggests recipes from what should be used first,
 - draws symbols for storage places.
@@ -59,7 +60,7 @@ New people find a tutorial on their list for two weeks, later under "More", "Man
 
 ## Shopping list
 
-Under "More", "Shopping list" you write down what you need and tick it off in the shop. Everyone in the household has the same list and sees changes within seconds. Ticked entries stay for a day, in case you tapped the wrong one. If the connection breaks in the shop, you can go on ticking things off on the open list. The app passes it on once it has reception again.
+Under "More", "Shopping list" you write down what you need and tick it off in the shop. Everyone in the household has the same list and sees changes within seconds. Ticked entries stay for a day, in case you tapped the wrong one. If the connection breaks in the shop, you can go on ticking things off. The app passes it on once it has reception again.
 
 Products with a barcode can have a minimum, set under "More details" when storing or editing. The app counts all storage places together and puts what has fallen below it on the list by itself. Once enough is bought and stored, it disappears again.
 
@@ -73,11 +74,21 @@ The reminder only exists when the server has been given a [mail server](install.
 
 - An entry can be remembered as a favorite. Favorites are offered while storing, for things that are bought or cooked again and again.
 - "First stocktaking" is for what is already in the freezer. While it is on, storing asks for the rough age on all phones. The setup offers it at the end, later it is under "More", "Management and settings". For a single thing, tap "Only roughly known" when storing. Estimates are always shown as such.
-- "More", "Management and settings", "Year in review" shows what was used most and what stayed longest. "Stock as a table" downloads a CSV file.
+- "More", "Management and settings", "Year in review" shows what was used most, what often ends up in the bin and what stayed longest. "Stock as a table" downloads a CSV file.
 
 ## Packaging to begin with
 
 New products start with the packaging you used last. If you nearly always store bags, set "Packaging when storing" under "More", "Management and settings" to "Bag". It counts for this device, with and without a login. Products the app already knows keep their own packaging.
+
+## Eaten or thrown away
+
+What you take out counts as eaten. If it ended up in the bin, tap "Thrown away" in the message that follows, or later under "More", "Recently taken out". The year in review then shows what often ends up in the bin.
+
+## As an app on your phone
+
+The app can have its own symbol on the home screen and then runs in full screen, without any store. How to do it on iPhone and Android is explained under "More", "Management and settings", "As an app on your phone".
+
+Without reception you can still read the stock and the shopping list as they were last time, and tick things off on the shopping list. For this the app has to run over [https](install.md), browsers do not allow it over http. The copy of the two lists is on the phone and is deleted when you log out. Product pictures are not part of it.
 
 ## Labels
 

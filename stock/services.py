@@ -485,3 +485,15 @@ def remove_favorite(user, data):
         favorite.delete()
         drop_later(favorite.image)
     return favorite
+
+
+@transaction.atomic
+def waste(user, data):
+    """Note whether something that was taken out ended up in the bin."""
+    withdrawal = Withdrawal.objects.select_related("item").filter(pk=read_id(data, "withdrawal"))
+    withdrawal = withdrawal.filter(undone=False).first()
+    if not withdrawal:
+        raise StockError(_("This has already been put back."), 409)
+    withdrawal.wasted = data.get("wasted") is True
+    withdrawal.save(update_fields=["wasted"])
+    return withdrawal

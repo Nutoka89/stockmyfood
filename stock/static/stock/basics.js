@@ -15,6 +15,8 @@ function el(tag, props = {}, ...children) {
 
 const fill = (text, values) => interpolate(text, values, true);
 
+let savedAt = ""; // when the list on the screen was current, if it comes from the worker
+
 async function api(name, data, base = page.api) {
   let response;
   try {
@@ -32,6 +34,7 @@ async function api(name, data, base = page.api) {
     return new Promise(() => {});
   }
   const body = await response.json().catch(() => ({}));
+  if (!data) savedAt = response.headers.get("X-Saved-At") || "";
   if (!response.ok) throw new Error(body.error || gettext("That did not work. Please reload the page."));
   return body;
 }
@@ -49,17 +52,16 @@ const memory = {
 };
 
 let toastTimer;
-function toast(message, action = "", onAction = null) {
-  const box = $("toast"), button = box.querySelector("button");
-  box.querySelector("span").textContent = message;
-  button.hidden = !action;
-  button.textContent = action;
-  button.onclick = () => { box.hidden = true; onAction(); };
+// With any number of actions: [text, what to do]
+function toast(message, ...actions) {
+  const box = $("toast");
+  box.replaceChildren(el("span", { textContent: message }), ...actions.map(([textContent, run]) =>
+    el("button", { type: "button", textContent, onclick: () => { box.hidden = true; run(); } })));
   // An open dialog covers everything else, so the message moves into it.
   ([...document.querySelectorAll("dialog[open]")].pop() || document.body).append(box);
   box.hidden = false;
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => { box.hidden = true; }, action ? 8000 : 4000);
+  toastTimer = setTimeout(() => { box.hidden = true; }, actions.length ? 8000 : 4000);
 }
 
 function closeDialog(dialog) {

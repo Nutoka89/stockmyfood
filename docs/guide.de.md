@@ -33,6 +33,7 @@ Freiwillig. Ein Besitzer öffnet „Mehr“, „Verwalten und Einstellungen“, 
 Sie
 
 - erkennt Produkte auf Fotos und schlägt Name, Marke, Kategorie und Schlagwörter vor,
+- liest das Ablaufdatum von einem Foto ab. Du vergleichst es mit der Packung und speicherst es dann,
 - ergänzt fehlende Angaben nach einem Scan (abschaltbar) oder für den ganzen Vorrat,
 - schlägt Rezepte vor, passend zu dem, was zuerst verbraucht werden sollte,
 - zeichnet Symbole für Lagerorte.
@@ -59,7 +60,7 @@ Wer neu ist, findet zwei Wochen lang ein Tutorial über der Vorratsliste, späte
 
 ## Einkaufsliste
 
-Unter „Mehr“, „Einkaufsliste“ schreibst du auf, was du brauchst, und hakst es im Laden ab. Alle im Haushalt haben dieselbe Liste und sehen Änderungen nach wenigen Sekunden. Abgehaktes bleibt noch einen Tag stehen, falls du dich vertippt hast. Reißt im Laden die Verbindung ab, kannst du auf der geöffneten Liste weiter abhaken. Die App überträgt es, sobald sie wieder Empfang hat.
+Unter „Mehr“, „Einkaufsliste“ schreibst du auf, was du brauchst, und hakst es im Laden ab. Alle im Haushalt haben dieselbe Liste und sehen Änderungen nach wenigen Sekunden. Abgehaktes bleibt noch einen Tag stehen, falls du dich vertippt hast. Reißt im Laden die Verbindung ab, kannst du weiter abhaken. Die App überträgt es, sobald sie wieder Empfang hat.
 
 Produkte mit Barcode können einen Mindestbestand haben. Du legst ihn beim Einlagern oder Bearbeiten unter „Weitere Angaben“ fest. Die App zählt alle Lagerorte zusammen und setzt von selbst auf die Liste, was darunter gefallen ist. Hast du genug nachgekauft und eingelagert, verschwindet es wieder.
 
@@ -73,11 +74,21 @@ Die Erinnerung gibt es nur, wenn auf dem Server ein [Mailserver eingetragen](ins
 
 - Einen Eintrag kannst du dir als Favorit merken. Favoriten werden beim Einlagern angeboten, für alles, was du immer wieder kaufst oder kochst.
 - Die „Ersterfassung“ ist für das, was schon im Gefrierschrank liegt. Solange sie läuft, fragt das Einlagern auf allen Handys nach dem ungefähren Alter. Die Einrichtung bietet sie am Ende an, später steht sie unter „Mehr“, „Verwalten und Einstellungen“. Für ein einzelnes Stück tippst du beim Einlagern auf „Nur ungefähr bekannt“. Schätzungen sind immer als solche zu erkennen.
-- „Mehr“, „Verwalten und Einstellungen“, „Jahresrückblick“ zeigt, was am meisten verbraucht wurde und was am längsten lag. „Vorrat als Tabelle“ lädt eine CSV-Datei herunter.
+- „Mehr“, „Verwalten und Einstellungen“, „Jahresrückblick“ zeigt, was am meisten verbraucht wurde, was oft im Müll landet und was am längsten lag. „Vorrat als Tabelle“ lädt eine CSV-Datei herunter.
 
 ## Vorausgewählte Verpackungsart
 
 Neue Produkte beginnen mit der Verpackungsart, die du zuletzt gewählt hast. Lagerst du fast immer Beutel ein, stellst du unter „Mehr“, „Verwalten und Einstellungen“ die „Verpackungsart beim Einlagern“ auf „Beutel“. Das gilt für dieses Gerät, mit und ohne Anmeldung. Ist ein Produkt schon bekannt, bleibt seine eigene Verpackungsart.
+
+## Gegessen oder weggeworfen
+
+Was du entnimmst, gilt als gegessen. Ist es im Müll gelandet, tippst du in der Meldung danach auf „Weggeworfen“, oder später unter „Mehr“, „Zuletzt entnommen“. Der Jahresrückblick zeigt dann, was oft im Müll landet.
+
+## Als App aufs Handy
+
+Die App bekommt auf Wunsch ein eigenes Symbol auf dem Startbildschirm und läuft dann im Vollbild, ganz ohne Store. Wie das auf iPhone und Android geht, steht unter „Mehr“, „Verwalten und Einstellungen“, „Als App aufs Handy“.
+
+Ohne Empfang kannst du Vorrat und Einkaufsliste weiter lesen, so wie sie zuletzt waren, und auf der Einkaufsliste abhaken. Dafür muss die App über [https](install.de.md) laufen, über http erlauben Browser das nicht. Die Kopie der beiden Listen liegt auf dem Handy und wird beim Abmelden gelöscht. Produktbilder gehören nicht dazu.
 
 ## Etiketten
 

@@ -6,12 +6,16 @@
 {% if areas|length > 1 %}<nav class="chips" aria-label="{% translate 'Storage place' %}"><a class="button" href="?year={{ year }}"{% if not area %} aria-current="true"{% endif %}>{% translate "All" %}</a>{% for choice in areas %}<a class="button" href="?year={{ year }}&amp;area={{ choice.pk }}"{% if choice == area %} aria-current="true"{% endif %}>{{ choice.name }}</a>{% endfor %}</nav>{% endif %}
 {% if times %}<ul class="rows">
 <li><div><span class="text">{% translate "Taken out" %}</span><strong>{% blocktranslate count n=times %}{{ n }} time{% plural %}{{ n }} times{% endblocktranslate %}</strong></div></li>
+{% if wasted %}<li><div><span class="text">{% translate "Thrown away" %}</span><strong>{% blocktranslate count n=wasted %}{{ n }} time{% plural %}{{ n }} times{% endblocktranslate %}</strong></div></li>{% endif %}
 <li><div><span class="text">{% translate "Different products" %}</span><strong>{{ products }}</strong></div></li>
 {% if average is not None %}<li><div><span class="text">{% translate "In stock on average" %}</span><strong>{% if estimated %}{% translate "approx." %} {% endif %}{% blocktranslate count n=average %}{{ n }} day{% plural %}{{ n }} days{% endblocktranslate %}</strong></div></li>{% endif %}
 </ul>
-<h2>{% translate "Used most" %}</h2>
+{% if top %}<h2>{% translate "Used most" %}</h2>
 <ul class="rows">{% for entry in top %}<li><div><span class="text">{{ entry.name }}</span><strong>{% for quantity, unit in entry.amounts %}{% amount quantity unit %}{% if not forloop.last %}, {% endif %}{% endfor %}</strong></div></li>{% endfor %}</ul>
-{% if longest %}<h2>{% translate "In stock longest before it was used" %}</h2>
+{% endif %}
+{% if thrown %}<h2>{% translate "Often ends up in the bin" %}</h2>
+<ul class="rows">{% for entry in thrown %}<li><div><span class="text"><strong>{{ entry.name }}</strong><small>{% for quantity, unit in entry.amounts %}{% amount quantity unit %}{% if not forloop.last %}, {% endif %}{% endfor %}</small></span><strong>{% blocktranslate count n=entry.times %}{{ n }} time{% plural %}{{ n }} times{% endblocktranslate %}</strong></div></li>{% endfor %}</ul>{% endif %}
+{% if longest %}<h2>{% translate "In stock longest before it was taken out" %}</h2>
 <ul class="rows">{% for stay in longest %}<li><div><span class="text"><strong>{{ stay.name }}</strong><small>{% blocktranslate with date=stay.taken_on|date:"SHORT_DATE_FORMAT" %}taken out on {{ date }}{% endblocktranslate %}</small></span><strong>{% if stay.estimated %}{% translate "approx." %} {% endif %}{% blocktranslate count n=stay.days %}{{ n }} day{% plural %}{{ n }} days{% endblocktranslate %}</strong></div></li>{% endfor %}</ul>{% endif %}
 {% else %}<p>{% translate "Nothing has been taken out in this year yet." %}</p>{% endif %}
 {% if waiting %}<h2>{% translate "In stock longest right now" %}</h2>

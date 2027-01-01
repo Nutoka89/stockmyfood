@@ -1,0 +1,7 @@
+{% extends "household/base.html" %}{% load i18n %}
+{% block header %}<p class="brand">{% include "household/brand.html" %}</p>{% endblock %}
+{% block content %}<h1>{% translate "No connection" %}</h1>
+<p>{% translate "This page needs a connection to the app. You can still read your stock and the shopping list." %}</p>
+<a class="button primary wide" href="{% url 'shopping' %}">{% translate "Shopping list" %}</a>
+<a class="button wide" href="{% url 'home' %}">{% translate "Stock" %}</a>{% endblock %}
+{% block nav %}{% endblock %}

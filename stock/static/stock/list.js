@@ -31,7 +31,7 @@ const categorySymbol = (category) => symbol(kindOf(category)[2], "kind");
 // Without a picture the symbol of the category stands in.
 function picture(item) {
   return el("span", { className: "picture" }, item.image
-    ? el("img", { src: page.images + item.image, alt: "", loading: "lazy" }) : categorySymbol(item.category));
+    ? el("img", { src: page.images + item.image, alt: "", loading: "lazy", onerror: ({ target }) => target.replaceWith(categorySymbol(item.category)) }) : categorySymbol(item.category));
 }
 
 // ---------- Storage places ----------

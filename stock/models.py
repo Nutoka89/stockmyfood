@@ -307,6 +307,7 @@ class Withdrawal(models.Model):
         settings.AUTH_USER_MODEL, on_delete=models.SET_NULL, null=True, related_name="+"
     )
     undone = models.BooleanField(default=False)
+    wasted = models.BooleanField(default=False)  # thrown away instead of used
 
     def __str__(self):
         return f"{self.quantity} {self.unit}, {self.taken_on}"

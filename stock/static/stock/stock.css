@@ -136,8 +136,9 @@ summary { min-height: 48px; padding: 14px 0 0; color: var(--accent); font-weight
   z-index: 9;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 12px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px 10px;
   max-width: 560px;
   margin: auto;
   padding: 10px 10px 10px 16px;
@@ -145,6 +146,7 @@ summary { min-height: 48px; padding: 14px 0 0; color: var(--accent); font-weight
   background: #10303c;
   color: #fff;
 }
+#toast span { flex: 1 1 11em; }
 #toast button { flex: none; border-color: #fff6; background: none; color: #fff; }
 .symbols { display: grid; grid-template-columns: repeat(auto-fill, minmax(52px, 1fr)); gap: 8px; margin-top: 6px; }
 .symbols button { padding: 0; }
@@ -183,3 +185,6 @@ summary { min-height: 48px; padding: 14px 0 0; color: var(--accent); font-weight
 .tick input { flex: none; width: 26px; height: 26px; margin: 0; accent-color: var(--accent); }
 .tick :checked + .text { color: var(--muted); text-decoration: line-through; }
 #buy-form { margin: 0 0 12px; }
+.taken div { flex-wrap: wrap; }
+.taken .text { flex-basis: 100%; }
+#date-photo-label { position: relative; margin-top: 8px; }

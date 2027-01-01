@@ -218,3 +218,5 @@ nav ~ footer { padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
 .log dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; margin: 0; padding: 0 16px 12px; font-size: .9rem; }
 .log dd { min-width: 0; margin: 0; }
 .log :focus-visible { outline-offset: -3px; }
+.steps { margin: 8px 0; padding-left: 24px; }
+.steps li + li { margin-top: 6px; }

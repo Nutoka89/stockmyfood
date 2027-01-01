@@ -25,6 +25,9 @@ SILENT = {
     "image",
     "api_job",
     "api_shopping",
+    "manifest",
+    "worker",
+    "offline",
     "choose_language",
 }  # parts of a page
 BREAK = CLEAN_EVERY = 600  # seconds
