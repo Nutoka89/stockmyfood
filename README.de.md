@@ -15,7 +15,7 @@ Läuft zu Hause auf deinem eigenen Server und auf jedem Handy im Haushalt, ganz 
 
 ## So sieht es aus
 
-<p align="center"><img src="docs/images/de/demo.webp" alt="Animation: einen Beutel Erbsen scannen, Menge und Fach wählen, speichern und in der Liste finden" width="300"></p>
+<p align="center"><img src="docs/images/de/demo.webp" alt="Animation: einen Beutel Erbsen scannen, Menge und Fach wählen, speichern, in der Liste finden und entnehmen" width="300"></p>
 
 <p align="center">„Einlagern“ öffnen, Packung vor die Kamera halten, speichern. Entnehmen geht genauso.</p>
 
@@ -39,7 +39,7 @@ Läuft zu Hause auf deinem eigenen Server und auf jedem Handy im Haushalt, ganz 
 </td>
 <td width="33%" valign="top" align="center">
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/de/shopping-dark.webp"><img src="docs/images/de/shopping-light.webp" alt="Einkaufsliste mit Mindestmengen" width="100%"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/de/shopping-dark.webp"><img src="docs/images/de/shopping-light.webp" alt="Einkaufsliste mit eigenen Einträgen und allem, was knapp ist" width="100%"></picture>
 
 **Nie mehr leer**<br>Was knapp wird, steht auf der Einkaufsliste.
 
@@ -55,7 +55,7 @@ Läuft zu Hause auf deinem eigenen Server und auf jedem Handy im Haushalt, ganz 
 </td>
 <td width="33%" valign="top" align="center">
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/de/review-dark.webp"><img src="docs/images/de/review-light.webp" alt="Jahresrückblick mit den meistverbrauchten Produkten" width="100%"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/de/review-dark.webp"><img src="docs/images/de/review-light.webp" alt="Jahresrückblick mit Verbrauchtem und Weggeworfenem" width="100%"></picture>
 
 **Dein Jahr**<br>Was du oft isst und was zu lange liegt.
 

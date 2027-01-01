@@ -15,7 +15,7 @@ Runs at home on your own server, on every phone in the household, without an app
 
 ## See it in action
 
-<p align="center"><img src="docs/images/demo.webp" alt="Animation: scan a bag of peas, choose the amount and drawer, save, and find it in the list" width="300"></p>
+<p align="center"><img src="docs/images/demo.webp" alt="Animation: scan a bag of peas, choose the amount and drawer, save, find it in the list and take it out" width="300"></p>
 
 <p align="center">Open "Store", hold the package in front of the camera, save. Taking out works the same way.</p>
 
@@ -39,7 +39,7 @@ Runs at home on your own server, on every phone in the household, without an app
 </td>
 <td width="33%" valign="top" align="center">
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/shopping-dark.webp"><img src="docs/images/shopping-light.webp" alt="Shopping list with minimum amounts" width="100%"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/shopping-dark.webp"><img src="docs/images/shopping-light.webp" alt="Shopping list with own entries and everything that runs low" width="100%"></picture>
 
 **Never run out**<br>What runs low lands on the shopping list.
 
@@ -55,7 +55,7 @@ Runs at home on your own server, on every phone in the household, without an app
 </td>
 <td width="33%" valign="top" align="center">
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/review-dark.webp"><img src="docs/images/review-light.webp" alt="Year in review with the products used most" width="100%"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/review-dark.webp"><img src="docs/images/review-light.webp" alt="Year in review with what was used and what was thrown away" width="100%"></picture>
 
 **Year in review**<br>What you use and what stays too long.
 
