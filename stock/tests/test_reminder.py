@@ -103,7 +103,7 @@ class ReminderTest(StockTestCase):
     def test_otherwise_language_of_the_device(self):
         self.store("Milch", 3)
         german = {"headers": {"accept-language": "de"}}
-        with patch("household.forms.timezone.localdate", return_value=FRIDAY):
+        with patch("household.models.timezone.localdate", return_value=FRIDAY):
             self.client.post(reverse("reminder"), {"reminder": 4}, **german)
         self.assertEqual(self.send()[0].subject, "Das sollte bald weg")
 
@@ -125,10 +125,50 @@ class ReminderTest(StockTestCase):
         self.owner.refresh_from_db()
         self.assertIsNone(self.owner.reminder)
 
+    def choose(self, who, day="", people=()):
+        self.client.force_login(who)
+        return self.client.post(reverse("reminder"), {"reminder": day, "people": list(people)})
+
+    def test_owners_choose_who_else_gets_it(self):
+        anna = User.objects.create_user("anna@example.com", "Anna", "x")
+        self.client.force_login(self.owner)
+        self.assertContains(self.client.get(reverse("reminder")), "anna@example.com")
+        self.choose(self.owner, 2, [anna.pk])
+        for person, day in ((self.owner, 2), (anna, 2), (self.member, None)):
+            person.refresh_from_db()
+            self.assertEqual(person.reminder, day)
+        self.choose(self.owner, "", [anna.pk, self.member.pk])
+        for person, day in ((self.owner, None), (anna, 2), (self.member, 4)):
+            person.refresh_from_db()
+            self.assertEqual(person.reminder, day)
+
+    def test_nobody_gets_it_against_their_will(self):
+        link = reminder.mail.absolute_url("reminder_off", *reminder.mail.reminder_code(self.member))
+        for switch_off in (lambda: self.choose(self.member), lambda: self.client.post(link)):
+            self.choose(self.member, 4)
+            switch_off()
+            self.choose(self.owner, 2, [self.member.pk])
+            page = self.client.get(reverse("reminder"))
+            self.assertContains(page, "the only one who can switch it on again")
+            self.member.refresh_from_db()
+            self.assertIsNone(self.member.reminder)
+        self.choose(self.member, 4)
+        self.choose(self.owner, 2)  # taken off by an owner, so that can be undone
+        self.choose(self.owner, 2, [self.member.pk])
+        self.member.refresh_from_db()
+        self.assertEqual(self.member.reminder, 2)
+
+    def test_members_choose_only_for_themselves(self):
+        self.client.force_login(self.member)
+        self.assertNotContains(self.client.get(reverse("reminder")), "owner@example.com")
+        self.choose(self.member, 4, [self.owner.pk])
+        self.owner.refresh_from_db()
+        self.assertIsNone(self.owner.reminder)
+
     def test_choosing_today_sends_today_but_an_earlier_day_waits(self):
         self.store("Milk", 3)
         for day, count in ((3, 0), (4, 1)):
-            with patch("household.forms.timezone.localdate", return_value=FRIDAY):
+            with patch("household.models.timezone.localdate", return_value=FRIDAY):
                 self.client.post(reverse("reminder"), {"reminder": day})
             self.assertEqual(len(self.send()), count)
 

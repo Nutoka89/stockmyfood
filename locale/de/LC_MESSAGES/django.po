@@ -2,7 +2,7 @@
 msgid ""
 msgstr ""
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2027-01-01 13:13+0100\n"
+"POT-Creation-Date: 2027-01-01 13:39+0100\n"
 "Language: de\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -356,7 +356,7 @@ msgid "Back"
 msgstr "Zurück"
 
 #: assistant/templates/assistant/details.html:7
-#: household/templates/household/manage.html:16 log/texts.py:134
+#: household/templates/household/manage.html:16 log/texts.py:136
 msgid "Add missing details"
 msgstr "Angaben ergänzen"
 
@@ -619,7 +619,7 @@ msgid "On a computer at home, for example with Ollama"
 msgstr "Auf einem Rechner zu Hause, zum Beispiel mit Ollama"
 
 #: assistant/templates/assistant/recipes.html:7
-#: household/templates/household/more.html:6 log/texts.py:140
+#: household/templates/household/more.html:6 log/texts.py:142
 msgid "Recipe ideas"
 msgstr "Rezeptideen"
 
@@ -729,7 +729,7 @@ msgid "The AI is off."
 msgstr "Die KI ist aus."
 
 #: assistant/views.py:68 assistant/views.py:114 household/views.py:353
-#: household/views.py:366 household/views.py:427 household/views.py:482
+#: household/views.py:371 household/views.py:432 household/views.py:487
 #: log/views.py:116 stock/views.py:156 stock/views.py:220
 msgid "Saved."
 msgstr "Gespeichert."
@@ -831,70 +831,70 @@ msgstr "Vereinigte Staaten"
 msgid "Any, names in the language of the app"
 msgstr "Beliebig, Namen in der Sprache der App"
 
-#: household/forms.py:24
+#: household/forms.py:21
 msgid "Email address or password is wrong."
 msgstr "E-Mail-Adresse oder Passwort ist falsch."
 
-#: household/forms.py:25
+#: household/forms.py:22
 msgid "Too many attempts. Please try again in 15 minutes."
 msgstr "Zu viele Versuche. Bitte in 15 Minuten noch einmal probieren."
 
-#: household/forms.py:42 household/models.py:70
+#: household/forms.py:39 household/models.py:70
 msgid "Email address"
 msgstr "E-Mail-Adresse"
 
-#: household/forms.py:48
+#: household/forms.py:45
 msgid "Code from the email"
 msgstr "Code aus der E-Mail"
 
-#: household/forms.py:63 stock/forms.py:143
+#: household/forms.py:60 stock/forms.py:143
 msgid "Password"
 msgstr "Passwort"
 
-#: household/forms.py:69
+#: household/forms.py:66
 msgid "Repeat password"
 msgstr "Passwort wiederholen"
 
-#: household/forms.py:90
+#: household/forms.py:87
 msgid "The two passwords are not the same."
 msgstr "Die beiden Passwörter sind nicht gleich."
 
-#: household/forms.py:113
+#: household/forms.py:110
 msgid "Repeat email address"
 msgstr "E-Mail-Adresse wiederholen"
 
-#: household/forms.py:121
+#: household/forms.py:118
 msgid "The two email addresses are not the same."
 msgstr "Die beiden E-Mail-Adressen sind nicht gleich."
 
-#: household/forms.py:128 household/models.py:24
+#: household/forms.py:125 household/models.py:24
 msgid "Where you shop"
 msgstr "Wo du einkaufst"
 
-#: household/forms.py:132
+#: household/forms.py:129
 msgid ""
 "Open Food Facts then gives product names as they are on the packages there."
 msgstr ""
 "Open Food Facts nennt Produkte dann so, wie sie dort auf der Packung "
 "stehen."
 
-#: household/forms.py:139 household/models.py:23
+#: household/forms.py:136 household/models.py:23
 msgid "Household name"
 msgstr "Name des Haushalts"
 
-#: household/forms.py:143
+#: household/forms.py:140
 msgid "Do you want to sign in to use the stock?"
 msgstr "Soll man sich für den Vorrat anmelden?"
 
-#: household/forms.py:145
+#: household/forms.py:142
 msgid "Yes, everyone has an account"
 msgstr "Ja, jeder hat ein Konto"
 
-#: household/forms.py:146
+#: household/forms.py:143
 msgid "No, everyone in the home network can use it"
 msgstr "Nein, jeder im Heimnetz kann ihn benutzen"
 
-#: household/forms.py:152
+#: household/forms.py:149
 msgid ""
 "Without signing in, anyone in your network can see and change the stock. "
 "Settings, backups and people always need your account. You can change this "
@@ -904,35 +904,51 @@ msgstr ""
 "Einstellungen, Sicherungen und Personen brauchen immer dein Konto. Du "
 "kannst das später ändern."
 
-#: household/forms.py:183 household/models.py:76
+#: household/forms.py:180 household/models.py:76
 msgid "Language"
 msgstr "Sprache"
 
-#: household/forms.py:184
+#: household/forms.py:181
 msgid "As on the device"
 msgstr "Wie auf dem Gerät"
 
-#: household/forms.py:188 household/forms.py:241
+#: household/forms.py:185 household/forms.py:274
 msgid "Current password"
 msgstr "Aktuelles Passwort"
 
-#: household/forms.py:192
+#: household/forms.py:189
 msgid "Only needed to change the email address."
 msgstr "Nur nötig, wenn du die E-Mail-Adresse änderst."
 
-#: household/forms.py:207
+#: household/forms.py:204
 msgid "Please enter your current password."
 msgstr "Bitte dein aktuelles Passwort eingeben."
 
-#: household/forms.py:218
+#: household/forms.py:224
+msgid "For me"
+msgstr "Für mich"
+
+#: household/forms.py:225
 msgid "Never"
 msgstr "Nie"
 
-#: household/forms.py:236 household/models.py:75 household/models.py:150
+#: household/forms.py:233
+msgid "For others in the household"
+msgstr "Für andere im Haushalt"
+
+#: household/forms.py:239
+msgid ""
+"They get it on the same day as you, or on Fridays if you do not get it. "
+"Everyone can choose another day or switch it off."
+msgstr ""
+"Sie bekommen sie am selben Tag wie du, oder freitags, wenn du sie nicht "
+"bekommst. Jede Person kann einen anderen Tag wählen oder sie ausschalten."
+
+#: household/forms.py:269 household/models.py:75 household/models.py:159
 msgid "Role"
 msgstr "Rolle"
 
-#: household/forms.py:252
+#: household/forms.py:285
 msgid "This password is wrong."
 msgstr "Dieses Passwort stimmt nicht."
 
@@ -1005,7 +1021,7 @@ msgid ""
 "\n"
 "To your stock: %(link)s\n"
 "\n"
-"You get this email because you switched the reminder on. Switch it off: %(off)s"
+"You get this email because the weekly reminder is switched on for you. Switch it off: %(off)s"
 msgstr ""
 "Hallo %(name)s,\n"
 "\n"
@@ -1015,7 +1031,7 @@ msgstr ""
 "\n"
 "Zu deinem Vorrat: %(link)s\n"
 "\n"
-"Du bekommst diese E-Mail, weil du die Erinnerung eingeschaltet hast. Ausschalten: %(off)s"
+"Du bekommst diese E-Mail, weil die wöchentliche Erinnerung für dich eingeschaltet ist. Ausschalten: %(off)s"
 
 #: household/models.py:41
 msgid "Owner"
@@ -1057,13 +1073,13 @@ msgstr "Jeden Sonntag"
 msgid "This email address is already in use."
 msgstr "Diese E-Mail-Adresse wird schon verwendet."
 
-#: household/models.py:74 log/texts.py:151 stock/export.py:27
+#: household/models.py:74 log/texts.py:153 stock/export.py:27
 #: stock/models.py:63 stock/models.py:103 stock/templates/stock/home.html:88
 msgid "Name"
 msgstr "Name"
 
 #: household/models.py:79 household/templates/household/own_account.html:5
-#: household/templates/household/reminder_off.html:2 log/texts.py:141
+#: household/templates/household/reminder_off.html:2 log/texts.py:143
 msgid "Reminder by email"
 msgstr "Erinnerung per E-Mail"
 
@@ -1080,7 +1096,7 @@ msgstr "Frag einen Besitzer deines Haushalts."
 msgid "To the start page"
 msgstr "Zur Startseite"
 
-#: household/templates/404.html:2 log/texts.py:123
+#: household/templates/404.html:2 log/texts.py:125
 msgid "Page not found"
 msgstr "Seite nicht gefunden"
 
@@ -1089,7 +1105,7 @@ msgid "The link is wrong or no longer valid."
 msgstr "Der Link ist falsch oder nicht mehr gültig."
 
 #: household/templates/household/account.html:2
-#: household/templates/household/own_account.html:1 log/texts.py:130
+#: household/templates/household/own_account.html:1 log/texts.py:132
 msgid "Your account"
 msgstr "Dein Konto"
 
@@ -1285,7 +1301,7 @@ msgid "Send a new code"
 msgstr "Neuen Code schicken"
 
 #: household/templates/household/manage.html:2
-#: household/templates/household/more.html:10 log/texts.py:138
+#: household/templates/household/more.html:10 log/texts.py:140
 msgid "Management and settings"
 msgstr "Verwalten und Einstellungen"
 
@@ -1310,7 +1326,7 @@ msgstr "Läuft gerade"
 msgid "Enter what is already in the freezer"
 msgstr "Erfassen, was schon eingefroren ist"
 
-#: household/templates/household/manage.html:7 log/texts.py:142
+#: household/templates/household/manage.html:7 log/texts.py:144
 #: stock/templates/stock/review.html:3
 msgid "Year in review"
 msgstr "Jahresrückblick"
@@ -1319,7 +1335,7 @@ msgstr "Jahresrückblick"
 msgid "What was used and how long it was there"
 msgstr "Verbrauch und Lagerdauer"
 
-#: household/templates/household/manage.html:8 log/texts.py:139
+#: household/templates/household/manage.html:8 log/texts.py:141
 msgid "Print labels"
 msgstr "Etiketten drucken"
 
@@ -1336,7 +1352,7 @@ msgid "CSV file for Excel, Numbers and others"
 msgstr "CSV-Datei für Excel, Numbers und andere"
 
 #: household/templates/household/manage.html:10
-#: household/templates/household/manage.html:42 log/texts.py:143
+#: household/templates/household/manage.html:42 log/texts.py:145
 msgid "Share with Open Food Facts"
 msgstr "Mit Open Food Facts teilen"
 
@@ -1401,7 +1417,7 @@ msgstr "Nur mit dem Konto eines Besitzers."
 msgid "Applies to the whole household. Only owners see it."
 msgstr "Gilt für den ganzen Haushalt. Nur Besitzer sehen es."
 
-#: household/templates/household/manage.html:41 log/texts.py:131
+#: household/templates/household/manage.html:41 log/texts.py:133
 msgid "AI account"
 msgstr "KI-Konto"
 
@@ -1445,7 +1461,7 @@ msgstr "Aus, jeder im Netz kann den Vorrat nutzen"
 msgid "On, everyone needs an account"
 msgstr "An, jeder braucht ein Konto"
 
-#: household/templates/household/manage.html:44 log/texts.py:133
+#: household/templates/household/manage.html:44 log/texts.py:135
 #: stock/templates/stock/backups.html:2
 msgid "Backups"
 msgstr "Sicherungen"
@@ -1462,7 +1478,7 @@ msgstr "Protokoll"
 msgid "Who opened or changed what, and when"
 msgstr "Wer wann was geöffnet oder geändert hat"
 
-#: household/templates/household/manage.html:46 log/texts.py:137
+#: household/templates/household/manage.html:46 log/texts.py:139
 msgid "Import data from another server"
 msgstr "Daten von einem anderen Server importieren"
 
@@ -1475,7 +1491,7 @@ msgid "Help"
 msgstr "Hilfe"
 
 #: household/templates/household/manage.html:49
-#: household/templates/household/phone_app.html:2 log/texts.py:136
+#: household/templates/household/phone_app.html:2 log/texts.py:138
 msgid "As an app on your phone"
 msgstr "Als App aufs Handy"
 
@@ -1483,7 +1499,7 @@ msgstr "Als App aufs Handy"
 msgid "Own symbol, full screen, readable without reception"
 msgstr "Eigenes Symbol, Vollbild, ohne Empfang lesbar"
 
-#: household/templates/household/manage.html:50 log/texts.py:146
+#: household/templates/household/manage.html:50 log/texts.py:148
 #: stock/templates/stock/tutorial.html:4
 msgid "Tutorial"
 msgstr "Tutorial"
@@ -1539,7 +1555,7 @@ msgstr "Mehr"
 
 #: household/templates/household/more.html:5
 #: household/templates/household/offline.html:5 household/views.py:83
-#: log/texts.py:145 stock/templates/stock/shopping.html:7
+#: log/texts.py:147 stock/templates/stock/shopping.html:7
 msgid "Shopping list"
 msgstr "Einkaufsliste"
 
@@ -1548,7 +1564,7 @@ msgstr "Einkaufsliste"
 msgid "Move"
 msgstr "Umlagern"
 
-#: household/templates/household/more.html:8 log/texts.py:135
+#: household/templates/household/more.html:8 log/texts.py:137
 #: stock/templates/stock/history.html:3
 msgid "Recently taken out"
 msgstr "Zuletzt entnommen"
@@ -1772,12 +1788,17 @@ msgstr ""
 "wenn etwas wegmuss."
 
 #: household/templates/household/reminder.html:4
+#, python-format
 msgid ""
-"This is for you only. Everyone decides for themselves. Every email has a "
-"link to switch it off."
+"%(name)s has switched it off and is the only one who can switch it on "
+"again."
 msgstr ""
-"Das gilt nur für dich, jede Person entscheidet selbst. In jeder E-Mail "
-"steht ein Link zum Ausschalten."
+"%(name)s hat sie ausgeschaltet. Nur diese Person selbst kann sie wieder "
+"einschalten."
+
+#: household/templates/household/reminder.html:5
+msgid "Every email has a link to switch it off."
+msgstr "In jeder E-Mail ist ein Link zum Ausschalten."
 
 #: household/templates/household/reminder_off.html:3
 msgid ""
@@ -1872,36 +1893,36 @@ msgstr "Du gehörst schon zu diesem Haushalt."
 msgid "Password changed. You can log in now."
 msgstr "Passwort geändert. Du kannst dich jetzt anmelden."
 
-#: household/views.py:397
+#: household/views.py:402
 msgid "You are the only owner. Make somebody else an owner first."
 msgstr ""
 "Du bist der einzige Besitzer. Mach zuerst jemand anderen zum Besitzer."
 
-#: household/views.py:401
+#: household/views.py:406
 msgid "Your account is deleted."
 msgstr "Dein Konto ist gelöscht."
 
-#: household/views.py:412
+#: household/views.py:417
 msgid "Password changed. Other devices have to log in again."
 msgstr "Passwort geändert. Andere Geräte müssen sich neu anmelden."
 
-#: household/views.py:441
+#: household/views.py:446
 msgid "The stock works without a login now."
 msgstr "Der Vorrat ist jetzt ohne Anmeldung nutzbar."
 
-#: household/views.py:441
+#: household/views.py:446
 msgid "A login is needed now."
 msgstr "Jetzt ist eine Anmeldung nötig."
 
-#: household/views.py:467
+#: household/views.py:472
 msgid "Invitation withdrawn."
 msgstr "Einladung zurückgezogen."
 
-#: household/views.py:479 household/views.py:506
+#: household/views.py:484 household/views.py:511
 msgid "The household needs at least one owner."
 msgstr "Der Haushalt braucht mindestens einen Besitzer."
 
-#: household/views.py:509
+#: household/views.py:514
 #, python-format
 msgid "%(name)s was removed."
 msgstr "%(name)s wurde entfernt."
@@ -2387,188 +2408,198 @@ msgstr "Erinnerung per E-Mail eingeschaltet"
 msgid "Reminder by email switched off"
 msgstr "Erinnerung per E-Mail ausgeschaltet"
 
-#: log/texts.py:94
+#: log/texts.py:92
+#, python-format
+msgid "Reminder by email switched on for %(name)s"
+msgstr "Erinnerung per E-Mail für %(name)s eingeschaltet"
+
+#: log/texts.py:93
+#, python-format
+msgid "Reminder by email switched off for %(name)s"
+msgstr "Erinnerung per E-Mail für %(name)s ausgeschaltet"
+
+#: log/texts.py:96
 #, python-format
 msgid "Reminder by email switched off with the link: %(name)s"
 msgstr "Erinnerung per E-Mail über den Link ausgeschaltet: %(name)s"
 
-#: log/texts.py:96
+#: log/texts.py:98
 #, python-format
 msgid "Reminder sent to %(name)s"
 msgstr "Erinnerung an %(name)s gesendet"
 
-#: log/texts.py:97
+#: log/texts.py:99
 #, python-format
 msgid "Reminder to %(name)s could not be sent"
 msgstr "Erinnerung an %(name)s konnte nicht gesendet werden"
 
-#: log/texts.py:98
+#: log/texts.py:100
 msgid "Password changed"
 msgstr "Passwort geändert"
 
-#: log/texts.py:99
+#: log/texts.py:101
 msgid "Password set with a link"
 msgstr "Passwort über einen Link neu gesetzt"
 
-#: log/texts.py:100
+#: log/texts.py:102
 msgid "Link for a new password requested by email"
 msgstr "Link für ein neues Passwort per E-Mail angefordert"
 
-#: log/texts.py:101
+#: log/texts.py:103
 msgid "Invitation created"
 msgstr "Einladung erstellt"
 
-#: log/texts.py:102
+#: log/texts.py:104
 msgid "Invitation withdrawn"
 msgstr "Einladung zurückgezogen"
 
-#: log/texts.py:103
+#: log/texts.py:105
 #, python-format
 msgid "Role of %(name)s changed"
 msgstr "Rolle von %(name)s geändert"
 
-#: log/texts.py:104
+#: log/texts.py:106
 #, python-format
 msgid "Link for a new password created for %(name)s"
 msgstr "Link für ein neues Passwort erstellt für %(name)s"
 
-#: log/texts.py:105
+#: log/texts.py:107
 #, python-format
 msgid "%(name)s removed from the household"
 msgstr "%(name)s aus dem Haushalt entfernt"
 
-#: log/texts.py:106
+#: log/texts.py:108
 msgid "Household changed"
 msgstr "Haushalt geändert"
 
-#: log/texts.py:107
+#: log/texts.py:109
 msgid "Login switched off"
 msgstr "Anmeldung ausgeschaltet"
 
-#: log/texts.py:108
+#: log/texts.py:110
 msgid "Login switched on"
 msgstr "Anmeldung eingeschaltet"
 
-#: log/texts.py:110
+#: log/texts.py:112
 msgid "Log settings changed"
 msgstr "Protokoll eingestellt"
 
-#: log/texts.py:111
+#: log/texts.py:113
 msgid "Read the log"
 msgstr "Protokoll angesehen"
 
-#: log/texts.py:112
+#: log/texts.py:114
 msgid "Log cleared"
 msgstr "Protokoll geleert"
 
-#: log/texts.py:113
+#: log/texts.py:115
 msgid "Started"
 msgstr "Gestartet"
 
-#: log/texts.py:114
+#: log/texts.py:116
 #, python-format
 msgid "Started, version %(version)s"
 msgstr "Gestartet, Version %(version)s"
 
-#: log/texts.py:116
+#: log/texts.py:118
 msgid "Opened StockMyFood"
 msgstr "StockMyFood geöffnet"
 
-#: log/texts.py:117
+#: log/texts.py:119
 msgid "Came back to StockMyFood"
 msgstr "StockMyFood wieder geöffnet"
 
-#: log/texts.py:118
+#: log/texts.py:120
 #, python-format
 msgid "Opened: %(page)s"
 msgstr "Geöffnet: %(page)s"
 
-#: log/texts.py:119
+#: log/texts.py:121
 msgid "Loaded the stock"
 msgstr "Bestand geladen"
 
-#: log/texts.py:120
+#: log/texts.py:122
 msgid "Request"
 msgstr "Abfrage"
 
-#: log/texts.py:122
+#: log/texts.py:124
 #, python-format
 msgid "Did not work: %(message)s"
 msgstr "Nicht ausgeführt: %(message)s"
 
-#: log/texts.py:124
+#: log/texts.py:126
 msgid "Not allowed"
 msgstr "Nicht erlaubt"
 
-#: log/texts.py:125
+#: log/texts.py:127
 msgid "Error in the app"
 msgstr "Fehler in der App"
 
-#: log/texts.py:132 stock/templates/stock/areas.html:2
+#: log/texts.py:134 stock/templates/stock/areas.html:2
 #: stock/templates/stock/import_done.html:6
 msgid "Storage places"
 msgstr "Lagerorte"
 
-#: log/texts.py:144 stock/forms.py:96
+#: log/texts.py:146 stock/forms.py:96
 #: stock/templates/stock/import_done.html:7
 msgid "Compartments"
 msgstr "Fächer"
 
-#: log/texts.py:150 stock/export.py:31 stock/templates/stock/home.html:92
+#: log/texts.py:152 stock/export.py:31 stock/templates/stock/home.html:92
 msgid "Amount"
 msgstr "Menge"
 
-#: log/texts.py:152 stock/export.py:28 stock/forms.py:160
+#: log/texts.py:154 stock/export.py:28 stock/forms.py:160
 #: stock/templates/stock/home.html:64 stock/templates/stock/home.html:109
 msgid "Brand"
 msgstr "Marke"
 
-#: log/texts.py:153 stock/export.py:29 stock/templates/stock/home.html:65
+#: log/texts.py:155 stock/export.py:29 stock/templates/stock/home.html:65
 #: stock/templates/stock/home.html:110
 msgid "Category"
 msgstr "Kategorie"
 
-#: log/texts.py:154 stock/export.py:34 stock/templates/stock/home.html:56
+#: log/texts.py:156 stock/export.py:34 stock/templates/stock/home.html:56
 #: stock/templates/stock/home.html:63
 msgid "Compartment"
 msgstr "Fach"
 
-#: log/texts.py:155
+#: log/texts.py:157
 msgid "Stored on"
 msgstr "Eingelagert am"
 
-#: log/texts.py:156 stock/export.py:37 stock/templates/stock/home.html:62
+#: log/texts.py:158 stock/export.py:37 stock/templates/stock/home.html:62
 #: stock/templates/stock/home.html:103
 msgid "Best before"
 msgstr "Haltbar bis"
 
-#: log/texts.py:157 stock/export.py:30 stock/templates/stock/home.html:66
+#: log/texts.py:159 stock/export.py:30 stock/templates/stock/home.html:66
 msgid "Tags"
 msgstr "Tags"
 
-#: log/texts.py:158 stock/export.py:38 stock/templates/stock/home.html:67
+#: log/texts.py:160 stock/export.py:38 stock/templates/stock/home.html:67
 #: stock/templates/stock/home.html:112
 msgid "Note"
 msgstr "Notiz"
 
-#: log/texts.py:159
+#: log/texts.py:161
 msgid "Picture"
 msgstr "Bild"
 
-#: log/texts.py:160
+#: log/texts.py:162
 msgid "Label"
 msgstr "Etikett"
 
-#: log/texts.py:173
+#: log/texts.py:175
 msgid "empty"
 msgstr "leer"
 
-#: log/texts.py:187
+#: log/texts.py:189
 #, python-format
 msgid "%(field)s: %(new)s instead of %(old)s"
 msgstr "%(field)s: %(new)s statt %(old)s"
 
-#: log/texts.py:193
+#: log/texts.py:195
 msgid "nothing changed"
 msgstr "nichts geändert"
 

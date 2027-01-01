@@ -89,6 +89,8 @@ EVENTS = {
     "account_deleted": (CHANGE, gettext_lazy("Own account deleted")),
     "reminder_on": (CHANGE, gettext_lazy("Reminder by email switched on")),
     "reminder_off": (CHANGE, gettext_lazy("Reminder by email switched off")),
+    "reminder_on_for": (CHANGE, gettext_lazy("Reminder by email switched on for %(name)s")),
+    "reminder_off_for": (CHANGE, gettext_lazy("Reminder by email switched off for %(name)s")),
     "reminder_off_link": (
         CHANGE,
         gettext_lazy("Reminder by email switched off with the link: %(name)s"),

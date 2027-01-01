@@ -66,7 +66,7 @@ Products with a barcode can have a minimum, set under "More details" when storin
 
 ## Reminder by email
 
-Once a week the app sends you a short email with everything to use up soon: what is past its date, what runs out in the next days and what has been frozen for too long. How many days or months that is, is set for every storage place under "Point out after", for unfrozen food it is at least seven days. Choose the day under "More", "Management and settings", "Reminder by email". Everyone decides for themselves, and it is off at first. It arrives in the morning between 6 and 10. If nothing is due, nothing is sent.
+Once a week the app sends you a short email with everything to use up soon: what is past its date, what runs out in the next days and what has been frozen for too long. How many days or months that is, is set for every storage place under "Point out after", for unfrozen food it is at least seven days. Choose the day under "More", "Management and settings", "Reminder by email". It is off at first. Everyone can switch it on for themselves, and owners choose on the same page who else gets it. Those who have switched it off themselves only get it again once they switch it on themselves. It arrives in the morning between 6 and 10. If nothing is due, nothing is sent.
 
 The reminder only exists when the server has been given a [mail server](install.md). The link at the end of every email switches it off without a login.
 

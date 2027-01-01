@@ -1,5 +1,3 @@
-from datetime import timedelta
-
 from django import forms
 from django.conf import settings
 from django.contrib.auth.forms import AuthenticationForm
@@ -8,7 +6,6 @@ from django.contrib.auth.password_validation import (
     validate_password,
 )
 from django.core.exceptions import ValidationError
-from django.utils import timezone
 from django.utils.translation import get_language
 from django.utils.translation import gettext_lazy as _
 
@@ -208,6 +205,15 @@ class AccountForm(forms.ModelForm):
         return cleaned
 
 
+USUAL_DAY = Weekday.FRIDAY
+
+
+def describe(person):
+    """For the choice of who gets the reminder."""
+    day = f" ({person.get_reminder_display()})" if person.reminder is not None else ""
+    return f"{person.name}, {person.email}{day}"
+
+
 class ReminderForm(forms.ModelForm):
     class Meta:
         model = User
@@ -215,13 +221,40 @@ class ReminderForm(forms.ModelForm):
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
+        self.fields["reminder"].label = _("For me")
         self.fields["reminder"].choices = [("", _("Never")), *Weekday.choices]
+        # Owners also choose who else gets it, but never against the will of that person.
+        others = User.objects.exclude(pk=self.instance.pk).order_by("name", "pk")
+        others = list(others) if self.instance.is_owner else []
+        self.refused = [person.name for person in others if person.reminder_refused]
+        self.others = [person for person in others if not person.reminder_refused]
+        if self.others:
+            self.fields["people"] = forms.MultipleChoiceField(
+                label=_("For others in the household"),
+                choices=[(str(person.pk), describe(person)) for person in self.others],
+                initial=[str(p.pk) for p in self.others if p.reminder is not None],
+                widget=forms.CheckboxSelectMultiple,
+                required=False,
+                help_text=_(
+                    "They get it on the same day as you, or on Fridays if you do not get it. "
+                    "Everyone can choose another day or switch it off."
+                ),
+            )
 
     def save(self, commit=True):
-        # Without this, a day earlier in this week would count as missed.
-        yesterday = timezone.localdate() - timedelta(days=1)
-        self.instance.reminder_done = max(self.instance.reminder_done or yesterday, yesterday)
-        self.instance.reminder_language = get_language()[:5]
+        day, language = self.instance.reminder, get_language()
+        self.instance.switch_reminder(day, language)
+        self.instance.reminder_refused = day is None
+        self.switched_on, self.switched_off = [], []
+        for person in self.others:
+            wanted = str(person.pk) in self.cleaned_data["people"]
+            if wanted == (person.reminder is not None):
+                continue
+            person.switch_reminder(
+                (USUAL_DAY if day is None else day) if wanted else None, language
+            )
+            person.save()
+            (self.switched_on if wanted else self.switched_off).append(person.name)
         return super().save(commit)
 
 

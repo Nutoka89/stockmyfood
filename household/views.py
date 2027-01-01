@@ -119,7 +119,7 @@ def worker(request):
         "pages": [reverse("home"), reverse("shopping")],
         "lists": [reverse("api_state"), reverse("api_shopping")],
         "texts": reverse("texts"),
-        "files": static(""),
+        "files": settings.STATIC_URL,
     }
     code = loader.render_to_string("household/worker.js", {"settings": json.dumps(context)})
     return HttpResponse(code, content_type="text/javascript")
@@ -362,7 +362,12 @@ def reminder(request):
     form = ReminderForm(request.POST or None, instance=User.objects.get(pk=request.user.pk))
     if request.method == "POST" and form.is_valid():
         form.save()
-        note(request, "reminder_off" if form.instance.reminder is None else "reminder_on")
+        if "reminder" in form.changed_data:
+            note(request, "reminder_off" if form.instance.reminder is None else "reminder_on")
+        for name in form.switched_on:
+            note(request, "reminder_on_for", name=name)
+        for name in form.switched_off:
+            note(request, "reminder_off_for", name=name)
         messages.success(request, _("Saved."))
         return redirect("manage")
     return render(request, "household/reminder.html", {"form": form})
@@ -381,7 +386,7 @@ def reminder_off(request, uidb64, code):
         raise Http404
     done = request.method == "POST"
     if done:
-        User.objects.filter(pk=person.pk).update(reminder=None)
+        User.objects.filter(pk=person.pk).update(reminder=None, reminder_refused=True)
         note(request, "reminder_off_link", name=person.name)
     return render(request, "household/reminder_off.html", {"done": done})
 

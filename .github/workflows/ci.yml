@@ -40,3 +40,8 @@ jobs:
       - uses: actions/checkout@v4
       - run: docker compose up -d --build --wait
       - run: curl -sfL "http://$(hostname -I | cut -d" " -f1):8000/" | grep household_name
+      - name: Files have a checksum in their name
+        run: |
+          address="http://$(hostname -I | cut -d" " -f1):8000"
+          curl -sfL "$address/" | grep -E 'household/app\.[0-9a-f]{12}\.js'
+          curl -sf "$address/worker.js" | grep -E 'stock/shopping\.[0-9a-f]{12}\.js'

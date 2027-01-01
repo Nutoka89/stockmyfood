@@ -5,6 +5,7 @@ Everything that differs between installations comes from environment variables, 
 
 import ipaddress
 import os
+import sys
 from pathlib import Path
 from urllib.parse import urlsplit
 
@@ -223,8 +224,9 @@ TIME_ZONE = os.environ.get("TZ") or "Europe/Berlin"
 STATIC_URL = "static/"
 STATIC_ROOT = BASE_DIR / "staticfiles"
 STORAGES = {"staticfiles": {"BACKEND": "django.contrib.staticfiles.storage.StaticFilesStorage"}}
-if (STATIC_ROOT / "staticfiles.json").exists():
-    # Present in the Docker image, where "collectstatic" has run.
+if "collectstatic" in sys.argv or (STATIC_ROOT / "staticfiles.json").exists():
+    # In the Docker image. Every file has a checksum in its name there, so that after an update no
+    # browser mixes new files with old ones from its cache.
     STORAGES["staticfiles"]["BACKEND"] = "whitenoise.storage.CompressedManifestStaticFilesStorage"
 
 LOGGING = {

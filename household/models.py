@@ -80,6 +80,8 @@ class User(AbstractBaseUser):
     )
     # Of the device where it was switched on. An email cannot ask the device.
     reminder_language = models.CharField(max_length=5, blank=True, editable=False)
+    # Switched off by the person. Then owners cannot switch it on again.
+    reminder_refused = models.BooleanField(default=False, editable=False)
     reminder_done = models.DateField(null=True, editable=False)  # up to here nothing is due
     created_at = models.DateTimeField(auto_now_add=True)
 
@@ -99,6 +101,13 @@ class User(AbstractBaseUser):
     def save(self, *args, **kwargs):
         self.email = self.email.strip().lower()
         super().save(*args, **kwargs)
+
+    def switch_reminder(self, day, language):
+        """Nothing as the day switches it off. The caller saves."""
+        self.reminder, self.reminder_language = day, language[:5]
+        # Without this, a day earlier in this week would count as missed.
+        yesterday = timezone.localdate() - timedelta(days=1)
+        self.reminder_done = max(self.reminder_done or yesterday, yesterday)
 
     @property
     def language_of_reminder(self):

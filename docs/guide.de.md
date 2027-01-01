@@ -66,7 +66,7 @@ Produkte mit Barcode können einen Mindestbestand haben. Du legst ihn beim Einla
 
 ## Erinnerung per E-Mail
 
-Einmal in der Woche schickt dir die App eine kurze E-Mail mit allem, was bald wegmuss: was abgelaufen ist, was in den nächsten Tagen abläuft und was zu lange eingefroren ist. Wie viele Tage oder Monate das sind, steht bei jedem Lagerort unter „Hinweisfrist“, bei Ungefrorenem sind es mindestens sieben Tage. Den Wochentag wählst du unter „Mehr“, „Verwalten und Einstellungen“, „Erinnerung per E-Mail“. Jede Person entscheidet selbst, am Anfang ist die Erinnerung aus. Sie kommt morgens zwischen 6 und 10 Uhr. Ist nichts fällig, kommt keine.
+Einmal in der Woche schickt dir die App eine kurze E-Mail mit allem, was bald wegmuss: was abgelaufen ist, was in den nächsten Tagen abläuft und was zu lange eingefroren ist. Wie viele Tage oder Monate das sind, steht bei jedem Lagerort unter „Hinweisfrist“, bei Ungefrorenem sind es mindestens sieben Tage. Den Wochentag wählst du unter „Mehr“, „Verwalten und Einstellungen“, „Erinnerung per E-Mail“. Am Anfang ist die Erinnerung aus. Jede Person kann sie für sich einschalten, und Besitzer wählen auf derselben Seite, wer sie sonst noch bekommt. Wer sie selbst ausgeschaltet hat, bekommt sie erst wieder, wenn die Person sie selbst einschaltet. Sie kommt morgens zwischen 6 und 10 Uhr. Ist nichts fällig, kommt keine.
 
 Die Erinnerung gibt es nur, wenn auf dem Server ein [Mailserver eingetragen](install.de.md) ist. Der Link am Ende jeder E-Mail schaltet sie ohne Anmeldung aus.
 
