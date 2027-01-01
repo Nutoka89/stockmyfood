@@ -192,7 +192,9 @@ def photo_to_look_at(data):
 
 
 def last_day(found):
-    """The printed date. No day means the end of the month, no month the end of the year."""
+    """The printed date as text. No day means the end of the month, no month that of the year."""
+    if not isinstance(found, dict) or not found.get("text"):
+        return ""
     try:
         day, month, year = (int(found.get(key) or 0) for key in ("day", "month", "year"))
         year += 2000 if 0 < year < 100 else 0
@@ -200,29 +202,37 @@ def last_day(found):
         day = day or monthrange(year, month)[1]
         read = date(year, month, day)
     except (TypeError, ValueError, OverflowError):  # also an impossible month
-        return None
+        return ""
     # Anything else has been misread.
-    return read if abs(read.year - timezone.localdate().year) <= 20 else None
+    return read.isoformat() if abs(read.year - timezone.localdate().year) <= 20 else ""
+
+
+def date_task(task):
+    country = Household.objects.get().country
+    return task.replace("{order}", prompts.DATE_ORDER.get(country, prompts.USUAL_ORDER))
 
 
 def read_date(data):
     """The best-before date in a photo. It is only shown, the person still has to save it."""
     photo = photo_to_look_at(data)
-    country = Household.objects.get().country
-    order = prompts.DATE_ORDER.get(country, prompts.USUAL_ORDER)
-    task = prompts.DATE.replace("{order}", order)
+    task = date_task(prompts.DATE)
     found = ask([photo, task], prompts.DATE_SCHEMA, max_tokens=4000, timeout=30, retries=1)
-    read = last_day(found) if found.get("text") else None
-    return read.isoformat() if read else ""
+    return last_day(found)
 
 
 def recognize(data):
+    """The product in a photo, or nothing, and its best-before date if the photo shows it."""
     photo = photo_to_look_at(data)
     area = read_area(data)
     task = prompts.localized(prompts.PHOTO_OF[area.kind] + "\n" + prompts.PHOTO) + used_tags()
     if is_product_code(code := str(data.get("code") or "")):
         task += "\n\n" + prompts.BARCODE.format(code=code)
+    task += "\n\n" + date_task(prompts.DATE_TOO)
     found = ask([photo, task], prompts.photo_schema(), max_tokens=4000, timeout=30, retries=1)
+    return {"product": product_in(found), "date": last_day(found.get("best_before"))}
+
+
+def product_in(found):
     name = read_text(found, "name", 100)
     if found.get("recognized") is not True or not name:
         return None

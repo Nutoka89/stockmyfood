@@ -202,6 +202,22 @@ class PhotoTest(ClaudeTestCase):
         self.assertIn("erst der Monat", self.asked[-1][-1])
         self.post("api_date", 400, photo="nonsense")
 
+    def test_date_in_the_photo_of_the_product(self):
+        year = timezone.localdate().year + 1
+        printed = {"text": "x", "day": 5, "month": 1, "year": year}
+        for best_before, expected in (
+            (printed, f"{year}-01-05"),
+            (printed | {"text": ""}, ""),
+            (None, ""),
+        ):
+            self.answers = [self.found | {"best_before": best_before}]
+            answer = self.post("api_recognize", area=self.pantry.pk, photo=PHOTO)
+            self.assertEqual((answer["product"]["brand"], answer["date"]), ("Iglo", expected))
+        self.assertIn("erst der Tag", self.asked[0][1])
+        self.answers = [{"recognized": False, "best_before": printed}]
+        answer = self.post("api_recognize", area=self.pantry.pk, photo=PHOTO)
+        self.assertEqual(answer, {"product": None, "date": f"{year}-01-05"})
+
     def test_photo_becomes_the_picture(self):
         item = self.add(photo=PHOTO, ai_seen=True)
         self.assertTrue((self.folder / "images" / item.image).exists())

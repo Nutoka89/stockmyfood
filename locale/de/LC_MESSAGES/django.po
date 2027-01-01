@@ -2,7 +2,7 @@
 msgid ""
 msgstr ""
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2027-01-01 13:48+0100\n"
+"POT-Creation-Date: 2027-01-01 13:56+0100\n"
 "Language: de\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -285,50 +285,50 @@ msgstr ""
 msgid "The photo could not be read."
 msgstr "Das Foto konnte nicht gelesen werden."
 
-#: assistant/services.py:331 stock/views.py:400
+#: assistant/services.py:341 stock/views.py:400
 msgid ""
 "The backup could not be saved, so nothing was changed. Is the disk full?"
 msgstr ""
 "Die Sicherung ließ sich nicht speichern, deshalb wurde nichts geändert. Ist"
 " die Festplatte voll?"
 
-#: assistant/services.py:407 stock/services.py:110
+#: assistant/services.py:417 stock/services.py:110
 msgid "This code cannot be read."
 msgstr "Dieser Code ist nicht lesbar."
 
-#: assistant/services.py:496 assistant/services.py:499
-#: assistant/services.py:589 assistant/services.py:600 stock/services.py:92
+#: assistant/services.py:506 assistant/services.py:509
+#: assistant/services.py:599 assistant/services.py:610 stock/services.py:92
 #: stock/shopping.py:118
 msgid "This request is incomplete. Please reload the page."
 msgstr "Die Anfrage ist unvollständig. Bitte lade die Seite neu."
 
-#: assistant/services.py:504
+#: assistant/services.py:514
 msgid "This proposal is no longer there."
 msgstr "Dieser Vorschlag ist nicht mehr da."
 
-#: assistant/services.py:612
+#: assistant/services.py:622
 msgid "The chosen ingredients are gone. Please choose again."
 msgstr "Die gewählten Zutaten sind nicht mehr da. Bitte wähle neu."
 
-#: assistant/services.py:614 assistant/templates/assistant/recipes.html:10
+#: assistant/services.py:624 assistant/templates/assistant/recipes.html:10
 msgid "There is nothing in stock for a recipe yet."
 msgstr "Für ein Rezept ist noch nichts im Vorrat."
 
-#: assistant/services.py:638
+#: assistant/services.py:648
 msgid "The AI had no usable idea right now. Please try again."
 msgstr "Die KI hatte gerade keine brauchbare Idee. Versuch es noch einmal."
 
-#: assistant/services.py:643
+#: assistant/services.py:653
 msgid "The AI has no other idea right now. Change the wish or try again."
 msgstr ""
 "Der KI fällt gerade nichts anderes ein. Ändere den Wunsch oder versuch es "
 "noch einmal."
 
-#: assistant/services.py:656 stock/services.py:211
+#: assistant/services.py:666 stock/services.py:211
 msgid "Please enter a name."
 msgstr "Bitte einen Namen eingeben."
 
-#: assistant/services.py:663
+#: assistant/services.py:673
 msgid "The AI has not managed a usable symbol. Please try again."
 msgstr ""
 "Der KI ist gerade kein brauchbares Symbol gelungen. Versuch es noch einmal."
@@ -3538,20 +3538,8 @@ msgid ""
 msgstr "Die Ansicht gilt nur für dieses Gerät, für jeden Lagerort einzeln."
 
 #: stock/templates/stock/home.html:79
-msgid "There is no best-before date yet."
-msgstr "Es ist noch keine Haltbarkeit eingetragen."
-
-#: stock/templates/stock/home.html:79
 msgid "Enter it"
 msgstr "Eintragen"
-
-#: stock/templates/stock/home.html:79
-msgid "Read it from a photo"
-msgstr "Vom Foto lesen"
-
-#: stock/templates/stock/home.html:79
-msgid "Store without a date"
-msgstr "Ohne Datum einlagern"
 
 #: stock/templates/stock/home.html:80
 msgid "Take a photo"

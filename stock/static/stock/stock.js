@@ -233,10 +233,30 @@ function openEditor({ item = null, product = null, favorite = null, code = "", h
 }
 
 // For homemade and frozen food the day of storing counts, unless somebody wants to be asked there too.
-function wantsDate({ use_by: date, area }) {
-  const { item, code, label, undated } = editing, wish = memory.get("ask-date");
+function wantsDate() {
+  const { item, code, label, undated, area } = editing, wish = memory.get("ask-date"), date = $("f-use-by").value;
   const isHomemade = Boolean(label) || code.startsWith("GT-");
   return !item && !date && !undated && !isHomemade && wish !== "never" && (wish === "all" || !isFreezer(area));
+}
+
+// Before saving, or as soon as the photo of the product shows no date. Either way it asks only once.
+function askDate(hasPhoto = false) {
+  const left = state.claude.enabled && state.claude.left;
+  $("date-ask").hidden = false;
+  $("date-ask").querySelector("p").textContent = hasPhoto
+    ? gettext("The photo shows no best-before date. Maybe it is on the back or on the lid.") : gettext("There is no best-before date yet.");
+  $("date-read").textContent = hasPhoto ? gettext("Another photo") : gettext("Read it from a photo");
+  $("date-read").hidden = !left;
+  $("date-none").textContent = hasPhoto ? gettext("Leave it empty") : gettext("Store without a date");
+  $("date-cost").hidden = !left || !page.remote;
+  $("date-cost").textContent = fill(ngettext("The photo is one more AI request, %(n)s is left today.", "The photo is one more AI request, %(n)s are left today.", left), { n: left });
+  $("date-none").onclick = () => {
+    $("date-ask").hidden = true;
+    editing.undated = true;
+    if (!hasPhoto) save();
+  };
+  if (hasPhoto) editing.undated = true; // saving is an answer, too
+  $("date-ask").scrollIntoView({ block: "center" });
 }
 
 async function save() {
@@ -259,10 +279,8 @@ async function save() {
     $("age-box").scrollIntoView({ block: "center" });
     return;
   }
-  if (wantsDate(data)) {
-    $("date-ask").hidden = false;
-    $("date-read").hidden = !state.claude.enabled || !state.claude.left;
-    $("date-ask").scrollIntoView({ block: "center" });
+  if (wantsDate()) {
+    askDate();
     $("date-type").focus();
     return;
   }
@@ -306,7 +324,6 @@ $("date-type").onclick = () => {
   try { field.showPicker(); } catch { /* older browsers */ }
 };
 $("date-read").onclick = () => { $("date-ask").hidden = true; $("date-photo").click(); };
-$("date-none").onclick = () => { $("date-ask").hidden = true; editing.undated = true; save(); };
 $("f-use-by").addEventListener("change", () => { $("date-ask").hidden = true; });
 $("editor-form").elements.shelf.oninput = fitEditor;
 $("age-ask").onclick = () => { askAge = true; showAges(); };
@@ -451,7 +468,8 @@ function askUnit(unit) {
 
 // The form is open right away. Everything else can be filled in while Claude looks at the photo.
 async function recognize(file) {
-  const context = editing, form = $("editor-form").elements;
+  const context = editing, form = $("editor-form").elements, before = form.use_by.value;
+  let undated = false;
   $("editor-error").textContent = "";
   $("claude-photo-label").hidden = $("claude-note").hidden = true;
   showHint(...waiting(gettext("The AI is looking at the photo …")));
@@ -459,8 +477,10 @@ async function recognize(file) {
     const photo = await shrinkPhoto(file);
     if (!isOpen(context)) return;
     usePhoto(context, photo.small);
-    const { product } = await askClaude("recognize", { photo: photo.large, area: context.area, code: context.code });
+    const { product, date } = await askClaude("recognize", { photo: photo.large, area: context.area, code: context.code });
     if (!isOpen(context)) return;
+    if (date) foundDate(date, before);
+    undated = !date;
     if (!product) {
       showHint(gettext("The AI could not recognise the product in the photo. Enter the name yourself or try another photo."));
       return;
@@ -470,12 +490,17 @@ async function recognize(file) {
     }
     Object.assign(context, { prefill: product, seen: true });
     askUnit(product.unit);
-    showHint(gettext("Recognised by the AI. Please check briefly, then save."));
+    const isNew = date && form.use_by.value === date;
+    showHint(isNew ? fill(gettext("Recognised by the AI, best before %(date)s. Please check both briefly, then save."), { date: dateText(date) })
+      : gettext("Recognised by the AI. Please check briefly, then save."));
   } catch (error) {
     if (isOpen(context)) showHint(`${sentence(error.message)} ${gettext("Enter the name yourself.")}`);
   } finally {
     await refresh();
-    if (isOpen(context)) offerClaude();
+    if (isOpen(context)) {
+      offerClaude();
+      if (undated && $("date-ask").hidden && wantsDate()) askDate(true);
+    }
   }
 }
 
@@ -514,10 +539,21 @@ function onPhoto(input, use) {
   };
 }
 
-// The date is filled in, but only saved with the rest of the form.
+const sayDate = (...parts) => { $("date-note").hidden = false; $("date-note").replaceChildren(...parts); };
+
+// The date is filled in, but only saved with the rest of the form. Nothing typed in is replaced.
+function foundDate(date, before) {
+  const field = $("f-use-by");
+  if (field.value !== before || (before && before !== date)) sayDate(fill(gettext("In the photo it says %(date)s."), { date: dateText(date) }));
+  else {
+    field.value = date;
+    $("date-ask").hidden = true;
+    sayDate(fill(gettext("Read from the photo: %(date)s. Please compare it with the package, then save."), { date: dateText(date) }));
+  }
+}
+
 async function readDate(file) {
-  const context = editing, field = $("f-use-by"), before = field.value;
-  const say = (...parts) => { $("date-note").hidden = false; $("date-note").replaceChildren(...parts); };
+  const context = editing, before = $("f-use-by").value, say = sayDate;
   say(...waiting(gettext("The AI is reading the date …")));
   $("date-note").scrollIntoView({ block: "center" });
   $("date-photo-label").hidden = true;
@@ -526,11 +562,7 @@ async function readDate(file) {
     const { date } = await askClaude("date", { photo: large });
     if (!isOpen(context)) return;
     if (!date) say(gettext("No date could be read. Go closer and try again, or enter it yourself."));
-    else if (field.value !== before) say(fill(gettext("In the photo it says %(date)s."), { date: dateText(date) }));
-    else {
-      field.value = date;
-      say(fill(gettext("Read from the photo: %(date)s. Please compare it with the package, then save."), { date: dateText(date) }));
-    }
+    else foundDate(date, before);
   } catch (error) {
     if (isOpen(context)) say(error.message);
   } finally {

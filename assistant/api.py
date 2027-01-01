@@ -14,7 +14,7 @@ from . import jobs, services
 @json_post
 def recognize(request, data):
     note(request, "ai_photo")
-    return jobs.run(lambda: {"product": services.recognize(data)})
+    return jobs.run(lambda: services.recognize(data))
 
 
 @json_post
