@@ -2,6 +2,7 @@ import hashlib
 import secrets
 from datetime import timedelta
 
+from django.conf import settings
 from django.contrib.auth.base_user import AbstractBaseUser, BaseUserManager
 from django.db import models, transaction
 from django.utils import timezone
@@ -41,6 +42,18 @@ class Role(models.TextChoices):
     MEMBER = "member", _("Member")
 
 
+class Weekday(models.IntegerChoices):
+    """Numbered like date.weekday()."""
+
+    MONDAY = 0, _("Every Monday")
+    TUESDAY = 1, _("Every Tuesday")
+    WEDNESDAY = 2, _("Every Wednesday")
+    THURSDAY = 3, _("Every Thursday")
+    FRIDAY = 4, _("Every Friday")
+    SATURDAY = 5, _("Every Saturday")
+    SUNDAY = 6, _("Every Sunday")
+
+
 class UserManager(BaseUserManager):
     def get_by_natural_key(self, email):
         return self.get(email=email.strip().lower())
@@ -61,6 +74,13 @@ class User(AbstractBaseUser):
     name = models.CharField(_("Name"), max_length=60)
     role = models.CharField(_("Role"), max_length=10, choices=Role, default=Role.MEMBER)
     language = models.CharField(_("Language"), max_length=5, blank=True)  # empty: of the device
+    # The day for the email about food that runs out, see stock/reminder.py. Nothing means never.
+    reminder = models.PositiveSmallIntegerField(
+        _("Reminder by email"), choices=Weekday, null=True, blank=True
+    )
+    # Of the device where it was switched on. An email cannot ask the device.
+    reminder_language = models.CharField(max_length=5, blank=True, editable=False)
+    reminder_done = models.DateField(null=True, editable=False)  # up to here nothing is due
     created_at = models.DateTimeField(auto_now_add=True)
 
     objects = UserManager()
@@ -79,6 +99,10 @@ class User(AbstractBaseUser):
     def save(self, *args, **kwargs):
         self.email = self.email.strip().lower()
         super().save(*args, **kwargs)
+
+    @property
+    def language_of_reminder(self):
+        return self.language or self.reminder_language or settings.LANGUAGE_CODE
 
     @property
     def is_owner(self):

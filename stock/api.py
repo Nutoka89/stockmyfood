@@ -29,6 +29,7 @@ from .models import (
     plain,
 )
 from .services import StockError
+from .templatetags.amounts import amount
 
 
 def json_post(view):
@@ -138,6 +139,7 @@ def state(request):
             "categories": sorted(assistant.known_categories(), key=str.casefold),
             "units": units_json(),
             "shopping": shopping_json(),
+            "to_buy": shopping.to_buy(),
             "favorites": [
                 favorite_json(favorite)
                 for favorite in sorted(Favorite.objects.all(), key=lambda f: f.name.casefold())
@@ -188,6 +190,34 @@ def scan(request, data):
     else:
         note(request, "scanned_unknown", code=code)
     return result
+
+
+def shopping_list():
+    found = []
+    for entry in shopping.entries():
+        product = entry.pop("product", None)
+        details = product and [amount(product.missing, product.unit), product.brand]
+        found.append(entry | {"details": " · ".join(filter(None, details or []))})
+    return {"entries": found}
+
+
+@require_safe
+@never_cache
+def shopping_state(request):
+    return JsonResponse(shopping_list())
+
+
+@json_post
+def shopping_add(request, data):
+    note(request, "shopping_added", name=shopping.add(data).name)
+    return shopping_list()
+
+
+@json_post
+def shopping_tick(request, data):
+    if name := shopping.tick(data):
+        note(request, "shopping_done" if data.get("done") is True else "shopping_open", name=name)
+    return shopping_list()
 
 
 def place(item):

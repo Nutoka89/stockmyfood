@@ -12,9 +12,12 @@ from django.http import Http404, HttpResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse_lazy
 from django.utils import translation
+from django.utils.crypto import constant_time_compare
 from django.utils.decorators import method_decorator
+from django.utils.http import urlsafe_base64_decode
 from django.utils.translation import gettext as _
 from django.views.decorators.cache import never_cache
+from django.views.decorators.csrf import csrf_exempt
 from django.views.decorators.http import require_POST, require_safe
 from django.views.i18n import set_language
 
@@ -34,10 +37,11 @@ from .forms import (
     JoinForm,
     LoginCodeForm,
     LoginForm,
+    ReminderForm,
     RoleForm,
     SetupForm,
 )
-from .links import absolute_url, client_address, is_setup_code, reset_url
+from .links import absolute_url, client_address, is_setup_code, reminder_code, reset_url
 from .models import Household, Invitation, LastOwnerError, LoginCode, Role, User
 
 BACKEND = "django.contrib.auth.backends.ModelBackend"
@@ -248,8 +252,7 @@ class PasswordResetConfirmView(auth_views.PasswordResetConfirmView):
 
 @require_safe
 def more(request):
-    to_buy = sum(1 for product in shopping.rules() if product.missing)
-    context = {"claude": assistant.status(), "to_buy": to_buy}
+    context = {"claude": assistant.status(), "to_buy": len(shopping.to_buy())}
     return render(request, "household/more.html", context)
 
 
@@ -262,6 +265,7 @@ def manage(request):
         "units": [unit for unit in Unit if not unit.is_measured],
         "open_access": is_open(),
         "can_be_open": can_be_open(),
+        "has_mail": mail.is_available(),
         "claude_settings": request.user.is_owner and not settings.ASSISTANT_FROM_SERVER,
     }
     if request.user.is_owner:
@@ -283,6 +287,37 @@ def account(request):
         messages.success(request, _("Saved."))
         return redirect("manage")
     return render(request, "household/account.html", {"form": form})
+
+
+@only_with_account
+def reminder(request):
+    if not mail.is_available():
+        raise Http404
+    form = ReminderForm(request.POST or None, instance=User.objects.get(pk=request.user.pk))
+    if request.method == "POST" and form.is_valid():
+        form.save()
+        note(request, "reminder_off" if form.instance.reminder is None else "reminder_on")
+        messages.success(request, _("Saved."))
+        return redirect("manage")
+    return render(request, "household/reminder.html", {"form": form})
+
+
+@csrf_exempt  # mail programs switch it off by themselves, without ever opening the page
+@login_not_required
+@never_cache
+def reminder_off(request, uidb64, code):
+    """The link in the email. Opening it changes nothing, because scanners open links too."""
+    try:
+        person = User.objects.get(pk=int(urlsafe_base64_decode(uidb64)))
+    except (ValueError, OverflowError, User.DoesNotExist):
+        raise Http404 from None
+    if not constant_time_compare(code, reminder_code(person)[1]):
+        raise Http404
+    done = request.method == "POST"
+    if done:
+        User.objects.filter(pk=person.pk).update(reminder=None)
+        note(request, "reminder_off_link", name=person.name)
+    return render(request, "household/reminder_off.html", {"done": done})
 
 
 @only_with_account

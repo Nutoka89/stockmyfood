@@ -47,6 +47,14 @@ def reset_url(user, request=None):
     return absolute_url("password_reset_confirm", uid, token, request=request)
 
 
+def reminder_code(user):
+    """For switching the reminder off without logging in. It can do nothing else."""
+    uid = urlsafe_base64_encode(force_bytes(user.pk))
+    return uid, salted_hmac(
+        "household.reminder", f"{user.pk} {user.email}", algorithm="sha256"
+    ).hexdigest()
+
+
 def client_address(request):
     """The sender's address. IPv6 is cut to /64, because one line owns that whole range."""
     try:

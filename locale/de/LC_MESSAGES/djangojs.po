@@ -2,7 +2,7 @@
 msgid ""
 msgstr ""
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-31 12:09+0100\n"
+"POT-Creation-Date: 2027-01-01 13:06+0100\n"
 "Language: de\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -441,14 +441,14 @@ msgstr[0] "%(n)s bald oder schon abgelaufen"
 msgstr[1] "%(n)s bald oder schon abgelaufen"
 
 #: stock/static/stock/list.js:324
-msgid "Buy again: %(name)s"
-msgstr "Nachkaufen: %(name)s"
+msgid "To buy: %(name)s"
+msgstr "Einkaufen: %(name)s"
 
 #: stock/static/stock/list.js:325
-msgid "Buy again: %(n)s product"
-msgid_plural "Buy again: %(n)s products"
-msgstr[0] "Nachkaufen: %(n)s Produkt"
-msgstr[1] "Nachkaufen: %(n)s Produkte"
+msgid "To buy: %(n)s thing"
+msgid_plural "To buy: %(n)s things"
+msgstr[0] "Einkaufen: %(n)s Sache"
+msgstr[1] "Einkaufen: %(n)s Sachen"
 
 #: stock/static/stock/list.js:327
 msgid "Share %(n)s new product with Open Food Facts?"
@@ -484,7 +484,7 @@ msgstr "%(amount)s %(name)s entnommen"
 
 #: stock/static/stock/stock.js:24
 msgid "It is on the shopping list now."
-msgstr "Steht jetzt auf der Nachkaufliste."
+msgstr "Steht jetzt auf der Einkaufsliste."
 
 #: stock/static/stock/stock.js:26
 msgid "Undo"
@@ -618,8 +618,8 @@ msgstr "Eintrag gelöscht"
 
 #: stock/static/stock/stock.js:323
 msgid ""
-"“Photo with AI” works again tomorrow. All %(n)s requests for today are used "
-"up."
+"“Photo with AI” works again tomorrow. All %(n)s requests for today are used"
+" up."
 msgstr ""
 "„Foto mit KI“ geht morgen wieder. Für heute sind alle %(n)s Anfragen "
 "verbraucht."
@@ -654,11 +654,11 @@ msgstr "Die KI schaut sich das Foto an …"
 
 #: stock/static/stock/stock.js:424
 msgid ""
-"The AI could not recognise the product in the photo. Enter the name yourself"
-" or try another photo."
+"The AI could not recognise the product in the photo. Enter the name "
+"yourself or try another photo."
 msgstr ""
-"Die KI konnte das Produkt auf dem Foto nicht erkennen. Gib den Namen selbst "
-"ein oder versuch ein anderes Foto."
+"Die KI konnte das Produkt auf dem Foto nicht erkennen. Gib den Namen selbst"
+" ein oder versuch ein anderes Foto."
 
 #: stock/static/stock/stock.js:432
 msgid "Recognised by the AI. Please check briefly, then save."
@@ -677,8 +677,8 @@ msgid ""
 "The AI adds nothing more by itself today. The rest of the daily limit is "
 "kept for your photos."
 msgstr ""
-"Die KI ergänzt heute nichts mehr von selbst. Der Rest des Tageslimits bleibt"
-" für deine Fotos."
+"Die KI ergänzt heute nichts mehr von selbst. Der Rest des Tageslimits "
+"bleibt für deine Fotos."
 
 #: stock/static/stock/stock.js:462
 msgid "Added by the AI: %(list)s"
@@ -918,12 +918,13 @@ msgid ""
 "No barcode recognised. Do you want to use the AI? Tap “Photo with AI”. Or "
 "type in the number."
 msgstr ""
-"Kein Barcode erkannt. Möchtest du die KI verwenden? Dann tippe auf „Foto mit"
-" KI“. Oder gib die Nummer ein."
+"Kein Barcode erkannt. Möchtest du die KI verwenden? Dann tippe auf „Foto "
+"mit KI“. Oder gib die Nummer ein."
 
 #: stock/static/stock/stock.js:728
 msgid ""
-"No barcode recognised. Go closer, look for more light or type in the number."
+"No barcode recognised. Go closer, look for more light or type in the "
+"number."
 msgstr ""
 "Kein Barcode erkannt. Geh näher heran, sorg für mehr Licht oder gib die "
 "Nummer ein."
@@ -937,13 +938,13 @@ msgid ""
 "This is where the camera picture appears. Hold the barcode of a product in "
 "front of it. For practice, tap the pack."
 msgstr ""
-"Hier siehst du sonst das Kamerabild. Halte den Barcode eines Produkts davor."
-" Zum Üben tippst du auf die Packung."
+"Hier siehst du sonst das Kamerabild. Halte den Barcode eines Produkts "
+"davor. Zum Üben tippst du auf die Packung."
 
 #: stock/static/stock/tutorial.js:113
 msgid ""
-"Name and picture come by themselves for most products. Choose a compartment "
-"if you like, then tap “Save”."
+"Name and picture come by themselves for most products. Choose a compartment"
+" if you like, then tap “Save”."
 msgstr ""
 "Name und Bild kommen bei den meisten Produkten von selbst. Wähle, wenn du "
 "magst, ein Fach und tippe auf „Speichern“."
@@ -959,8 +960,8 @@ msgid ""
 "Here you practise with made-up stock. Your own stays as it is. You have "
 "bought peas: tap “Store” at the bottom."
 msgstr ""
-"Hier übst du mit einem ausgedachten Vorrat. Dein eigener bleibt, wie er ist."
-" Du hast Erbsen gekauft: Tippe unten auf „Einlagern“."
+"Hier übst du mit einem ausgedachten Vorrat. Dein eigener bleibt, wie er "
+"ist. Du hast Erbsen gekauft: Tippe unten auf „Einlagern“."
 
 #: stock/static/stock/tutorial.js:121
 msgid "Here you change, move or delete an entry. Tap “Cancel” to go on."
@@ -998,8 +999,8 @@ msgstr "Jetzt wird gekocht. Tippe unten auf „Entnehmen“."
 
 #: stock/static/stock/tutorial.js:133
 msgid ""
-"Here you filter by compartment or tag, sort, group and choose which details "
-"the list shows. Try it: choose something else under “Group”."
+"Here you filter by compartment or tag, sort, group and choose which details"
+" the list shows. Try it: choose something else under “Group”."
 msgstr ""
 "Hier filterst du nach Fach oder Tag, sortierst, gruppierst und wählst, "
 "welche Angaben die Liste zeigt. Probier es aus: Wähle unter „Gruppieren“ "
@@ -1007,12 +1008,12 @@ msgstr ""
 
 #: stock/static/stock/tutorial.js:134
 msgid ""
-"Here you filter by compartment or tag, sort, group and choose which details "
-"the list shows. Try it: choose a compartment under “Show only”."
+"Here you filter by compartment or tag, sort, group and choose which details"
+" the list shows. Try it: choose a compartment under “Show only”."
 msgstr ""
 "Hier filterst du nach Fach oder Tag, sortierst, gruppierst und wählst, "
-"welche Angaben die Liste zeigt. Probier es aus: Wähle unter „Nur zeigen“ ein"
-" Fach."
+"welche Angaben die Liste zeigt. Probier es aus: Wähle unter „Nur zeigen“ "
+"ein Fach."
 
 #: stock/static/stock/tutorial.js:135
 msgid ""
@@ -1024,13 +1025,13 @@ msgstr ""
 
 #: stock/static/stock/tutorial.js:138
 msgid ""
-"Taken out. If you tapped the wrong thing, “Undo” at the bottom puts it back "
-"for a few seconds. Without the product at hand, swipe an entry to the left "
-"or tap its amount."
+"Taken out. If you tapped the wrong thing, “Undo” at the bottom puts it back"
+" for a few seconds. Without the product at hand, swipe an entry to the left"
+" or tap its amount."
 msgstr ""
-"Entnommen. Falls du dich vertippt hast, legt „Rückgängig“ unten es ein paar "
-"Sekunden lang zurück. Ohne das Produkt in der Hand wischst du einen Eintrag "
-"nach links oder tippst auf seine Menge."
+"Entnommen. Falls du dich vertippt hast, legt „Rückgängig“ unten es ein paar"
+" Sekunden lang zurück. Ohne das Produkt in der Hand wischst du einen "
+"Eintrag nach links oder tippst auf seine Menge."
 
 #: stock/static/stock/tutorial.js:139
 msgid ""
@@ -1040,8 +1041,8 @@ msgstr ""
 
 #: stock/static/stock/tutorial.js:140
 msgid ""
-"Only what matches the filter is shown now. Tap the filter above the list to "
-"remove it."
+"Only what matches the filter is shown now. Tap the filter above the list to"
+" remove it."
 msgstr ""
 "Jetzt siehst du nur, was zum Filter passt. Tippe auf den Filter über der "
 "Liste, um ihn zu entfernen."

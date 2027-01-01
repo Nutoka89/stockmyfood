@@ -1,12 +1,24 @@
 {% extends "household/base.html" %}{% load i18n static %}
-{% block head %}<link rel="stylesheet" href="{% static 'stock/stock.css' %}">{% endblock %}
+{% block head %}<link rel="stylesheet" href="{% static 'stock/stock.css' %}">
+<script src="{% url 'texts' %}" defer></script>
+<script src="{% static 'stock/basics.js' %}" defer></script>
+<script src="{% static 'stock/shopping.js' %}" defer></script>
+{% endblock %}
 {% block header %}<div class="bar"><a class="plain" href="{% url 'more' %}">{% translate "Back" %}</a><h1>{% translate "Shopping list" %}</h1><span></span></div>{% endblock %}
 {% block content %}
-{% if missing %}<ul class="rows">{% include "stock/shopping_rows.html" with products=missing %}</ul>{% elif enough %}<p>{% translate "Nothing to buy, there is enough of everything." %}</p>{% endif %}
-{% if enough %}<h2>{% translate "Enough in stock" %}</h2>
-<ul class="rows">{% include "stock/shopping_rows.html" with products=enough %}</ul>{% endif %}
-{% if not missing and not enough %}<p>{% translate "No product has a minimum yet." %}</p>
-<p class="muted">{% translate "Tap a product with a barcode in your stock and enter under “More details” how much you always want to have. Once there is less, it appears here." %}</p>
-<a class="button primary wide" href="{% url 'home' %}">{% translate "To the stock" %}</a>
-{% else %}<p class="muted">{% translate "The number in the middle is the minimum. At 0 the product leaves the list." %}</p>{% endif %}
+<div data-api="{% url 'home' %}api/" data-token="{{ csrf_token }}">
+<form id="buy-form" class="inline"><input id="buy-name" maxlength="120" placeholder="{% translate 'What do you need?' %}" aria-label="{% translate 'What do you need?' %}" autocomplete="off" enterkeyhint="done"><button class="primary">{% translate "Add" %}</button></form>
+<p class="error" id="buy-error" role="alert"></p>
+<p class="message warn" id="buy-offline" role="status" hidden>{% translate "No connection at the moment. You can go on ticking things off, it is passed on later." %}</p>
+<ul class="rows" id="buy-open"></ul>
+<p id="buy-empty" hidden>{% translate "Nothing to buy." %}</p>
+<div id="buy-done-box" hidden><h2>{% translate "In the basket" %}</h2>
+<ul class="rows" id="buy-done"></ul>
+<p class="muted">{% translate "Ticked entries disappear after a day. Tap them to put them back." %}</p></div>
+</div>
+<h2 id="minimum">{% translate "Always in stock" %}</h2>
+{% if products %}<ul class="rows">{% include "stock/shopping_rows.html" %}</ul>
+<p class="muted">{% translate "Once there is less than the number in the middle, the product is on the list by itself. At 0 it leaves this overview." %}</p>
+{% else %}<p class="muted">{% translate "Tap a product with a barcode in your stock and enter under “More details” how much you always want to have. Once there is less, it is on the list by itself." %}</p>{% endif %}
 {% endblock %}
+{% block dialogs %}<div id="toast" role="status" hidden><span></span><button type="button"></button></div>{% endblock %}

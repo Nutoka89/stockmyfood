@@ -56,6 +56,7 @@ def state():
             "categories": prompts.categories(),
             "units": units_json(),
             "shopping": [],
+            "to_buy": [],
             "favorites": [],
             "survey": False,
             "share": 0,

@@ -82,6 +82,8 @@ Runs at home on your own server, on every phone in the household, without an app
 
 **Together**
 - 👨‍👩‍👧 Everyone joins with an invitation link. Or do without logins at home.
+- 🛒 One shopping list for everyone: what runs low is on it by itself, the rest you write down and tick off in the shop.
+- ⏰ A short email once a week with everything to use up soon. Everyone switches it on for themselves.
 - ✉️ Forgot your password? With your own mail server you get a link by email and, if you like, a code for every new device. [How to set it up](docs/install.md)
 - 🗣️ English, German and French, for each person.
 - 🎓 A tutorial with made-up stock for everyone who is new.

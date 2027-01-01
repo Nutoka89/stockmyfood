@@ -1,10 +1,12 @@
+from datetime import timedelta
 from decimal import Decimal
 
 from django.test import SimpleTestCase
 from django.urls import reverse
+from django.utils import timezone
 
 from stock import shopping
-from stock.models import Product
+from stock.models import Product, ShoppingEntry
 
 from .base import StockTestCase
 
@@ -68,14 +70,75 @@ class ShoppingTest(StockTestCase):
 
     def test_page(self):
         page = reverse("shopping")
-        self.assertContains(self.client.get(page), "No product has a minimum yet")
+        self.assertContains(self.client.get(page), "how much you always want to have")
         self.add(code=BARCODE, quantity="1", minimum="3")
         self.assertContains(self.client.get(page), "buy 2 bags")
-        self.assertContains(self.change("1"), "Nothing to buy")
-        self.assertContains(self.change("0"), "No product has a minimum yet")
+        self.assertNotContains(self.change("1"), "buy ")
+        self.assertContains(self.change("0"), "how much you always want to have")
         self.assertEqual(self.change("2").status_code, 404)
 
     def test_page_refuses_nonsense(self):
         self.add(code=BARCODE, minimum="3")
         self.assertContains(self.change("-1"), "more than 0")
         self.assertEqual(Product.objects.get().minimum, 3)
+
+
+class ListTest(StockTestCase):
+    def listed(self, entries=None):
+        if entries is None:
+            entries = self.client.get(reverse("api_shopping")).json()["entries"]
+        return [(entry["name"], entry["done"]) for entry in entries]
+
+    def write(self, name, status=200):
+        return self.call("shopping_add", status, name=name)
+
+    def tick(self, entry, done=True):
+        return self.listed(self.call("shopping_tick", id=entry["id"], done=done)["entries"])
+
+    def test_typed_entries_can_be_ticked_and_put_back(self):
+        (entry,) = self.write("  Milk   2 l ")["entries"]
+        self.assertEqual(self.tick(entry), [("Milk 2 l", True)])
+        self.assertEqual(self.state()["to_buy"], [])
+        self.assertEqual(self.tick(entry, False), [("Milk 2 l", False)])
+        self.assertEqual(self.state()["to_buy"], ["Milk 2 l"])
+
+    def test_the_same_again_is_not_a_second_entry(self):
+        (entry,) = self.write("Äpfel")["entries"]
+        self.tick(entry)
+        self.assertEqual(self.listed(self.write("äpfel")["entries"]), [("Äpfel", False)])
+
+    def test_everyone_sees_the_same(self):
+        self.write("Bread")
+        self.client.force_login(self.owner)
+        self.assertEqual(self.listed(), [("Bread", False)])
+
+    def test_products_below_the_minimum(self):
+        self.add(code=BARCODE, quantity="1", minimum="3")
+        (entry,) = self.client.get(reverse("api_shopping")).json()["entries"]
+        self.assertEqual(entry["details"], "2 bags")
+        self.assertEqual(self.tick(entry), [("Peas", True)])
+        self.assertEqual(self.tick(entry), [("Peas", True)])
+        self.assertEqual(self.tick(entry, False), [("Peas", False)])
+        self.tick(entry)
+        self.add(code=BARCODE, quantity="1")  # bought too little, so it is open again
+        self.assertEqual(self.listed(), [("Peas", False)])
+        self.add(code=BARCODE, quantity="1")
+        self.assertEqual(self.listed(), [])
+
+    def test_ticked_entries_go_after_a_day(self):
+        (entry,) = self.write("Milk")["entries"]
+        self.tick(entry)
+        old = timezone.now() - timedelta(hours=25)
+        ShoppingEntry.objects.update(done_at=old)
+        self.assertEqual(self.listed(), [])
+        self.write("Bread")
+        self.assertEqual(ShoppingEntry.objects.count(), 1)
+        self.assertEqual(self.tick(entry, False), [("Bread", False)])  # gone, and that is fine
+
+    def test_refuses_nonsense(self):
+        self.write("  ", 400)
+        self.call("shopping_tick", 400, id="x1", done=True)
+        self.call("shopping_tick", 400, id="e²", done=True)
+        self.assertEqual(self.tick({"id": "p123"}), [])
+        ShoppingEntry.objects.bulk_create(ShoppingEntry(name=str(n)) for n in range(200))
+        self.write("one more", 409)

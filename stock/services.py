@@ -22,6 +22,7 @@ from .models import (
     Lookup,
     Product,
     Shelf,
+    ShoppingEntry,
     Unit,
     Withdrawal,
     clean_code,
@@ -320,6 +321,8 @@ def add(user, data):
         if before != image:
             drop_later(before)
         set_minimum(code, data, description["unit"], area)
+        # If there still is too little, it is a new thing to buy.
+        ShoppingEntry.objects.filter(product=code).delete()
     return Item.objects.create(
         **description,
         **read_age(data),

@@ -26,6 +26,8 @@ urlpatterns = [
         only_with_account(views.PasswordChangeView.as_view()),
         name="password_change",
     ),
+    path("account/reminder/", views.reminder, name="reminder"),
+    path("reminder/off/<uidb64>/<code>/", views.reminder_off, name="reminder_off"),
     path("account/delete/", views.account_delete, name="account_delete"),
     path("household/", views.household_edit, name="household_edit"),
     path("household/login/", views.open_access, name="open_access"),

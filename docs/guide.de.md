@@ -57,9 +57,17 @@ Trage die Adresse des Rechners ein, auf dem es läuft, zum Beispiel `http://192.
 
 Wer neu ist, findet zwei Wochen lang ein Tutorial über der Vorratsliste, später unter „Mehr“, „Verwalten und Einstellungen“. Es zeigt die echten Seiten mit ausgedachtem Vorrat im Browser: etwas einlagern, ansehen, entnehmen und die Liste filtern. Nichts davon wird gespeichert.
 
-## Nachkaufliste
+## Einkaufsliste
 
-Produkte mit Barcode können einen Mindestbestand haben. Du legst ihn beim Einlagern oder Bearbeiten unter „Weitere Angaben“ fest. Die App zählt alle Lagerorte zusammen und listet auf, was darunter gefallen ist.
+Unter „Mehr“, „Einkaufsliste“ schreibst du auf, was du brauchst, und hakst es im Laden ab. Alle im Haushalt haben dieselbe Liste und sehen Änderungen nach wenigen Sekunden. Abgehaktes bleibt noch einen Tag stehen, falls du dich vertippt hast. Reißt im Laden die Verbindung ab, kannst du auf der geöffneten Liste weiter abhaken. Die App überträgt es, sobald sie wieder Empfang hat.
+
+Produkte mit Barcode können einen Mindestbestand haben. Du legst ihn beim Einlagern oder Bearbeiten unter „Weitere Angaben“ fest. Die App zählt alle Lagerorte zusammen und setzt von selbst auf die Liste, was darunter gefallen ist. Hast du genug nachgekauft und eingelagert, verschwindet es wieder.
+
+## Erinnerung per E-Mail
+
+Einmal in der Woche schickt dir die App eine kurze E-Mail mit allem, was bald wegmuss: was abgelaufen ist, was in den nächsten Tagen abläuft und was zu lange eingefroren ist. Wie viele Tage oder Monate das sind, steht bei jedem Lagerort unter „Hinweisfrist“, bei Ungefrorenem sind es mindestens sieben Tage. Den Wochentag wählst du unter „Mehr“, „Verwalten und Einstellungen“, „Erinnerung per E-Mail“. Jede Person entscheidet selbst, am Anfang ist die Erinnerung aus. Sie kommt morgens zwischen 6 und 10 Uhr. Ist nichts fällig, kommt keine.
+
+Die Erinnerung gibt es nur, wenn auf dem Server ein [Mailserver eingetragen](install.de.md) ist. Der Link am Ende jeder E-Mail schaltet sie ohne Anmeldung aus.
 
 ## Ersterfassung, Favoriten, Jahresrückblick und Tabelle
 

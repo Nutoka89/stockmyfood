@@ -319,10 +319,10 @@ function summaryText(here) {
 }
 
 function showNotices() {
-  const missing = state.shopping.filter((product) => product.missing);
-  $("shopping").hidden = !missing.length;
-  $("shopping").textContent = missing.length === 1 ? fill(gettext("Buy again: %(name)s"), { name: missing[0].name })
-    : fill(ngettext("Buy again: %(n)s product", "Buy again: %(n)s products", missing.length), { n: missing.length });
+  const n = state.to_buy.length;
+  $("shopping").hidden = !n;
+  $("shopping").textContent = n === 1 ? fill(gettext("To buy: %(name)s"), { name: state.to_buy[0] })
+    : fill(ngettext("To buy: %(n)s thing", "To buy: %(n)s things", n), { n });
   $("share").hidden = !state.share;
   $("share").textContent = fill(ngettext("Share %(n)s new product with Open Food Facts?", "Share %(n)s new products with Open Food Facts?", state.share), { n: state.share });
   $("survey").hidden = !state.survey || !isFreezer(storeArea);

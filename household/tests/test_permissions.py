@@ -35,6 +35,7 @@ class AccessTest(HouseholdTestCase):
         "join",
         "forgotten_password",
         "password_reset_confirm",
+        "reminder_off",
     }
     EVERYONE = {
         "home",
@@ -58,6 +59,9 @@ class AccessTest(HouseholdTestCase):
         "shopping",
         "shelf_labels",
         "api_state",
+        "api_shopping",
+        "api_shopping_add",
+        "api_shopping_tick",
         "api_scan",
         "api_add",
         "api_edit",
@@ -79,7 +83,7 @@ class AccessTest(HouseholdTestCase):
         "api_recheck",
         "api_decide",
     }
-    PERSONAL = {"account", "account_delete", "password_change"}
+    PERSONAL = {"account", "account_delete", "password_change", "reminder"}
     OWNER = {
         "import",
         "backups",

@@ -19,7 +19,14 @@ from .texts import EVENTS, PAGES
 
 logger = logging.getLogger(__name__)
 
-SILENT = {"health", "texts", "image", "api_job", "choose_language"}  # parts of a page
+SILENT = {
+    "health",
+    "texts",
+    "image",
+    "api_job",
+    "api_shopping",
+    "choose_language",
+}  # parts of a page
 BREAK = CLEAN_EVERY = 600  # seconds
 SEEN = {}  # (address, agent): when this device was last here
 SEEN_LOCK = threading.Lock()

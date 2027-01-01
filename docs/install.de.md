@@ -22,7 +22,7 @@ docker compose up -d --build
 | `STOCKMYFOOD_SETUP` | `browser` (Vorgabe in `compose.yaml`) oder `link` |
 | `STOCKMYFOOD_PORT` | Port auf diesem Rechner, normalerweise 8000 |
 | `STOCKMYFOOD_TRUSTED_PROXIES` | Adresse oder Netz deines Reverse Proxys. Nur von dort glaubt die App der Besucheradresse in `X-Forwarded-For`. |
-| `STOCKMYFOOD_MAIL_HOST`, `_PORT`, `_USER`, `_PASSWORD`, `_FROM` | Mailserver, zum Beispiel der deines E-Mail-Anbieters. Damit bietet die Anmeldeseite einen Link für ein neues Passwort per E-Mail an. Vorgabe ist Port 465, jeder andere Port nutzt STARTTLS. Der Link beginnt mit der ersten Adresse aus `STOCKMYFOOD_URL`, trage sie also auch ein. |
+| `STOCKMYFOOD_MAIL_HOST`, `_PORT`, `_USER`, `_PASSWORD`, `_FROM` | Mailserver, zum Beispiel der deines E-Mail-Anbieters. Damit bietet die Anmeldeseite einen Link für ein neues Passwort per E-Mail an, und jede Person kann sich einmal in der Woche [an ablaufende Vorräte erinnern](guide.de.md#erinnerung-per-e-mail) lassen. Vorgabe ist Port 465, jeder andere Port nutzt STARTTLS. Der Link beginnt mit der ersten Adresse aus `STOCKMYFOOD_URL`, trage sie also auch ein. |
 | `STOCKMYFOOD_LOGIN_CODE` | `1` fragt nach einem Code per E-Mail, wenn sich jemand auf einem neuen Gerät anmeldet. Bekannte Geräte bleiben, wie sie sind. Braucht den Mailserver darüber. Kommt keine E-Mail an, hilft ein Link aus `docker compose exec stockmyfood python manage.py reset_link E-MAIL`. Das Gerät, auf dem du ihn öffnest, ist danach bekannt. |
 | `STOCKMYFOOD_SOURCE_URL` | Link zum Quellcode. Wenn du die App änderst und andere sie nutzen lässt, verlangt die Lizenz, dass er auf deine Fassung zeigt. |
 | `TZ` | Zeitzone |

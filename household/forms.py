@@ -1,3 +1,5 @@
+from datetime import timedelta
+
 from django import forms
 from django.conf import settings
 from django.contrib.auth.forms import AuthenticationForm
@@ -6,13 +8,14 @@ from django.contrib.auth.password_validation import (
     validate_password,
 )
 from django.core.exceptions import ValidationError
+from django.utils import timezone
 from django.utils.translation import get_language
 from django.utils.translation import gettext_lazy as _
 
 from . import countries
 from .access import can_be_open
 from .links import client_address
-from .models import Household, Invitation, LoginAttempt, Role, User
+from .models import Household, Invitation, LoginAttempt, Role, User, Weekday
 
 
 class LoginForm(AuthenticationForm):
@@ -203,6 +206,23 @@ class AccountForm(forms.ModelForm):
         ):
             self.add_error("current_password", _("Please enter your current password."))
         return cleaned
+
+
+class ReminderForm(forms.ModelForm):
+    class Meta:
+        model = User
+        fields = ["reminder"]
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields["reminder"].choices = [("", _("Never")), *Weekday.choices]
+
+    def save(self, commit=True):
+        # Without this, a day earlier in this week would count as missed.
+        yesterday = timezone.localdate() - timedelta(days=1)
+        self.instance.reminder_done = max(self.instance.reminder_done or yesterday, yesterday)
+        self.instance.reminder_language = get_language()[:5]
+        return super().save(commit)
 
 
 class InvitationForm(forms.ModelForm):

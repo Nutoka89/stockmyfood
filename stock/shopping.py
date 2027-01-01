@@ -1,8 +1,20 @@
-"""What to buy again. Products with a barcode can have a minimum, counted in all storage places."""
+"""What to buy: products below their minimum and whatever somebody has typed in.
 
+Products with a barcode can have a minimum, counted in all storage places.
+"""
+
+from datetime import timedelta
 from decimal import Decimal
 
-from .models import Item, Product, Unit
+from django.db import transaction
+from django.utils import timezone
+from django.utils.translation import gettext as _
+
+from .models import Item, Product, ShoppingEntry, Unit
+from .services import StockError, read_text
+
+MOST = 200  # entries that are typed in
+STAYS = timedelta(days=1)  # so long a ticked entry can still be seen and put back
 
 
 def in_unit(quantity, unit, wanted):
@@ -32,3 +44,81 @@ def rules(**filters):
 
 def is_short(code):
     return any(product.missing for product in rules(code=code))
+
+
+def entries():
+    """Everything on the list, with "id", "name" and "done". Products also have what is missing."""
+    since = timezone.now() - STAYS
+    typed, ticked = [], set()
+    for entry in ShoppingEntry.objects.all():
+        if entry.done_at and entry.done_at < since:
+            continue
+        if entry.product_id is None:
+            typed.append({"id": f"e{entry.pk}", "name": entry.name, "done": bool(entry.done_at)})
+        else:
+            ticked.add(entry.product_id)
+    products = [
+        {
+            "id": f"p{product.code}",
+            "name": product.name,
+            "done": product.code in ticked,
+            "product": product,
+        }
+        for product in rules()
+        if product.missing
+    ]
+    return typed + products
+
+
+def to_buy():
+    return [entry["name"] for entry in entries() if not entry["done"]]
+
+
+def clean():
+    ShoppingEntry.objects.filter(done_at__lt=timezone.now() - STAYS).delete()
+
+
+@transaction.atomic
+def add(data):
+    name = read_text(data, "name", 120)
+    if not name:
+        raise StockError(_("Please enter what you want to buy."))
+    clean()
+    typed = ShoppingEntry.objects.filter(product=None)
+    # Compared here, because SQLite ignores upper and lower case only for English letters.
+    same = next((entry for entry in typed if entry.name.casefold() == name.casefold()), None)
+    if same:
+        typed.filter(pk=same.pk).update(done_at=None)
+        return same
+    if typed.count() >= MOST:
+        raise StockError(_("The shopping list is full. Tick something off first."), 409)
+    return ShoppingEntry.objects.create(name=name)
+
+
+@transaction.atomic
+def tick(data):
+    """Return the name, or nothing if the entry is gone or already like this."""
+    key, done = str(data.get("id") or ""), data.get("done") is True
+    clean()
+    now = timezone.now() if done else None
+    if key.startswith("p"):
+        product = Product.objects.filter(pk=key[1:]).first()
+        if not product:
+            return ""
+        ticks = ShoppingEntry.objects.filter(product=product)
+        if ticks.exists() == done:
+            return ""
+        if done:
+            ShoppingEntry.objects.create(product=product, name=product.name, done_at=now)
+        else:
+            ticks.delete()
+        return product.name
+    number = key[1:]
+    if not (key.startswith("e") and number.isascii() and number.isdecimal() and len(number) < 18):
+        raise StockError(_("This request is incomplete. Please reload the page."))
+    found = ShoppingEntry.objects.filter(pk=int(number), product=None, done_at__isnull=done)
+    entry = found.first()
+    if not entry:
+        return ""
+    ShoppingEntry.objects.filter(pk=entry.pk).update(done_at=now)
+    return entry.name

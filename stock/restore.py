@@ -16,11 +16,21 @@ from household.models import User
 
 from .backup import DATABASE, server_id
 from .images import FILE_NAME, JPEG_START
-from .models import Area, Favorite, Item, LabelCounter, Lookup, Product, Shelf, Withdrawal
+from .models import (
+    Area,
+    Favorite,
+    Item,
+    LabelCounter,
+    Lookup,
+    Product,
+    Shelf,
+    ShoppingEntry,
+    Withdrawal,
+)
 from .openfoodfacts import MAX_IMAGE
 
 # In the order in which they refer to each other
-MODELS = (Area, Shelf, Product, Favorite, Lookup, Item, Withdrawal)
+MODELS = (Area, Shelf, Product, ShoppingEntry, Favorite, Lookup, Item, Withdrawal)
 MAX_DATABASE = 200 * 1024 * 1024
 ALIAS = "restore"
 LOCK = threading.Lock()
@@ -152,4 +162,5 @@ def empty(also_products):
     if also_products:
         Product.objects.all().delete()
         Favorite.objects.all().delete()
+        ShoppingEntry.objects.all().delete()
         Lookup.objects.all().delete()

@@ -8,6 +8,7 @@ from django.db import transaction
 from django.db.models import Count, Q
 from django.http import FileResponse, Http404, HttpResponse
 from django.shortcuts import get_object_or_404, redirect, render
+from django.urls import reverse
 from django.utils import timezone
 from django.utils.translation import get_language
 from django.utils.translation import gettext as _
@@ -268,7 +269,7 @@ def history(request):
 
 
 def shopping_list(request):
-    """Everyone may use it. The minimum of a new product is set where it is stored."""
+    """The list itself comes from the API. Here are the minimums, set first where it is stored."""
     if request.method == "POST":
         with transaction.atomic():
             product = get_object_or_404(Product, pk=request.POST.get("code", ""), minimum__gt=0)
@@ -283,18 +284,14 @@ def shopping_list(request):
                     note(request, "minimum", name=product.name, **amounts)
                 else:
                     note(request, "minimum_removed", name=product.name)
-        return redirect("shopping")
+        return redirect(f"{reverse('shopping')}#minimum")
     products = shopping.rules()
     for product in products:
         unit = Unit(product.unit)
         step = Decimal(str(unit.step))
         product.less = plain(max(product.minimum - step, 0))
         product.more = plain(product.minimum + step)
-    context = {
-        "missing": [product for product in products if product.missing],
-        "enough": [product for product in products if not product.missing],
-    }
-    return render(request, "stock/shopping.html", context)
+    return render(request, "stock/shopping.html", {"products": products})
 
 
 def number(text):

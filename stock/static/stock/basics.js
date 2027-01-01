@@ -3,7 +3,7 @@
 const $ = (id) => document.getElementById(id);
 const page = document.querySelector("[data-api]").dataset;
 const locale = document.documentElement.lang;
-const state = { items: [], areas: [], shelves: [], favorites: [], categories: [], units: {}, claude: {} };
+const state = { items: [], areas: [], shelves: [], favorites: [], categories: [], units: {}, to_buy: [], claude: {} };
 
 // ---------- Basics ----------
 
@@ -25,7 +25,7 @@ async function api(name, data, base = page.api) {
       redirect: "manual",
     });
   } catch {
-    throw new Error(gettext("No connection to the app."));
+    throw Object.assign(new Error(gettext("No connection to the app.")), { offline: true });
   }
   if (response.type === "opaqueredirect") {
     location.reload(); // signed out, the login page follows

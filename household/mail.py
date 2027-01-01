@@ -7,8 +7,9 @@ from django.conf import settings
 from django.core.mail import EmailMessage
 from django.utils import translation
 from django.utils.translation import gettext as _
+from django.utils.translation import ngettext
 
-from .links import reset_url
+from .links import absolute_url, reminder_code, reset_url
 from .models import LoginAttempt, User
 
 logger = logging.getLogger(__name__)
@@ -59,6 +60,38 @@ def send_code(user, code):
             )
             % {"name": user.name, "code": code},
             to=[user.email],
+        )
+    return send(message)
+
+
+def send_reminder(user, entries, more):
+    """Food to use up soon, see stock/reminder.py. Return False if it failed."""
+    off = absolute_url("reminder_off", *reminder_code(user))
+    with translation.override(user.language_of_reminder):
+        lines = [
+            f"- {entry['amount']} {entry['name']} ({entry['place']}): {entry['when']}"
+            for entry in entries
+        ]
+        if more:
+            lines.append(ngettext("and %(n)s more", "and %(n)s more", more) % {"n": more})
+        message = EmailMessage(
+            _("This should be used up soon"),
+            _(
+                "Hello %(name)s,\n\nthis should be used up soon:\n\n%(list)s\n\n"
+                "To your stock: %(link)s\n\n"
+                "You get this email because you switched the reminder on. Switch it off: %(off)s"
+            )
+            % {
+                "name": user.name,
+                "list": "\n".join(lines),
+                "link": absolute_url("home"),
+                "off": off,
+            },
+            to=[user.email],
+            headers={
+                "List-Unsubscribe": f"<{off}>",
+                "List-Unsubscribe-Post": "List-Unsubscribe=One-Click",
+            },
         )
     return send(message)
 

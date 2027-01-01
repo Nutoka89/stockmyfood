@@ -162,6 +162,23 @@ class Product(Description):
     asked = models.SmallIntegerField(choices=Asked, default=Asked.NO)
 
 
+class ShoppingEntry(models.Model):
+    """Something to buy that was typed in, or the tick on a product below its minimum."""
+
+    name = models.CharField(max_length=120)
+    product = models.OneToOneField(
+        Product, on_delete=models.CASCADE, null=True, blank=True, related_name="+"
+    )
+    done_at = models.DateTimeField(null=True, blank=True)
+    created_at = models.DateTimeField(default=timezone.now)
+
+    class Meta:
+        ordering = ["pk"]
+
+    def __str__(self):
+        return self.name
+
+
 class Favorite(Description):
     """A template for storing the same thing again. "code" is only set for barcodes."""
 
