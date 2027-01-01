@@ -135,6 +135,25 @@ class LimitTest(ClaudeTestCase):
         Usage.objects.update(day=date(2020, 1, 1))
         self.assertEqual(services.status()["left"], 2)
 
+    def test_pages_say_what_no_longer_works_today(self):
+        text, area = "are used up", reverse("area_edit", args=[self.freezer.pk])
+        pages = [reverse("recipes"), reverse("details"), area]
+        self.client.force_login(self.owner)
+        self.add()
+        config.save(limit=1)
+        self.assertFalse(self.state()["claude"]["used_up"])
+        for page in pages:
+            self.assertNotContains(self.client.get(page), text)
+        self.answers = [{}]
+        self.recognize()
+        self.assertTrue(self.state()["claude"]["used_up"])
+        for page in pages:
+            self.assertContains(self.client.get(page), "adding details by itself")
+        config.save(on_store=False)
+        self.assertNotContains(self.client.get(area), "adding details by itself")
+        config.save(limit=0)  # switched off on purpose
+        self.assertFalse(self.state()["claude"]["used_up"])
+
 
 class PhotoTest(ClaudeTestCase):
     found = {

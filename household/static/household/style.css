@@ -99,6 +99,10 @@ p a { color: var(--accent); }
 .message { margin: 0 0 16px; padding: 10px 14px; border-radius: 12px; background: var(--soft); }
 .message.warn { background: var(--warn-soft); color: var(--warn); }
 .message.warn button { margin-top: 8px; }
+.message.signal { background: #ffb020; color: #2b1a00; }
+.photos + .message.signal, button + .message.signal { margin-top: 12px; }
+.message.signal p { margin: 4px 0; }
+.message.signal button { margin-top: 8px; border-color: currentColor; background: none; color: inherit; }
 .message.error { background: none; border: 1px solid var(--bad); }
 
 .rows { margin: 0; padding: 0; list-style: none; border-radius: 16px; background: var(--card); overflow: hidden; }

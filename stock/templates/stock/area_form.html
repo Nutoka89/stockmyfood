@@ -11,6 +11,7 @@
 <div class="symbols" id="symbols">{% for name, icon in icons.items %}<button type="button" data-icon="{{ name }}" aria-label="{{ icon.0 }}">{% include "stock/symbol.html" with lines=icon.1 %}</button>
 {% endfor %}</div>
 <div class="symbols" id="drawn"></div>
+{% if claude.used_up %}{% include "assistant/used_up.html" %}{% endif %}
 {% if claude.enabled %}<div class="field"><label for="wish">{% translate "Or let the AI draw one" %}</label>
 <input id="wish" maxlength="100" autocomplete="off" placeholder="{% translate 'Wish, optional, for example wine rack' %}"></div>
 <button type="button" class="wide" id="draw">{% translate "Draw three symbols" %}</button>

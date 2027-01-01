@@ -2,22 +2,22 @@
 msgid ""
 msgstr ""
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2027-01-01 13:56+0100\n"
+"POT-Creation-Date: 2027-01-01 14:05+0100\n"
 "Language: fr\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 
-#: assistant/static/assistant/details.js:2 stock/static/stock/stock.js:510
+#: assistant/static/assistant/details.js:2 stock/static/stock/stock.js:524
 msgid "Brand"
 msgstr "Marque"
 
-#: assistant/static/assistant/details.js:2 stock/static/stock/stock.js:510
+#: assistant/static/assistant/details.js:2 stock/static/stock/stock.js:524
 msgid "Category"
 msgstr "Catégorie"
 
-#: assistant/static/assistant/details.js:2 stock/static/stock/stock.js:510
+#: assistant/static/assistant/details.js:2 stock/static/stock/stock.js:524
 msgid "Tags"
 msgstr "Mots-clés"
 
@@ -61,7 +61,7 @@ msgstr "Compléter maintenant (%(entries)s)"
 msgid "Missing: %(fields)s"
 msgstr "Manque : %(fields)s"
 
-#: assistant/static/assistant/details.js:51 stock/static/stock/stock.js:210
+#: assistant/static/assistant/details.js:51 stock/static/stock/stock.js:216
 msgid "Edit"
 msgstr "Modifier"
 
@@ -353,7 +353,7 @@ msgid "Take 1"
 msgstr "Prendre 1"
 
 #: stock/static/stock/list.js:169 stock/static/stock/list.js:170
-#: stock/static/stock/stock.js:61
+#: stock/static/stock/stock.js:67
 msgid "Throw away"
 msgstr "Jeter"
 
@@ -373,11 +373,11 @@ msgstr "Il n’y a pas encore d’emplacement. Un propriétaire peut en créer u
 msgid "Over a year"
 msgstr "Plus d’un an"
 
-#: stock/static/stock/list.js:286 stock/static/stock/stock.js:150
+#: stock/static/stock/list.js:286 stock/static/stock/stock.js:156
 msgid "Over 6 months"
 msgstr "Plus de 6 mois"
 
-#: stock/static/stock/list.js:286 stock/static/stock/stock.js:149
+#: stock/static/stock/list.js:286 stock/static/stock/stock.js:155
 msgid "3 to 6 months"
 msgstr "3 à 6 mois"
 
@@ -479,147 +479,155 @@ msgid_plural "%(n)s matches"
 msgstr[0] "%(n)s résultat"
 msgstr[1] "%(n)s résultats"
 
-#: stock/static/stock/stock.js:19
+#: stock/static/stock/stock.js:20
 msgid "No connection. This is the stock as of %(time)s, to read only."
 msgstr "Pas de connexion. Voici le stock du %(time)s, en lecture seule."
 
-#: stock/static/stock/stock.js:36
+#: stock/static/stock/stock.js:42
 msgid "%(amount)s %(name)s thrown away, %(left)s left"
 msgstr "%(amount)s %(name)s : jeté, reste %(left)s"
 
-#: stock/static/stock/stock.js:36
+#: stock/static/stock/stock.js:42
 msgid "%(amount)s %(name)s thrown away"
 msgstr "%(amount)s %(name)s : jeté"
 
-#: stock/static/stock/stock.js:37
+#: stock/static/stock/stock.js:43
 msgid "%(amount)s %(name)s taken, %(left)s left"
 msgstr "%(amount)s %(name)s : sorti, reste %(left)s"
 
-#: stock/static/stock/stock.js:37
+#: stock/static/stock/stock.js:43
 msgid "%(amount)s %(name)s taken"
 msgstr "%(amount)s %(name)s : sorti"
 
-#: stock/static/stock/stock.js:41
+#: stock/static/stock/stock.js:47
 msgid "Put back"
 msgstr "Remettre"
 
-#: stock/static/stock/stock.js:47
+#: stock/static/stock/stock.js:53
 msgid "It is on the shopping list now."
 msgstr "C’est maintenant sur la liste de courses."
 
-#: stock/static/stock/stock.js:49
+#: stock/static/stock/stock.js:55
 msgid "Undo"
 msgstr "Annuler"
 
-#: stock/static/stock/stock.js:61 stock/static/stock/stock.js:631
-#: stock/static/stock/stock.js:793
+#: stock/static/stock/stock.js:67 stock/static/stock/stock.js:646
+#: stock/static/stock/stock.js:809
 msgid "Move"
 msgstr "Déplacer"
 
-#: stock/static/stock/stock.js:61 stock/static/stock/stock.js:631
+#: stock/static/stock/stock.js:67 stock/static/stock/stock.js:646
 msgid "Take out"
 msgstr "Sortir"
 
-#: stock/static/stock/stock.js:65
+#: stock/static/stock/stock.js:71
 msgid "%(name)s, %(amount)s in stock"
 msgstr "%(name)s, %(amount)s en stock"
 
-#: stock/static/stock/stock.js:66
+#: stock/static/stock/stock.js:72
 msgid "Amount"
 msgstr "Quantité"
 
-#: stock/static/stock/stock.js:70
+#: stock/static/stock/stock.js:76
 msgid "Everything"
 msgstr "Tout"
 
-#: stock/static/stock/stock.js:104
+#: stock/static/stock/stock.js:110
 msgid "Please enter an amount up to %(amount)s."
 msgstr "Saisissez une quantité jusqu’à %(amount)s."
 
-#: stock/static/stock/stock.js:117
+#: stock/static/stock/stock.js:123
 msgid "%(name)s is now in %(place)s"
 msgstr "%(name)s est maintenant ici : %(place)s"
 
-#: stock/static/stock/stock.js:149
+#: stock/static/stock/stock.js:155
 msgid "Under 1 month"
 msgstr "Moins d’1 mois"
 
-#: stock/static/stock/stock.js:149
+#: stock/static/stock/stock.js:155
 msgid "1 to 3 months"
 msgstr "1 à 3 mois"
 
-#: stock/static/stock/stock.js:150
+#: stock/static/stock/stock.js:156
 msgid "Don’t know"
 msgstr "Je ne sais pas"
 
-#: stock/static/stock/stock.js:160
+#: stock/static/stock/stock.js:166
 msgid "How long has it been frozen?"
 msgstr "Congelé depuis combien de temps ?"
 
-#: stock/static/stock/stock.js:160
+#: stock/static/stock/stock.js:166
 msgid "How long has it been there?"
 msgstr "Là depuis combien de temps ?"
 
-#: stock/static/stock/stock.js:162
+#: stock/static/stock/stock.js:168
 msgid "Or the exact date"
 msgstr "Ou la date exacte"
 
-#: stock/static/stock/stock.js:162
+#: stock/static/stock/stock.js:168
 msgid "Frozen on"
 msgstr "Congelé le"
 
-#: stock/static/stock/stock.js:162
+#: stock/static/stock/stock.js:168
 msgid "Stored on"
 msgstr "Rangé le"
 
-#: stock/static/stock/stock.js:176
+#: stock/static/stock/stock.js:182
 msgid "Remove from favorites"
 msgstr "Retirer des favoris"
 
-#: stock/static/stock/stock.js:176
+#: stock/static/stock/stock.js:182
 msgid "Remember as favorite"
 msgstr "Ajouter aux favoris"
 
-#: stock/static/stock/stock.js:210
+#: stock/static/stock/stock.js:216
 msgid "Label %(code)s"
 msgstr "Étiquette %(code)s"
 
-#: stock/static/stock/stock.js:210 stock/static/stock/stock.js:631
+#: stock/static/stock/stock.js:216 stock/static/stock/stock.js:646
 msgid "Store"
 msgstr "Ranger"
 
-#: stock/static/stock/stock.js:215
+#: stock/static/stock/stock.js:221
 msgid "Delete entry"
 msgstr "Supprimer l’entrée"
 
-#: stock/static/stock/stock.js:247
+#: stock/static/stock/stock.js:253
 msgid ""
 "The photo shows no best-before date. Maybe it is on the back or on the lid."
 msgstr ""
 "La photo ne montre pas de date de péremption. Elle est peut-être au dos ou "
 "sur le couvercle."
 
-#: stock/static/stock/stock.js:247
+#: stock/static/stock/stock.js:253
 msgid "There is no best-before date yet."
 msgstr "Il n’y a pas encore de date de péremption."
 
-#: stock/static/stock/stock.js:248
+#: stock/static/stock/stock.js:254
 msgid "Another photo"
 msgstr "Une autre photo"
 
-#: stock/static/stock/stock.js:248
+#: stock/static/stock/stock.js:254
 msgid "Read it from a photo"
 msgstr "La lire sur une photo"
 
-#: stock/static/stock/stock.js:250
+#: stock/static/stock/stock.js:256
 msgid "Leave it empty"
 msgstr "Laisser vide"
 
-#: stock/static/stock/stock.js:250
+#: stock/static/stock/stock.js:256
 msgid "Store without a date"
 msgstr "Ranger sans date"
 
-#: stock/static/stock/stock.js:252
+#: stock/static/stock/stock.js:258
+msgid ""
+"Reading it from a photo works again tomorrow. The AI requests for today are"
+" used up."
+msgstr ""
+"La lecture depuis une photo sera de nouveau possible demain. Les demandes à"
+" l’IA pour aujourd’hui sont épuisées."
+
+#: stock/static/stock/stock.js:258
 msgid "The photo is one more AI request, %(n)s is left today."
 msgid_plural "The photo is one more AI request, %(n)s are left today."
 msgstr[0] ""
@@ -629,47 +637,47 @@ msgstr[1] ""
 "La photo compte comme une demande IA de plus, il en reste %(n)s "
 "aujourd’hui."
 
-#: stock/static/stock/stock.js:268
+#: stock/static/stock/stock.js:274
 msgid "Please enter a name."
 msgstr "Saisissez un nom."
 
-#: stock/static/stock/stock.js:273
+#: stock/static/stock/stock.js:279
 msgid "Please enter an amount."
 msgstr "Saisissez une quantité."
 
-#: stock/static/stock/stock.js:278
+#: stock/static/stock/stock.js:284
 msgid "Please tap the age or enter a date."
 msgstr "Touchez l’âge ou saisissez une date."
 
-#: stock/static/stock/stock.js:301
+#: stock/static/stock/stock.js:307
 msgid "Saved with label %(code)s"
 msgstr "Enregistré avec l’étiquette %(code)s"
 
-#: stock/static/stock/stock.js:301
+#: stock/static/stock/stock.js:307
 msgid "Saved"
 msgstr "Enregistré"
 
-#: stock/static/stock/stock.js:308
+#: stock/static/stock/stock.js:314
 msgid "%(amount)s %(name)s stored"
 msgstr "%(amount)s %(name)s : rangé"
 
-#: stock/static/stock/stock.js:339
+#: stock/static/stock/stock.js:345
 msgid "No longer a favorite"
 msgstr "Retiré des favoris"
 
-#: stock/static/stock/stock.js:339
+#: stock/static/stock/stock.js:345
 msgid "Remembered. You find it under “Store”."
 msgstr "Ajouté. Vous le trouverez sous « Ranger »."
 
-#: stock/static/stock/stock.js:354
+#: stock/static/stock/stock.js:360
 msgid "Really delete?"
 msgstr "Vraiment supprimer ?"
 
-#: stock/static/stock/stock.js:362
+#: stock/static/stock/stock.js:368
 msgid "Entry deleted"
 msgstr "Entrée supprimée"
 
-#: stock/static/stock/stock.js:380
+#: stock/static/stock/stock.js:386
 msgid ""
 "“Photo with AI” works again tomorrow. All %(n)s requests for today are used"
 " up."
@@ -677,35 +685,35 @@ msgstr ""
 "« Photo avec l’IA » fonctionnera de nouveau demain. Les %(n)s demandes "
 "d’aujourd’hui sont épuisées."
 
-#: stock/static/stock/stock.js:387
+#: stock/static/stock/stock.js:393
 msgid "Other photo"
 msgstr "Autre photo"
 
-#: stock/static/stock/stock.js:387 stock/static/stock/stock.js:395
+#: stock/static/stock/stock.js:393 stock/static/stock/stock.js:401
 msgid "Take a photo"
 msgstr "Prendre une photo"
 
-#: stock/static/stock/stock.js:436
+#: stock/static/stock/stock.js:442
 msgid "The photo could not be read."
 msgstr "La photo n’a pas pu être lue."
 
-#: stock/static/stock/stock.js:455
+#: stock/static/stock/stock.js:461
 msgid "%(unit)s, according to the AI. Is that right?"
 msgstr "%(unit)s, selon l’IA. Est-ce exact ?"
 
-#: stock/static/stock/stock.js:464
+#: stock/static/stock/stock.js:470
 msgid "Yes, %(unit)s"
 msgstr "Oui, %(unit)s"
 
-#: stock/static/stock/stock.js:465
+#: stock/static/stock/stock.js:471
 msgid "No, %(unit)s"
 msgstr "Non, %(unit)s"
 
-#: stock/static/stock/stock.js:475
+#: stock/static/stock/stock.js:488
 msgid "The AI is looking at the photo …"
 msgstr "L’IA examine la photo…"
 
-#: stock/static/stock/stock.js:485
+#: stock/static/stock/stock.js:499
 msgid ""
 "The AI could not recognise the product in the photo. Enter the name "
 "yourself or try another photo."
@@ -713,7 +721,7 @@ msgstr ""
 "L’IA n’a pas reconnu le produit sur la photo. Saisissez le nom vous-même ou"
 " essayez une autre photo."
 
-#: stock/static/stock/stock.js:494
+#: stock/static/stock/stock.js:508
 msgid ""
 "Recognised by the AI, best before %(date)s. Please check both briefly, then"
 " save."
@@ -721,19 +729,19 @@ msgstr ""
 "Reconnu par l’IA, à consommer avant le %(date)s. Vérifiez rapidement les "
 "deux, puis enregistrez."
 
-#: stock/static/stock/stock.js:495
+#: stock/static/stock/stock.js:509
 msgid "Recognised by the AI. Please check briefly, then save."
 msgstr "Reconnu par l’IA. Vérifiez rapidement, puis enregistrez."
 
-#: stock/static/stock/stock.js:497
+#: stock/static/stock/stock.js:511
 msgid "Enter the name yourself."
 msgstr "Saisissez le nom vous-même."
 
-#: stock/static/stock/stock.js:514
+#: stock/static/stock/stock.js:528
 msgid "The AI is adding brand, category and tags …"
 msgstr "L’IA ajoute la marque, la catégorie et les mots-clés…"
 
-#: stock/static/stock/stock.js:520
+#: stock/static/stock/stock.js:534
 msgid ""
 "The AI adds nothing more by itself today. The rest of the daily limit is "
 "kept for your photos."
@@ -741,102 +749,102 @@ msgstr ""
 "L’IA n’ajoute plus rien automatiquement aujourd’hui. Le reste de la limite "
 "est gardé pour vos photos."
 
-#: stock/static/stock/stock.js:528
+#: stock/static/stock/stock.js:542
 msgid "Added by the AI: %(list)s"
 msgstr "Ajouté par l’IA : %(list)s"
 
-#: stock/static/stock/stock.js:530
+#: stock/static/stock/stock.js:544
 msgid "You can store it anyway."
 msgstr "Vous pouvez quand même le ranger."
 
-#: stock/static/stock/stock.js:547
+#: stock/static/stock/stock.js:561
 msgid "In the photo it says %(date)s."
 msgstr "Sur la photo, il est écrit %(date)s."
 
-#: stock/static/stock/stock.js:551
+#: stock/static/stock/stock.js:565
 msgid ""
 "Read from the photo: %(date)s. Please compare it with the package, then "
 "save."
 msgstr ""
 "Lu sur la photo : %(date)s. Comparez avec l’emballage, puis enregistrez."
 
-#: stock/static/stock/stock.js:557
+#: stock/static/stock/stock.js:571
 msgid "The AI is reading the date …"
 msgstr "L’IA lit la date …"
 
-#: stock/static/stock/stock.js:564
+#: stock/static/stock/stock.js:579
 msgid "No date could be read. Go closer and try again, or enter it yourself."
 msgstr ""
 "Aucune date lisible. Approchez-vous et réessayez, ou saisissez-la vous-"
 "même."
 
-#: stock/static/stock/stock.js:590
+#: stock/static/stock/stock.js:605
 msgid "Picture"
 msgstr "Image"
 
-#: stock/static/stock/stock.js:607
+#: stock/static/stock/stock.js:622
 msgid "Just stored. For one more, take it away briefly and hold it up again."
 msgstr ""
 "Vient d’être rangé. Pour en ajouter un, éloignez-le un instant et "
 "présentez-le à nouveau."
 
-#: stock/static/stock/stock.js:631
+#: stock/static/stock/stock.js:646
 msgid "Scan compartment"
 msgstr "Scanner un compartiment"
 
-#: stock/static/stock/stock.js:631
+#: stock/static/stock/stock.js:646
 msgid "Scan label"
 msgstr "Scanner une étiquette"
 
-#: stock/static/stock/stock.js:632
+#: stock/static/stock/stock.js:647
 msgid "Done"
 msgstr "Terminé"
 
-#: stock/static/stock/stock.js:632
+#: stock/static/stock/stock.js:647
 msgid "Close"
 msgstr "Fermer"
 
-#: stock/static/stock/stock.js:639
+#: stock/static/stock/stock.js:655
 msgid "“Photo with AI” also works for unpacked things."
 msgstr ""
 "« Photo avec l’IA » fonctionne aussi pour les produits sans emballage."
 
-#: stock/static/stock/stock.js:639
+#: stock/static/stock/stock.js:655
 msgid "The photo is sent to an AI service."
 msgstr "La photo est envoyée à un service d’IA."
 
-#: stock/static/stock/stock.js:639
+#: stock/static/stock/stock.js:655
 msgid "The photo stays at home."
 msgstr "La photo reste chez vous."
 
-#: stock/static/stock/stock.js:644
+#: stock/static/stock/stock.js:660
 msgid "Starting the camera …"
 msgstr "Démarrage de la caméra…"
 
-#: stock/static/stock/stock.js:655
+#: stock/static/stock/stock.js:671
 msgid "Hold a barcode or compartment code in the frame"
 msgstr "Placez un code-barres ou un code de compartiment dans le cadre"
 
-#: stock/static/stock/stock.js:656
+#: stock/static/stock/stock.js:672
 msgid ""
 "What should move? Hold its barcode, label or compartment code in the frame"
 msgstr ""
 "Que voulez-vous déplacer ? Placez son code-barres, son étiquette ou le code"
 " du compartiment dans le cadre"
 
-#: stock/static/stock/stock.js:657
+#: stock/static/stock/stock.js:673
 msgid "Hold a compartment code in the frame"
 msgstr "Placez un code de compartiment dans le cadre"
 
-#: stock/static/stock/stock.js:658
+#: stock/static/stock/stock.js:674
 msgid "Hold a label in the frame"
 msgstr "Placez une étiquette dans le cadre"
 
-#: stock/static/stock/stock.js:659
+#: stock/static/stock/stock.js:675
 msgid "Hold a barcode in the frame"
 msgstr "Placez un code-barres dans le cadre"
 
-#: stock/static/stock/stock.js:666
+#: stock/static/stock/stock.js:682
 msgid ""
 "The live camera needs an address with https://. You can photograph the "
 "barcode instead."
@@ -844,7 +852,7 @@ msgstr ""
 "La caméra en direct nécessite une adresse https://. Vous pouvez "
 "photographier le code-barres."
 
-#: stock/static/stock/stock.js:667
+#: stock/static/stock/stock.js:683
 msgid ""
 "The camera is blocked for this page. Allow it in the browser settings or "
 "photograph the barcode."
@@ -852,82 +860,82 @@ msgstr ""
 "La caméra est bloquée pour cette page. Autorisez-la dans les réglages du "
 "navigateur ou photographiez le code-barres."
 
-#: stock/static/stock/stock.js:668
+#: stock/static/stock/stock.js:684
 msgid "No camera available. Photograph the barcode or type in the number."
 msgstr ""
 "Aucune caméra disponible. Photographiez le code-barres ou saisissez le "
 "numéro."
 
-#: stock/static/stock/stock.js:674
+#: stock/static/stock/stock.js:690
 msgid "The barcode reader could not be loaded. Please reload the page."
 msgstr ""
 "Le lecteur de codes-barres n’a pas pu être chargé. Rechargez la page."
 
-#: stock/static/stock/stock.js:697
+#: stock/static/stock/stock.js:713
 msgid "Looking up the product …"
 msgstr "Recherche du produit…"
 
-#: stock/static/stock/stock.js:697
+#: stock/static/stock/stock.js:713
 msgid "Searching …"
 msgstr "Recherche…"
 
-#: stock/static/stock/stock.js:709
+#: stock/static/stock/stock.js:725
 msgid "This is not a compartment code."
 msgstr "Ce n’est pas un code de compartiment."
 
-#: stock/static/stock/stock.js:711 stock/static/stock/stock.js:737
+#: stock/static/stock/stock.js:727 stock/static/stock/stock.js:753
 msgid "This is not one of your own labels. Their numbers start with GT."
 msgstr "Ce n’est pas une de vos étiquettes. Leurs numéros commencent par GT."
 
-#: stock/static/stock/stock.js:712
+#: stock/static/stock/stock.js:728
 msgid "Label %(code)s is already in use: %(name)s."
 msgstr "L’étiquette %(code)s est déjà utilisée : %(name)s."
 
-#: stock/static/stock/stock.js:720
+#: stock/static/stock/stock.js:736
 msgid "This label is still in use."
 msgstr "Cette étiquette est encore utilisée."
 
-#: stock/static/stock/stock.js:731
+#: stock/static/stock/stock.js:747
 msgid "%(shelf)s chosen. Now scan the product."
 msgstr "%(shelf)s choisi. Scannez maintenant le produit."
 
-#: stock/static/stock/stock.js:740
+#: stock/static/stock/stock.js:756
 msgid "This compartment is empty."
 msgstr "Ce compartiment est vide."
 
-#: stock/static/stock/stock.js:746
+#: stock/static/stock/stock.js:762
 msgid "Already in stock: %(amount)s."
 msgstr "Déjà en stock : %(amount)s."
 
-#: stock/static/stock/stock.js:747
+#: stock/static/stock/stock.js:763
 msgid "Name and picture: Open Food Facts. Please check briefly."
 msgstr "Nom et image : Open Food Facts. Vérifiez rapidement."
 
-#: stock/static/stock/stock.js:747
+#: stock/static/stock/stock.js:763
 msgid "Name: Open Food Facts. Please check briefly."
 msgstr "Nom : Open Food Facts. Vérifiez rapidement."
 
-#: stock/static/stock/stock.js:754
+#: stock/static/stock/stock.js:770
 msgid "Open Food Facts does not know this barcode."
 msgstr "Open Food Facts ne connaît pas ce code-barres."
 
-#: stock/static/stock/stock.js:754
+#: stock/static/stock/stock.js:770
 msgid "Open Food Facts did not answer."
 msgstr "Open Food Facts n’a pas répondu."
 
-#: stock/static/stock/stock.js:754
+#: stock/static/stock/stock.js:770
 msgid "This barcode is new."
 msgstr "Ce code-barres est nouveau."
 
-#: stock/static/stock/stock.js:756
+#: stock/static/stock/stock.js:772
 msgid "Photo with AI"
 msgstr "Photo avec l’IA"
 
-#: stock/static/stock/stock.js:756
+#: stock/static/stock/stock.js:772
 msgid "Type it in"
 msgstr "Saisir moi-même"
 
-#: stock/static/stock/stock.js:757
+#: stock/static/stock/stock.js:773
 msgid ""
 "Do you want to use the AI? Take a photo of the product, and the rest is "
 "filled in."
@@ -935,15 +943,15 @@ msgstr ""
 "Voulez-vous utiliser l’IA ? Prenez le produit en photo, le reste est "
 "rempli."
 
-#: stock/static/stock/stock.js:759 stock/static/stock/stock.js:764
+#: stock/static/stock/stock.js:775 stock/static/stock/stock.js:780
 msgid "No photo"
 msgstr "Pas de photo"
 
-#: stock/static/stock/stock.js:760
+#: stock/static/stock/stock.js:776
 msgid "No AI is set up that could recognise it."
 msgstr "Aucune IA n’est configurée pour le reconnaître."
 
-#: stock/static/stock/stock.js:761
+#: stock/static/stock/stock.js:777
 msgid ""
 "Enter the name once, the next scan will know it. Do you want to take a "
 "picture for the list?"
@@ -951,55 +959,55 @@ msgstr ""
 "Saisissez le nom une fois, le prochain scan le connaîtra. Voulez-vous "
 "prendre une photo pour la liste ?"
 
-#: stock/static/stock/stock.js:764
+#: stock/static/stock/stock.js:780
 msgid "Open Food Facts has no picture of it. Do you want to take one?"
 msgstr "Open Food Facts n’en a pas d’image. Voulez-vous en prendre une ?"
 
-#: stock/static/stock/stock.js:777
+#: stock/static/stock/stock.js:793
 msgid "Taken from where?"
 msgstr "Pris où ?"
 
-#: stock/static/stock/stock.js:778
+#: stock/static/stock/stock.js:794
 msgid "%(name)s is in several places."
 msgstr "%(name)s se trouve à plusieurs endroits."
 
-#: stock/static/stock/stock.js:780
+#: stock/static/stock/stock.js:796
 msgid "no compartment"
 msgstr "sans compartiment"
 
-#: stock/static/stock/stock.js:791
+#: stock/static/stock/stock.js:807
 msgid "What should go first is on top."
 msgstr "Ce qui doit partir en premier est en haut."
 
-#: stock/static/stock/stock.js:791
+#: stock/static/stock/stock.js:807
 msgid "This is not in stock."
 msgstr "Ce n’est pas en stock."
 
-#: stock/static/stock/stock.js:797
+#: stock/static/stock/stock.js:813
 msgid "Take another amount"
 msgstr "Prendre une autre quantité"
 
-#: stock/static/stock/stock.js:799
+#: stock/static/stock/stock.js:815
 msgid "Take a part"
 msgstr "Prendre une partie"
 
-#: stock/static/stock/stock.js:801
+#: stock/static/stock/stock.js:817
 msgid "Store with it anyway"
 msgstr "L’utiliser quand même"
 
-#: stock/static/stock/stock.js:802
+#: stock/static/stock/stock.js:818
 msgid "Keep scanning"
 msgstr "Continuer à scanner"
 
-#: stock/static/stock/stock.js:818
+#: stock/static/stock/stock.js:834
 msgid "Reading the photo …"
 msgstr "Lecture de la photo…"
 
-#: stock/static/stock/stock.js:822
+#: stock/static/stock/stock.js:838
 msgid "No barcode found in the photo. Go closer and try again."
 msgstr "Aucun code-barres trouvé sur la photo. Approchez-vous et réessayez."
 
-#: stock/static/stock/stock.js:827
+#: stock/static/stock/stock.js:843
 msgid ""
 "No barcode recognised. Do you want to use the AI? Tap “Photo with AI”. Or "
 "type in the number."
@@ -1007,7 +1015,7 @@ msgstr ""
 "Aucun code-barres reconnu. Voulez-vous utiliser l’IA ? Touchez « Photo avec"
 " l’IA ». Ou saisissez le numéro."
 
-#: stock/static/stock/stock.js:828
+#: stock/static/stock/stock.js:844
 msgid ""
 "No barcode recognised. Go closer, look for more light or type in the "
 "number."

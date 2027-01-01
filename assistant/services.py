@@ -68,6 +68,8 @@ def status():
         "on_store": current.on_store,
         "limit": limit,
         "left": left,
+        # A limit of 0 means that nobody wants it, so there is nothing to report.
+        "used_up": current.enabled and limit > 0 and left == 0,
     }
 
 

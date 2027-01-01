@@ -38,7 +38,7 @@ It then
 - suggests recipes from what should be used first,
 - draws symbols for storage places.
 
-You pay Anthropic or OpenAI for the use. The pages show estimates, and there is a daily limit, 30 requests at first. Without an AI, at the limit or without internet everything else keeps working.
+You pay Anthropic or OpenAI for the use. The pages show estimates, and there is a daily limit, 30 requests at first. Without an AI, at the limit or without internet everything else keeps working. Once the requests for today are used up, the overview says what works again tomorrow.
 
 Sent are the photos you take for it with the barcode you scanned, and the names, details and pictures of products, for recipes the stock list. Own photos are otherwise only sent when you start "Add missing details". Keys are stored in `assistant.json` in the data directory, readable only for the app, and are never shown again. Before the AI works through the stock, the app saves a backup, at most once a day.
 

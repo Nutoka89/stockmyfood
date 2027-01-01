@@ -15,6 +15,7 @@
 <a class="button wide" id="survey" href="{% url 'survey' %}" hidden>{% translate "First stocktaking is running: stop" %}</a>
 <div class="areas" id="areas" role="group" aria-label="{% translate 'Storage place' %}"></div>
 <p id="offline" class="message warn" role="status" hidden></p>
+{% include "assistant/used_up.html" with hidden=True %}
 <p id="summary" class="muted"></p>
 <a class="button wide" id="shopping" href="{% url 'shopping' %}" hidden></a>
 <a class="button wide" id="share" href="{% url 'share_list' %}" hidden></a>
@@ -85,7 +86,7 @@
 <div class="photos" id="photos"><label class="button" id="claude-photo-label" hidden>{% translate "Photo with AI" %}<input id="claude-photo" class="file" type="file" accept="image/*" capture="environment"></label>
 <label class="button"><span id="own-photo-text"></span><input id="own-photo" class="file" type="file" accept="image/*" capture="environment"></label>
 <button type="button" class="plain" id="photo-remove">{% translate "Remove photo" %}</button></div>
-<p class="muted" id="claude-limit" hidden></p>
+<p class="message signal" id="claude-limit" hidden></p>
 <div class="field"><label for="f-name">{% translate "Name" %}</label><input id="f-name" name="name" maxlength="120" autocomplete="off"></div>
 <div class="field" id="label-box"><strong id="label-title">{% translate "Own label" %}</strong>
 <div class="chips" role="group" aria-labelledby="label-title"><button type="button" data-label="">{% translate "None" %}</button><button type="button" data-label="scan">{% translate "Scan a label" %}</button></div>

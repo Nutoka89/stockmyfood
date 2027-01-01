@@ -8,7 +8,8 @@
 {% block content %}
 {% if not claude.enabled %}<p>{% translate "No AI is set up yet." %}</p>
 {% elif not areas %}<p>{% translate "There is nothing in stock for a recipe yet." %}</p>
-{% else %}<form id="recipes" data-api="{% url 'home' %}api/" data-claude="{% url 'ai' %}api/" data-remote="{% if not claude.local %}1{% endif %}" data-token="{{ csrf_token }}">
+{% else %}{% if claude.used_up %}{% include "assistant/used_up.html" %}{% endif %}
+<form id="recipes" data-api="{% url 'home' %}api/" data-claude="{% url 'ai' %}api/" data-remote="{% if not claude.local %}1{% endif %}" data-token="{{ csrf_token }}">
 <details><summary>{% translate "What has to go?" %} <span id="chosen" class="muted"></span></summary>
 <input id="find" type="search" autocomplete="off" placeholder="{% translate 'Search ingredient' %}" aria-label="{% translate 'Search ingredient' %}">
 {% for entry in areas %}<fieldset><legend>{{ entry.area.name }}</legend>

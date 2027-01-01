@@ -13,12 +13,18 @@ async function refresh() {
 let again;
 function showAge() {
   $("offline").hidden = !savedAt;
+  $("used-up").hidden = Boolean(savedAt) || !state.claude.used_up || memory.get("used-up") === today();
   clearTimeout(again);
   if (!savedAt) return;
   const time = new Date(savedAt).toLocaleString(locale, { dateStyle: "short", timeStyle: "short" });
   $("offline").textContent = fill(gettext("No connection. This is the stock as of %(time)s, to read only."), { time });
   again = setTimeout(() => { if (!document.querySelector("dialog[open]")) refresh(); else showAge(); }, 10000);
 }
+
+$("used-up-close").onclick = () => {
+  memory.set("used-up", today());
+  $("used-up").hidden = true;
+};
 
 // ---------- Taking out and moving ----------
 
@@ -248,8 +254,8 @@ function askDate(hasPhoto = false) {
   $("date-read").textContent = hasPhoto ? gettext("Another photo") : gettext("Read it from a photo");
   $("date-read").hidden = !left;
   $("date-none").textContent = hasPhoto ? gettext("Leave it empty") : gettext("Store without a date");
-  $("date-cost").hidden = !left || !page.remote;
-  $("date-cost").textContent = fill(ngettext("The photo is one more AI request, %(n)s is left today.", "The photo is one more AI request, %(n)s are left today.", left), { n: left });
+  $("date-cost").hidden = !page.remote || (!left && !state.claude.used_up);
+  $("date-cost").textContent = !left ? gettext("Reading it from a photo works again tomorrow. The AI requests for today are used up.") : fill(ngettext("The photo is one more AI request, %(n)s is left today.", "The photo is one more AI request, %(n)s are left today.", left), { n: left });
   $("date-none").onclick = () => {
     $("date-ask").hidden = true;
     editing.undated = true;
@@ -635,6 +641,7 @@ async function openScan(which, then = null) {
   $("scan-no-label").hidden = mode !== "label";
   $("scan-claude-label").hidden = mode !== "in" || !state.claude.left;
   $("scan-claude-note").hidden = mode !== "in" || !state.claude.enabled;
+  $("scan-claude-note").className = state.claude.left ? "muted" : "message signal";
   $("scan-claude-note").textContent = state.claude.left
     ? `${gettext("“Photo with AI” also works for unpacked things.")} ${page.remote ? gettext("The photo is sent to an AI service.") : gettext("The photo stays at home.")}` : limitText();
   $("scan-photo-label").hidden = $("torch").hidden = true;
@@ -719,7 +726,7 @@ async function handleCode(code) {
   if (mode === "move") return result.items.length === 1 ? openMove(result.items[0]) : pick(result);
   if (result.own && result.items.length) return pick(result, gettext("This label is still in use."));
   openEditor({ product: result.product, code: result.code, hint: storeHint(result), ask: photoQuestion(result) });
-  if (state.claude.enabled && state.claude.on_store && result.product && !result.own && !result.product.asked) suggest();
+  if (state.claude.left && state.claude.on_store && result.product && !result.own && !result.product.asked) suggest();
 }
 
 function foundShelf(result) {

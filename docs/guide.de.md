@@ -38,7 +38,7 @@ Sie
 - schlägt Rezepte vor, passend zu dem, was zuerst verbraucht werden sollte,
 - zeichnet Symbole für Lagerorte.
 
-Die Nutzung bezahlst du bei Anthropic oder OpenAI. Die Seiten zeigen Schätzungen, und es gibt ein Tageslimit, am Anfang 30 Anfragen. Ohne KI, nach Erreichen des Limits oder ohne Internet geht alles andere weiter.
+Die Nutzung bezahlst du bei Anthropic oder OpenAI. Die Seiten zeigen Schätzungen, und es gibt ein Tageslimit, am Anfang 30 Anfragen. Ohne KI, nach Erreichen des Limits oder ohne Internet geht alles andere weiter. Sind die Anfragen für heute verbraucht, steht auf der Übersicht, was erst morgen wieder geht.
 
 Gesendet werden die Fotos, die du für die KI machst, und der dazu gescannte Barcode, außerdem Namen, Angaben und Bilder von Produkten und für Rezepte die Vorratsliste. Eigene Fotos werden sonst nur gesendet, wenn du „Angaben ergänzen“ startest. Schlüssel liegen in `assistant.json` im Datenordner, sind nur für die App lesbar und werden nie wieder angezeigt. Bevor die KI den Vorrat durchgeht, legt die App eine Sicherung an, höchstens einmal am Tag.
 
