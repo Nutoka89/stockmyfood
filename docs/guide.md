@@ -41,7 +41,7 @@ You pay Anthropic or OpenAI for the use. The pages show estimates, and there is 
 
 Sent are the photos you take for it with the barcode you scanned, and the names, details and pictures of products, for recipes the stock list. Own photos are otherwise only sent when you start "Add missing details". Keys are stored in `assistant.json` in the data directory, readable only for the app, and are never shown again. Before the AI works through the stock, the app saves a backup, at most once a day.
 
-If you host the app for others, `STOCKMYFOOD_ASSISTANT=server` removes these settings. A Claude key then comes from `STOCKMYFOOD_CLAUDE_KEY` and the daily limit from `STOCKMYFOOD_CLAUDE_LIMIT`. Pass these to the container yourself, `compose.yaml` does not.
+You can also set the key on the server instead of in the app. With `STOCKMYFOOD_ASSISTANT=server`, the Claude key comes from `STOCKMYFOOD_CLAUDE_KEY` and the daily limit from `STOCKMYFOOD_CLAUDE_LIMIT`. As always, both apply to the whole household, which means everyone who uses this installation. The app then hides its settings for them, and it cannot be used without a login. Pass all three to the container yourself, `compose.yaml` does not.
 
 ### A model of your own
 
@@ -87,7 +87,7 @@ When Open Food Facts does not know a product, the household can add it there. Th
 - The user name and password are in `openfoodfacts.json` in the data directory, readable only for the app, and not in backups.
 - `STOCKMYFOOD_FOOD_FACTS_TEST=1` uses the test server of Open Food Facts for looking up and adding. It has accounts of its own.
 
-If you host the app for others, `STOCKMYFOOD_FOOD_FACTS_USER` and `STOCKMYFOOD_FOOD_FACTS_PASSWORD` bring one account for all households. They only see a switch. Pass these to the container yourself, `compose.yaml` does not.
+You can set this account on the server as well, with `STOCKMYFOOD_FOOD_FACTS_USER` and `STOCKMYFOOD_FOOD_FACTS_PASSWORD`. It applies to everyone in the household, and the app then only shows a switch to turn sharing on and off. Pass these to the container yourself, `compose.yaml` does not.
 
 ## Backups
 

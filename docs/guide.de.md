@@ -41,7 +41,7 @@ Die Nutzung bezahlst du bei Anthropic oder OpenAI. Die Seiten zeigen Schätzunge
 
 Gesendet werden die Fotos, die du für die KI machst, und der dazu gescannte Barcode, außerdem Namen, Angaben und Bilder von Produkten und für Rezepte die Vorratsliste. Eigene Fotos werden sonst nur gesendet, wenn du „Angaben ergänzen“ startest. Schlüssel liegen in `assistant.json` im Datenordner, sind nur für die App lesbar und werden nie wieder angezeigt. Bevor die KI den Vorrat durchgeht, legt die App eine Sicherung an, höchstens einmal am Tag.
 
-Betreibst du die App für andere, blendet `STOCKMYFOOD_ASSISTANT=server` diese Einstellungen aus. Der Schlüssel für Claude kommt dann aus `STOCKMYFOOD_CLAUDE_KEY` und das Tageslimit aus `STOCKMYFOOD_CLAUDE_LIMIT`. Gib beides selbst an den Container weiter, `compose.yaml` tut das nicht.
+Du kannst den Schlüssel auch auf dem Server festlegen statt in der App. Mit `STOCKMYFOOD_ASSISTANT=server` kommt der Schlüssel für Claude aus `STOCKMYFOOD_CLAUDE_KEY` und das Tageslimit aus `STOCKMYFOOD_CLAUDE_LIMIT`. Beides gilt wie sonst auch für den ganzen Haushalt, also für alle Personen dieser Installation. Die App blendet die Einstellungen dazu dann aus, und der Betrieb ohne Anmeldung ist nicht möglich. Gib die drei Werte selbst an den Container weiter, `compose.yaml` tut das nicht.
 
 ### Ein eigenes Modell
 
@@ -87,7 +87,7 @@ Kennt Open Food Facts ein Produkt nicht, kann der Haushalt es dort ergänzen. Da
 - Benutzername und Passwort liegen in `openfoodfacts.json` im Datenordner, sind nur für die App lesbar und nicht in den Sicherungen.
 - `STOCKMYFOOD_FOOD_FACTS_TEST=1` nutzt zum Nachschlagen und Ergänzen den Testserver von Open Food Facts. Er hat eigene Konten.
 
-Betreibst du die App für andere, bringen `STOCKMYFOOD_FOOD_FACTS_USER` und `STOCKMYFOOD_FOOD_FACTS_PASSWORD` ein Konto für alle Haushalte mit. Diese sehen dann nur einen Schalter. Gib beides selbst an den Container weiter, `compose.yaml` tut das nicht.
+Auch dieses Konto kannst du auf dem Server festlegen, mit `STOCKMYFOOD_FOOD_FACTS_USER` und `STOCKMYFOOD_FOOD_FACTS_PASSWORD`. Es gilt für alle Personen im Haushalt, und die App zeigt dann nur noch einen Schalter zum Ein- und Ausschalten. Gib beides selbst an den Container weiter, `compose.yaml` tut das nicht.
 
 ## Sicherungen
 

@@ -57,7 +57,7 @@ class Config:
 
     @property
     def account(self):
-        """A hosting provider brings an account for all its households."""
+        """The one set on the server comes first."""
         return settings.FOOD_FACTS_ACCOUNT or (self.user, self.password)
 
     @property

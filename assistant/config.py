@@ -1,7 +1,7 @@
 """Which model answers: Claude or ChatGPT with a key and a daily limit, or one running at home.
 
-The settings live in a file of their own next to the database, so no key ends up in a backup. On
-hosted installations the server brings them along and the app has no page for them.
+The settings live in a file of their own next to the database, so no key ends up in a backup. They
+can also be set on the server, then the app has no page for them.
 """
 
 import re

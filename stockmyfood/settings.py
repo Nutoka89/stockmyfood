@@ -69,8 +69,8 @@ if SETUP not in ("browser", "link"):
 # X-Forwarded-For is only believed when the request comes from one of these addresses or networks.
 TRUSTED_PROXIES = [ipaddress.ip_network(p) for p in split_list("STOCKMYFOOD_TRUSTED_PROXIES")]
 
-# The household enters its own Claude key in the app. A hosting provider sets "server" instead. Then
-# key and limit come from here, and the app has no page for them.
+# The household enters its AI key in the app. With "server", a Claude key and the limit come from
+# here instead, for the whole household, and the app has no page for them.
 ASSISTANT_FROM_SERVER = None
 if os.environ.get("STOCKMYFOOD_ASSISTANT") == "server":
     ASSISTANT_FROM_SERVER = {
@@ -79,7 +79,7 @@ if os.environ.get("STOCKMYFOOD_ASSISTANT") == "server":
     }
 
 # Products that Open Food Facts does not know can be added there, see stock/sharing.py. Households
-# enter their own account in the app, unless a hosting provider brings one for all of them.
+# enter their account in the app, unless it is set here.
 FOOD_FACTS_ACCOUNT = (
     os.environ.get("STOCKMYFOOD_FOOD_FACTS_USER", ""),
     os.environ.get("STOCKMYFOOD_FOOD_FACTS_PASSWORD", ""),
