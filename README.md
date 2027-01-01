@@ -70,38 +70,34 @@ Runs at home on your own server, on every phone in the household, without an app
 </tr>
 </table>
 
-**Storing and finding**
-- 📷 Barcode scanner in the browser. The phone reads the code itself, and the live picture is neither sent nor saved.
-- 🗂️ One list per storage place, grouped by category, with filters, sorting and a search that finds "courgette" when it says "zucchini".
-- 👆 Take out with a swipe, move things by scanning, and put back what you took out by mistake.
-- 🌍 Names and pictures from [Open Food Facts](https://world.openfoodfacts.org). Products missing there can be added from the app if you like.
-- ⏳ If the best-before date is missing when you store something, the app asks. Frozen food counts from the day it was frozen, without a question.
-- 🧊 Freezers, fridges, shelves and cellars, with compartments that have codes of their own.
-- 🍲 Labels with QR codes for homemade food, printed ahead on sheets.
-- 📦 The packaging is already chosen: the last one you used or a fixed one, different on every device.
-- 🗑️ Eaten or thrown away? One tap when taking out, and the year in review shows what often ends up in the bin.
-- ⭐ Favorites for what you buy or cook again and again.
+### Storing and finding
 
-**Together**
-- 👨‍👩‍👧 Everyone joins with an invitation link. Or do without logins at home.
-- 🛒 One shopping list for everyone: what runs low is on it by itself, the rest you write down and tick off in the shop.
-- 📱 An app on your home screen if you like, without a store. Stock and shopping list can be read without reception.
-- 🏡 Storage places, shopping list and a best-before calendar in [Home Assistant](docs/guide.md#home-assistant), too.
-- ⏰ A short email once a week with everything to use up soon. Everyone switches it on for themselves.
-- ✉️ Forgot your password? With your own mail server you get a link by email and, if you like, a code for every new device. [How to set it up](docs/install.md)
-- 🗣️ English, German and French, for each person.
-- 🎓 A tutorial with made-up stock for everyone who is new.
+- The barcode scanner runs in the browser. The phone reads the code itself, so the live picture is neither sent nor saved. Names and pictures come from [Open Food Facts](https://world.openfoodfacts.org), and products missing there can be added from the app.
+- Freezers, fridges, shelves and cellars each have their own list, with filters, sorting and compartments that have codes of their own. The search also finds "courgette" when it says "zucchini".
+- Take things out with a swipe, move them by scanning, and put back what you took out by mistake.
+- If the best-before date is missing when you store something, the app asks for it. Frozen food counts from the day it was frozen.
+- For homemade food you print sheets of labels with QR codes ahead of time.
+- When you take something out, you can mark it as thrown away. The year in review shows what often ends up in the bin.
+- Favorites and a preselected packaging save typing for what you store again and again.
 
-**Optional AI**
-- ✨ Recognises products in photos, reads the best-before date, fills in brand and category, suggests recipes. If a barcode is unknown, the app asks by itself whether the AI should help.
-- 🔑 With your own key for an [AI service](docs/guide.md#ai), or [a model on your own computer](docs/local-models.md).
-- 🚦 A daily limit keeps the costs in check. Everything else works without an AI.
+### For the whole household
 
-**Your data**
-- 🏠 Your stock and your product photos are stored on your own server. New barcodes are looked up at Open Food Facts, and the AI you choose gets [only what it needs](docs/guide.md#ai), such as a photo you take for it.
-- 💾 A backup every night, restored with a few taps. The stock is also there as a table.
-- 🧾 A [log](docs/guide.md#log) shows owners who opened or changed what, and when. You decide how much it records and for how long.
-- 🌙 Light and dark, like your phone or as you choose.
+- Everyone joins with an invitation link and uses the app in English, German or French. At home it also works without logins.
+- The shopping list is shared. What runs low is on it by itself, the rest you write down and tick off in the shop.
+- You can put the app on your home screen without a store. Stock and shopping list can then be read without reception.
+- If you like, a weekly email lists everything to use up soon. With your own mail server there are also links for forgotten passwords and a code for every new device, see [installation](docs/install.md).
+- [Home Assistant](docs/guide.md#home-assistant) can show storage places, the shopping list and a best-before calendar.
+- A tutorial with made-up stock helps everyone who is new.
+
+### AI, only if you want it
+
+An AI can recognise products in photos, read the best-before date, fill in brand and category and suggest recipes. You use your own key for an [AI service](docs/guide.md#ai) or [a model on your own computer](docs/local-models.md). A daily limit keeps the costs in check, and everything else works without an AI.
+
+### Your data
+
+Your stock and your product photos are stored on your own server. New barcodes are looked up at Open Food Facts, and the AI you choose gets [only what it needs](docs/guide.md#ai), such as a photo you take for it.
+
+Every night the app makes a backup that you can restore with a few taps, and the stock can be downloaded as a table. Owners also find a [log](docs/guide.md#log) of who opened or changed what, and decide how much it records and for how long.
 
 ## Quick start
 

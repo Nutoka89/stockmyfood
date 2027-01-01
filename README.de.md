@@ -70,38 +70,34 @@ Läuft zu Hause auf deinem eigenen Server und auf jedem Handy im Haushalt, ganz 
 </tr>
 </table>
 
-**Einlagern und finden**
-- 📷 Barcode-Scanner im Browser. Das Handy liest den Code selbst, das Live-Bild wird weder gesendet noch gespeichert.
-- 🗂️ Eine Liste je Lagerort, nach Kategorie geordnet, mit Filtern, Sortierung und einer Suche, die auch „Möhren“ findet, wenn „Karotten“ dasteht.
-- 👆 Entnehmen mit einem Wisch, Umlagern per Scan, und versehentlich Entnommenes liegt schnell wieder drin.
-- 🌍 Namen und Bilder von [Open Food Facts](https://world.openfoodfacts.org). Fehlt dort ein Produkt, kannst du es auf Wunsch aus der App ergänzen.
-- ⏳ Fehlt beim Einlagern die Haltbarkeit, fragt die App nach. Gefrorenes zählt sie nach dem Tag des Einfrierens, ganz ohne Nachfrage.
-- 🧊 Gefrierschränke, Kühlschränke, Regale und Keller, mit Fächern, die eigene Codes haben.
-- 🍲 Etiketten mit QR-Code für Selbstgemachtes, bogenweise auf Vorrat gedruckt.
-- 📦 Die Verpackungsart ist schon vorausgewählt: die zuletzt gewählte oder eine feste, auf jedem Gerät anders.
-- 🗑️ Gegessen oder weggeworfen? Ein Tipp beim Entnehmen, und der Jahresrückblick zeigt, was oft im Müll landet.
-- ⭐ Favoriten für alles, was du immer wieder kaufst oder kochst.
+### Einlagern und finden
 
-**Gemeinsam**
-- 👨‍👩‍👧 Alle kommen über einen Einladungslink dazu. Zu Hause geht es auch ganz ohne Anmeldung.
-- 🛒 Eine Einkaufsliste für alle: Was knapp wird, steht von selbst darauf, den Rest schreibt ihr dazu und hakt ihn im Laden ab.
-- 📱 Auf Wunsch als App auf dem Startbildschirm, ohne Store. Vorrat und Einkaufsliste sind auch ohne Empfang lesbar.
-- 🏡 Lagerorte, Einkaufsliste und Haltbarkeits-Kalender auch in [Home Assistant](docs/guide.de.md#home-assistant).
-- ⏰ Einmal in der Woche eine kurze E-Mail mit allem, was bald wegmuss. Jede Person schaltet sie selbst ein.
-- ✉️ Passwort vergessen? Mit deinem eigenen Mailserver kommt ein Link per E-Mail und auf Wunsch ein Code für jedes neue Gerät. [So richtest du es ein](docs/install.de.md)
-- 🗣️ Deutsch, Englisch und Französisch, für jede Person einzeln.
-- 🎓 Ein Tutorial mit ausgedachtem Vorrat für alle, die neu sind.
+- Der Barcode-Scanner läuft im Browser. Das Handy liest den Code selbst, das Live-Bild wird also weder gesendet noch gespeichert. Namen und Bilder kommen von [Open Food Facts](https://world.openfoodfacts.org), und was dort fehlt, kannst du aus der App ergänzen.
+- Gefrierschrank, Kühlschrank, Regal und Keller haben je eine eigene Liste mit Filtern, Sortierung und Fächern, die eigene Codes haben. Die Suche findet auch „Möhren“, wenn „Karotten“ dasteht.
+- Du entnimmst mit einem Wisch, lagerst per Scan um und legst versehentlich Entnommenes wieder zurück.
+- Fehlt beim Einlagern die Haltbarkeit, fragt die App danach. Bei Gefrorenem zählt der Tag des Einfrierens.
+- Für Selbstgemachtes druckst du bogenweise Etiketten mit QR-Code auf Vorrat.
+- Beim Entnehmen kannst du festhalten, dass etwas weggeworfen wurde. Der Jahresrückblick zeigt, was oft im Müll landet.
+- Favoriten und eine vorausgewählte Verpackungsart sparen Tipperei bei allem, was du immer wieder einlagerst.
 
-**KI, wenn du willst**
-- ✨ Erkennt Produkte auf Fotos, liest das Ablaufdatum ab, ergänzt Marke und Kategorie und schlägt Rezepte vor. Ist ein Barcode unbekannt, fragt die App von selbst, ob die KI helfen soll.
-- 🔑 Mit eigenem Schlüssel für einen [KI-Dienst](docs/guide.de.md#ki) oder mit [einem Modell auf deinem eigenen Rechner](docs/local-models.de.md).
-- 🚦 Ein Tageslimit hält die Kosten im Griff. Alles andere geht auch ohne KI.
+### Für den ganzen Haushalt
 
-**Deine Daten**
-- 🏠 Dein Vorrat und deine Produktfotos liegen auf deinem eigenen Server. Neue Barcodes werden bei Open Food Facts nachgeschlagen, und die KI deiner Wahl bekommt [nur, was sie braucht](docs/guide.de.md#ki), etwa ein Foto, das du für sie machst.
-- 💾 Jede Nacht eine Sicherung, mit wenigen Klicks wiederhergestellt. Den Vorrat gibt es auch als Tabelle.
-- 🧾 Ein [Protokoll](docs/guide.de.md#protokoll) zeigt Besitzern, wer wann was geöffnet oder geändert hat. Wie viel es aufzeichnet und wie lange, stellst du ein.
-- 🌙 Hell und dunkel, wie dein Handy oder wie du es wählst.
+- Alle kommen über einen Einladungslink dazu und nutzen die App auf Deutsch, Englisch oder Französisch. Zu Hause geht es auch ohne Anmeldung.
+- Die Einkaufsliste ist für alle dieselbe. Was knapp wird, steht von selbst darauf, den Rest schreibt ihr dazu und hakt ihn im Laden ab.
+- Die App lässt sich ohne Store auf den Startbildschirm legen. Vorrat und Einkaufsliste sind dann auch ohne Empfang lesbar.
+- Wer mag, bekommt einmal in der Woche eine E-Mail mit allem, was bald wegmuss. Mit eigenem Mailserver gibt es außerdem Links bei vergessenem Passwort und einen Code für jedes neue Gerät, siehe [Installation](docs/install.de.md).
+- [Home Assistant](docs/guide.de.md#home-assistant) kann Lagerorte, Einkaufsliste und einen Haltbarkeits-Kalender anzeigen.
+- Ein Tutorial mit ausgedachtem Vorrat hilft allen, die neu sind.
+
+### KI, nur wenn du willst
+
+Eine KI kann Produkte auf Fotos erkennen, das Ablaufdatum ablesen, Marke und Kategorie ergänzen und Rezepte vorschlagen. Du nutzt dafür einen eigenen Schlüssel für einen [KI-Dienst](docs/guide.de.md#ki) oder [ein Modell auf deinem eigenen Rechner](docs/local-models.de.md). Ein Tageslimit begrenzt die Kosten, und alles andere geht auch ohne KI.
+
+### Deine Daten
+
+Dein Vorrat und deine Produktfotos liegen auf deinem eigenen Server. Neue Barcodes werden bei Open Food Facts nachgeschlagen, und die KI deiner Wahl bekommt [nur, was sie braucht](docs/guide.de.md#ki), etwa ein Foto, das du für sie machst.
+
+Jede Nacht legt die App eine Sicherung an, die du mit wenigen Klicks wiederherstellst, und den Vorrat kannst du als Tabelle herunterladen. Besitzer finden außerdem ein [Protokoll](docs/guide.de.md#protokoll), wer wann was geöffnet oder geändert hat, und stellen ein, wie viel es aufzeichnet und wie lange.
 
 ## Schnellstart
 
