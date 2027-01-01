@@ -39,3 +39,16 @@ document.querySelectorAll("select[data-memory]").forEach((select) => {
   if (select.selectedIndex < 0) select.value = "";
   select.addEventListener("change", () => localStorage.setItem(key, select.value));
 });
+
+// Passwords can be looked at while typing. They are hidden again before the form is sent.
+document.querySelectorAll("[data-reveal]").forEach((button) => {
+  const field = document.getElementById(button.dataset.reveal);
+  const label = button.textContent;
+  const show = (visible) => {
+    field.type = visible ? "text" : "password";
+    button.textContent = visible ? button.dataset.hide : label;
+  };
+  button.hidden = false;
+  button.addEventListener("click", () => show(field.type === "password"));
+  field.form.addEventListener("submit", () => show(false));
+});

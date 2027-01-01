@@ -9,7 +9,13 @@ from .test_permissions import PASSWORD, HouseholdTestCase
 
 
 class InvitationTest(HouseholdTestCase):
-    data = {"name": "Nia", "email": "nia@example.com", "password": PASSWORD}
+    data = {
+        "name": "Nia",
+        "email": "nia@example.com",
+        "email_again": "Nia@example.com",
+        "password": PASSWORD,
+        "password_again": PASSWORD,
+    }
 
     def join(self, token, **extra):
         return self.client_class().post(reverse("join", args=[token]), self.data | extra)
@@ -48,7 +54,11 @@ class InvitationTest(HouseholdTestCase):
     def test_rejected_input_keeps_the_invitation(self):
         _, token = Invitation.issue(self.owner, Role.MEMBER)
         self.assertEqual(self.join(token, password="short").status_code, 200)
-        self.assertEqual(self.join(token, email="owner@example.com").status_code, 200)
+        taken = "owner@example.com"
+        self.assertEqual(self.join(token, email=taken, email_again=taken).status_code, 200)
+        page = self.join(token, password_again=PASSWORD + "x", email_again="nja@example.com")
+        self.assertContains(page, "The two passwords are not the same.")
+        self.assertContains(page, "The two email addresses are not the same.")
         self.assertEqual(self.join(token).status_code, 302)
 
     def test_token_is_not_stored(self):

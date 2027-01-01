@@ -62,6 +62,13 @@ class NewUserForm(forms.ModelForm):
         widget=forms.PasswordInput(attrs={"autocomplete": "new-password"}),
         help_text=password_validators_help_text_html,
     )
+    password_again = forms.CharField(
+        label=_("Repeat password"),
+        strip=False,
+        widget=forms.PasswordInput(attrs={"autocomplete": "new-password"}),
+    )
+
+    field_order = ["name", "email", "password", "password_again"]
 
     class Meta:
         model = User
@@ -73,6 +80,12 @@ class NewUserForm(forms.ModelForm):
 
     def clean_email(self):
         return self.cleaned_data["email"].lower()
+
+    def clean_password_again(self):
+        again = self.cleaned_data["password_again"]
+        if again != self.cleaned_data.get("password", again):
+            raise ValidationError(_("The two passwords are not the same."))
+        return again
 
     def _post_clean(self):
         super()._post_clean()
@@ -88,6 +101,22 @@ class NewUserForm(forms.ModelForm):
         self.instance.language = language
         self.instance.set_password(self.cleaned_data["password"])
         return self.save()
+
+
+class JoinForm(NewUserForm):
+    """Nothing confirms this address, but codes and new passwords go there. So it is asked twice."""
+
+    email_again = forms.EmailField(
+        label=_("Repeat email address"), widget=forms.EmailInput(attrs={"autocomplete": "off"})
+    )
+
+    field_order = ["name", "email", "email_again", "password", "password_again"]
+
+    def clean_email_again(self):
+        again = self.cleaned_data["email_again"].lower()
+        if again != self.cleaned_data.get("email", again):
+            raise ValidationError(_("The two email addresses are not the same."))
+        return again
 
 
 class CountryField(forms.ChoiceField):
@@ -122,12 +151,22 @@ class SetupForm(NewUserForm):
         ),
     )
 
-    field_order = ["household_name", "country", "name", "email", "password", "open_access"]
+    field_order = [
+        "household_name",
+        "country",
+        "name",
+        "email",
+        "password",
+        "password_again",
+        "open_access",
+    ]
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
         if not can_be_open():
             del self.fields["open_access"]
+        if settings.HOUSEHOLD_NAME:
+            del self.fields["household_name"]
 
 
 class HouseholdForm(forms.ModelForm):

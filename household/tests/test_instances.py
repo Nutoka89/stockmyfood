@@ -82,7 +82,8 @@ class Instance:
         link = self.manage("setup_link").split()[-1]
         self.setup_path = link.removeprefix(self.url)
         browser = Browser(self.url)
-        data = {"household_name": name, "name": "Owner", "email": email, "password": PASSWORD}
+        data = {"household_name": name, "name": "Owner", "email": email}
+        data |= {"password": PASSWORD, "password_again": PASSWORD}
         browser.open(self.setup_path, data)
         return browser
 
