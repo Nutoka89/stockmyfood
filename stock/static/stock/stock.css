@@ -1,9 +1,20 @@
 /* The kinds of categories, see KINDS in list.js */
-:root { --meat: #b23a2b; --fish: #1f6a9c; --veg: #2c7a35; --meal: #a85500; --fruit: #b02a66; --ice: #6646b8; --bread: #80590f; --can: #a3411b;
-  --spice: #99400f; --morning: #8a5a00; --sweet: #a12a7c; --drink: #14697d; --house: #4a5aa8; --cheese: #7d6100; --herb: #3f7320; }
-@media (prefers-color-scheme: dark) {
-  :root { --meat: #ff9c8f; --fish: #7cc4f2; --veg: #86d28d; --meal: #ffb966; --fruit: #ff9dc4; --ice: #bda8ff; --bread: #e3bd77; --can: #ffab86;
-    --spice: #ffb488; --morning: #f2c56b; --sweet: #f7a3dc; --drink: #7fd0e3; --house: #aab8ff; --cheese: #ecd06b; --herb: #a9da86; }
+:root {
+  --meat: var(--light, #b23a2b) var(--dark, #ff9c8f);
+  --fish: var(--light, #1f6a9c) var(--dark, #7cc4f2);
+  --veg: var(--light, #2c7a35) var(--dark, #86d28d);
+  --meal: var(--light, #a85500) var(--dark, #ffb966);
+  --fruit: var(--light, #b02a66) var(--dark, #ff9dc4);
+  --ice: var(--light, #6646b8) var(--dark, #bda8ff);
+  --bread: var(--light, #80590f) var(--dark, #e3bd77);
+  --can: var(--light, #a3411b) var(--dark, #ffab86);
+  --spice: var(--light, #99400f) var(--dark, #ffb488);
+  --morning: var(--light, #8a5a00) var(--dark, #f2c56b);
+  --sweet: var(--light, #a12a7c) var(--dark, #f7a3dc);
+  --drink: var(--light, #14697d) var(--dark, #7fd0e3);
+  --house: var(--light, #4a5aa8) var(--dark, #aab8ff);
+  --cheese: var(--light, #7d6100) var(--dark, #ecd06b);
+  --herb: var(--light, #3f7320) var(--dark, #a9da86);
 }
 .kind-meat { --kind: var(--meat); }
 .kind-fish { --kind: var(--fish); }

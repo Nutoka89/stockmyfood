@@ -2,7 +2,7 @@
 msgid ""
 msgstr ""
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2027-01-01 13:39+0100\n"
+"POT-Creation-Date: 2027-01-01 13:46+0100\n"
 "Language: de\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -356,7 +356,7 @@ msgid "Back"
 msgstr "Zurück"
 
 #: assistant/templates/assistant/details.html:7
-#: household/templates/household/manage.html:16 log/texts.py:136
+#: household/templates/household/manage.html:20 log/texts.py:136
 msgid "Add missing details"
 msgstr "Angaben ergänzen"
 
@@ -688,7 +688,7 @@ msgid "More ideas"
 msgstr "Weitere Ideen"
 
 #: assistant/templates/assistant/settings.html:3
-#: household/templates/household/manage.html:14
+#: household/templates/household/manage.html:18
 msgid "AI"
 msgstr "KI"
 
@@ -728,8 +728,8 @@ msgstr "Keine KI benutzen"
 msgid "The AI is off."
 msgstr "Die KI ist aus."
 
-#: assistant/views.py:68 assistant/views.py:114 household/views.py:353
-#: household/views.py:371 household/views.py:432 household/views.py:487
+#: assistant/views.py:68 assistant/views.py:114 household/views.py:359
+#: household/views.py:377 household/views.py:438 household/views.py:493
 #: log/views.py:116 stock/views.py:156 stock/views.py:220
 msgid "Saved."
 msgstr "Gespeichert."
@@ -1126,11 +1126,11 @@ msgstr ""
 msgid "Delete my account"
 msgstr "Mein Konto löschen"
 
-#: household/templates/household/base.html:21
+#: household/templates/household/base.html:22
 msgid "Limited over http, not recommended"
 msgstr "Über http nur eingeschränkt, nicht empfohlen"
 
-#: household/templates/household/base.html:22
+#: household/templates/household/base.html:23
 msgid ""
 "The live camera does not work here, and passwords and keys travel "
 "unencrypted through your network. For everything to work, open the app with"
@@ -1140,11 +1140,11 @@ msgstr ""
 "unverschlüsselt durch dein Netz. Damit alles funktioniert, öffne die App "
 "über eine Adresse mit https://."
 
-#: household/templates/household/base.html:23
+#: household/templates/household/base.html:24
 msgid "Understood"
 msgstr "Verstanden"
 
-#: household/templates/household/base.html:28
+#: household/templates/household/base.html:29
 msgid "Source code"
 msgstr "Quellcode"
 
@@ -1205,7 +1205,7 @@ msgstr ""
 "24 Stunden. Kommt in ein paar Minuten nichts an, sieh im Spam-Ordner nach."
 
 #: household/templates/household/household_edit.html:2
-#: household/templates/household/manage.html:40
+#: household/templates/household/manage.html:44
 msgid "Household"
 msgstr "Haushalt"
 
@@ -1224,7 +1224,7 @@ msgstr ""
 #: household/templates/household/login.html:2
 #: household/templates/household/login.html:3
 #: household/templates/household/login_code.html:4
-#: household/templates/household/manage.html:52
+#: household/templates/household/manage.html:56
 msgid "Log in"
 msgstr "Anmelden"
 
@@ -1352,7 +1352,7 @@ msgid "CSV file for Excel, Numbers and others"
 msgstr "CSV-Datei für Excel, Numbers und andere"
 
 #: household/templates/household/manage.html:10
-#: household/templates/household/manage.html:42 log/texts.py:145
+#: household/templates/household/manage.html:46 log/texts.py:145
 msgid "Share with Open Food Facts"
 msgstr "Mit Open Food Facts teilen"
 
@@ -1376,147 +1376,172 @@ msgstr ""
 "Gilt nur auf diesem Gerät. Ist ein Produkt schon bekannt, bleibt seine "
 "eigene Verpackungsart."
 
+#: household/templates/household/manage.html:14
+msgid "Appearance"
+msgstr "Aussehen"
+
+#: household/templates/household/manage.html:15
+msgid "Colors"
+msgstr "Farben"
+
 #: household/templates/household/manage.html:16
+msgid "Automatic, like the device"
+msgstr "Automatisch, wie das Gerät"
+
+#: household/templates/household/manage.html:16
+#: stock/templates/stock/home.html:40
+msgid "Light"
+msgstr "Licht"
+
+#: household/templates/household/manage.html:16
+msgid "Dark"
+msgstr "Dunkel"
+
+#: household/templates/household/manage.html:17
+msgid "Only for this device."
+msgstr "Nur für dieses Gerät."
+
+#: household/templates/household/manage.html:20
 msgid "Brand, category and tags"
 msgstr "Marke, Kategorie und Tags"
 
-#: household/templates/household/manage.html:18
+#: household/templates/household/manage.html:22
 msgid "People"
 msgstr "Personen"
 
-#: household/templates/household/manage.html:21
+#: household/templates/household/manage.html:25
 msgid "you"
 msgstr "du"
 
-#: household/templates/household/manage.html:27
+#: household/templates/household/manage.html:31
 msgid "Invite someone"
 msgstr "Jemanden einladen"
 
-#: household/templates/household/manage.html:28
+#: household/templates/household/manage.html:32
 msgid "Open invitations"
 msgstr "Offene Einladungen"
 
-#: household/templates/household/manage.html:32
+#: household/templates/household/manage.html:36
 #, python-format
 msgid "From %(name)s, valid until %(date)s"
 msgstr "Von %(name)s, gültig bis %(date)s"
 
-#: household/templates/household/manage.html:33
+#: household/templates/household/manage.html:37
 msgid "Withdraw"
 msgstr "Zurückziehen"
 
-#: household/templates/household/manage.html:37
+#: household/templates/household/manage.html:41
 msgid "Administration"
 msgstr "Verwaltung"
 
-#: household/templates/household/manage.html:38
+#: household/templates/household/manage.html:42
 msgid "Only with the account of an owner."
 msgstr "Nur mit dem Konto eines Besitzers."
 
-#: household/templates/household/manage.html:38
+#: household/templates/household/manage.html:42
 msgid "Applies to the whole household. Only owners see it."
 msgstr "Gilt für den ganzen Haushalt. Nur Besitzer sehen es."
 
-#: household/templates/household/manage.html:41 log/texts.py:133
+#: household/templates/household/manage.html:45 log/texts.py:133
 msgid "AI account"
 msgstr "KI-Konto"
 
-#: household/templates/household/manage.html:41
+#: household/templates/household/manage.html:45
 #, python-format
 msgid "%(ai)s is in use"
 msgstr "%(ai)s wird benutzt"
 
-#: household/templates/household/manage.html:41
+#: household/templates/household/manage.html:45
 #, python-format
 msgid "AI: %(left)s of %(limit)s requests left today"
 msgstr "KI: heute noch %(left)s von %(limit)s Anfragen frei"
 
-#: household/templates/household/manage.html:41
+#: household/templates/household/manage.html:45
 msgid "Claude, ChatGPT or a model of your own"
 msgstr "Claude, ChatGPT oder ein eigenes Modell"
 
-#: household/templates/household/manage.html:42
+#: household/templates/household/manage.html:46
 msgid "Open Food Facts account"
 msgstr "Open-Food-Facts-Konto"
 
-#: household/templates/household/manage.html:42
+#: household/templates/household/manage.html:46
 #: household/templates/household/own_account.html:5
 msgid "Off"
 msgstr "Aus"
 
-#: household/templates/household/manage.html:42
+#: household/templates/household/manage.html:46
 msgid "On"
 msgstr "An"
 
-#: household/templates/household/manage.html:43
+#: household/templates/household/manage.html:47
 #: household/templates/household/open_access.html:2
 msgid "Login"
 msgstr "Anmeldung"
 
-#: household/templates/household/manage.html:43
+#: household/templates/household/manage.html:47
 msgid "Off, everyone in the network can use the stock"
 msgstr "Aus, jeder im Netz kann den Vorrat nutzen"
 
-#: household/templates/household/manage.html:43
+#: household/templates/household/manage.html:47
 msgid "On, everyone needs an account"
 msgstr "An, jeder braucht ein Konto"
 
-#: household/templates/household/manage.html:44 log/texts.py:135
+#: household/templates/household/manage.html:48 log/texts.py:135
 #: stock/templates/stock/backups.html:2
 msgid "Backups"
 msgstr "Sicherungen"
 
-#: household/templates/household/manage.html:44
+#: household/templates/household/manage.html:48
 msgid "Download, restore or start over"
 msgstr "Herunterladen, wiederherstellen oder neu anfangen"
 
-#: household/templates/household/manage.html:45 log/templates/log/log.html:2
+#: household/templates/household/manage.html:49 log/templates/log/log.html:2
 msgid "Log"
 msgstr "Protokoll"
 
-#: household/templates/household/manage.html:45
+#: household/templates/household/manage.html:49
 msgid "Who opened or changed what, and when"
 msgstr "Wer wann was geöffnet oder geändert hat"
 
-#: household/templates/household/manage.html:46 log/texts.py:139
+#: household/templates/household/manage.html:50 log/texts.py:139
 msgid "Import data from another server"
 msgstr "Daten von einem anderen Server importieren"
 
-#: household/templates/household/manage.html:46
+#: household/templates/household/manage.html:50
 msgid "Stock, compartments, pictures and history"
 msgstr "Vorrat, Fächer, Bilder und Verlauf"
 
-#: household/templates/household/manage.html:48
+#: household/templates/household/manage.html:52
 msgid "Help"
 msgstr "Hilfe"
 
-#: household/templates/household/manage.html:49
+#: household/templates/household/manage.html:53
 #: household/templates/household/phone_app.html:2 log/texts.py:138
 msgid "As an app on your phone"
 msgstr "Als App aufs Handy"
 
-#: household/templates/household/manage.html:49
+#: household/templates/household/manage.html:53
 msgid "Own symbol, full screen, readable without reception"
 msgstr "Eigenes Symbol, Vollbild, ohne Empfang lesbar"
 
-#: household/templates/household/manage.html:50 log/texts.py:148
+#: household/templates/household/manage.html:54 log/texts.py:148
 #: stock/templates/stock/tutorial.html:4
 msgid "Tutorial"
 msgstr "Tutorial"
 
-#: household/templates/household/manage.html:50
+#: household/templates/household/manage.html:54
 msgid "Practise with made-up stock"
 msgstr "Üben mit ausgedachtem Vorrat"
 
-#: household/templates/household/manage.html:51 log/templates/log/log.html:2
+#: household/templates/household/manage.html:55 log/templates/log/log.html:2
 msgid "Settings"
 msgstr "Einstellungen"
 
-#: household/templates/household/manage.html:52
+#: household/templates/household/manage.html:56
 msgid "For AI, backups and other settings"
 msgstr "Für KI, Sicherungen und andere Einstellungen"
 
-#: household/templates/household/manage.html:54
+#: household/templates/household/manage.html:58
 #, python-format
 msgid "Version %(version)s"
 msgstr "Version %(version)s"
@@ -1867,62 +1892,62 @@ msgstr ""
 "Bitte öffne den Link zum Einrichten. Der Server zeigt ihn beim Start an "
 "oder mit diesem Befehl:"
 
-#: household/views.py:215
+#: household/views.py:221
 msgid "The email with the code could not be sent. Please try again later."
 msgstr ""
 "Die E-Mail mit dem Code ließ sich nicht verschicken. Bitte versuche es "
 "später noch einmal."
 
-#: household/views.py:229 household/views.py:247
+#: household/views.py:235 household/views.py:253
 msgid "The code is no longer valid. Please log in again."
 msgstr "Der Code gilt nicht mehr. Bitte melde dich noch einmal an."
 
-#: household/views.py:236
+#: household/views.py:242
 msgid "A new code is on its way. The old one no longer works."
 msgstr "Ein neuer Code ist unterwegs. Der alte gilt nicht mehr."
 
-#: household/views.py:249
+#: household/views.py:255
 msgid "This code is not right."
 msgstr "Dieser Code stimmt nicht."
 
-#: household/views.py:266
+#: household/views.py:272
 msgid "You already belong to this household."
 msgstr "Du gehörst schon zu diesem Haushalt."
 
-#: household/views.py:307
+#: household/views.py:313
 msgid "Password changed. You can log in now."
 msgstr "Passwort geändert. Du kannst dich jetzt anmelden."
 
-#: household/views.py:402
+#: household/views.py:408
 msgid "You are the only owner. Make somebody else an owner first."
 msgstr ""
 "Du bist der einzige Besitzer. Mach zuerst jemand anderen zum Besitzer."
 
-#: household/views.py:406
+#: household/views.py:412
 msgid "Your account is deleted."
 msgstr "Dein Konto ist gelöscht."
 
-#: household/views.py:417
+#: household/views.py:423
 msgid "Password changed. Other devices have to log in again."
 msgstr "Passwort geändert. Andere Geräte müssen sich neu anmelden."
 
-#: household/views.py:446
+#: household/views.py:452
 msgid "The stock works without a login now."
 msgstr "Der Vorrat ist jetzt ohne Anmeldung nutzbar."
 
-#: household/views.py:446
+#: household/views.py:452
 msgid "A login is needed now."
 msgstr "Jetzt ist eine Anmeldung nötig."
 
-#: household/views.py:472
+#: household/views.py:478
 msgid "Invitation withdrawn."
 msgstr "Einladung zurückgezogen."
 
-#: household/views.py:484 household/views.py:511
+#: household/views.py:490 household/views.py:517
 msgid "The household needs at least one owner."
 msgstr "Der Haushalt braucht mindestens einen Besitzer."
 
-#: household/views.py:514
+#: household/views.py:520
 #, python-format
 msgid "%(name)s was removed."
 msgstr "%(name)s wurde entfernt."
@@ -3391,10 +3416,6 @@ msgstr "Jetzt nicht"
 #: stock/templates/stock/home.html:132
 msgid "Compartment (optional)"
 msgstr "Fach (freiwillig)"
-
-#: stock/templates/stock/home.html:40
-msgid "Light"
-msgstr "Licht"
 
 #: stock/templates/stock/home.html:42
 msgid "Favorites"

@@ -99,7 +99,7 @@ Runs at home on your own server, on every phone in the household, without an app
 - 🏠 Your stock and your product photos are stored on your own server. New barcodes are looked up at Open Food Facts, and the AI you choose gets [only what it needs](docs/guide.md#ai), such as a photo you take for it.
 - 💾 A backup every night, restored with a few taps. The stock is also there as a table.
 - 🧾 A [log](docs/guide.md#log) shows owners who opened or changed what, and when. You decide how much it records and for how long.
-- 🌙 Light and dark, like your phone.
+- 🌙 Light and dark, like your phone or as you choose.
 
 ## Quick start
 

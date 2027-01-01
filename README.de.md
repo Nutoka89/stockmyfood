@@ -99,7 +99,7 @@ Läuft zu Hause auf deinem eigenen Server und auf jedem Handy im Haushalt, ganz 
 - 🏠 Dein Vorrat und deine Produktfotos liegen auf deinem eigenen Server. Neue Barcodes werden bei Open Food Facts nachgeschlagen, und die KI deiner Wahl bekommt [nur, was sie braucht](docs/guide.de.md#ki), etwa ein Foto, das du für sie machst.
 - 💾 Jede Nacht eine Sicherung, mit wenigen Klicks wiederhergestellt. Den Vorrat gibt es auch als Tabelle.
 - 🧾 Ein [Protokoll](docs/guide.de.md#protokoll) zeigt Besitzern, wer wann was geöffnet oder geändert hat. Wie viel es aufzeichnet und wie lange, stellst du ein.
-- 🌙 Hell und dunkel, wie dein Handy.
+- 🌙 Hell und dunkel, wie dein Handy oder wie du es wählst.
 
 ## Schnellstart
 

@@ -94,6 +94,10 @@ Ohne Empfang kannst du Vorrat und Einkaufsliste weiter lesen, so wie sie zuletzt
 
 Unter „Mehr“, „Verwalten und Einstellungen“, „Etiketten drucken“ erstellt die App PDF-Bögen mit QR-Codes: Nummern (`GT-0001`) für Essen ohne Barcode und Codes für Fächer (`FACH-0001`). Die Nummern werden beim Erstellen eines Bogens reserviert und nie doppelt vergeben, du kannst also auf Vorrat drucken.
 
+## Hell und dunkel
+
+Die App ist hell oder dunkel wie dein Gerät. Unter „Mehr“, „Verwalten und Einstellungen“, „Aussehen“ kann jede Person eines davon fest wählen. Die Wahl gilt nur für dieses Gerät.
+
 ## Sprachen und Land
 
 Die App spricht Deutsch, Englisch und Französisch. Sie richtet sich nach der Sprache des Geräts, und jede Person kann für ihr Konto eine andere wählen. Das Land, in dem der Haushalt einkauft, steht getrennt davon unter „Mehr“, „Verwalten und Einstellungen“, „Haushalt“. Es bestimmt, in welcher Sprache Open Food Facts die Produkte nennt. So bekommt ein deutschsprachiger Haushalt in Frankreich die Namen von französischen Packungen.

@@ -33,3 +33,11 @@ class PhoneAppTest(HouseholdTestCase):
         Household.objects.update(open_access=True)
         with self.settings(SETUP="browser"):
             self.assertContains(self.client.get(reverse("offline")), "data-worker")
+
+    def test_colors_are_known_before_the_page_appears(self):
+        self.client.force_login(self.member)
+        page = self.client.get(reverse("manage")).content.decode()
+        self.assertIn('<select id="theme" data-memory="theme">', page)
+        script = re.search(r"<script src=[^>]*household/theme[^>]*>", page)
+        self.assertNotIn("defer", script[0])
+        self.assertLess(script.start(), page.index("<body>"))

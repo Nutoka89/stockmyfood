@@ -1,33 +1,22 @@
+/* Every color twice, for light and dark. The one whose switch is "initial" counts, the other is empty.
+   Without a choice in theme.js the device decides. */
+:root { color-scheme: light dark; --light: initial; --dark: ; }
+@media (prefers-color-scheme: dark) { :root { --light: ; --dark: initial; } }
+:root[data-theme="light"] { color-scheme: light; --light: initial; --dark: ; }
+:root[data-theme="dark"] { color-scheme: dark; --light: ; --dark: initial; }
 :root {
-  color-scheme: light dark;
-  --bg: #eef4f6;
-  --card: #fff;
-  --ink: #12262e;
-  --muted: #546a73;
-  --line: #cbd9de;
-  --accent: #0b5c7a;
-  --on-accent: #fff;
-  --soft: #d9eaf0;
-  --bad: #a3211b;
-  --bad-soft: #ffdedb;
-  --warn: #8a4b00;
-  --warn-soft: #ffe9c7;
-}
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #0d181d;
-    --card: #16262d;
-    --ink: #e6f0f3;
-    --muted: #9bb1ba;
-    --line: #2c424b;
-    --accent: #6fc3e0;
-    --on-accent: #06212b;
-    --soft: #1f3a45;
-    --bad: #ffaba5;
-    --bad-soft: #4d1f1c;
-    --warn: #ffcf87;
-    --warn-soft: #46310f;
-  }
+  --bg: var(--light, #eef4f6) var(--dark, #0d181d);
+  --card: var(--light, #fff) var(--dark, #16262d);
+  --ink: var(--light, #12262e) var(--dark, #e6f0f3);
+  --muted: var(--light, #546a73) var(--dark, #9bb1ba);
+  --line: var(--light, #cbd9de) var(--dark, #2c424b);
+  --accent: var(--light, #0b5c7a) var(--dark, #6fc3e0);
+  --on-accent: var(--light, #fff) var(--dark, #06212b);
+  --soft: var(--light, #d9eaf0) var(--dark, #1f3a45);
+  --bad: var(--light, #a3211b) var(--dark, #ffaba5);
+  --bad-soft: var(--light, #ffdedb) var(--dark, #4d1f1c);
+  --warn: var(--light, #8a4b00) var(--dark, #ffcf87);
+  --warn-soft: var(--light, #ffe9c7) var(--dark, #46310f);
 }
 * { box-sizing: border-box; }
 body {

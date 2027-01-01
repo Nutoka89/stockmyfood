@@ -94,6 +94,10 @@ Without reception you can still read the stock and the shopping list as they wer
 
 Under "More", "Management and settings", "Print labels" the app makes PDF sheets with QR codes: numbers (`GT-0001`) for food without a barcode, and codes for compartments (`FACH-0001`). Numbers are reserved when a sheet is made and never given out twice, so sheets can be printed ahead.
 
+## Light and dark
+
+The app is light or dark like your device. Under "More", "Management and settings", "Appearance" everyone can choose one of them. The choice counts for this device only.
+
 ## Languages and country
 
 The app speaks English, German and French. It follows the language of the device, and everyone can choose another one for their account. The country where the household shops is a separate setting under "More", "Management and settings", "Household". It decides in which language Open Food Facts names the products, so a German-speaking household in France gets the names from French packages.

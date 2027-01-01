@@ -110,7 +110,13 @@ def manifest(request):
 @require_safe
 def worker(request):
     """Keeps the lists readable without reception. From here it is in charge of all pages."""
-    files = ("household/style.css", "household/app.js", "stock/stock.css", "stock/basics.js")
+    files = (
+        "household/style.css",
+        "household/theme.js",
+        "household/app.js",
+        "stock/stock.css",
+        "stock/basics.js",
+    )
     files += ("stock/list.js", "stock/stock.js", "stock/shopping.js")
     context = {
         # Changes with every file, so that phones fetch the new ones.
