@@ -108,7 +108,7 @@ The app saves a backup every night, and before an update, an import, restoring, 
 
 ## Log
 
-"More", "Management and settings", "Log" shows owners who opened or changed something, when, and with which device. Without a login it shows devices only. You can filter by kind and device, search, and tap an entry for details.
+"More", "Management and settings", "Log" shows owners who opened or changed something, when, and with which device. You can filter by kind and person, search, and tap an entry for details such as the device. Without a login there are no names, so the log lists devices instead. If you switch the login on or off later, older entries stay and follow the new view.
 
 - "Settings" on that page decides what is recorded (nothing, only changes, visits and changes, or every request) and for how long, 30 days to begin with. The app keeps at most 20,000 entries.
 - Passwords, keys, photos and the text of notes are never in the log. No backup contains it, and restoring one leaves it alone.

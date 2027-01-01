@@ -7,7 +7,7 @@
 <option value="changes"{% if kind == "changes" %} selected{% endif %}>{% translate "Changes" %}</option>
 <option value="visits"{% if kind == "visits" %} selected{% endif %}>{% translate "Visits" %}</option>
 <option value="failed"{% if kind == "failed" %} selected{% endif %}>{% translate "Errors" %}</option></select>
-<select name="who" aria-label="{% translate 'Device' %}"><option value="">{% translate "All devices" %}</option>
+<select name="who" aria-label="{% if by_person %}{% translate 'Person' %}{% else %}{% translate 'Device' %}{% endif %}"><option value="">{% if by_person %}{% translate "All users" %}{% else %}{% translate "All devices" %}{% endif %}</option>
 {% for sender in senders %}<option value="{{ sender.newest|stringformat:'s' }}"{% if sender.chosen %} selected{% endif %}>{{ sender.text }}</option>
 {% endfor %}</select>
 <input type="search" name="q" value="{{ words }}" maxlength="100" placeholder="{% translate 'for example peas' %}" aria-label="{% translate 'Search the log' %}" autocomplete="off">
@@ -18,6 +18,8 @@
 <dl><dt>{% translate "Time of day" %}</dt><dd>{{ entry.at|date:"H:i:s" }}</dd>
 {% if entry.path %}<dt>{% translate "Address" %}</dt><dd>{{ entry.path }}</dd>
 <dt>{% translate "Answer" %}</dt><dd>{{ entry.status }}, {{ entry.milliseconds }} ms</dd>{% endif %}
+{% if by_person and entry.address %}<dt>{% translate "Device" %}</dt><dd>{{ entry.device_text }}</dd>
+<dt>{% translate "IP address" %}</dt><dd>{{ entry.address }}</dd>{% endif %}
 {% if entry.agent %}<dt>{% translate "Browser" %}</dt><dd>{{ entry.agent }}</dd>{% endif %}</dl></details>
 {% endfor %}</div>
 {% empty %}<p>{% if filtered %}{% translate "There is no entry for this." %}{% else %}{% translate "Nothing has been recorded yet." %}{% endif %}</p>{% endfor %}

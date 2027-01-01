@@ -234,6 +234,25 @@ class PageTest(LogTestCase):
         self.assertEqual(self.found(who=mika["newest"], kind="changes"), [refused, beans, peas])
         self.assertEqual(self.page(who="x", before="x", kind="x").status_code, 200)
 
+    def test_all_devices_of_a_person_belong_together(self):
+        for agent in (IPHONE, "curl/8.5"):
+            self.client.get(reverse("recipes"), headers={"user-agent": agent})
+        self.client.logout()
+        self.client.post(reverse("login"), {"username": "x@example.com", "password": "wrong"})
+        self.client.force_login(self.owner)
+        listed = [sender["text"] for sender in self.page().context["senders"]]
+        self.assertEqual(len(listed), len(set(listed)))
+        self.assertIn("Not logged in", listed)
+        self.assertContains(self.page(), "iPhone, Safari 26")  # in the details
+
+    @override_settings(SETUP="browser")
+    def test_without_a_login_it_is_by_device(self):
+        Household.objects.update(open_access=True)
+        self.client.get(reverse("home"), headers={"user-agent": IPHONE})
+        listed = " ".join(sender["text"] for sender in self.page().context["senders"])
+        self.assertIn("iPhone, Safari 26 · 127.0.0.1", listed)
+        self.assertContains(self.page(), "All devices")
+
     def test_older_entries(self):
         with patch("log.views.PAGE", 2):
             first = self.page(kind="changes")

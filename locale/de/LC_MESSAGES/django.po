@@ -2,7 +2,7 @@
 msgid ""
 msgstr ""
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2027-01-01 12:15+0100\n"
+"POT-Creation-Date: 2027-01-01 12:17+0100\n"
 "Language: de\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -722,7 +722,7 @@ msgid "The AI is off."
 msgstr "Die KI ist aus."
 
 #: assistant/views.py:68 assistant/views.py:114 household/views.py:283
-#: household/views.py:326 household/views.py:381 log/views.py:102
+#: household/views.py:326 household/views.py:381 log/views.py:116
 #: stock/views.py:155 stock/views.py:219
 msgid "Saved."
 msgstr "Gespeichert."
@@ -845,7 +845,6 @@ msgid "Password"
 msgstr "Passwort"
 
 #: household/forms.py:66
-
 msgid "Repeat password"
 msgstr "Passwort wiederholen"
 
@@ -854,12 +853,10 @@ msgid "The two passwords are not the same."
 msgstr "Die beiden Passwörter sind nicht gleich."
 
 #: household/forms.py:110
-
 msgid "Repeat email address"
 msgstr "E-Mail-Adresse wiederholen"
 
 #: household/forms.py:118
-
 msgid "The two email addresses are not the same."
 msgstr "Die beiden E-Mail-Adressen sind nicht gleich."
 
@@ -1075,12 +1072,10 @@ msgstr ""
 "des Servers (STOCKMYFOOD_URL)."
 
 #: household/templates/household/fields.html:11
-
 msgid "Hide password"
 msgstr "Passwort verbergen"
 
 #: household/templates/household/fields.html:11
-
 msgid "Show password"
 msgstr "Passwort anzeigen"
 
@@ -1764,8 +1759,16 @@ msgid "Errors"
 msgstr "Fehler"
 
 #: log/templates/log/log.html:10
+msgid "Person"
+msgstr "Person"
+
+#: log/templates/log/log.html:10 log/templates/log/log.html:21
 msgid "Device"
 msgstr "Gerät"
+
+#: log/templates/log/log.html:10
+msgid "All users"
+msgstr "Alle Benutzer"
 
 #: log/templates/log/log.html:10
 msgid "All devices"
@@ -1791,23 +1794,27 @@ msgstr "Uhrzeit"
 msgid "Answer"
 msgstr "Antwort"
 
-#: log/templates/log/log.html:21
+#: log/templates/log/log.html:22
+msgid "IP address"
+msgstr "IP-Adresse"
+
+#: log/templates/log/log.html:23
 msgid "Browser"
 msgstr "Browser"
 
-#: log/templates/log/log.html:23
+#: log/templates/log/log.html:25
 msgid "There is no entry for this."
 msgstr "Dazu gibt es keinen Eintrag."
 
-#: log/templates/log/log.html:23
+#: log/templates/log/log.html:25
 msgid "Nothing has been recorded yet."
 msgstr "Noch nichts aufgezeichnet."
 
-#: log/templates/log/log.html:24
+#: log/templates/log/log.html:26
 msgid "Older entries"
 msgstr "Ältere Einträge"
 
-#: log/templates/log/log.html:25
+#: log/templates/log/log.html:27
 #, python-format
 msgid "%(n)s entry in total. Tap one for details."
 msgid_plural "%(n)s entries in total. Tap one for details."
@@ -2285,7 +2292,11 @@ msgstr "%(field)s: %(new)s statt %(old)s"
 msgid "nothing changed"
 msgstr "nichts geändert"
 
-#: log/views.py:107
+#: log/views.py:40
+msgid "Not logged in"
+msgstr "Nicht angemeldet"
+
+#: log/views.py:121
 msgid "The log is empty."
 msgstr "Das Protokoll ist leer."
 

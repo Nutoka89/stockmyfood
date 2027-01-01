@@ -108,7 +108,7 @@ Die App legt jede Nacht eine Sicherung an, außerdem vor einem Update, einem Imp
 
 ## Protokoll
 
-„Mehr“, „Verwalten und Einstellungen“, „Protokoll“ zeigt Besitzern, wer wann mit welchem Gerät etwas geöffnet oder geändert hat. Ohne Anmeldung stehen dort nur Geräte. Du kannst nach Art und Gerät filtern und suchen, und ein Tipp auf einen Eintrag zeigt Einzelheiten.
+„Mehr“, „Verwalten und Einstellungen“, „Protokoll“ zeigt Besitzern, wer wann mit welchem Gerät etwas geöffnet oder geändert hat. Du kannst nach Art und Person filtern und suchen, und ein Tipp auf einen Eintrag zeigt Einzelheiten wie das Gerät. Ohne Anmeldung gibt es keine Namen, deshalb steht dort das Gerät. Schaltest du die Anmeldung später ein oder aus, bleiben ältere Einträge erhalten und richten sich nach der neuen Ansicht.
 
 - Unter „Einstellungen“ auf dieser Seite legst du fest, was aufgezeichnet wird (nichts, nur Änderungen, Besuche und Änderungen oder jede Abfrage) und wie lange, anfangs 30 Tage. Mehr als 20.000 Einträge hebt die App nicht auf.
 - Passwörter, Schlüssel, Fotos und der Text von Notizen stehen nie im Protokoll. Es steckt in keiner Sicherung, und das Wiederherstellen lässt es in Ruhe.
