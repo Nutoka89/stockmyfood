@@ -1,4 +1,5 @@
 {% extends "household/done_page.html" %}{% load i18n %}
+{% block back %}{% url 'access_keys' %}{% endblock %}
 {% block heading %}Home Assistant{% endblock %}
 {% block content %}<p>{% translate "In Home Assistant, open “Settings”, “Devices & services”, “Add integration”, choose StockMyFood and enter these two lines. The key is only shown now." %}</p>
 <div class="field"><label for="address">{% translate "Address" %}</label>

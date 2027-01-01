@@ -10,7 +10,7 @@ Ausführlicher steht alles im [Handbuch](guide.de.md) und in der [Installation](
 
 Im Gefrierschrank zählt meist, wie lange etwas schon eingefroren ist, und bei Selbstgekochtem steht ohnehin kein Datum drauf. Deshalb merkt sich die App den Tag des Einfrierens und weist darauf hin, wenn etwas zu lange liegt. Nach wie vielen Monaten, stellst du beim Lagerort unter „Hinweisfrist“ ein.
 
-Möchtest du trotzdem gefragt werden, stell unter „Mehr“, „Verwalten und Einstellungen“ die Auswahl „Nach fehlender Haltbarkeit fragen“ auf „Ja, immer“. Das gilt für dieses Gerät. Ein Datum eintragen kannst du auch ohne diese Frage jederzeit.
+Möchtest du trotzdem gefragt werden, stell unter „Mehr“, „Verwalten und Einstellungen“, „Dieses Gerät“ die Auswahl „Nach fehlender Haltbarkeit fragen“ auf „Ja, immer“. Das gilt für dieses Gerät. Ein Datum eintragen kannst du auch ohne diese Frage jederzeit.
 
 ### Warum fragt die App im Kühlschrank und im Vorrat danach?
 
@@ -28,7 +28,7 @@ Nein. Der übliche Strichcode sagt nur, welches Produkt es ist. Jede Packung hat
 
 ### Wie kommt die App ohne Store auf mein Handy?
 
-StockMyFood läuft im Browser. Unter „Mehr“, „Verwalten und Einstellungen“, „Als App aufs Handy“ steht, wie du es auf iPhone und Android zum Startbildschirm hinzufügst. Danach hat es ein eigenes Symbol und öffnet sich im Vollbild. Neue Versionen kommen mit dem Update des Servers, auf dem Handy musst du nichts tun.
+StockMyFood läuft im Browser. Unter „Mehr“, „Verwalten und Einstellungen“, „Dieses Gerät“, „Als App aufs Handy“ steht, wie du es auf iPhone und Android zum Startbildschirm hinzufügst. Danach hat es ein eigenes Symbol und öffnet sich im Vollbild. Neue Versionen kommen mit dem Update des Servers, auf dem Handy musst du nichts tun.
 
 ### Warum geht die Live-Kamera nicht?
 
@@ -90,7 +90,7 @@ Ja, ab Home Assistant 2026.11, mit dem eigenen Server und mit unserer Cloud. Du 
 
 ### Warum bekomme ich keine Erinnerung per E-Mail?
 
-Dafür muss auf dem Server ein [Mailserver eingetragen](install.de.md) sein, und die Erinnerung muss unter „Mehr“, „Verwalten und Einstellungen“, „Erinnerung per E-Mail“ eingeschaltet sein. Ist in der Woche nichts fällig, kommt keine.
+Dafür muss auf dem Server ein [Mailserver eingetragen](install.de.md) sein, und die Erinnerung muss unter „Mehr“, „Verwalten und Einstellungen“, deinem Namen, „Erinnerung per E-Mail“ eingeschaltet sein. Ist in der Woche nichts fällig, kommt keine.
 
 ### Verliere ich bei einem Update meine Daten?
 

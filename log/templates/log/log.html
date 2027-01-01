@@ -1,5 +1,5 @@
 {% extends "household/base.html" %}{% load i18n %}
-{% block header %}<div class="bar"><a class="plain" href="{% url 'manage' %}">{% translate "Back" %}</a><h1>{% translate "Log" %}</h1><a class="plain" href="{% url 'log_settings' %}">{% translate "Settings" %}</a></div>{% endblock %}
+{% block header %}<div class="bar"><a class="plain" href="{% url 'manage_data' %}">{% translate "Back" %}</a><h1>{% translate "Log" %}</h1><a class="plain" href="{% url 'log_settings' %}">{% translate "Settings" %}</a></div>{% endblock %}
 {% block content %}
 {% if off %}<p class="message warn">{% translate "Nothing is recorded at the moment. You can change this in the settings." %}</p>{% endif %}
 <form class="log-filter" data-auto>

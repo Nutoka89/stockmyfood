@@ -119,7 +119,7 @@ class SettingsTest(SharingTestCase):
         self.assertNotContains(response, 'name="password"')
         self.assertEqual(site.sent, [])
         self.assertNotIn("their secret", sharing.path().read_text())
-        self.assertNotContains(self.client.get(reverse("manage")), "provider")
+        self.assertNotContains(self.client.get(reverse("manage_services")), "provider")
 
 
 class ShareTest(SharingTestCase):

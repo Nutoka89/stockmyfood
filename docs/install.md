@@ -35,7 +35,7 @@ docker compose exec stockmyfood python manage.py reset_link you@example.com
 
 ## With or without a login
 
-During setup and later under "More", "Management and settings", "Login", an owner decides whether using the stock needs a login. Without one, everyone in the home network can see and change the stock, share products and use the AI up to its daily limit. Settings, keys, people, imports and backups still need the account of an owner. Switching keeps all accounts and the stock. Without a login the app shows no people and no invitations, and the account of the owner is under "Login".
+During setup and later under "More", "Management and settings", "Household and people", "Login", an owner decides whether using the stock needs a login. Without one, everyone in the home network can see and change the stock, share products and use the AI up to its daily limit. Settings, keys, people, imports and backups still need the account of an owner. Switching keeps all accounts and the stock. Without a login the app shows no people and no invitations, and the account of the owner is under "Login".
 
 Only use this at home. It is not available with `STOCKMYFOOD_SETUP=link` or `STOCKMYFOOD_ASSISTANT=server`, even if it was on before. Visitors with a public address have to log in anyway. For that to work behind a reverse proxy, set `STOCKMYFOOD_TRUSTED_PROXIES`.
 

@@ -10,7 +10,7 @@ The [guide](guide.md) and the [installation](install.md) explain everything in m
 
 In the freezer it mostly matters how long something has been frozen, and home cooking has no printed date anyway. So the app remembers the day it was frozen and points out what has been there for too long. After how many months is up to you, set it for the storage place under "Point out after".
 
-If you would like to be asked anyway, set "Ask for a missing best-before date" under "More", "Management and settings" to "Yes, always". It counts for this device. You can enter a date at any time, even without being asked.
+If you would like to be asked anyway, set "Ask for a missing best-before date" under "More", "Management and settings", "This device" to "Yes, always". It counts for this device. You can enter a date at any time, even without being asked.
 
 ### Why does it ask in the fridge and the pantry?
 
@@ -28,7 +28,7 @@ No. The usual barcode only says which product it is. Every package has its own d
 
 ### How do I get the app on my phone without a store?
 
-StockMyFood runs in the browser. "More", "Management and settings", "As an app on your phone" explains how to add it to the home screen on iPhone and Android. It then has its own symbol and opens in full screen. New versions come with the update of the server, there is nothing to do on the phone.
+StockMyFood runs in the browser. "More", "Management and settings", "This device", "As an app on your phone" explains how to add it to the home screen on iPhone and Android. It then has its own symbol and opens in full screen. New versions come with the update of the server, there is nothing to do on the phone.
 
 ### Why does the live camera not work?
 
@@ -90,7 +90,7 @@ Yes, from Home Assistant 2026.11, with your own server and with our cloud. It sh
 
 ### Why do I get no reminder by email?
 
-The server needs a [mail server](install.md) for it, and the reminder has to be switched on under "More", "Management and settings", "Reminder by email". If nothing is due that week, nothing is sent.
+The server needs a [mail server](install.md) for it, and the reminder has to be switched on under "More", "Management and settings", your name, "Reminder by email". If nothing is due that week, nothing is sent.
 
 ### Will I lose my data when I update?
 

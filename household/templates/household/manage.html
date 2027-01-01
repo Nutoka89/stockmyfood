@@ -1,63 +1,22 @@
 {% extends "household/base.html" %}{% load i18n %}
 {% block header %}<div class="bar"><a class="plain" href="{% url 'more' %}">{% translate "Back" %}</a><h1>{% translate "Management and settings" %}</h1><span></span></div>{% endblock %}
 {% block content %}
-<h2>{% translate "Storage" %}</h2>
-<ul class="rows"><li><a href="{% url 'areas' %}">{% include "household/icon.html" with name="shelf" %}<span class="text"><strong>{% translate "Storage places and compartments" %}</strong></span><span class="arrow" aria-hidden="true">›</span></a></li>
-<li><a href="{% url 'survey' %}">{% include "household/icon.html" with name="in" %}<span class="text"><strong>{% translate "First stocktaking" %}</strong><small>{% if household.survey %}{% translate "Running at the moment" %}{% else %}{% translate "Enter what is already in the freezer" %}{% endif %}</small></span><span class="arrow" aria-hidden="true">›</span></a></li>
-<li><a href="{% url 'review' %}">{% include "household/icon.html" with name="chart" %}<span class="text"><strong>{% translate "Year in review" %}</strong><small>{% translate "What was used and how long it was there" %}</small></span><span class="arrow" aria-hidden="true">›</span></a></li>
-<li><a href="{% url 'number_labels' %}">{% include "household/icon.html" with name="print" %}<span class="text"><strong>{% translate "Print labels" %}</strong><small>{% translate "For homemade food and compartments" %}</small></span><span class="arrow" aria-hidden="true">›</span></a></li>
-<li><a href="{% url 'export' %}" download>{% include "household/icon.html" with name="file" %}<span class="text"><strong>{% translate "Stock as a table" %}</strong><small>{% translate "CSV file for Excel, Numbers and others" %}</small></span><span class="arrow" aria-hidden="true">›</span></a></li>
-{% if sharing_on %}<li><a href="{% url 'share_list' %}">{% include "household/icon.html" with name="share" %}<span class="text"><strong>{% translate "Share with Open Food Facts" %}</strong><small>{% translate "Add products that are missing there" %}</small></span><span class="arrow" aria-hidden="true">›</span></a></li>{% endif %}</ul>
-<div class="field"><label for="usual-unit">{% translate "Packaging when storing" %}</label>
-<select id="usual-unit" data-memory="usual-unit"><option value="">{% translate "Last one used" %}</option>{% for unit in units %}<option value="{{ unit.value }}">{{ unit.label }}</option>{% endfor %}</select>
-<div class="help">{% translate "Only for this device. Products the app already knows keep their own packaging." %}</div></div>
-<div class="field"><label for="ask-date">{% translate "Ask for a missing best-before date" %}</label>
-<select id="ask-date" data-memory="ask-date"><option value="">{% translate "Yes, except for frozen food" %}</option><option value="all">{% translate "Yes, always" %}</option><option value="never">{% translate "No" %}</option></select>
-<div class="help">{% translate "Only for this device. Homemade food with a label is never asked about, its date of storing counts." %}</div></div>
-<h2>{% translate "Appearance" %}</h2>
-<div class="field"><label for="theme">{% translate "Colors" %}</label>
-<select id="theme" data-memory="theme"><option value="">{% translate "Automatic, like the device" %}</option><option value="light">{% translate "Always light" %}</option><option value="dark">{% translate "Always dark" %}</option></select>
-<div class="help">{% translate "Only for this device." %}</div></div>
-{% if claude.enabled %}<h2>{% translate "AI" %}</h2>
 <ul class="rows">
-<li><a href="{% url 'details' %}">{% include "household/icon.html" with name="tag" %}<span class="text"><strong>{% translate "Add missing details" %}</strong><small>{% translate "Brand, category and tags" %}</small></span><span class="arrow" aria-hidden="true">›</span></a></li>
-</ul>{% endif %}
-{% if not open_access %}<h2>{% translate "People" %}</h2>
+{% if user.is_guest %}<li><a href="{% url 'login' %}?next={% url 'manage' %}">{% include "household/icon.html" with name="lock" %}<span class="text"><strong>{% translate "Log in" %}</strong><small>{% translate "For AI, backups and other settings" %}</small></span><span class="arrow" aria-hidden="true">›</span></a></li>
+{% else %}<li><a href="{% url 'manage_account' %}">{% include "household/icon.html" with name="person" %}<span class="text"><strong>{% if open_access and user.is_owner %}{% translate "Account of the owner" %}{% else %}{{ user.name }}{% endif %}</strong><small>{% if has_mail %}{% translate "Account, password, reminder" %}{% else %}{% translate "Account, password, language" %}{% endif %}</small></span><span class="arrow" aria-hidden="true">›</span></a></li>
+{% endif %}</ul>
 <ul class="rows">
-{% for person in members %}<li>{% if user.is_owner %}<a href="{% url 'member' person.pk %}">{% else %}<div>{% endif %}
-<span class="text"><strong>{{ person.name }}{% if person == user %} ({% translate "you" %}){% endif %}</strong>
-<small>{{ person.get_role_display }}</small></span>
-{% if user.is_owner %}<span class="arrow" aria-hidden="true">›</span></a>{% else %}</div>{% endif %}</li>
-{% endfor %}
+<li><a href="{% url 'manage_storage' %}">{% include "household/icon.html" with name="shelf" %}<span class="text"><strong>{% translate "Storage places and labels" %}</strong><small>{% translate "Compartments, labels, stocktaking" %}</small></span><span class="arrow" aria-hidden="true">›</span></a></li>
+{% if sees_household %}<li><a href="{% url 'manage_household' %}">{% include "household/icon.html" with name="home" %}<span class="text"><strong>{% if open_access %}{% translate "Household" %}{% else %}{% translate "Household and people" %}{% endif %}</strong><small>{% if open_access %}{% translate "Name, country, login" %}{% else %}{% blocktranslate count people=members|length %}{{ people }} person{% plural %}{{ people }} people{% endblocktranslate %}{% if invitations %}, {% blocktranslate count open=invitations|length %}{{ open }} open invitation{% plural %}{{ open }} open invitations{% endblocktranslate %}{% endif %}{% endif %}</small></span><span class="arrow" aria-hidden="true">›</span></a></li>
+{% endif %}{% if sees_services %}<li><a href="{% url 'manage_services' %}">{% include "household/icon.html" with name="ai" %}<span class="text"><strong>{% translate "AI and services" %}</strong><small>{% if manages %}{% translate "AI, Open Food Facts, Home Assistant" %}{% else %}{% translate "Add details, Open Food Facts" %}{% endif %}</small></span><span class="arrow" aria-hidden="true">›</span></a></li>
+{% elif claude.enabled %}<li><a href="{% url 'details' %}">{% include "household/icon.html" with name="tag" %}<span class="text"><strong>{% translate "Add missing details" %}</strong><small>{% translate "Brand, category and tags" %}</small></span><span class="arrow" aria-hidden="true">›</span></a></li>
+{% elif sharing_on %}<li><a href="{% url 'share_list' %}">{% include "household/icon.html" with name="share" %}<span class="text"><strong>{% translate "Share with Open Food Facts" %}</strong><small>{% translate "Add products that are missing there" %}</small></span><span class="arrow" aria-hidden="true">›</span></a></li>
+{% endif %}{% if manages %}<li><a href="{% url 'manage_data' %}">{% include "household/icon.html" with name="save" %}<span class="text"><strong>{% translate "Data and backups" %}</strong><small>{% translate "Backups, import, table, log" %}</small></span><span class="arrow" aria-hidden="true">›</span></a></li>
+{% else %}<li><a href="{% url 'export' %}" download>{% include "household/icon.html" with name="file" %}<span class="text"><strong>{% translate "Stock as a table" %}</strong><small>{% translate "CSV file for Excel, Numbers and others" %}</small></span><span class="arrow" aria-hidden="true">›</span></a></li>
+{% endif %}</ul>
+<ul class="rows">
+<li><a href="{% url 'manage_device' %}">{% include "household/icon.html" with name="phone" %}<span class="text"><strong>{% translate "This device" %}</strong><small>{% translate "Colors, storing, app on your phone" %}</small></span><span class="arrow" aria-hidden="true">›</span></a></li>
+<li><a href="{% url 'tutorial' %}">{% include "household/icon.html" with name="help" %}<span class="text"><strong>{% translate "Tutorial" %}</strong><small>{% translate "Practise with made-up stock" %}</small></span><span class="arrow" aria-hidden="true">›</span></a></li>
 </ul>
-{% if user.is_owner %}
-<a class="button primary wide" href="{% url 'invite' %}">{% translate "Invite someone" %}</a>
-{% if invitations %}<h2>{% translate "Open invitations" %}</h2>
-<ul class="rows">
-{% for invitation in invitations %}<li><div>
-<span class="text"><strong>{{ invitation.get_role_display }}</strong>
-<small>{% blocktranslate with name=invitation.created_by.name date=invitation.expires_at|date:"SHORT_DATE_FORMAT" %}From {{ name }}, valid until {{ date }}{% endblocktranslate %}</small></span>
-<form method="post" action="{% url 'invitation_revoke' invitation.pk %}">{% csrf_token %}<button>{% translate "Withdraw" %}</button></form>
-</div></li>
-{% endfor %}</ul>{% endif %}
-{% endif %}{% endif %}
-{% if user.is_owner %}<h2>{% translate "Administration" %}</h2>
-<p class="muted">{% if open_access %}{% translate "Only with the account of an owner." %}{% else %}{% translate "Applies to the whole household. Only owners see it." %}{% endif %}</p>
-<ul class="rows">
-<li><a href="{% url 'household_edit' %}">{% include "household/icon.html" with name="home" %}<span class="text"><strong>{% translate "Household" %}</strong><small>{{ household.name }}</small></span><span class="arrow" aria-hidden="true">›</span></a></li>
-{% if claude_settings %}<li><a href="{% url 'ai' %}">{% include "household/icon.html" with name="ai" %}<span class="text"><strong>{% translate "AI account" %}</strong><small>{% if claude.local %}{% blocktranslate with ai=claude.name %}{{ ai }} is in use{% endblocktranslate %}{% elif claude.enabled %}{% blocktranslate with left=claude.left limit=claude.limit %}AI: {{ left }} of {{ limit }} requests left today{% endblocktranslate %}{% else %}{% translate "Claude, ChatGPT or a model of your own" %}{% endif %}</small></span><span class="arrow" aria-hidden="true">›</span></a></li>{% endif %}
-<li><a href="{% url 'share_settings' %}">{% include "household/icon.html" with name="share" %}<span class="text"><strong>{% if sharing_from_server %}{% translate "Share with Open Food Facts" %}{% else %}{% translate "Open Food Facts account" %}{% endif %}</strong><small>{% if not sharing_on %}{% translate "Off" %}{% elif sharing_from_server %}{% translate "On" %}{% else %}{{ sharing_account }}{% endif %}</small></span><span class="arrow" aria-hidden="true">›</span></a></li>
-{% if can_be_open %}<li><a href="{% url 'open_access' %}">{% include "household/icon.html" with name="lock" %}<span class="text"><strong>{% translate "Login" %}</strong><small>{% if open_access %}{% translate "Off, everyone in the network can use the stock" %}{% else %}{% translate "On, everyone needs an account" %}{% endif %}</small></span><span class="arrow" aria-hidden="true">›</span></a></li>{% endif %}
-<li><a href="{% url 'backups' %}">{% include "household/icon.html" with name="save" %}<span class="text"><strong>{% translate "Backups" %}</strong><small>{% translate "Download, restore or start over" %}</small></span><span class="arrow" aria-hidden="true">›</span></a></li>
-<li><a href="{% url 'log' %}">{% include "household/icon.html" with name="clock" %}<span class="text"><strong>{% translate "Log" %}</strong><small>{% translate "Who opened or changed what, and when" %}</small></span><span class="arrow" aria-hidden="true">›</span></a></li>
-<li><a href="{% url 'access_keys' %}">{% include "household/icon.html" with name="house" %}<span class="text"><strong>Home Assistant</strong><small>{% translate "Stock, shopping list and calendar in your smart home" %}</small></span><span class="arrow" aria-hidden="true">›</span></a></li>
-<li><a href="{% url 'import' %}">{% include "household/icon.html" with name="in" %}<span class="text"><strong>{% translate "Import data from another server" %}</strong><small>{% translate "Stock, compartments, pictures and history" %}</small></span><span class="arrow" aria-hidden="true">›</span></a></li>
-</ul>{% endif %}
-<h2>{% translate "Help" %}</h2>
-<ul class="rows"><li><a href="{% url 'phone_app' %}">{% include "household/icon.html" with name="phone" %}<span class="text"><strong>{% translate "As an app on your phone" %}</strong><small>{% translate "Own symbol, full screen, readable without reception" %}</small></span><span class="arrow" aria-hidden="true">›</span></a></li>
-<li><a href="{% url 'tutorial' %}">{% include "household/icon.html" with name="help" %}<span class="text"><strong>{% translate "Tutorial" %}</strong><small>{% translate "Practise with made-up stock" %}</small></span><span class="arrow" aria-hidden="true">›</span></a></li></ul>
-{% if user.is_guest %}<h2>{% translate "Settings" %}</h2>
-<ul class="rows"><li><a href="{% url 'login' %}?next={% url 'manage' %}">{% include "household/icon.html" with name="lock" %}<span class="text"><strong>{% translate "Log in" %}</strong><small>{% translate "For AI, backups and other settings" %}</small></span><span class="arrow" aria-hidden="true">›</span></a></li></ul>
-{% elif not open_access or not user.is_owner %}{% include "household/own_account.html" %}{% endif %}
 {% if version %}<p class="muted">{% blocktranslate %}Version {{ version }}{% endblocktranslate %}</p>{% endif %}
 {% endblock %}

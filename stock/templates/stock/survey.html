@@ -1,5 +1,5 @@
 {% extends "household/base.html" %}{% load i18n %}
-{% block header %}{% if setting_up %}<p class="brand">{% include "household/brand.html" %}</p>{% else %}<div class="bar"><a class="plain" href="{% url 'manage' %}">{% translate "Back" %}</a><h1>{% translate "First stocktaking" %}</h1><span></span></div>{% endif %}{% endblock %}
+{% block header %}{% if setting_up %}<p class="brand">{% include "household/brand.html" %}</p>{% else %}<div class="bar"><a class="plain" href="{% url 'manage_storage' %}">{% translate "Back" %}</a><h1>{% translate "First stocktaking" %}</h1><span></span></div>{% endif %}{% endblock %}
 {% block nav %}{% if not setting_up %}{{ block.super }}{% endif %}{% endblock %}
 {% block content %}{% if setting_up %}<h1>{% translate "Is there something in the freezer already?" %}</h1>{% endif %}
 {% if running %}<p>{% translate "The app is asking for the age whenever something is stored in a freezer. Once you stop, today’s date counts again. Everything entered so far stays as it is." %}</p>

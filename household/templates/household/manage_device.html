@@ -1,0 +1,16 @@
+{% extends "household/base.html" %}{% load i18n %}
+{% block header %}<div class="bar"><a class="plain" href="{% url 'manage' %}">{% translate "Back" %}</a><h1>{% translate "This device" %}</h1><span></span></div>{% endblock %}
+{% block content %}
+<p class="muted">{% translate "Applies to this device only." %}</p>
+<div class="field"><label for="theme">{% translate "Colors" %}</label>
+<select id="theme" data-memory="theme"><option value="">{% translate "Automatic, like the device" %}</option><option value="light">{% translate "Always light" %}</option><option value="dark">{% translate "Always dark" %}</option></select></div>
+<div class="field"><label for="usual-unit">{% translate "Packaging when storing" %}</label>
+<select id="usual-unit" data-memory="usual-unit"><option value="">{% translate "Last one used" %}</option>{% for unit in units %}<option value="{{ unit.value }}">{{ unit.label }}</option>{% endfor %}</select>
+<div class="help">{% translate "Products the app already knows keep their own packaging." %}</div></div>
+<div class="field"><label for="ask-date">{% translate "Ask for a missing best-before date" %}</label>
+<select id="ask-date" data-memory="ask-date"><option value="">{% translate "Yes, except for frozen food" %}</option><option value="all">{% translate "Yes, always" %}</option><option value="never">{% translate "No" %}</option></select>
+<div class="help">{% translate "Homemade food with a label is never asked about, its date of storing counts." %}</div></div>
+<ul class="rows">
+<li><a href="{% url 'phone_app' %}">{% include "household/icon.html" with name="phone" %}<span class="text"><strong>{% translate "As an app on your phone" %}</strong><small>{% translate "Own symbol, full screen, readable without reception" %}</small></span><span class="arrow" aria-hidden="true">›</span></a></li>
+</ul>
+{% endblock %}

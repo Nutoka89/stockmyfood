@@ -1,0 +1,27 @@
+{% extends "household/base.html" %}{% load i18n %}
+{% block header %}<div class="bar"><a class="plain" href="{% url 'manage' %}">{% translate "Back" %}</a><h1>{% if open_access %}{% translate "Household" %}{% else %}{% translate "Household and people" %}{% endif %}</h1><span></span></div>{% endblock %}
+{% block content %}
+{% if manages %}<ul class="rows">
+<li><a href="{% url 'household_edit' %}">{% include "household/icon.html" with name="home" %}<span class="text"><strong>{{ household.name }}</strong><small>{% translate "Name and country" %}</small></span><span class="arrow" aria-hidden="true">›</span></a></li>
+{% if can_be_open %}<li><a href="{% url 'open_access' %}">{% include "household/icon.html" with name="lock" %}<span class="text"><strong>{% translate "Login" %}</strong><small>{% if open_access %}{% translate "Off, everyone in the network can use the stock" %}{% else %}{% translate "On, everyone needs an account" %}{% endif %}</small></span><span class="arrow" aria-hidden="true">›</span></a></li>
+{% endif %}</ul>{% endif %}
+{% if not open_access %}<h2>{% translate "People" %}</h2>
+<ul class="rows">
+{% for person in members %}<li>{% if manages %}<a href="{% url 'member' person.pk %}">{% else %}<div>{% endif %}
+<span class="text"><strong>{{ person.name }}{% if person == user %} ({% translate "you" %}){% endif %}</strong>
+<small>{{ person.get_role_display }}</small></span>
+{% if manages %}<span class="arrow" aria-hidden="true">›</span></a>{% else %}</div>{% endif %}</li>
+{% endfor %}
+</ul>
+{% if manages %}
+<a class="button primary wide" href="{% url 'invite' %}">{% translate "Invite someone" %}</a>
+{% if invitations %}<h2>{% translate "Open invitations" %}</h2>
+<ul class="rows">
+{% for invitation in invitations %}<li><div>
+<span class="text"><strong>{{ invitation.get_role_display }}</strong>
+<small>{% blocktranslate with name=invitation.created_by.name date=invitation.expires_at|date:"SHORT_DATE_FORMAT" %}From {{ name }}, valid until {{ date }}{% endblocktranslate %}</small></span>
+<form method="post" action="{% url 'invitation_revoke' invitation.pk %}">{% csrf_token %}<button>{% translate "Withdraw" %}</button></form>
+</div></li>
+{% endfor %}</ul>{% endif %}
+{% endif %}{% endif %}
+{% endblock %}

@@ -1,5 +1,5 @@
 {% extends "household/base.html" %}{% load i18n %}
-{% block header %}<div class="bar"><a class="plain" href="{% url 'manage' %}">{% translate "Back" %}</a><h1>{% translate "As an app on your phone" %}</h1><span></span></div>{% endblock %}
+{% block header %}<div class="bar"><a class="plain" href="{% url 'manage_device' %}">{% translate "Back" %}</a><h1>{% translate "As an app on your phone" %}</h1><span></span></div>{% endblock %}
 {% block content %}
 <p>{% translate "StockMyFood gets its own symbol on the home screen and opens in full screen. There is nothing to download from a store." %}</p>
 <button type="button" class="primary wide" id="install" hidden>{% translate "Install now" %}</button>

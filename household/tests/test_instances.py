@@ -115,7 +115,7 @@ class InstanceIsolationTest(unittest.TestCase):
             (self.browser_a, "Household A", "Household B"),
             (self.browser_b, "Household B", "Household A"),
         ):
-            page = browser.open("/manage/")[2]
+            page = browser.open("/manage/household/")[2]
             self.assertIn(own, page)
             self.assertNotIn(other, page + browser.open("/")[2])
 

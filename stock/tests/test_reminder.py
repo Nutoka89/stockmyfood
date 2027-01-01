@@ -112,10 +112,10 @@ class ReminderTest(StockTestCase):
         with override_settings(EMAIL_HOST=""):
             self.assertEqual(self.send(), [])
             self.assertEqual(self.client.get(reverse("reminder")).status_code, 404)
-            self.assertNotContains(self.client.get(reverse("manage")), reverse("reminder"))
+            self.assertNotContains(self.client.get(reverse("manage_account")), reverse("reminder"))
 
     def test_everyone_decides_for_themselves(self):
-        self.assertContains(self.client.get(reverse("manage")), "Every Friday")
+        self.assertContains(self.client.get(reverse("manage_account")), "Every Friday")
         self.client.post(reverse("reminder"), {"reminder": ""})
         self.member.refresh_from_db()
         self.assertIsNone(self.member.reminder)

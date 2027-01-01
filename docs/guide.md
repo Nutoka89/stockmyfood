@@ -24,7 +24,7 @@ You can always save without answering any of these questions. Only when the [bes
 
 ## AI
 
-Optional. An owner opens "More", "Management and settings", "AI account" and chooses one. It is used by everyone in the household:
+Optional. An owner opens "More", "Management and settings", "AI and services", "AI account" and chooses one. It is used by everyone in the household:
 
 - **Claude** with a key from the [Claude Console](https://platform.claude.com)
 - **ChatGPT** with a key from the [OpenAI platform](https://platform.openai.com)
@@ -66,19 +66,19 @@ Products with a barcode can have a minimum, set under "More details" when storin
 
 ## Reminder by email
 
-Once a week the app sends you a short email with everything to use up soon: what is past its date, what runs out in the next days and what has been frozen for too long. How many days or months that is, is set for every storage place under "Point out after", for unfrozen food it is at least seven days. Choose the day under "More", "Management and settings", "Reminder by email". It is off at first. Everyone can switch it on for themselves, and owners choose on the same page who else gets it. Those who have switched it off themselves only get it again once they switch it on themselves. It arrives in the morning between 6 and 10. If nothing is due, nothing is sent.
+Once a week the app sends you a short email with everything to use up soon: what is past its date, what runs out in the next days and what has been frozen for too long. How many days or months that is, is set for every storage place under "Point out after", for unfrozen food it is at least seven days. Choose the day under "More", "Management and settings", your name, "Reminder by email". It is off at first. Everyone can switch it on for themselves, and owners choose on the same page who else gets it. Those who have switched it off themselves only get it again once they switch it on themselves. It arrives in the morning between 6 and 10. If nothing is due, nothing is sent.
 
 The reminder only exists when the server has been given a [mail server](install.md). The link at the end of every email switches it off without a login.
 
 ## Stocktaking, favorites, review and table
 
 - An entry can be remembered as a favorite. Favorites are offered while storing, for things that are bought or cooked again and again.
-- "First stocktaking" is for what is already in the freezer. While it is on, storing asks for the rough age on all phones. The setup offers it at the end, later it is under "More", "Management and settings". For a single thing, tap "Only roughly known" when storing. Estimates are always shown as such.
-- "More", "Management and settings", "Year in review" shows what was used most, what often ends up in the bin and what stayed longest. "Stock as a table" downloads a CSV file.
+- "First stocktaking" is for what is already in the freezer. While it is on, storing asks for the rough age on all phones. The setup offers it at the end, later it is under "More", "Management and settings", "Storage places and labels". For a single thing, tap "Only roughly known" when storing. Estimates are always shown as such.
+- "More", "Recently taken out", "Year in review" shows what was used most, what often ends up in the bin and what stayed longest. "Stock as a table" under "More", "Management and settings" downloads a CSV file, for owners it is in "Data and backups".
 
 ## Packaging to begin with
 
-New products start with the packaging you used last. If you nearly always store bags, set "Packaging when storing" under "More", "Management and settings" to "Bag". It counts for this device, with and without a login. Products the app already knows keep their own packaging.
+New products start with the packaging you used last. If you nearly always store bags, set "Packaging when storing" under "More", "Management and settings", "This device" to "Bag". It counts for this device, with and without a login. Products the app already knows keep their own packaging.
 
 If the best-before date is missing when you save, the app asks: enter it, let the AI read it from a photo, or store without a date. At first it does not ask about frozen food, and never about homemade food with a label, where the day of storing counts. Change or switch this off for this device under "Ask for a missing best-before date".
 
@@ -88,25 +88,25 @@ What you take out counts as eaten. For the bin there is a button with a bin righ
 
 ## As an app on your phone
 
-The app can have its own symbol on the home screen and then runs in full screen, without any store. How to do it on iPhone and Android is explained under "More", "Management and settings", "As an app on your phone".
+The app can have its own symbol on the home screen and then runs in full screen, without any store. How to do it on iPhone and Android is explained under "More", "Management and settings", "This device", "As an app on your phone".
 
 Without reception you can still read the stock and the shopping list as they were last time, and tick things off on the shopping list. For this the app has to run over [https](install.md), browsers do not allow it over http. The copy of the two lists is on the phone and is deleted when you log out. Product pictures are not part of it.
 
 ## Labels
 
-Under "More", "Management and settings", "Print labels" the app makes PDF sheets with QR codes: numbers (`GT-0001`) for food without a barcode, and codes for compartments (`FACH-0001`). Numbers are reserved when a sheet is made and never given out twice, so sheets can be printed ahead.
+Under "More", "Management and settings", "Storage places and labels", "Print labels" the app makes PDF sheets with QR codes: numbers (`GT-0001`) for food without a barcode, and codes for compartments (`FACH-0001`). Numbers are reserved when a sheet is made and never given out twice, so sheets can be printed ahead.
 
 ## Light and dark
 
-The app is light or dark like your device. Under "More", "Management and settings", "Appearance" everyone can choose one of them. The choice counts for this device only.
+The app is light or dark like your device. Under "More", "Management and settings", "This device", "Colors" everyone can choose one of them. The choice counts for this device only.
 
 ## Languages and country
 
-The app speaks English, German and French. It follows the language of the device, and everyone can choose another one for their account. The country where the household shops is a separate setting under "More", "Management and settings", "Household". It decides in which language Open Food Facts names the products, so a German-speaking household in France gets the names from French packages.
+The app speaks English, German and French. It follows the language of the device, and everyone can choose another one for their account. The country where the household shops is a separate setting under "More", "Management and settings", "Household and people", "Household". It decides in which language Open Food Facts names the products, so a German-speaking household in France gets the names from French packages.
 
 ## Adding to Open Food Facts
 
-When Open Food Facts does not know a product, the household can add it there. This is off until an owner turns it on under "More", "Management and settings", "Open Food Facts account", with a free account there that the whole household uses. The list then offers new products after storing. Someone looks at each one and sends it, nothing is sent by itself. If Open Food Facts does not answer, the app keeps trying for a week.
+When Open Food Facts does not know a product, the household can add it there. This is off until an owner turns it on under "More", "Management and settings", "AI and services", "Open Food Facts account", with a free account there that the whole household uses. The list then offers new products after storing. Someone looks at each one and sends it, nothing is sent by itself. If Open Food Facts does not answer, the app keeps trying for a week.
 
 - Sent are the barcode, name, brand, contents and language on the package, and the photo if its box is ticked. Place, time and camera are removed from the photo first. A random-looking number per person goes along, so that moderators can block one person instead of everyone. Contributions are public under the licenses of Open Food Facts.
 - The user name and password are in `openfoodfacts.json` in the data directory, readable only for the app, and not in backups.
@@ -119,14 +119,14 @@ You can set this account on the server as well, with `STOCKMYFOOD_FOOD_FACTS_USE
 The [integration for Home Assistant](https://github.com/nutoka89/stockmyfood-homeassistant) shows your storage places with what is in them, the shopping list and a calendar with the best-before dates. If you like, it keeps the shopping list the same as a list you already use in Home Assistant. It needs Home Assistant 2026.11 or newer.
 
 1. In Home Assistant, open "Settings", "Marketplace", add `https://github.com/nutoka89/stockmyfood-homeassistant` by link, install the integration and restart Home Assistant.
-2. In StockMyFood, create an access as an owner under "More", "Management and settings", "Home Assistant".
+2. In StockMyFood, create an access as an owner under "More", "Management and settings", "AI and services", "Home Assistant".
 3. In Home Assistant, open "Settings", "Devices & services", "Add integration", choose StockMyFood and enter the address and the key.
 
 The key can read the stock and change the shopping list, nothing else. It works until you delete the access, or until the owner who made it is no longer an owner. With http, the key travels through your network unencrypted.
 
 ## Backups
 
-The app saves a backup every night, and before an update, an import, restoring, emptying the stock and changes by the AI. It keeps the last 7 nightly ones and 10 others. Owners find them under "More", "Management and settings", "Backups", where they can also make, download, restore and delete one.
+The app saves a backup every night, and before an update, an import, restoring, emptying the stock and changes by the AI. It keeps the last 7 nightly ones and 10 others. Owners find them under "More", "Management and settings", "Data and backups", "Backups", where they can also make, download, restore and delete one.
 
 - A backup is a ZIP file with the stock, its history and the pictures. Accounts, passwords, AI keys and `secret_key` are not in it.
 - Restoring replaces the stock and leaves accounts alone. Printed codes stay valid, and numbers of labels are never given out again.
@@ -139,11 +139,11 @@ The app saves a backup every night, and before an update, an import, restoring, 
   ```
 
 - From the command line: `docker compose exec stockmyfood python manage.py backup`
-- On a new server, set up the household, then choose the downloaded file under "More", "Management and settings", "Import data from another server". Invite the others again.
+- On a new server, set up the household, then choose the downloaded file under "More", "Management and settings", "Data and backups", "Import data from another server". Invite the others again.
 
 ## Log
 
-"More", "Management and settings", "Log" shows owners who opened or changed something, when, and with which device. You can filter by kind and person, search, and tap an entry for details such as the device. Without a login there are no names, so the log lists devices instead. If you switch the login on or off later, older entries stay and follow the new view.
+"More", "Management and settings", "Data and backups", "Log" shows owners who opened or changed something, when, and with which device. You can filter by kind and person, search, and tap an entry for details such as the device. Without a login there are no names, so the log lists devices instead. If you switch the login on or off later, older entries stay and follow the new view.
 
 - "Settings" on that page decides what is recorded (nothing, only changes, visits and changes, or every request) and for how long, 30 days to begin with. The app keeps at most 20,000 entries.
 - Passwords, keys, photos and the text of notes are never in the log. No backup contains it, and restoring one leaves it alone.
@@ -151,4 +151,4 @@ The app saves a backup every night, and before an update, an import, restoring, 
 
 ## Import data from another server
 
-In StockMyFood, an owner opens "More", "Management and settings", "Import data from another server" and chooses a backup. This works with backups of another StockMyFood and of FoodStock, the predecessor of this app. Compartment and label codes stay valid. You can repeat this to start over with a newer backup, which replaces the whole stock.
+In StockMyFood, an owner opens "More", "Management and settings", "Data and backups", "Import data from another server" and chooses a backup. This works with backups of another StockMyFood and of FoodStock, the predecessor of this app. Compartment and label codes stay valid. You can repeat this to start over with a newer backup, which replaces the whole stock.

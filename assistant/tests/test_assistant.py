@@ -101,7 +101,8 @@ class SettingsTest(ClaudeTestCase):
     def test_hosted_installations_have_no_settings(self):
         with override_settings(ASSISTANT_FROM_SERVER={"key": "from-server", "limit": 5}):
             self.assertEqual(self.client.get(self.url).status_code, 404)
-            self.assertNotContains(self.client.get(reverse("manage")), f'href="{self.url}"')
+            page = self.client.get(reverse("manage_services"))
+            self.assertNotContains(page, f'href="{self.url}"')
             status = services.status()
             self.assertEqual((status["enabled"], status["limit"], status["left"]), (True, 5, 5))
 

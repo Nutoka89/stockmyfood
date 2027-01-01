@@ -1,5 +1,5 @@
 {% extends "household/base.html" %}{% load i18n %}
-{% block header %}<div class="bar"><a class="plain" href="{% url 'manage' %}">{% translate "Back" %}</a><h1>{% translate "Storage places" %}</h1><span></span></div>{% endblock %}
+{% block header %}<div class="bar"><a class="plain" href="{% url 'manage_storage' %}">{% translate "Back" %}</a><h1>{% translate "Storage places" %}</h1><span></span></div>{% endblock %}
 {% block content %}
 <ul class="rows">
 {% for area in areas %}<li><div>{% include "stock/symbol.html" with lines=area.lines color=area.color %}

@@ -1,4 +1,5 @@
 {% extends "household/done_page.html" %}{% load i18n %}
+{% block back %}{% url 'manage_data' %}{% endblock %}
 {% block heading %}{% translate "Imported" %}{% endblock %}
 {% block content %}<p>{% translate "Please compare with the other server:" %}</p>
 <ul class="rows">

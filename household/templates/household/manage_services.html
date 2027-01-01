@@ -1,0 +1,18 @@
+{% extends "household/base.html" %}{% load i18n %}
+{% block header %}<div class="bar"><a class="plain" href="{% url 'manage' %}">{% translate "Back" %}</a><h1>{% translate "AI and services" %}</h1><span></span></div>{% endblock %}
+{% block content %}
+{% if claude_settings or claude.enabled %}<h2>{% translate "AI" %}</h2>
+<ul class="rows">
+{% if claude_settings %}<li><a href="{% url 'ai' %}">{% include "household/icon.html" with name="ai" %}<span class="text"><strong>{% translate "AI account" %}</strong><small>{% if claude.local %}{% blocktranslate with ai=claude.name %}{{ ai }} is in use{% endblocktranslate %}{% elif claude.enabled %}{% blocktranslate with left=claude.left limit=claude.limit %}AI: {{ left }} of {{ limit }} requests left today{% endblocktranslate %}{% else %}{% translate "Claude, ChatGPT or a model of your own" %}{% endif %}</small></span><span class="arrow" aria-hidden="true">›</span></a></li>
+{% endif %}{% if claude.enabled %}<li><a href="{% url 'details' %}">{% include "household/icon.html" with name="tag" %}<span class="text"><strong>{% translate "Add missing details" %}</strong><small>{% translate "Brand, category and tags" %}</small></span><span class="arrow" aria-hidden="true">›</span></a></li>
+{% endif %}</ul>{% endif %}
+<h2>Open Food Facts</h2>
+<ul class="rows">
+{% if sharing_on %}<li><a href="{% url 'share_list' %}">{% include "household/icon.html" with name="share" %}<span class="text"><strong>{% translate "Share products" %}</strong><small>{% translate "Add products that are missing there" %}</small></span><span class="arrow" aria-hidden="true">›</span></a></li>
+{% endif %}{% if manages %}<li><a href="{% url 'share_settings' %}">{% include "household/icon.html" with name="sliders" %}<span class="text"><strong>{% if sharing_from_server %}{% translate "Turn sharing on or off" %}{% else %}{% translate "Open Food Facts account" %}{% endif %}</strong><small>{% if not sharing_on %}{% translate "Off" %}{% elif sharing_from_server %}{% translate "On" %}{% else %}{{ sharing_account }}{% endif %}</small></span><span class="arrow" aria-hidden="true">›</span></a></li>
+{% endif %}</ul>
+{% if manages %}<h2>{% translate "Smart home" %}</h2>
+<ul class="rows">
+<li><a href="{% url 'access_keys' %}">{% include "household/icon.html" with name="house" %}<span class="text"><strong>Home Assistant</strong><small>{% translate "Stock, shopping list and calendar in your smart home" %}</small></span><span class="arrow" aria-hidden="true">›</span></a></li>
+</ul>{% endif %}
+{% endblock %}

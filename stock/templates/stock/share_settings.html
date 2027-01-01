@@ -1,6 +1,6 @@
 {% extends "household/base.html" %}{% load i18n static %}
 {% block head %}<link rel="stylesheet" href="{% static 'stock/stock.css' %}">{% endblock %}
-{% block header %}<div class="bar"><a class="plain" href="{% url 'manage' %}">{% translate "Back" %}</a><h1>Open Food Facts</h1><span></span></div>{% endblock %}
+{% block header %}<div class="bar"><a class="plain" href="{% url 'manage_services' %}">{% translate "Back" %}</a><h1>Open Food Facts</h1><span></span></div>{% endblock %}
 {% block content %}
 <p>{% translate "Names and pictures of most products come from Open Food Facts, a free database that people all over the world fill together. If it does not know a product, you can add it there." %}</p>
 <ul class="tips"><li>{% translate "The app only offers it. You see each product first and send it yourself." %}</li>

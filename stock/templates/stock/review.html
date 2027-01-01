@@ -1,6 +1,6 @@
 {% extends "household/base.html" %}{% load i18n static amounts %}
 {% block head %}<link rel="stylesheet" href="{% static 'stock/stock.css' %}">{% endblock %}
-{% block header %}<div class="bar"><a class="plain" href="{% url 'manage' %}">{% translate "Back" %}</a><h1>{% translate "Year in review" %}</h1><span></span></div>{% endblock %}
+{% block header %}<div class="bar"><a class="plain" href="{% url 'history' %}">{% translate "Back" %}</a><h1>{% translate "Year in review" %}</h1><span></span></div>{% endblock %}
 {% block content %}
 {% if years|length > 1 %}<nav class="chips" aria-label="{% translate 'Year' %}">{% for choice in years %}<a class="button" href="?year={{ choice }}{% if area %}&amp;area={{ area.pk }}{% endif %}"{% if choice == year %} aria-current="true"{% endif %}>{{ choice }}</a>{% endfor %}</nav>{% endif %}
 {% if areas|length > 1 %}<nav class="chips" aria-label="{% translate 'Storage place' %}"><a class="button" href="?year={{ year }}"{% if not area %} aria-current="true"{% endif %}>{% translate "All" %}</a>{% for choice in areas %}<a class="button" href="?year={{ year }}&amp;area={{ choice.pk }}"{% if choice == area %} aria-current="true"{% endif %}>{{ choice.name }}</a>{% endfor %}</nav>{% endif %}

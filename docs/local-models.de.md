@@ -37,7 +37,7 @@ Diese Empfehlungen folgen aus den Größen und Fähigkeiten, die in der Ollama-B
 ## Ausprobieren
 
 1. Hol das Modell: `ollama pull qwen3-vl:4b`
-2. Öffne in der App „Mehr“, „Verwalten und Einstellungen“, „KI-Konto“, „Eigenes Modell“ und wähle es aus.
+2. Öffne in der App „Mehr“, „Verwalten und Einstellungen“, „KI und Dienste“, „KI-Konto“, „Eigenes Modell“ und wähle es aus.
 3. Fotografiere drei oder vier Packungen, die du kennst. Stimmen Name, Marke und Größe? Wenn nicht, probiere das nächstgrößere Modell.
 
 Sieh dir an, was ein kleines Modell vorschlägt, bevor du speicherst. Ist es zu langsam oder liegt es zu oft daneben, ist ein [KI-Dienst](guide.de.md#ki) mit eigenem Schlüssel der einfachere Weg.

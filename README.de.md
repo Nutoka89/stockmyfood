@@ -62,7 +62,7 @@ Läuft zu Hause auf deinem eigenen Server und auf jedem Handy im Haushalt, ganz 
 </td>
 <td width="33%" valign="top" align="center">
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/de/admin-dark.webp"><img src="docs/images/de/admin-light.webp" alt="Verwaltung mit KI-Konto, Anmeldung, Sicherungen und Protokoll" width="100%"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/de/admin-dark.webp"><img src="docs/images/de/admin-light.webp" alt="Einstellungen auf einer kurzen Seite: Lagerorte, Haushalt, KI, Sicherungen und dieses Gerät" width="100%"></picture>
 
 **Alles deins**<br>Konten, Backups und Protokoll an einem Ort.
 

@@ -7,5 +7,5 @@
 <a class="tile" href="{% url 'home' %}#move">{% include "household/icon.html" with name="move" %}<span>{% translate "Move" %}</span></a>
 <a class="tile" href="{% url 'history' %}">{% include "household/icon.html" with name="clock" %}<span>{% translate "Recently taken out" %}</span></a>
 </div>
-<ul class="rows"><li><a href="{% url 'manage' %}">{% include "household/icon.html" with name="sliders" %}<span class="text"><strong>{% translate "Management and settings" %}</strong><small>{% translate "Storage places, labels, review, household" %}</small></span><span class="arrow" aria-hidden="true">›</span></a></li></ul>
+<ul class="rows"><li><a href="{% url 'manage' %}">{% include "household/icon.html" with name="sliders" %}<span class="text"><strong>{% translate "Management and settings" %}</strong><small>{% translate "Storage places, household, AI, this device" %}</small></span><span class="arrow" aria-hidden="true">›</span></a></li></ul>
 {% endblock %}

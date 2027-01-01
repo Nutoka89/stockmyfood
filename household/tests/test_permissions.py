@@ -1,5 +1,7 @@
 """Who may open what. New pages are covered automatically, see AccessTest."""
 
+import re
+
 from django.contrib.auth.tokens import default_token_generator
 from django.test import TestCase, override_settings
 from django.urls import get_resolver, reverse
@@ -51,6 +53,9 @@ class AccessTest(HouseholdTestCase):
         "offline",
         "phone_app",
         "manage",
+        "manage_storage",
+        "manage_services",
+        "manage_device",
         "history",
         "logout",
         "review",
@@ -93,8 +98,16 @@ class AccessTest(HouseholdTestCase):
         "api_recheck",
         "api_decide",
     }
-    PERSONAL = {"account", "account_delete", "password_change", "reminder"}
+    PERSONAL = {
+        "account",
+        "account_delete",
+        "manage_account",
+        "manage_household",
+        "password_change",
+        "reminder",
+    }
     OWNER = {
+        "manage_data",
         "import",
         "backups",
         "backup",
@@ -195,6 +208,27 @@ class AccessTest(HouseholdTestCase):
             with self.subTest(name=name):
                 self.assertEqual(self.client.get(self.url(name)).status_code, 200)
 
+    def test_every_entry_is_within_reach(self):
+        """Two taps at most, and every page leads back to where it was opened."""
+        self.client.force_login(self.owner)
+        overview = self.client.get(reverse("manage")).content.decode()
+        found = set()
+        for name in ("account", "storage", "household", "services", "data", "device"):
+            url = reverse(f"manage_{name}")
+            self.assertIn(f'href="{url}"', overview)
+            page = self.client.get(url).content.decode().split("<main>")[1].split("<nav")[0]
+            for link in re.findall(r'href="(/[^"#?]*)"', page):
+                found.add(link)
+                if link != reverse("export"):
+                    answer = self.client.get(link).content.decode()
+                    self.assertIn(f'href="{url}"', answer.split("<main>")[0], link)
+        pages = ["account", "password_change", "areas", "survey", "number_labels", "household_edit"]
+        pages += ["ai", "share_settings", "access_keys", "backups", "import", "export"]
+        self.assertLessEqual({reverse(name) for name in [*pages, "log", "phone_app"]}, found)
+        self.assertEqual(reverse("invite") in found, not Household.objects.get().open_access)
+        history = self.client.get(reverse("history"))
+        self.assertContains(history, reverse("review"))
+
     def test_version_of_a_release(self):
         self.client.force_login(self.member)
         page = reverse("manage")
@@ -204,7 +238,8 @@ class AccessTest(HouseholdTestCase):
 
     def test_member_sees_no_owner_controls(self):
         self.client.force_login(self.member)
-        response = self.client.get(reverse("manage"))
+        self.assertNotContains(self.client.get(reverse("manage")), reverse("manage_data"))
+        response = self.client.get(reverse("manage_household"))
         self.assertContains(response, "Olli")
         self.assertNotContains(response, reverse("invite"))
         self.assertNotContains(response, reverse("member", args=[self.owner.pk]))
@@ -239,16 +274,16 @@ class OpenAccessTest(AccessTest):
 
     def test_guests_see_no_administration(self):
         response = self.client.get(reverse("manage"))
-        for name in ("ai", "share_settings", "household_edit", "open_access", "import"):
-            self.assertNotContains(response, f'href="{reverse(name)}"')
+        for name in ("account", "household", "services", "data"):
+            self.assertNotContains(response, f'href="{reverse(f"manage_{name}")}"')
 
     def test_guests_can_choose_the_usual_packaging(self):
-        self.assertContains(self.client.get(reverse("manage")), 'data-memory="usual-unit"')
+        self.assertContains(self.client.get(reverse("manage_device")), 'data-memory="usual-unit"')
 
     def test_guests_see_no_people(self):
         response = self.client.get(reverse("manage"))
         self.assertContains(response, reverse("login"))
-        for text in ("Olli", "Mika", "@example.com", reverse("backups"), reverse("account")):
+        for text in ("Olli", "Mika", "@example.com", reverse("backups"), reverse("manage_account")):
             self.assertNotContains(response, text)
         self.assertContains(self.client.get(reverse("login")), "To the stock without a login")
 
@@ -256,23 +291,28 @@ class OpenAccessTest(AccessTest):
         """Here: nor any people, but still their own account."""
         self.client.force_login(self.member)
         page = self.client.get(reverse("manage"))
-        self.assertContains(page, reverse("account"))
-        for text in ("Olli", reverse("invite"), reverse("backups"), "owner@example.com"):
+        self.assertContains(page, reverse("manage_account"))
+        self.assertContains(self.client.get(reverse("manage_account")), reverse("account"))
+        self.assertRedirects(self.client.get(reverse("manage_household")), reverse("manage"))
+        for text in ("Olli", reverse("manage_household"), reverse("manage_data")):
             self.assertNotContains(page, text)
 
     def test_owner_sees_no_people_either(self):
         self.client.force_login(self.owner)
         people = (reverse("invite"), "Olli", "Mika", "(you)", "owner@example.com")
-        page = self.client.get(reverse("manage"))
-        self.assertContains(page, reverse("backups"))
+        overview = self.client.get(reverse("manage"))
+        self.assertContains(overview, reverse("manage_data"))
+        page = self.client.get(reverse("manage_household"))
         for text in people:
+            self.assertNotContains(overview, text)
             self.assertNotContains(page, text)
-        login = self.client.get(reverse("open_access"))
+        account = self.client.get(reverse("manage_account"))
+        self.assertContains(account, "Account of the owner")
         for name in ("account", "password_change", "logout"):
-            self.assertContains(login, reverse(name))
+            self.assertContains(account, reverse(name))
         Household.objects.update(open_access=False)
-        page = self.client.get(reverse("manage"))
-        for text in people:
+        page = self.client.get(reverse("manage_household"))
+        for text in people[:-1]:
             self.assertContains(page, text)
 
     def test_guests_can_store_and_take(self):
@@ -292,7 +332,9 @@ class OpenAccessTest(AccessTest):
                 self.refused(self.client.get(home), home)
                 self.client.force_login(self.owner)
                 self.assertEqual(self.client.get(reverse("open_access")).status_code, 404)
-                self.assertNotContains(self.client.get(reverse("manage")), reverse("open_access"))
+                self.assertNotContains(
+                    self.client.get(reverse("manage_household")), reverse("open_access")
+                )
                 self.client.logout()
         self.refused(self.client.get(home, REMOTE_ADDR="8.8.8.8"), home)
         self.assertEqual(self.client.get(home, REMOTE_ADDR="192.168.1.7").status_code, 200)
@@ -467,7 +509,7 @@ class AccountTest(HouseholdTestCase):
 
     def test_role_cannot_be_smuggled_in(self):
         data = {"name": "Mika", "email": "member@example.com", "role": "owner", "id": "1"}
-        self.assertRedirects(self.client.post(reverse("account"), data), reverse("manage"))
+        self.assertRedirects(self.client.post(reverse("account"), data), reverse("manage_account"))
         self.member.refresh_from_db()
         self.assertEqual(self.member.role, Role.MEMBER)
 
@@ -478,7 +520,7 @@ class AccountTest(HouseholdTestCase):
         self.assertContains(response, "Enregistré.")
         self.assertContains(response, '<html lang="fr"')
         self.client.post(reverse("account"), data | {"language": ""})
-        self.assertContains(self.client.get(reverse("manage"), headers=german), "Abmelden")
+        self.assertContains(self.client.get(reverse("manage_account"), headers=german), "Abmelden")
 
     def test_unknown_language_is_refused(self):
         data = {"name": "Mika", "email": "member@example.com", "language": "xx"}
@@ -514,5 +556,6 @@ class AccountTest(HouseholdTestCase):
         phone.force_login(self.member)
         new = "a brand new secret"
         data = {"old_password": PASSWORD, "new_password1": new, "new_password2": new}
-        self.assertRedirects(self.client.post(reverse("password_change"), data), reverse("manage"))
+        response = self.client.post(reverse("password_change"), data)
+        self.assertRedirects(response, reverse("manage_account"))
         self.assertEqual(phone.get(reverse("home")).status_code, 302)

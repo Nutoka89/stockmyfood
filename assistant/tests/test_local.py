@@ -170,7 +170,7 @@ class UseLocalTest(ClaudeTestCase):
         self.client.force_login(self.owner)
         for name in ("home", "recipes", "details"):
             self.assertNotContains(self.client.get(reverse(name)), "Gemma")
-        self.assertContains(self.client.get(reverse("manage")), "Gemma")
+        self.assertContains(self.client.get(reverse("manage_services")), "Gemma")
 
     def test_names(self):
         for model, name in {

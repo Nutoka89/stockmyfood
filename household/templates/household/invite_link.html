@@ -1,4 +1,5 @@
 {% extends "household/done_page.html" %}{% load i18n %}
+{% block back %}{% url 'manage_household' %}{% endblock %}
 {% block heading %}{% translate "Invitation" %}{% endblock %}
 {% block content %}<p>{% blocktranslate with date=invitation.expires_at|date:"SHORT_DATE_FORMAT" %}Send this link to the person. It works once, until {{ date }}, and is only shown now.{% endblocktranslate %}</p>
 {% include "household/link_box.html" %}{% endblock %}

@@ -1,4 +1,5 @@
 {% extends "household/form_page.html" %}{% load i18n %}
+{% block back %}{% url 'manage_household' %}{% endblock %}
 {% block heading %}{{ person.name }}{% endblock %}
 {% block intro %}<p class="muted">{{ person.email }}</p>{% include "household/roles.html" %}{% endblock %}
 {% block after %}

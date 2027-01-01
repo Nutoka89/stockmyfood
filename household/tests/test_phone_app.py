@@ -36,7 +36,7 @@ class PhoneAppTest(HouseholdTestCase):
 
     def test_colors_are_known_before_the_page_appears(self):
         self.client.force_login(self.member)
-        page = self.client.get(reverse("manage")).content.decode()
+        page = self.client.get(reverse("manage_device")).content.decode()
         self.assertIn('<select id="theme" data-memory="theme">', page)
         script = re.search(r"<script src=[^>]*household/theme[^>]*>", page)
         self.assertNotIn("defer", script[0])

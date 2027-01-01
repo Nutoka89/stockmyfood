@@ -4,7 +4,7 @@
 <script src="{% static 'stock/basics.js' %}" defer></script>
 {% if claude.enabled %}<script src="{% static 'assistant/details.js' %}" defer></script>{% endif %}
 {% endblock %}
-{% block header %}<div class="bar"><a class="plain" href="{% url 'manage' %}">{% translate "Back" %}</a><h1>{% translate "Add missing details" %}</h1><span></span></div>{% endblock %}
+{% block header %}<div class="bar"><a class="plain" href="{% url 'manage_services' %}">{% translate "Back" %}</a><h1>{% translate "Add missing details" %}</h1><span></span></div>{% endblock %}
 {% block content %}<div data-api="{% url 'home' %}api/" data-claude="{% url 'ai' %}api/" data-remote="{% if not claude.local %}1{% endif %}" data-images="{% url 'home' %}images/" data-token="{{ csrf_token }}" data-stock="{% url 'home' %}">
 {% if not claude.enabled %}<p>{% translate "No AI is set up yet." %}</p>{% else %}
 {% if claude.used_up %}{% include "assistant/used_up.html" %}{% endif %}

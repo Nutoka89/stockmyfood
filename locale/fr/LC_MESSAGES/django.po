@@ -2,7 +2,7 @@
 msgid ""
 msgstr ""
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2027-01-01 15:23+0100\n"
+"POT-Creation-Date: 2027-01-01 22:02+0100\n"
 "Language: fr\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -110,7 +110,7 @@ msgstr ""
 "automatiquement. Cela fait une demande par nouveau produit. Prendre une "
 "photo pour cela reste toujours possible."
 
-#: assistant/forms.py:82 household/templates/household/access_key.html:4
+#: assistant/forms.py:82 household/templates/household/access_key.html:5
 #: log/templates/log/log.html:19
 msgid "Address"
 msgstr "Adresse"
@@ -337,6 +337,12 @@ msgstr "L’IA n’a pas réussi à dessiner un symbole utilisable. Réessayez."
 #: household/templates/household/account_delete.html:2
 #: household/templates/household/form_page.html:3
 #: household/templates/household/manage.html:2
+#: household/templates/household/manage_account.html:2
+#: household/templates/household/manage_data.html:2
+#: household/templates/household/manage_device.html:2
+#: household/templates/household/manage_household.html:2
+#: household/templates/household/manage_services.html:2
+#: household/templates/household/manage_storage.html:2
 #: household/templates/household/open_access.html:2
 #: household/templates/household/phone_app.html:2 log/templates/log/log.html:2
 #: log/templates/log/settings.html:2 stock/templates/stock/areas.html:2
@@ -352,7 +358,8 @@ msgid "Back"
 msgstr "Retour"
 
 #: assistant/templates/assistant/details.html:7
-#: household/templates/household/manage.html:23 log/texts.py:139
+#: household/templates/household/manage.html:12
+#: household/templates/household/manage_services.html:7 log/texts.py:139
 msgid "Add missing details"
 msgstr "Compléter les informations"
 
@@ -688,7 +695,7 @@ msgid "More ideas"
 msgstr "D’autres idées"
 
 #: assistant/templates/assistant/settings.html:3
-#: household/templates/household/manage.html:21
+#: household/templates/household/manage_services.html:4
 msgid "AI"
 msgstr "IA"
 
@@ -760,8 +767,8 @@ msgstr "Masquer pour aujourd’hui"
 msgid "The AI is off."
 msgstr "L’IA est désactivée."
 
-#: assistant/views.py:68 assistant/views.py:114 household/views.py:360
-#: household/views.py:378 household/views.py:439 household/views.py:519
+#: assistant/views.py:68 assistant/views.py:114 household/views.py:411
+#: household/views.py:429 household/views.py:490 household/views.py:570
 #: log/views.py:116 stock/views.py:156 stock/views.py:220
 msgid "Saved."
 msgstr "Enregistré."
@@ -1123,7 +1130,7 @@ msgstr "Chaque dimanche"
 msgid "This email address is already in use."
 msgstr "Cette adresse e-mail est déjà utilisée."
 
-#: household/models.py:79 household/templates/household/own_account.html:5
+#: household/models.py:79 household/templates/household/manage_account.html:7
 #: household/templates/household/reminder_off.html:2 log/texts.py:146
 msgid "Reminder by email"
 msgstr "Rappel par e-mail"
@@ -1149,7 +1156,7 @@ msgstr "Page introuvable"
 msgid "The link is wrong or no longer valid."
 msgstr "Le lien est incorrect ou n’est plus valable."
 
-#: household/templates/household/access_key.html:3
+#: household/templates/household/access_key.html:4
 msgid ""
 "In Home Assistant, open “Settings”, “Devices & services”, “Add integration”, "
 "choose StockMyFood and enter these two lines. The key is only shown now."
@@ -1158,29 +1165,29 @@ msgstr ""
 "Ajouter une intégration », choisissez StockMyFood et saisissez ces deux "
 "lignes. La clé n’est affichée que maintenant."
 
-#: household/templates/household/access_key.html:6
-#: household/templates/household/access_key.html:9
+#: household/templates/household/access_key.html:7
+#: household/templates/household/access_key.html:10
 #: household/templates/household/link_box.html:3
 msgid "Copied"
 msgstr "Copié"
 
-#: household/templates/household/access_key.html:6
+#: household/templates/household/access_key.html:7
 msgid "Copy address"
 msgstr "Copier l’adresse"
 
-#: household/templates/household/access_key.html:7
+#: household/templates/household/access_key.html:8
 msgid "Key"
 msgstr "Clé"
 
-#: household/templates/household/access_key.html:9
+#: household/templates/household/access_key.html:10
 msgid "Copy key"
 msgstr "Copier la clé"
 
-#: household/templates/household/access_keys.html:3
+#: household/templates/household/access_keys.html:4
 msgid "Create"
 msgstr "Créer"
 
-#: household/templates/household/access_keys.html:4
+#: household/templates/household/access_keys.html:5
 msgid ""
 "Shows your storage places, the shopping list and a calendar with the best-"
 "before dates in Home Assistant."
@@ -1188,7 +1195,7 @@ msgstr ""
 "Affiche vos lieux de stockage, la liste de courses et un calendrier des "
 "dates limites dans Home Assistant."
 
-#: household/templates/household/access_keys.html:5
+#: household/templates/household/access_keys.html:6
 msgid ""
 "Create an access here and enter it in Home Assistant. With it, Home "
 "Assistant can read the stock and change the shopping list, nothing else."
@@ -1196,29 +1203,29 @@ msgstr ""
 "Créez ici un accès et saisissez-le dans Home Assistant. Home Assistant peut "
 "alors lire le stock et modifier la liste de courses, rien d’autre."
 
-#: household/templates/household/access_keys.html:6
+#: household/templates/household/access_keys.html:7
 msgid "Existing access"
 msgstr "Accès existants"
 
-#: household/templates/household/access_keys.html:9
+#: household/templates/household/access_keys.html:10
 #, python-format
 msgid "Last used: %(date)s"
 msgstr "Dernière utilisation : %(date)s"
 
-#: household/templates/household/access_keys.html:9
+#: household/templates/household/access_keys.html:10
 msgid "Not used yet"
 msgstr "Pas encore utilisé"
 
-#: household/templates/household/access_keys.html:10
+#: household/templates/household/access_keys.html:11
 msgid "Delete"
 msgstr "Supprimer"
 
-#: household/templates/household/account.html:2
-#: household/templates/household/own_account.html:1 log/texts.py:135
+#: household/templates/household/account.html:3
+#: household/templates/household/manage_account.html:2 log/texts.py:135
 msgid "Your account"
 msgstr "Votre compte"
 
-#: household/templates/household/account.html:3
+#: household/templates/household/account.html:4
 #: household/templates/household/account_delete.html:2
 msgid "Delete account"
 msgstr "Supprimer le compte"
@@ -1314,8 +1321,9 @@ msgstr ""
 "valable 24 heures. Si rien n’arrive d’ici quelques minutes, regardez dans "
 "les courriers indésirables."
 
-#: household/templates/household/household_edit.html:2
-#: household/templates/household/manage.html:47
+#: household/templates/household/household_edit.html:3
+#: household/templates/household/manage.html:10
+#: household/templates/household/manage_household.html:2
 msgid "Household"
 msgstr "Foyer"
 
@@ -1334,23 +1342,23 @@ msgstr ""
 #: household/templates/household/login.html:2
 #: household/templates/household/login.html:3
 #: household/templates/household/login_code.html:4
-#: household/templates/household/manage.html:60
+#: household/templates/household/manage.html:5
 msgid "Log in"
 msgstr "Se connecter"
 
-#: household/templates/household/invite.html:2
+#: household/templates/household/invite.html:3
 msgid "Invite"
 msgstr "Inviter"
 
-#: household/templates/household/invite.html:3
+#: household/templates/household/invite.html:4
 msgid "Create link"
 msgstr "Créer un lien"
 
-#: household/templates/household/invite_link.html:2
+#: household/templates/household/invite_link.html:3
 msgid "Invitation"
 msgstr "Invitation"
 
-#: household/templates/household/invite_link.html:3
+#: household/templates/household/invite_link.html:4
 #, python-format
 msgid ""
 "Send this link to the person. It works once, until %(date)s, and is only "
@@ -1412,279 +1420,355 @@ msgstr "Envoyer un nouveau code"
 msgid "Management and settings"
 msgstr "Gestion et réglages"
 
-#: household/templates/household/manage.html:4
-msgid "Storage"
-msgstr "Rangement"
-
 #: household/templates/household/manage.html:5
-msgid "Storage places and compartments"
-msgstr "Emplacements et compartiments"
+msgid "For AI, backups and other settings"
+msgstr "Pour l’IA, les sauvegardes et d’autres réglages"
 
 #: household/templates/household/manage.html:6
-#: stock/templates/stock/survey.html:2
-msgid "First stocktaking"
-msgstr "Premier inventaire"
+#: household/templates/household/manage_account.html:2
+msgid "Account of the owner"
+msgstr "Compte du propriétaire"
 
 #: household/templates/household/manage.html:6
-msgid "Running at the moment"
-msgstr "En cours"
+msgid "Account, password, reminder"
+msgstr "Compte, mot de passe, rappel"
 
 #: household/templates/household/manage.html:6
-msgid "Enter what is already in the freezer"
-msgstr "Saisir ce qui est déjà au congélateur"
-
-#: household/templates/household/manage.html:7 log/texts.py:147
-#: stock/templates/stock/review.html:3
-msgid "Year in review"
-msgstr "Bilan de l’année"
-
-#: household/templates/household/manage.html:7
-msgid "What was used and how long it was there"
-msgstr "Consommation et durée de stockage"
-
-#: household/templates/household/manage.html:8 log/texts.py:144
-msgid "Print labels"
-msgstr "Imprimer des étiquettes"
-
-#: household/templates/household/manage.html:8
-msgid "For homemade food and compartments"
-msgstr "Pour les plats maison et les compartiments"
+msgid "Account, password, language"
+msgstr "Compte, mot de passe, langue"
 
 #: household/templates/household/manage.html:9
-msgid "Stock as a table"
-msgstr "Stock sous forme de tableau"
+#: household/templates/household/manage_storage.html:2
+msgid "Storage places and labels"
+msgstr "Emplacements et étiquettes"
 
 #: household/templates/household/manage.html:9
-msgid "CSV file for Excel, Numbers and others"
-msgstr "Fichier CSV pour Excel, Numbers et autres"
+msgid "Compartments, labels, stocktaking"
+msgstr "Compartiments, étiquettes, inventaire"
 
 #: household/templates/household/manage.html:10
-#: household/templates/household/manage.html:49 log/texts.py:148
-msgid "Share with Open Food Facts"
-msgstr "Partager avec Open Food Facts"
+#: household/templates/household/manage_household.html:2
+msgid "Household and people"
+msgstr "Foyer et personnes"
 
 #: household/templates/household/manage.html:10
-msgid "Add products that are missing there"
-msgstr "Ajouter les produits qui y manquent"
+msgid "Name, country, login"
+msgstr "Nom, pays, connexion"
+
+#: household/templates/household/manage.html:10
+#, python-format
+msgid "%(people)s person"
+msgid_plural "%(people)s people"
+msgstr[0] "%(people)s personne"
+msgstr[1] "%(people)s personnes"
+
+#: household/templates/household/manage.html:10
+#, python-format
+msgid "%(open)s open invitation"
+msgid_plural "%(open)s open invitations"
+msgstr[0] "%(open)s invitation en attente"
+msgstr[1] "%(open)s invitations en attente"
 
 #: household/templates/household/manage.html:11
-msgid "Packaging when storing"
-msgstr "Emballage lors du rangement"
+#: household/templates/household/manage_services.html:2
+msgid "AI and services"
+msgstr "IA et services"
+
+#: household/templates/household/manage.html:11
+msgid "AI, Open Food Facts, Home Assistant"
+msgstr "IA, Open Food Facts, Home Assistant"
+
+#: household/templates/household/manage.html:11
+msgid "Add details, Open Food Facts"
+msgstr "Compléter, Open Food Facts"
 
 #: household/templates/household/manage.html:12
-msgid "Last one used"
-msgstr "Dernier choix"
-
-#: household/templates/household/manage.html:13
-msgid ""
-"Only for this device. Products the app already knows keep their own "
-"packaging."
-msgstr ""
-"Uniquement sur cet appareil. Les produits déjà connus gardent leur propre "
-"emballage."
-
-#: household/templates/household/manage.html:14
-msgid "Ask for a missing best-before date"
-msgstr "Demander la date manquante"
-
-#: household/templates/household/manage.html:15
-msgid "Yes, except for frozen food"
-msgstr "Oui, sauf pour les surgelés"
-
-#: household/templates/household/manage.html:15
-msgid "Yes, always"
-msgstr "Oui, toujours"
-
-#: household/templates/household/manage.html:15
-msgid "No"
-msgstr "Non"
-
-#: household/templates/household/manage.html:16
-msgid ""
-"Only for this device. Homemade food with a label is never asked about, its "
-"date of storing counts."
-msgstr ""
-"Uniquement pour cet appareil. Pour le fait maison avec étiquette, la "
-"question n’est jamais posée, car c’est la date de rangement qui compte."
-
-#: household/templates/household/manage.html:17
-msgid "Appearance"
-msgstr "Apparence"
-
-#: household/templates/household/manage.html:18
-msgid "Colors"
-msgstr "Couleurs"
-
-#: household/templates/household/manage.html:19
-msgid "Automatic, like the device"
-msgstr "Automatique, comme l’appareil"
-
-#: household/templates/household/manage.html:19
-msgid "Always light"
-msgstr "Toujours clair"
-
-#: household/templates/household/manage.html:19
-msgid "Always dark"
-msgstr "Toujours sombre"
-
-#: household/templates/household/manage.html:20
-msgid "Only for this device."
-msgstr "Uniquement pour cet appareil."
-
-#: household/templates/household/manage.html:23
+#: household/templates/household/manage_services.html:7
 msgid "Brand, category and tags"
 msgstr "Marque, catégorie et mots-clés"
 
-#: household/templates/household/manage.html:25
-msgid "People"
-msgstr "Personnes"
+#: household/templates/household/manage.html:13 log/texts.py:148
+msgid "Share with Open Food Facts"
+msgstr "Partager avec Open Food Facts"
 
-#: household/templates/household/manage.html:28
-msgid "you"
-msgstr "vous"
+#: household/templates/household/manage.html:13
+#: household/templates/household/manage_services.html:11
+msgid "Add products that are missing there"
+msgstr "Ajouter les produits qui y manquent"
 
-#: household/templates/household/manage.html:34
-msgid "Invite someone"
-msgstr "Inviter quelqu’un"
+#: household/templates/household/manage.html:14
+#: household/templates/household/manage_data.html:2
+msgid "Data and backups"
+msgstr "Données et sauvegardes"
 
-#: household/templates/household/manage.html:35
-msgid "Open invitations"
-msgstr "Invitations en attente"
+#: household/templates/household/manage.html:14
+msgid "Backups, import, table, log"
+msgstr "Sauvegardes, import, tableau, journal"
 
-#: household/templates/household/manage.html:39
-#, python-format
-msgid "From %(name)s, valid until %(date)s"
-msgstr "De %(name)s, valable jusqu’au %(date)s"
+#: household/templates/household/manage.html:15
+#: household/templates/household/manage_data.html:7
+msgid "Stock as a table"
+msgstr "Stock sous forme de tableau"
 
-#: household/templates/household/manage.html:40
-msgid "Withdraw"
-msgstr "Annuler l’invitation"
+#: household/templates/household/manage.html:15
+#: household/templates/household/manage_data.html:7
+msgid "CSV file for Excel, Numbers and others"
+msgstr "Fichier CSV pour Excel, Numbers et autres"
 
-#: household/templates/household/manage.html:44
-msgid "Administration"
-msgstr "Administration"
+#: household/templates/household/manage.html:18
+#: household/templates/household/manage_device.html:2
+msgid "This device"
+msgstr "Cet appareil"
 
-#: household/templates/household/manage.html:45
-msgid "Only with the account of an owner."
-msgstr "Seulement avec le compte d’un propriétaire."
+#: household/templates/household/manage.html:18
+msgid "Colors, storing, app on your phone"
+msgstr "Couleurs, rangement, application"
 
-#: household/templates/household/manage.html:45
-msgid "Applies to the whole household. Only owners see it."
-msgstr "Vaut pour tout le foyer. Seuls les propriétaires le voient."
-
-#: household/templates/household/manage.html:48 log/texts.py:136
-msgid "AI account"
-msgstr "Compte IA"
-
-#: household/templates/household/manage.html:48
-#, python-format
-msgid "%(ai)s is in use"
-msgstr "%(ai)s est utilisé"
-
-#: household/templates/household/manage.html:48
-#, python-format
-msgid "AI: %(left)s of %(limit)s requests left today"
-msgstr "IA : encore %(left)s demandes sur %(limit)s aujourd’hui"
-
-#: household/templates/household/manage.html:48
-msgid "Claude, ChatGPT or a model of your own"
-msgstr "Claude, ChatGPT ou votre propre modèle"
-
-#: household/templates/household/manage.html:49
-msgid "Open Food Facts account"
-msgstr "Compte Open Food Facts"
-
-#: household/templates/household/manage.html:49
-#: household/templates/household/own_account.html:5
-msgid "Off"
-msgstr "Désactivé"
-
-#: household/templates/household/manage.html:49
-msgid "On"
-msgstr "Activé"
-
-#: household/templates/household/manage.html:50
-#: household/templates/household/open_access.html:2
-msgid "Login"
-msgstr "Connexion"
-
-#: household/templates/household/manage.html:50
-msgid "Off, everyone in the network can use the stock"
-msgstr "Désactivée, toute personne sur le réseau peut utiliser le stock"
-
-#: household/templates/household/manage.html:50
-msgid "On, everyone needs an account"
-msgstr "Activée, chacun a besoin d’un compte"
-
-#: household/templates/household/manage.html:51 log/texts.py:138
-#: stock/templates/stock/backups.html:2
-msgid "Backups"
-msgstr "Sauvegardes"
-
-#: household/templates/household/manage.html:51
-msgid "Download, restore or start over"
-msgstr "Télécharger, restaurer ou recommencer"
-
-#: household/templates/household/manage.html:52 log/templates/log/log.html:2
-msgid "Log"
-msgstr "Journal"
-
-#: household/templates/household/manage.html:52
-msgid "Who opened or changed what, and when"
-msgstr "Qui a ouvert ou modifié quoi, et quand"
-
-#: household/templates/household/manage.html:53
-msgid "Stock, shopping list and calendar in your smart home"
-msgstr "Stock, liste de courses et calendrier dans votre maison connectée"
-
-#: household/templates/household/manage.html:54 log/texts.py:142
-msgid "Import data from another server"
-msgstr "Importer les données d’un autre serveur"
-
-#: household/templates/household/manage.html:54
-msgid "Stock, compartments, pictures and history"
-msgstr "Stock, compartiments, images et historique"
-
-#: household/templates/household/manage.html:56
-msgid "Help"
-msgstr "Aide"
-
-#: household/templates/household/manage.html:57
-#: household/templates/household/phone_app.html:2 log/texts.py:141
-msgid "As an app on your phone"
-msgstr "Comme application sur le téléphone"
-
-#: household/templates/household/manage.html:57
-msgid "Own symbol, full screen, readable without reception"
-msgstr "Icône propre, plein écran, lisible sans réseau"
-
-#: household/templates/household/manage.html:58 log/texts.py:151
+#: household/templates/household/manage.html:19 log/texts.py:151
 #: stock/templates/stock/tutorial.html:4
 msgid "Tutorial"
 msgstr "Tutoriel"
 
-#: household/templates/household/manage.html:58
+#: household/templates/household/manage.html:19
 msgid "Practise with made-up stock"
 msgstr "S’exercer avec un stock fictif"
 
-#: household/templates/household/manage.html:59 log/templates/log/log.html:2
-msgid "Settings"
-msgstr "Réglages"
-
-#: household/templates/household/manage.html:60
-msgid "For AI, backups and other settings"
-msgstr "Pour l’IA, les sauvegardes et d’autres réglages"
-
-#: household/templates/household/manage.html:62
+#: household/templates/household/manage.html:21
 #, python-format
 msgid "Version %(version)s"
 msgstr "Version %(version)s"
 
-#: household/templates/household/member.html:5
+#: household/templates/household/manage_account.html:5
+msgid "Name, language and email address"
+msgstr "Nom, langue et adresse e-mail"
+
+#: household/templates/household/manage_account.html:6
+#: household/templates/household/password_change.html:3
+#: household/templates/household/password_reset.html:3
+msgid "Change password"
+msgstr "Changer le mot de passe"
+
+#: household/templates/household/manage_account.html:7
+#: household/templates/household/manage_services.html:12
+msgid "Off"
+msgstr "Désactivé"
+
+#: household/templates/household/manage_account.html:9
+msgid "Log out"
+msgstr "Se déconnecter"
+
+#: household/templates/household/manage_account.html:10
+msgid ""
+"This account protects the administration. After logging out, it asks for the "
+"password again."
+msgstr ""
+"Ce compte protège l’administration. Après la déconnexion, elle redemande le "
+"mot de passe."
+
+#: household/templates/household/manage_data.html:5 log/texts.py:138
+#: stock/templates/stock/backups.html:2
+msgid "Backups"
+msgstr "Sauvegardes"
+
+#: household/templates/household/manage_data.html:5
+msgid "Download, restore or start over"
+msgstr "Télécharger, restaurer ou recommencer"
+
+#: household/templates/household/manage_data.html:6 log/texts.py:142
+msgid "Import data from another server"
+msgstr "Importer les données d’un autre serveur"
+
+#: household/templates/household/manage_data.html:6
+msgid "Stock, compartments, pictures and history"
+msgstr "Stock, compartiments, images et historique"
+
+#: household/templates/household/manage_data.html:8
+#: log/templates/log/log.html:2
+msgid "Log"
+msgstr "Journal"
+
+#: household/templates/household/manage_data.html:8
+msgid "Who opened or changed what, and when"
+msgstr "Qui a ouvert ou modifié quoi, et quand"
+
+#: household/templates/household/manage_device.html:4
+msgid "Applies to this device only."
+msgstr "Valable uniquement sur cet appareil."
+
+#: household/templates/household/manage_device.html:5
+msgid "Colors"
+msgstr "Couleurs"
+
+#: household/templates/household/manage_device.html:6
+msgid "Automatic, like the device"
+msgstr "Automatique, comme l’appareil"
+
+#: household/templates/household/manage_device.html:6
+msgid "Always light"
+msgstr "Toujours clair"
+
+#: household/templates/household/manage_device.html:6
+msgid "Always dark"
+msgstr "Toujours sombre"
+
+#: household/templates/household/manage_device.html:7
+msgid "Packaging when storing"
+msgstr "Emballage lors du rangement"
+
+#: household/templates/household/manage_device.html:8
+msgid "Last one used"
+msgstr "Dernier choix"
+
+#: household/templates/household/manage_device.html:9
+msgid "Products the app already knows keep their own packaging."
+msgstr "Les produits déjà connus gardent leur propre emballage."
+
+#: household/templates/household/manage_device.html:10
+msgid "Ask for a missing best-before date"
+msgstr "Demander la date manquante"
+
+#: household/templates/household/manage_device.html:11
+msgid "Yes, except for frozen food"
+msgstr "Oui, sauf pour les surgelés"
+
+#: household/templates/household/manage_device.html:11
+msgid "Yes, always"
+msgstr "Oui, toujours"
+
+#: household/templates/household/manage_device.html:11
+msgid "No"
+msgstr "Non"
+
+#: household/templates/household/manage_device.html:12
+msgid ""
+"Homemade food with a label is never asked about, its date of storing counts."
+msgstr ""
+"Pour le fait maison avec étiquette, la question n’est jamais posée, car "
+"c’est la date de rangement qui compte."
+
+#: household/templates/household/manage_device.html:14
+#: household/templates/household/phone_app.html:2 log/texts.py:141
+msgid "As an app on your phone"
+msgstr "Comme application sur le téléphone"
+
+#: household/templates/household/manage_device.html:14
+msgid "Own symbol, full screen, readable without reception"
+msgstr "Icône propre, plein écran, lisible sans réseau"
+
+#: household/templates/household/manage_household.html:5
+msgid "Name and country"
+msgstr "Nom et pays"
+
+#: household/templates/household/manage_household.html:6
+#: household/templates/household/open_access.html:2
+msgid "Login"
+msgstr "Connexion"
+
+#: household/templates/household/manage_household.html:6
+msgid "Off, everyone in the network can use the stock"
+msgstr "Désactivée, toute personne sur le réseau peut utiliser le stock"
+
+#: household/templates/household/manage_household.html:6
+msgid "On, everyone needs an account"
+msgstr "Activée, chacun a besoin d’un compte"
+
+#: household/templates/household/manage_household.html:8
+msgid "People"
+msgstr "Personnes"
+
+#: household/templates/household/manage_household.html:11
+msgid "you"
+msgstr "vous"
+
+#: household/templates/household/manage_household.html:17
+msgid "Invite someone"
+msgstr "Inviter quelqu’un"
+
+#: household/templates/household/manage_household.html:18
+msgid "Open invitations"
+msgstr "Invitations en attente"
+
+#: household/templates/household/manage_household.html:22
+#, python-format
+msgid "From %(name)s, valid until %(date)s"
+msgstr "De %(name)s, valable jusqu’au %(date)s"
+
+#: household/templates/household/manage_household.html:23
+msgid "Withdraw"
+msgstr "Annuler l’invitation"
+
+#: household/templates/household/manage_services.html:6 log/texts.py:136
+msgid "AI account"
+msgstr "Compte IA"
+
+#: household/templates/household/manage_services.html:6
+#, python-format
+msgid "%(ai)s is in use"
+msgstr "%(ai)s est utilisé"
+
+#: household/templates/household/manage_services.html:6
+#, python-format
+msgid "AI: %(left)s of %(limit)s requests left today"
+msgstr "IA : encore %(left)s demandes sur %(limit)s aujourd’hui"
+
+#: household/templates/household/manage_services.html:6
+msgid "Claude, ChatGPT or a model of your own"
+msgstr "Claude, ChatGPT ou votre propre modèle"
+
+#: household/templates/household/manage_services.html:11
+msgid "Share products"
+msgstr "Partager des produits"
+
+#: household/templates/household/manage_services.html:12
+msgid "Turn sharing on or off"
+msgstr "Activer ou désactiver le partage"
+
+#: household/templates/household/manage_services.html:12
+msgid "Open Food Facts account"
+msgstr "Compte Open Food Facts"
+
+#: household/templates/household/manage_services.html:12
+msgid "On"
+msgstr "Activé"
+
+#: household/templates/household/manage_services.html:14
+msgid "Smart home"
+msgstr "Maison connectée"
+
+#: household/templates/household/manage_services.html:16
+msgid "Stock, shopping list and calendar in your smart home"
+msgstr "Stock, liste de courses et calendrier dans votre maison connectée"
+
+#: household/templates/household/manage_storage.html:5
+msgid "Storage places and compartments"
+msgstr "Emplacements et compartiments"
+
+#: household/templates/household/manage_storage.html:6 log/texts.py:144
+msgid "Print labels"
+msgstr "Imprimer des étiquettes"
+
+#: household/templates/household/manage_storage.html:6
+msgid "For homemade food and compartments"
+msgstr "Pour les plats maison et les compartiments"
+
+#: household/templates/household/manage_storage.html:7
+#: stock/templates/stock/survey.html:2
+msgid "First stocktaking"
+msgstr "Premier inventaire"
+
+#: household/templates/household/manage_storage.html:7
+msgid "Running at the moment"
+msgstr "En cours"
+
+#: household/templates/household/manage_storage.html:7
+msgid "Enter what is already in the freezer"
+msgstr "Saisir ce qui est déjà au congélateur"
+
+#: household/templates/household/member.html:6
 msgid "Link for a new password"
 msgstr "Lien pour un nouveau mot de passe"
 
-#: household/templates/household/member.html:6
+#: household/templates/household/member.html:7
 #: household/templates/household/member_remove.html:2
 msgid "Remove from household"
 msgstr "Retirer du foyer"
@@ -1727,8 +1811,8 @@ msgid "Recently taken out"
 msgstr "Derniers retraits"
 
 #: household/templates/household/more.html:10
-msgid "Storage places, labels, review, household"
-msgstr "Lieux, étiquettes, bilan, foyer"
+msgid "Storage places, household, AI, this device"
+msgstr "Emplacements, foyer, IA, cet appareil"
 
 #: household/templates/household/nav.html:1
 msgid "Main menu"
@@ -1809,32 +1893,6 @@ msgstr ""
 #: household/templates/household/open_access.html:10
 msgid "Use without a login"
 msgstr "Utiliser sans connexion"
-
-#: household/templates/household/open_access.html:13
-msgid ""
-"This account protects the administration. After logging out, it asks for the "
-"password again."
-msgstr ""
-"Ce compte protège l’administration. Après la déconnexion, elle redemande le "
-"mot de passe."
-
-#: household/templates/household/own_account.html:1
-msgid "Account of the owner"
-msgstr "Compte du propriétaire"
-
-#: household/templates/household/own_account.html:3
-msgid "Name, language and email address"
-msgstr "Nom, langue et adresse e-mail"
-
-#: household/templates/household/own_account.html:4
-#: household/templates/household/password_change.html:2
-#: household/templates/household/password_reset.html:3
-msgid "Change password"
-msgstr "Changer le mot de passe"
-
-#: household/templates/household/own_account.html:7
-msgid "Log out"
-msgstr "Se déconnecter"
 
 #: household/templates/household/password_reset.html:2
 msgid "Choose a new password"
@@ -1928,11 +1986,11 @@ msgstr ""
 "navigateurs ne gardent des pages que si l’adresse commence par https://. "
 "L’icône sur l’écran d’accueil fonctionne quand même."
 
-#: household/templates/household/reminder.html:2
+#: household/templates/household/reminder.html:3
 msgid "Reminder"
 msgstr "Rappel"
 
-#: household/templates/household/reminder.html:3
+#: household/templates/household/reminder.html:4
 #, python-format
 msgid ""
 "Once a week you get a short email to %(email)s with everything that runs out "
@@ -1943,13 +2001,13 @@ msgstr ""
 "avec tout ce qui expire bientôt ou est congelé depuis trop longtemps. Il "
 "arrive le matin, et seulement s’il y a quelque chose à consommer."
 
-#: household/templates/household/reminder.html:4
+#: household/templates/household/reminder.html:5
 #, python-format
 msgid ""
 "%(name)s has switched it off and is the only one who can switch it on again."
 msgstr "%(name)s l’a désactivé. Seule cette personne peut le réactiver."
 
-#: household/templates/household/reminder.html:5
+#: household/templates/household/reminder.html:6
 msgid "Every email has a link to switch it off."
 msgstr "Chaque e-mail contient un lien pour le désactiver."
 
@@ -1968,7 +2026,7 @@ msgstr ""
 "expirent ?"
 
 #: household/templates/household/reminder_off.html:4
-#: stock/templates/stock/import_done.html:11
+#: stock/templates/stock/import_done.html:12
 msgid "To the stock"
 msgstr "Vers le stock"
 
@@ -1976,11 +2034,11 @@ msgstr "Vers le stock"
 msgid "Switch off"
 msgstr "Désactiver"
 
-#: household/templates/household/reset_link.html:2
+#: household/templates/household/reset_link.html:3
 msgid "New password"
 msgstr "Nouveau mot de passe"
 
-#: household/templates/household/reset_link.html:3
+#: household/templates/household/reset_link.html:4
 #, python-format
 msgid ""
 "Send this link to %(name)s. It works once, for 24 hours, and lets them "
@@ -2046,40 +2104,40 @@ msgstr "Vous faites déjà partie de ce foyer."
 msgid "Password changed. You can log in now."
 msgstr "Mot de passe changé. Vous pouvez maintenant vous connecter."
 
-#: household/views.py:409
+#: household/views.py:460
 msgid "You are the only owner. Make somebody else an owner first."
 msgstr ""
 "Vous êtes le seul propriétaire. Donnez d’abord ce rôle à quelqu’un d’autre."
 
-#: household/views.py:413
+#: household/views.py:464
 msgid "Your account is deleted."
 msgstr "Votre compte est supprimé."
 
-#: household/views.py:424
+#: household/views.py:475
 msgid "Password changed. Other devices have to log in again."
 msgstr "Mot de passe changé. Les autres appareils devront se reconnecter."
 
-#: household/views.py:453
+#: household/views.py:504
 msgid "The stock works without a login now."
 msgstr "Le stock est maintenant utilisable sans connexion."
 
-#: household/views.py:453
+#: household/views.py:504
 msgid "A login is needed now."
 msgstr "Une connexion est maintenant nécessaire."
 
-#: household/views.py:479
+#: household/views.py:530
 msgid "Invitation withdrawn."
 msgstr "Invitation annulée."
 
-#: household/views.py:504
+#: household/views.py:555
 msgid "Access deleted."
 msgstr "Accès supprimé."
 
-#: household/views.py:516 household/views.py:543
+#: household/views.py:567 household/views.py:594
 msgid "The household needs at least one owner."
 msgstr "Le foyer a besoin d’au moins un propriétaire."
 
-#: household/views.py:546
+#: household/views.py:597
 #, python-format
 msgid "%(name)s was removed."
 msgstr "%(name)s a été retiré du foyer."
@@ -2135,6 +2193,10 @@ msgstr "Visites et modifications"
 #: log/models.py:14
 msgid "Everything, also single requests"
 msgstr "Tout, y compris chaque requête"
+
+#: log/templates/log/log.html:2
+msgid "Settings"
+msgstr "Réglages"
 
 #: log/templates/log/log.html:4
 msgid "Nothing is recorded at the moment. You can change this in the settings."
@@ -2702,11 +2764,16 @@ msgid "Error in the app"
 msgstr "Erreur dans l’application"
 
 #: log/texts.py:137 stock/templates/stock/areas.html:2
-#: stock/templates/stock/import_done.html:6
+#: stock/templates/stock/import_done.html:7
 msgid "Storage places"
 msgstr "Emplacements"
 
-#: log/texts.py:149 stock/forms.py:96 stock/templates/stock/import_done.html:7
+#: log/texts.py:147 stock/templates/stock/history.html:5
+#: stock/templates/stock/review.html:3
+msgid "Year in review"
+msgstr "Bilan de l’année"
+
+#: log/texts.py:149 stock/forms.py:96 stock/templates/stock/import_done.html:8
 msgid "Compartments"
 msgstr "Compartiments"
 
@@ -3463,43 +3530,47 @@ msgstr ""
 "Vous avez déjà des données sur un autre serveur ? Alors <a "
 "href=\"%(import_url)s\">importez-les</a>."
 
-#: stock/templates/stock/history.html:6 stock/templates/stock/review.html:19
+#: stock/templates/stock/history.html:5
+msgid "What was used and how long it was there"
+msgstr "Consommation et durée de stockage"
+
+#: stock/templates/stock/history.html:7 stock/templates/stock/review.html:19
 #, python-format
 msgid "taken out on %(date)s"
 msgstr "sorti le %(date)s"
 
-#: stock/templates/stock/history.html:6
+#: stock/templates/stock/history.html:7
 #, python-format
 msgid "stored on %(date)s"
 msgstr "rangé le %(date)s"
 
-#: stock/templates/stock/history.html:6
+#: stock/templates/stock/history.html:7
 #, python-format
 msgid "stored around %(date)s"
 msgstr "rangé vers le %(date)s"
 
-#: stock/templates/stock/history.html:6
+#: stock/templates/stock/history.html:7
 msgid "thrown away"
 msgstr "jeté"
 
-#: stock/templates/stock/history.html:7
+#: stock/templates/stock/history.html:8
 msgid "Eaten"
 msgstr "Mangé"
 
-#: stock/templates/stock/history.html:7 stock/templates/stock/review.html:9
+#: stock/templates/stock/history.html:8 stock/templates/stock/review.html:9
 msgid "Thrown away"
 msgstr "Jeté"
 
-#: stock/templates/stock/history.html:8
+#: stock/templates/stock/history.html:9
 #, python-format
 msgid "Put %(name)s back"
 msgstr "Remettre %(name)s"
 
-#: stock/templates/stock/history.html:8
+#: stock/templates/stock/history.html:9
 msgid "Put back"
 msgstr "Remettre"
 
-#: stock/templates/stock/history.html:10
+#: stock/templates/stock/history.html:11
 msgid "Nothing has been taken out yet."
 msgstr "Rien n’a encore été sorti."
 
@@ -3693,11 +3764,11 @@ msgstr "Scanner une étiquette"
 
 #: stock/templates/stock/home.html:93
 msgid ""
-"Print the labels beforehand, under “More”, “Management and settings”, “Print "
-"labels”."
+"Print the labels beforehand, under “More”, “Management and settings”, "
+"“Storage places and labels”."
 msgstr ""
-"Imprimez les étiquettes à l’avance, sous « Plus », « Gestion et réglages », "
-"« Imprimer des étiquettes »."
+"Imprimez les étiquettes à l’avance, sous « Plus », « Gestion et réglages », "
+"« Emplacements et étiquettes »."
 
 #: stock/templates/stock/home.html:95 stock/templates/stock/home.html:132
 msgid "Less"
@@ -3785,23 +3856,23 @@ msgstr "Les emplacements et compartiments créés ici sont remplacés."
 msgid "Import"
 msgstr "Importer"
 
-#: stock/templates/stock/import_done.html:2
+#: stock/templates/stock/import_done.html:3
 msgid "Imported"
 msgstr "Importé"
 
-#: stock/templates/stock/import_done.html:3
+#: stock/templates/stock/import_done.html:4
 msgid "Please compare with the other server:"
 msgstr "Comparez avec l’autre serveur :"
 
-#: stock/templates/stock/import_done.html:5
+#: stock/templates/stock/import_done.html:6
 msgid "Entries in stock"
 msgstr "Entrées en stock"
 
-#: stock/templates/stock/import_done.html:8
+#: stock/templates/stock/import_done.html:9
 msgid "Known products"
 msgstr "Produits connus"
 
-#: stock/templates/stock/import_done.html:9
+#: stock/templates/stock/import_done.html:10
 msgid "Pictures"
 msgstr "Images"
 
@@ -4240,15 +4311,23 @@ msgstr ""
 "« Photo avec l’IA » reconnaît les produits sur une image et complète le "
 "reste."
 
-#: stock/templates/stock/tutorial.html:14
+#: stock/templates/stock/tutorial.html:13
+msgid ""
+"Colors, packaging and more can be set under “More”, “Management and "
+"settings”. This tutorial is there too."
+msgstr ""
+"Couleurs, emballage et autres se règlent sous « Plus », « Gestion et "
+"réglages ». Vous y retrouvez aussi ce tutoriel."
+
+#: stock/templates/stock/tutorial.html:15
 msgid "To my own stock"
 msgstr "Vers mon stock"
 
-#: stock/templates/stock/tutorial.html:15
+#: stock/templates/stock/tutorial.html:16
 msgid "Start again"
 msgstr "Recommencer"
 
-#: stock/templates/stock/tutorial.html:18
+#: stock/templates/stock/tutorial.html:19
 msgid "Practice pack, tap to scan"
 msgstr "Paquet d’exercice, toucher pour scanner"
 

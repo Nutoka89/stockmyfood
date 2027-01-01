@@ -1,4 +1,5 @@
 {% extends "household/form_page.html" %}{% load i18n %}
+{% block back %}{% url 'manage_services' %}{% endblock %}
 {% block heading %}Home Assistant{% endblock %}
 {% block submit %}{% translate "Create" %}{% endblock %}
 {% block intro %}<p>{% translate "Shows your storage places, the shopping list and a calendar with the best-before dates in Home Assistant." %}</p>

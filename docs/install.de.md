@@ -35,7 +35,7 @@ docker compose exec stockmyfood python manage.py reset_link du@example.com
 
 ## Mit oder ohne Anmeldung
 
-In der Einrichtung und später unter „Mehr“, „Verwalten und Einstellungen“, „Anmeldung“ entscheidet ein Besitzer, ob man sich für den Vorrat anmelden muss. Ohne Anmeldung kann jeder im Heimnetz den Vorrat sehen und ändern, Produkte teilen und die KI bis zum Tageslimit nutzen. Einstellungen, Schlüssel, Personen, Importe und Sicherungen brauchen weiterhin das Konto eines Besitzers. Beim Umschalten bleiben alle Konten und der Vorrat erhalten. Ohne Anmeldung zeigt die App keine Personen und keine Einladungen, das Konto des Besitzers steht dann unter „Anmeldung“.
+In der Einrichtung und später unter „Mehr“, „Verwalten und Einstellungen“, „Haushalt und Personen“, „Anmeldung“ entscheidet ein Besitzer, ob man sich für den Vorrat anmelden muss. Ohne Anmeldung kann jeder im Heimnetz den Vorrat sehen und ändern, Produkte teilen und die KI bis zum Tageslimit nutzen. Einstellungen, Schlüssel, Personen, Importe und Sicherungen brauchen weiterhin das Konto eines Besitzers. Beim Umschalten bleiben alle Konten und der Vorrat erhalten. Ohne Anmeldung zeigt die App keine Personen und keine Einladungen, das Konto des Besitzers steht dann unter „Anmeldung“.
 
 Nutze das nur zu Hause. Mit `STOCKMYFOOD_SETUP=link` oder `STOCKMYFOOD_ASSISTANT=server` geht es nicht, auch wenn es vorher eingeschaltet war. Besucher mit einer öffentlichen Adresse müssen sich trotzdem anmelden. Damit das auch hinter einem Reverse Proxy klappt, setze `STOCKMYFOOD_TRUSTED_PROXIES`.
 

@@ -1,0 +1,10 @@
+{% extends "household/base.html" %}{% load i18n %}
+{% block header %}<div class="bar"><a class="plain" href="{% url 'manage' %}">{% translate "Back" %}</a><h1>{% translate "Data and backups" %}</h1><span></span></div>{% endblock %}
+{% block content %}
+<ul class="rows">
+<li><a href="{% url 'backups' %}">{% include "household/icon.html" with name="save" %}<span class="text"><strong>{% translate "Backups" %}</strong><small>{% translate "Download, restore or start over" %}</small></span><span class="arrow" aria-hidden="true">›</span></a></li>
+<li><a href="{% url 'import' %}">{% include "household/icon.html" with name="in" %}<span class="text"><strong>{% translate "Import data from another server" %}</strong><small>{% translate "Stock, compartments, pictures and history" %}</small></span><span class="arrow" aria-hidden="true">›</span></a></li>
+<li><a href="{% url 'export' %}" download>{% include "household/icon.html" with name="file" %}<span class="text"><strong>{% translate "Stock as a table" %}</strong><small>{% translate "CSV file for Excel, Numbers and others" %}</small></span><span class="arrow" aria-hidden="true">›</span></a></li>
+<li><a href="{% url 'log' %}">{% include "household/icon.html" with name="clock" %}<span class="text"><strong>{% translate "Log" %}</strong><small>{% translate "Who opened or changed what, and when" %}</small></span><span class="arrow" aria-hidden="true">›</span></a></li>
+</ul>
+{% endblock %}

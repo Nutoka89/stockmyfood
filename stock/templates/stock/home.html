@@ -90,7 +90,7 @@
 <div class="field"><label for="f-name">{% translate "Name" %}</label><input id="f-name" name="name" maxlength="120" autocomplete="off"></div>
 <div class="field" id="label-box"><strong id="label-title">{% translate "Own label" %}</strong>
 <div class="chips" role="group" aria-labelledby="label-title"><button type="button" data-label="">{% translate "None" %}</button><button type="button" data-label="scan">{% translate "Scan a label" %}</button></div>
-<div class="help">{% translate "Print the labels beforehand, under “More”, “Management and settings”, “Print labels”." %}</div></div>
+<div class="help">{% translate "Print the labels beforehand, under “More”, “Management and settings”, “Storage places and labels”." %}</div></div>
 <div class="field"><label for="f-quantity">{% translate "Amount" %}</label>
 <div class="stepper"><button type="button" data-step="-1" aria-label="{% translate 'Less' %}">−</button><input id="f-quantity" name="quantity" inputmode="decimal" autocomplete="off"><button type="button" data-step="1" aria-label="{% translate 'More of it' %}">+</button>
 <select name="unit" aria-label="{% translate 'Unit' %}">{% for unit in units %}<option value="{{ unit.value }}">{{ unit.label }}</option>{% endfor %}</select></div>

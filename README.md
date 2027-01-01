@@ -62,7 +62,7 @@ Runs at home on your own server, on every phone in the household, without an app
 </td>
 <td width="33%" valign="top" align="center">
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/admin-dark.webp"><img src="docs/images/admin-light.webp" alt="Administration with AI account, login, backups and log" width="100%"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/admin-dark.webp"><img src="docs/images/admin-light.webp" alt="Settings on one short page: storage places, household, AI, backups and this device" width="100%"></picture>
 
 **Yours to run**<br>Accounts, backups and log in one place.
 

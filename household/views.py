@@ -329,23 +329,74 @@ def phone_app(request):
     return render(request, "household/phone_app.html")
 
 
-@require_safe
-def manage(request):
+def manage_context(request):
+    """What the pages below "Management and settings" have to offer to this person."""
+    manages = request.user.is_owner
+    claude, sharing_on = assistant.status(), sharing.load().is_on
     context = {
-        "members": User.objects.order_by("created_at"),
-        "claude": assistant.status(),
-        "sharing_on": sharing.load().is_on,
-        "units": [unit for unit in Unit if not unit.is_measured],
+        "manages": manages,
+        "claude": claude,
+        "claude_settings": manages and not settings.ASSISTANT_FROM_SERVER,
+        "sharing_on": sharing_on,
         "open_access": is_open(),
-        "can_be_open": can_be_open(),
-        "has_mail": mail.is_available(),
-        "claude_settings": request.user.is_owner and not settings.ASSISTANT_FROM_SERVER,
+        # A page with a single entry is left out, the entry then is in the overview.
+        "sees_household": manages or not is_open(),
+        "sees_services": manages or (claude["enabled"] and sharing_on),
+        "members": User.objects.order_by("created_at"),
     }
-    if request.user.is_owner:
+    if manages:
+        context["can_be_open"] = can_be_open()
         context["sharing_from_server"] = bool(settings.FOOD_FACTS_ACCOUNT)
         context["sharing_account"] = sharing.load().user
         context["invitations"] = Invitation.objects.valid().select_related("created_by")
+    return context
+
+
+@require_safe
+def manage(request):
+    context = manage_context(request) | {"has_mail": mail.is_available()}
     return render(request, "household/manage.html", context)
+
+
+@only_with_account
+@require_safe
+def manage_account(request):
+    context = {"open_access": is_open(), "has_mail": mail.is_available()}
+    return render(request, "household/manage_account.html", context)
+
+
+@require_safe
+def manage_storage(request):
+    return render(request, "household/manage_storage.html")
+
+
+@only_with_account
+@require_safe
+def manage_household(request):
+    context = manage_context(request)
+    if not context["sees_household"]:
+        return redirect("manage")
+    return render(request, "household/manage_household.html", context)
+
+
+@require_safe
+def manage_services(request):
+    context = manage_context(request)
+    if not context["sees_services"]:
+        return redirect("manage")
+    return render(request, "household/manage_services.html", context)
+
+
+@owner_required
+@require_safe
+def manage_data(request):
+    return render(request, "household/manage_data.html")
+
+
+@require_safe
+def manage_device(request):
+    units = [unit for unit in Unit if not unit.is_measured]
+    return render(request, "household/manage_device.html", {"units": units})
 
 
 @only_with_account
@@ -358,7 +409,7 @@ def account(request):
         if form.instance.language:
             translation.activate(form.instance.language)  # for the message below
         messages.success(request, _("Saved."))
-        return redirect("manage")
+        return redirect("manage_account")
     return render(request, "household/account.html", {"form": form})
 
 
@@ -376,7 +427,7 @@ def reminder(request):
         for name in form.switched_off:
             note(request, "reminder_off_for", name=name)
         messages.success(request, _("Saved."))
-        return redirect("manage")
+        return redirect("manage_account")
     return render(request, "household/reminder.html", {"form": form})
 
 
@@ -417,7 +468,7 @@ def account_delete(request):
 
 class PasswordChangeView(auth_views.PasswordChangeView):
     template_name = "household/password_change.html"
-    success_url = reverse_lazy("manage")
+    success_url = reverse_lazy("manage_account")
 
     def form_valid(self, form):
         note(self.request, "password_changed")
@@ -437,7 +488,7 @@ def household_edit(request):
         if "country" in form.changed_data:
             Lookup.objects.filter(found=True).delete()  # ask again for names in the other language
         messages.success(request, _("Saved."))
-        return redirect("manage")
+        return redirect("manage_household")
     return render(request, "household/household_edit.html", {"form": form})
 
 
@@ -452,7 +503,7 @@ def open_access(request):
         note(request, "open_access_on" if wanted else "open_access_off")
         text = _("The stock works without a login now.") if wanted else _("A login is needed now.")
         messages.success(request, text)
-        return redirect("manage")
+        return redirect("manage_household")
     return render(request, "household/open_access.html", {"is_open": is_open()})
 
 
@@ -477,7 +528,7 @@ def invitation_revoke(request, pk):
     get_object_or_404(Invitation, pk=pk).delete()
     note(request, "invitation_withdrawn")
     messages.success(request, _("Invitation withdrawn."))
-    return redirect("manage")
+    return redirect("manage_household")
 
 
 @owner_required
@@ -517,7 +568,7 @@ def member(request, pk):
         else:
             note(request, "role_changed", name=person.name)
             messages.success(request, _("Saved."))
-            return redirect("manage")
+            return redirect("manage_household")
     return render(request, "household/member.html", {"person": person, "form": form})
 
 
@@ -544,5 +595,5 @@ def member_remove(request, pk):
         else:
             note(request, "member_removed", name=name)
             messages.success(request, _("%(name)s was removed.") % {"name": name})
-        return redirect("manage")
+        return redirect("manage_household")
     return render(request, "household/member_remove.html", {"person": person})
