@@ -1,0 +1,11 @@
+{% extends "household/form_page.html" %}{% load i18n %}
+{% block heading %}Home Assistant{% endblock %}
+{% block submit %}{% translate "Create" %}{% endblock %}
+{% block intro %}<p>{% translate "Shows your storage places, the shopping list and a calendar with the best-before dates in Home Assistant." %}</p>
+<p>{% translate "Create an access here and enter it in Home Assistant. With it, Home Assistant can read the stock and change the shopping list, nothing else." %}</p>{% endblock %}
+{% block after %}{% if keys %}<h2>{% translate "Existing access" %}</h2>
+<ul class="rows">{% for key in keys %}<li><div>
+<span class="text"><strong>{{ key.name }}</strong>
+<small>{% if key.used_at %}{% blocktranslate with date=key.used_at|date:"SHORT_DATETIME_FORMAT" %}Last used: {{ date }}{% endblocktranslate %}{% else %}{% translate "Not used yet" %}{% endif %}</small></span>
+<form method="post" action="{% url 'access_key_delete' key.pk %}">{% csrf_token %}<button>{% translate "Delete" %}</button></form>
+</div></li>{% endfor %}</ul>{% endif %}{% endblock %}

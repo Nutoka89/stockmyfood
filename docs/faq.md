@@ -84,6 +84,10 @@ Give the product a minimum under "More details" when storing or editing. When th
 
 Not necessarily. With accounts, each person has their own language and their own reminder, and the log shows names. At home you can also switch off the login, then anyone in your home network just opens the app. The settings stay protected by the account of the owner.
 
+### Does it work with Home Assistant?
+
+Yes, from Home Assistant 2026.11, with your own server and with our cloud. It shows your storage places with what is in them, the shopping list and a calendar with the best-before dates. The shopping list can also be kept the same as a list you already use there. [Here is how to set it up](guide.md#home-assistant)
+
 ### Why do I get no reminder by email?
 
 The server needs a [mail server](install.md) for it, and the reminder has to be switched on under "More", "Management and settings", "Reminder by email". If nothing is due that week, nothing is sent.

@@ -7,7 +7,7 @@ from django.utils.encoding import force_bytes
 from django.utils.http import urlsafe_base64_encode
 
 from household.links import setup_code
-from household.models import Household, Invitation, Role, User
+from household.models import AccessKey, Household, Invitation, Role, User
 from stock.models import Area, Item, Shelf
 
 PASSWORD = "correct horse battery"
@@ -38,6 +38,11 @@ class AccessTest(HouseholdTestCase):
         "reminder_off",
         "manifest",
         "worker",
+        # These want a key instead, see stock/tests/test_remote.py.
+        "remote_stock",
+        "remote_add",
+        "remote_change",
+        "remote_remove",
     }
     EVERYONE = {
         "home",
@@ -110,6 +115,8 @@ class AccessTest(HouseholdTestCase):
         "area_delete",
         "household_edit",
         "open_access",
+        "access_keys",
+        "access_key_delete",
         "invite",
         "invitation_revoke",
         "member",
@@ -121,6 +128,7 @@ class AccessTest(HouseholdTestCase):
 
     def setUp(self):
         self.invitation, _ = Invitation.issue(self.owner, Role.MEMBER)
+        self.key, _ = AccessKey.issue(self.owner, "Home Assistant")
         self.area = Area.objects.create(name="Freezer", kind="freezer", soon=9)
         self.shelf = Shelf.objects.create(area=self.area, name="1")
 
@@ -137,6 +145,7 @@ class AccessTest(HouseholdTestCase):
             "member_reset_link": self.member.pk,
             "member_remove": self.member.pk,
             "invitation_revoke": self.invitation.pk,
+            "access_key_delete": self.key.pk,
             "share_product": "4001234567890",
             "backup": BACKUP,
             "backup_download": BACKUP,
@@ -172,7 +181,14 @@ class AccessTest(HouseholdTestCase):
 
     def test_owner_can_open_owner_pages(self):
         self.client.force_login(self.owner)
-        only_post = {"api_draw", "invitation_revoke", "member_reset_link", "area_up", "area_delete"}
+        only_post = {
+            "access_key_delete",
+            "api_draw",
+            "invitation_revoke",
+            "member_reset_link",
+            "area_up",
+            "area_delete",
+        }
         # There already is a storage place, there is no such backup, and the login has to stay.
         moves_on = {"first_areas", "open_access", "backup", "backup_download", "backup_delete"}
         for name in self.OWNER - only_post - moves_on:

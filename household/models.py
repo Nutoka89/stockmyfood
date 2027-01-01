@@ -127,6 +127,7 @@ class User(AbstractBaseUser):
         if self.is_owner and role != Role.OWNER:
             self._ensure_other_owner()
             self.invitations.all().delete()
+            self.access_keys.all().delete()
         self.role = role
         self.save(update_fields=["role"])
 
@@ -269,3 +270,41 @@ class LoginCode(models.Model):
         return (
             entry.user if cls.objects.filter(key=key, tries=entry.tries).update(tries=0) else None
         )
+
+
+class AccessKey(models.Model):
+    """Lets a program such as Home Assistant read the stock and work on the shopping list.
+
+    Only a hash is stored. The key goes together with the owner who has made it.
+    """
+
+    MAX_COUNT = 10
+    USED_EVERY = timedelta(minutes=10)  # not every request has to write
+
+    name = models.CharField(_("Name"), max_length=40)
+    token_hash = models.CharField(max_length=64, unique=True)
+    created_by = models.ForeignKey(User, on_delete=models.CASCADE, related_name="access_keys")
+    created_at = models.DateTimeField(auto_now_add=True)
+    used_at = models.DateTimeField(null=True)
+
+    class Meta:
+        ordering = ["created_at"]
+
+    def __str__(self):
+        return self.name
+
+    @classmethod
+    def issue(cls, created_by, name):
+        """Return the new key and its text. The text cannot be shown again later."""
+        token = f"smf_{secrets.token_urlsafe(32)}"
+        return cls.objects.create(
+            name=name, created_by=created_by, token_hash=hash_token(token)
+        ), token
+
+    @classmethod
+    def find(cls, token):
+        key = cls.objects.filter(token_hash=hash_token(token)).first()
+        now = timezone.now()
+        if key and (not key.used_at or now - key.used_at > cls.USED_EVERY):
+            cls.objects.filter(pk=key.pk).update(used_at=now)
+        return key

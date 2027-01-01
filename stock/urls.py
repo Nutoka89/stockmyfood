@@ -1,7 +1,7 @@
 from django.urls import path
 from django.views.i18n import JavaScriptCatalog
 
-from . import api, views
+from . import api, remote, views
 
 urlpatterns = [
     path("", views.home, name="home"),
@@ -46,4 +46,8 @@ urlpatterns = [
     path("api/delete/", api.delete, name="api_delete"),
     path("api/favorite/", api.favorite, name="api_favorite"),
     path("api/favorite/remove/", api.favorite_remove, name="api_favorite_remove"),
+    path("api/v1/", remote.stock, name="remote_stock"),
+    path("api/v1/shopping/add/", remote.add, name="remote_add"),
+    path("api/v1/shopping/change/", remote.change, name="remote_change"),
+    path("api/v1/shopping/remove/", remote.remove, name="remote_remove"),
 ]

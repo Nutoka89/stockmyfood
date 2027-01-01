@@ -9,6 +9,7 @@
 - Beim Scannen bleibt das Kamerabild auf dem Handy, dort liest [zxing-wasm](https://github.com/Sec-ant/zxing-wasm) (MIT) den Barcode.
 - `assistant/claude.py` ist das einzige Modul, das mit dem Dienst dahinter spricht, über das offizielle SDK. Alles andere gibt ihm Texte und Bilder und bekommt JSON in einem festen Format zurück. So kann ein anderes Modell seinen Platz einnehmen, zum Beispiel eines zu Hause.
 - Die Views melden mit `note()` aus `log/record.py`, was passiert ist. Ein Eintrag im Protokoll enthält nur das Ereignis und seine Werte, den Satz dazu baut `log/texts.py` in der Sprache der Person, die ihn liest. Schlüssel, Passwörter und geheime Teile von Links gehören nie hinein.
+- `stock/remote.py` ist die Schnittstelle für Home Assistant unter `/api/v1/`. Statt einer Anmeldung zählt dort ein Schlüssel. Die Integration wird getrennt aktualisiert, deshalb dürfen Felder dazukommen, aber nie verschwinden.
 - Python mit Django, kein JavaScript-Framework. Code und Texte sind auf Englisch, in `locale` liegen die deutschen und französischen Übersetzungen.
 
 ## Zweige

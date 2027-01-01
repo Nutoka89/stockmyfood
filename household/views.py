@@ -32,6 +32,7 @@ from stock.models import Lookup, Unit
 from . import devices, mail
 from .access import can_be_open, is_open, only_with_account
 from .forms import (
+    AccessKeyForm,
     AccountForm,
     DeleteAccountForm,
     ForgottenPasswordForm,
@@ -45,7 +46,7 @@ from .forms import (
     SetupForm,
 )
 from .links import absolute_url, client_address, is_setup_code, reminder_code, reset_url
-from .models import Household, Invitation, LastOwnerError, LoginCode, Role, User
+from .models import AccessKey, Household, Invitation, LastOwnerError, LoginCode, Role, User
 
 BACKEND = "django.contrib.auth.backends.ModelBackend"
 
@@ -477,6 +478,31 @@ def invitation_revoke(request, pk):
     note(request, "invitation_withdrawn")
     messages.success(request, _("Invitation withdrawn."))
     return redirect("manage")
+
+
+@owner_required
+@never_cache
+def access_keys(request):
+    """Keys for Home Assistant. What they open is in stock/remote.py."""
+    form = AccessKeyForm(request.POST or None)
+    if request.method == "POST" and form.is_valid():
+        key, token = AccessKey.issue(request.user, form.cleaned_data["name"])
+        note(request, "access_key_added", name=key.name)
+        context = {"key": token, "address": absolute_url("home", request=request).rstrip("/")}
+        return render(request, "household/access_key.html", context)
+    return render(
+        request, "household/access_keys.html", {"form": form, "keys": AccessKey.objects.all()}
+    )
+
+
+@owner_required
+@require_POST
+def access_key_delete(request, pk):
+    key = get_object_or_404(AccessKey, pk=pk)
+    key.delete()
+    note(request, "access_key_deleted", name=key.name)
+    messages.success(request, _("Access deleted."))
+    return redirect("access_keys")
 
 
 @owner_required

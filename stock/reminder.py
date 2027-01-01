@@ -51,6 +51,16 @@ def due(today):
     return [item for *_order, item in sorted(found, key=lambda entry: entry[:2])]
 
 
+def use_until(item):
+    """The last good day: the date on the package, for frozen food the end of its time there."""
+    if item.use_by:
+        return item.use_by
+    if not item.area.is_freezer or item.age == Item.Age.UNKNOWN:
+        return None
+    days = int(item.area.soon * MONTH) + (91 if item.age_open else 0)
+    return item.stored_on + timedelta(days=days)
+
+
 def when(item, today):
     if not item.use_by:
         n = item.area.soon

@@ -84,6 +84,10 @@ Gib dem Produkt beim Einlagern oder Bearbeiten unter „Weitere Angaben“ einen
 
 Nicht unbedingt. Mit Konten hat jede Person ihre eigene Sprache und ihre eigene Erinnerung, und im Protokoll stehen Namen. Zu Hause kannst du die Anmeldung auch abschalten, dann öffnet jeder im Heimnetz einfach die App. Die Einstellungen bleiben durch das Konto des Besitzers geschützt.
 
+### Geht das mit Home Assistant?
+
+Ja, ab Home Assistant 2026.11, mit dem eigenen Server und mit unserer Cloud. Du siehst dort deine Lagerorte mit Inhalt, die Einkaufsliste und einen Kalender mit den Haltbarkeitsdaten. Die Einkaufsliste lässt sich auch mit einer Liste abgleichen, die du dort schon benutzt. [So richtest du es ein](guide.de.md#home-assistant)
+
 ### Warum bekomme ich keine Erinnerung per E-Mail?
 
 Dafür muss auf dem Server ein [Mailserver eingetragen](install.de.md) sein, und die Erinnerung muss unter „Mehr“, „Verwalten und Einstellungen“, „Erinnerung per E-Mail“ eingeschaltet sein. Ist in der Woche nichts fällig, kommt keine.

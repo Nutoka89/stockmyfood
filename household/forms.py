@@ -12,7 +12,7 @@ from django.utils.translation import gettext_lazy as _
 from . import countries
 from .access import can_be_open
 from .links import client_address
-from .models import Household, Invitation, LoginAttempt, Role, User, Weekday
+from .models import AccessKey, Household, Invitation, LoginAttempt, Role, User, Weekday
 
 
 class LoginForm(AuthenticationForm):
@@ -263,6 +263,15 @@ class InvitationForm(forms.ModelForm):
         model = Invitation
         fields = ["role"]
         widgets = {"role": forms.RadioSelect}
+
+
+class AccessKeyForm(forms.Form):
+    name = forms.CharField(label=_("Name"), max_length=40, initial="Home Assistant")
+
+    def clean(self):
+        if AccessKey.objects.count() >= AccessKey.MAX_COUNT:
+            raise forms.ValidationError(_("Delete an access you no longer need first."))
+        return super().clean()
 
 
 class RoleForm(forms.Form):

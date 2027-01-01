@@ -25,6 +25,7 @@ SILENT = {
     "image",
     "api_job",
     "api_shopping",
+    "remote_stock",
     "manifest",
     "worker",
     "offline",

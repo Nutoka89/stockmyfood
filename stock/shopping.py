@@ -95,6 +95,40 @@ def add(data):
     return ShoppingEntry.objects.create(name=name)
 
 
+def typed_entry(key):
+    """The entry with an id like e12, or nothing if it is gone."""
+    number = key[1:]
+    if not (key.startswith("e") and number.isascii() and number.isdecimal() and len(number) < 18):
+        raise StockError(_("This request is incomplete. Please reload the page."))
+    return ShoppingEntry.objects.filter(pk=int(number), product=None).first()
+
+
+@transaction.atomic
+def rename(data):
+    """Return the new name, or nothing if the entry is gone or already called that."""
+    name = read_text(data, "name", 120)
+    if not name:
+        raise StockError(_("Please enter what you want to buy."))
+    entry = typed_entry(str(data.get("id") or ""))
+    if not entry or entry.name == name:
+        return ""
+    ShoppingEntry.objects.filter(pk=entry.pk).update(name=name)
+    return name
+
+
+@transaction.atomic
+def remove(data):
+    """Products below their minimum can only be ticked off, they come back by themselves."""
+    key = str(data.get("id") or "")
+    if key.startswith("p"):
+        return tick({"id": key, "done": True})
+    entry = typed_entry(key)
+    if not entry:
+        return ""
+    entry.delete()
+    return entry.name
+
+
 @transaction.atomic
 def tick(data):
     """Return the name, or nothing if the entry is gone or already like this."""
@@ -113,12 +147,8 @@ def tick(data):
         else:
             ticks.delete()
         return product.name
-    number = key[1:]
-    if not (key.startswith("e") and number.isascii() and number.isdecimal() and len(number) < 18):
-        raise StockError(_("This request is incomplete. Please reload the page."))
-    found = ShoppingEntry.objects.filter(pk=int(number), product=None, done_at__isnull=done)
-    entry = found.first()
-    if not entry:
+    entry = typed_entry(key)
+    if not entry or bool(entry.done_at) == done:
         return ""
     ShoppingEntry.objects.filter(pk=entry.pk).update(done_at=now)
     return entry.name

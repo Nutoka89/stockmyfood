@@ -1,0 +1,9 @@
+{% extends "household/done_page.html" %}{% load i18n %}
+{% block heading %}Home Assistant{% endblock %}
+{% block content %}<p>{% translate "In Home Assistant, open “Settings”, “Devices & services”, “Add integration”, choose StockMyFood and enter these two lines. The key is only shown now." %}</p>
+<div class="field"><label for="address">{% translate "Address" %}</label>
+<div class="linkbox"><input id="address" value="{{ address }}" readonly>
+<button class="wide" type="button" data-share="address" data-copy data-done="{% translate 'Copied' %}">{% translate "Copy address" %}</button></div></div>
+<div class="field"><label for="key">{% translate "Key" %}</label>
+<div class="linkbox"><input id="key" value="{{ key }}" readonly>
+<button class="primary wide" type="button" data-share="key" data-copy data-done="{% translate 'Copied' %}">{% translate "Copy key" %}</button></div></div>{% endblock %}

@@ -86,6 +86,7 @@ Runs at home on your own server, on every phone in the household, without an app
 - 👨‍👩‍👧 Everyone joins with an invitation link. Or do without logins at home.
 - 🛒 One shopping list for everyone: what runs low is on it by itself, the rest you write down and tick off in the shop.
 - 📱 An app on your home screen if you like, without a store. Stock and shopping list can be read without reception.
+- 🏡 Storage places, shopping list and a best-before calendar in [Home Assistant](docs/guide.md#home-assistant), too.
 - ⏰ A short email once a week with everything to use up soon. Everyone switches it on for themselves.
 - ✉️ Forgot your password? With your own mail server you get a link by email and, if you like, a code for every new device. [How to set it up](docs/install.md)
 - 🗣️ English, German and French, for each person.

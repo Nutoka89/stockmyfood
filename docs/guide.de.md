@@ -114,6 +114,16 @@ Kennt Open Food Facts ein Produkt nicht, kann der Haushalt es dort ergänzen. Da
 
 Auch dieses Konto kannst du auf dem Server festlegen, mit `STOCKMYFOOD_FOOD_FACTS_USER` und `STOCKMYFOOD_FOOD_FACTS_PASSWORD`. Es gilt für alle Personen im Haushalt, und die App zeigt dann nur noch einen Schalter zum Ein- und Ausschalten. Gib beides selbst an den Container weiter, `compose.yaml` tut das nicht.
 
+## Home Assistant
+
+Mit der [Integration für Home Assistant](https://github.com/nutoka89/stockmyfood-homeassistant) siehst du dort deine Lagerorte mit Inhalt, die Einkaufsliste und einen Kalender mit den Haltbarkeitsdaten. Auf Wunsch gleicht sie die Einkaufsliste mit einer Liste ab, die du in Home Assistant schon benutzt. Sie braucht Home Assistant 2026.11 oder neuer.
+
+1. Öffne in Home Assistant „Einstellungen“, „Marketplace“, „Über Link hinzufügen“, trage `https://github.com/nutoka89/stockmyfood-homeassistant` ein, installiere die Integration und starte Home Assistant neu.
+2. Lege in StockMyFood als Besitzer unter „Mehr“, „Verwalten und Einstellungen“, „Home Assistant“ einen Zugang an.
+3. Öffne in Home Assistant „Einstellungen“, „Geräte & Dienste“, „Integration hinzufügen“, wähle StockMyFood und trage Adresse und Schlüssel ein.
+
+Mit dem Schlüssel lässt sich der Vorrat lesen und die Einkaufsliste ändern, sonst nichts. Er gilt, bis du den Zugang löschst oder der Besitzer, der ihn angelegt hat, kein Besitzer mehr ist. Mit http geht der Schlüssel unverschlüsselt durch dein Netz.
+
 ## Sicherungen
 
 Die App legt jede Nacht eine Sicherung an, außerdem vor einem Update, einem Import, dem Wiederherstellen, dem Leeren des Vorrats und Änderungen durch die KI. Sie behält die letzten 7 nächtlichen und 10 andere. Besitzer finden sie unter „Mehr“, „Verwalten und Einstellungen“, „Sicherungen“ und können dort auch welche anlegen, herunterladen, wiederherstellen und löschen.

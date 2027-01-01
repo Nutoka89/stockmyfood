@@ -26,6 +26,8 @@ BROWSERS = [
 
 
 def device(agent):
+    if agent.startswith("HomeAssistant/"):
+        return "Home Assistant"
     if tool := re.match(r"(curl|Wget|Python-urllib|python-requests|okhttp)\b", agent):
         return tool[1]
     system = next((name for mark, name in SYSTEMS if mark in agent), "")

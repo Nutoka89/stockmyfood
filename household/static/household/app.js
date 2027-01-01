@@ -3,7 +3,7 @@ document.querySelectorAll("[data-share]").forEach((button) => {
   const field = document.getElementById(button.dataset.share);
   button.addEventListener("click", async () => {
     try {
-      if (navigator.share) {
+      if (navigator.share && !("copy" in button.dataset)) {
         await navigator.share({ url: field.value });
         return;
       }

@@ -114,6 +114,16 @@ When Open Food Facts does not know a product, the household can add it there. Th
 
 You can set this account on the server as well, with `STOCKMYFOOD_FOOD_FACTS_USER` and `STOCKMYFOOD_FOOD_FACTS_PASSWORD`. It applies to everyone in the household, and the app then only shows a switch to turn sharing on and off. Pass these to the container yourself, `compose.yaml` does not.
 
+## Home Assistant
+
+The [integration for Home Assistant](https://github.com/nutoka89/stockmyfood-homeassistant) shows your storage places with what is in them, the shopping list and a calendar with the best-before dates. If you like, it keeps the shopping list the same as a list you already use in Home Assistant. It needs Home Assistant 2026.11 or newer.
+
+1. In Home Assistant, open "Settings", "Marketplace", add `https://github.com/nutoka89/stockmyfood-homeassistant` by link, install the integration and restart Home Assistant.
+2. In StockMyFood, create an access as an owner under "More", "Management and settings", "Home Assistant".
+3. In Home Assistant, open "Settings", "Devices & services", "Add integration", choose StockMyFood and enter the address and the key.
+
+The key can read the stock and change the shopping list, nothing else. It works until you delete the access, or until the owner who made it is no longer an owner. With http, the key travels through your network unencrypted.
+
 ## Backups
 
 The app saves a backup every night, and before an update, an import, restoring, emptying the stock and changes by the AI. It keeps the last 7 nightly ones and 10 others. Owners find them under "More", "Management and settings", "Backups", where they can also make, download, restore and delete one.

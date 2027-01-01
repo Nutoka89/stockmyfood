@@ -104,6 +104,8 @@ EVENTS = {
     "invitation_withdrawn": (CHANGE, gettext_lazy("Invitation withdrawn")),
     "role_changed": (CHANGE, gettext_lazy("Role of %(name)s changed")),
     "reset_link": (CHANGE, gettext_lazy("Link for a new password created for %(name)s")),
+    "access_key_added": (CHANGE, gettext_lazy("Access created for %(name)s")),
+    "access_key_deleted": (CHANGE, gettext_lazy("Access deleted for %(name)s")),
     "member_removed": (CHANGE, gettext_lazy("%(name)s removed from the household")),
     "household_changed": (CHANGE, gettext_lazy("Household changed")),
     "open_access_on": (CHANGE, gettext_lazy("Login switched off")),
@@ -129,6 +131,7 @@ EVENTS = {
 
 # Pages by the name of their address. The titles are the same as on the pages.
 PAGES = {
+    "access_keys": "Home Assistant",
     "account": gettext_lazy("Your account"),
     "ai": gettext_lazy("AI account"),
     "areas": gettext_lazy("Storage places"),
