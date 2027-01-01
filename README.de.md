@@ -2,7 +2,7 @@
 
 <p align="center"><img src="docs/images/de/hero.webp" alt="StockMyFood. Immer wissen, was in Gefrierschrank, Kühlschrank und Vorrat liegt." width="100%"></p>
 
-<p align="center"><b>Rein scannen, raus scannen und nie wieder Suppe von vor drei Wintern finden.</b><br>
+<p align="center"><b>Scannen, einlagern, aufessen. Und nie wieder Suppe von vor drei Wintern finden.</b><br>
 Läuft zu Hause auf deinem eigenen Server und auf jedem Handy im Haushalt, ganz ohne App Store.</p>
 
 <p align="center"><a href="https://demo.stockmy.food"><img src="docs/images/de/try-demo.svg" alt="Demo ausprobieren" width="300"></a>&nbsp;
@@ -11,7 +11,7 @@ Läuft zu Hause auf deinem eigenen Server und auf jedem Handy im Haushalt, ganz 
 
 <p align="center">Kein eigener Server? In unserer Cloud bekommst du <a href="https://stockmyfood.com">kostenlos deine eigene Instanz</a>.</p>
 
-<p align="center"><a href="#schnellstart">Schnellstart</a> · <a href="#funktionen">Funktionen</a> · <a href="docs/guide.de.md">Handbuch</a> · <a href="docs/install.de.md">Installation</a> · <a href="docs/develop.de.md">Entwicklung</a></p>
+<p align="center"><a href="#schnellstart">Schnellstart</a> · <a href="#funktionen">Funktionen</a> · <a href="docs/guide.de.md">Handbuch</a> · <a href="docs/faq.de.md">Häufige Fragen</a> · <a href="docs/install.de.md">Installation</a> · <a href="docs/develop.de.md">Entwicklung</a></p>
 
 ## So sieht es aus
 
@@ -75,6 +75,7 @@ Läuft zu Hause auf deinem eigenen Server und auf jedem Handy im Haushalt, ganz 
 - 🗂️ Eine Liste je Lagerort, nach Kategorie geordnet, mit Filtern, Sortierung und einer Suche, die auch „Möhren“ findet, wenn „Karotten“ dasteht.
 - 👆 Entnehmen mit einem Wisch, Umlagern per Scan, und versehentlich Entnommenes liegt schnell wieder drin.
 - 🌍 Namen und Bilder von [Open Food Facts](https://world.openfoodfacts.org). Fehlt dort ein Produkt, kannst du es auf Wunsch aus der App ergänzen.
+- ⏳ Fehlt beim Einlagern die Haltbarkeit, fragt die App nach. Gefrorenes zählt sie nach dem Tag des Einfrierens, ganz ohne Nachfrage.
 - 🧊 Gefrierschränke, Kühlschränke, Regale und Keller, mit Fächern, die eigene Codes haben.
 - 🍲 Etiketten mit QR-Code für Selbstgemachtes, bogenweise auf Vorrat gedruckt.
 - 📦 Die Verpackungsart ist schon vorausgewählt: die zuletzt gewählte oder eine feste, auf jedem Gerät anders.
@@ -121,6 +122,7 @@ docker compose up -d --build
 | --- | --- |
 | [Installation](docs/install.de.md) | https, Einstellungen, Betrieb im Internet, Anmeldung, Updates |
 | [Handbuch](docs/guide.de.md) | KI, Etiketten, Einkaufsliste, Sicherungen, Protokoll, Import |
+| [Häufige Fragen](docs/faq.de.md) | Haltbarkeit, Handy, KI und Kosten, Updates, Umzug |
 | [Modelle für die eigene KI](docs/local-models.de.md) | Welches zu welchem Rechner passt |
 | [Entwicklung](docs/develop.de.md) | Aufbau, Tests, Übersetzungen |
 

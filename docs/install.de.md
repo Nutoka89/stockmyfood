@@ -12,7 +12,7 @@ docker compose up -d --build
 
 Öffne dann `http://ADRESSE-DES-RECHNERS:8000` im Browser und lege den Haushalt an. Wer das zuerst tut, wird Besitzer, also mach es gleich. Alle anderen kommen über einen Einladungslink aus der App dazu.
 
-**http oder https?** Zu Hause geht http. Handys erlauben die Live-Kamera aber nur auf Adressen mit `https://`, mit http fotografierst du deshalb jeden Barcode. Außerdem gehen Passwörter unverschlüsselt durch dein Netz. Für https stellst du einen Reverse Proxy mit Zertifikat davor, kopierst `.env.example` nach `.env` und trägst die Adresse bei `STOCKMYFOOD_URL` ein.
+**http oder https?** Zu Hause geht http. Handys erlauben die Live-Kamera aber nur auf Adressen mit `https://`, mit http fotografierst du deshalb jeden Barcode. Auch [Vorrat und Einkaufsliste ohne Empfang](guide.de.md#als-app-aufs-handy) gibt es nur mit https. Außerdem gehen Passwörter unverschlüsselt durch dein Netz. Für https stellst du einen Reverse Proxy mit Zertifikat davor, kopierst `.env.example` nach `.env` und trägst die Adresse bei `STOCKMYFOOD_URL` ein.
 
 **Im Internet?** Setze vor dem ersten Start `STOCKMYFOOD_SETUP=link`. Dann lässt sich der Haushalt nur mit dem Link anlegen, den `docker compose logs stockmyfood` zeigt. Biete die App nie ohne https im Internet an.
 

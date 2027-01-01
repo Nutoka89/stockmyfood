@@ -11,7 +11,7 @@ Runs at home on your own server, on every phone in the household, without an app
 
 <p align="center">No server of your own? In our cloud you get <a href="https://stockmyfood.com">your own instance for free</a>.</p>
 
-<p align="center"><a href="#quick-start">Quick start</a> · <a href="#features">Features</a> · <a href="docs/guide.md">Guide</a> · <a href="docs/install.md">Installation</a> · <a href="docs/develop.md">Development</a></p>
+<p align="center"><a href="#quick-start">Quick start</a> · <a href="#features">Features</a> · <a href="docs/guide.md">Guide</a> · <a href="docs/faq.md">FAQ</a> · <a href="docs/install.md">Installation</a> · <a href="docs/develop.md">Development</a></p>
 
 ## See it in action
 
@@ -75,6 +75,7 @@ Runs at home on your own server, on every phone in the household, without an app
 - 🗂️ One list per storage place, grouped by category, with filters, sorting and a search that finds "courgette" when it says "zucchini".
 - 👆 Take out with a swipe, move things by scanning, and put back what you took out by mistake.
 - 🌍 Names and pictures from [Open Food Facts](https://world.openfoodfacts.org). Products missing there can be added from the app if you like.
+- ⏳ If the best-before date is missing when you store something, the app asks. Frozen food counts from the day it was frozen, without a question.
 - 🧊 Freezers, fridges, shelves and cellars, with compartments that have codes of their own.
 - 🍲 Labels with QR codes for homemade food, printed ahead on sheets.
 - 📦 The packaging is already chosen: the last one you used or a fixed one, different on every device.
@@ -122,6 +123,7 @@ Then open `http://ADDRESS-OF-THIS-MACHINE:8000` and create the household right a
 | --- | --- |
 | [Installation](docs/install.md) | https, settings, running it on the internet, login, updates |
 | [Guide](docs/guide.md) | AI, labels, shopping list, backups, log, import |
+| [FAQ](docs/faq.md) | Best-before dates, phones, AI and its cost, updates, moving |
 | [Models for an AI at home](docs/local-models.md) | Which one fits which computer |
 | [Development](docs/develop.md) | How it is built, tests, translations |
 

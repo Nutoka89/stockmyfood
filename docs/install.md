@@ -12,7 +12,7 @@ docker compose up -d --build
 
 Then open `http://ADDRESS-OF-THIS-MACHINE:8000` in the browser and create the household. Whoever does this first becomes its owner, so do it right away. Everyone else joins with an invitation link from the app.
 
-**http or https?** At home, http works. But phones only allow the live camera on `https://` addresses, so with http you photograph each barcode instead. Passwords also travel unencrypted through your network. For https, put a reverse proxy with a certificate in front, copy `.env.example` to `.env` and enter the address in `STOCKMYFOOD_URL`.
+**http or https?** At home, http works. But phones only allow the live camera on `https://` addresses, so with http you photograph each barcode instead. [Stock and shopping list without reception](guide.md#as-an-app-on-your-phone) need https, too. Passwords also travel unencrypted through your network. For https, put a reverse proxy with a certificate in front, copy `.env.example` to `.env` and enter the address in `STOCKMYFOOD_URL`.
 
 **On the internet?** Set `STOCKMYFOOD_SETUP=link` before the first start. Then the household can only be created with the link that `docker compose logs stockmyfood` shows. Never offer the app on the internet without https.
 

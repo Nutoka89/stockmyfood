@@ -20,7 +20,7 @@ Oben wählst du den Lagerort. „Zuerst verbrauchen“ zeigt nur, was bald wegmu
 3. Kennt Open Food Facts den Barcode nicht oder antwortet es nicht, fragt die App, ob du die KI verwenden möchtest. Sie erkennt das Produkt auf einem Foto und füllt den Rest aus. Ist keine KI eingerichtet oder das Tageslimit erreicht, sagt die App das, und du trägst den Namen einmal von Hand ein. Lässt sich ein Barcode nicht lesen, weist die App nach zehn Sekunden auf das Foto mit der KI hin.
 4. Nach dem Speichern fragt die App, ob du ein dort unbekanntes Produkt bei Open Food Facts ergänzen möchtest, wenn das Teilen eingeschaltet ist.
 
-Speichern geht immer, auch ohne eine dieser Fragen zu beantworten. Selbstgemachtes und Loses lagerst du über „Ohne Barcode“ ein. Wer mag, klebt ein vorab gedrucktes Etikett darauf und scannt es dabei. Von selbst vergibt die App keine Nummer.
+Speichern geht immer, auch ohne eine dieser Fragen zu beantworten. Nur wenn die [Haltbarkeit fehlt](#vorausgewählte-verpackungsart), will die App eine Antwort, und die darf „Ohne Datum einlagern“ heißen. Selbstgemachtes und Loses lagerst du über „Ohne Barcode“ ein. Wer mag, klebt ein vorab gedrucktes Etikett darauf und scannt es dabei. Von selbst vergibt die App keine Nummer.
 
 ## KI
 

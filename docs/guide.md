@@ -20,7 +20,7 @@ Choose the storage place at the top. “Use first” shows only what should go s
 3. If Open Food Facts does not know the barcode or does not answer, the app asks whether you want to use the AI. It recognises the product in a photo and fills in the rest. If no AI is set up or the daily limit is reached, the app says so, and you type in the name once. If a barcode cannot be read, the app points to the photo with the AI after ten seconds.
 4. After saving, the app asks whether you want to add a product that is unknown there to Open Food Facts, if sharing is turned on.
 
-You can always save without answering any of these questions. Homemade and loose food is stored with "Without barcode". If you like, put a label on it that you printed beforehand and scan it as well. The app never gives out a number by itself.
+You can always save without answering any of these questions. Only when the [best-before date is missing](#packaging-to-begin-with) the app wants an answer, and that may be "Store without a date". Homemade and loose food is stored with "Without barcode". If you like, put a label on it that you printed beforehand and scan it as well. The app never gives out a number by itself.
 
 ## AI
 
