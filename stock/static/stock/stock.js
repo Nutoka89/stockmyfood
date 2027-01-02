@@ -221,7 +221,7 @@ function openEditor({ item = null, product = null, favorite = null, code = "", h
   $("editor-delete").textContent = gettext("Delete entry");
   askPhoto(ask);
   showImage(source.image ? page.images + source.image : "");
-  $("claude-note").hidden = $("unit-ask").hidden = $("date-ask").hidden = $("date-note").hidden = true;
+  $("claude-note").hidden = $("unit-ask").hidden = $("second-ask").hidden = $("date-ask").hidden = $("date-note").hidden = true;
   offerClaude();
   $("label-box").hidden = Boolean(editing.code);
   // Only a barcode says that the next one is the same product.
@@ -248,11 +248,13 @@ function wantsDate() {
 // As soon as a photo shows no date, and again when saving. Only tapping an answer settles it.
 function askDate(isSaving = false) {
   const hasPhoto = Boolean(editing.dateless);
+  dropSecond();
   const left = state.claude.enabled && state.claude.left;
   $("date-ask").hidden = false;
   $("date-ask").className = isSaving ? "message signal" : "message";
   $("date-ask").querySelector("p").textContent = !hasPhoto ? gettext("There is no best-before date yet.")
     : isSaving ? gettext("No best-before date has been entered, and the AI found none in the photo.")
+      : editing.dateless === 2 ? gettext("The AI could not read a best-before date in either photo.")
       : gettext("The photo shows no best-before date. Maybe it is on the back or on the lid.");
   $("date-read").textContent = hasPhoto ? gettext("Another photo") : gettext("Read it from a photo");
   $("date-read").hidden = !left;
@@ -332,7 +334,10 @@ $("date-type").onclick = () => {
   try { field.showPicker(); } catch { /* older browsers */ }
 };
 $("date-read").onclick = () => { $("date-ask").hidden = true; $("date-photo").click(); };
-$("f-use-by").addEventListener("change", () => { $("date-ask").hidden = true; });
+$("f-use-by").addEventListener("change", () => {
+  $("date-ask").hidden = true;
+  if (editing.first && $("f-use-by").value) recognize(editing.first); // typed in, so no photo is needed
+});
 $("editor-form").elements.shelf.oninput = fitEditor;
 $("age-ask").onclick = () => { askAge = true; showAges(); };
 $("f-stored").onchange = () => { $("editor-form").elements.age.value = ""; showAges(); };
@@ -474,20 +479,59 @@ function askUnit(unit) {
   $("unit-ask").hidden = false;
 }
 
-// The form is open right away. Everything else can be filled in while Claude looks at the photo.
-async function recognize(file) {
-  const context = editing, form = $("editor-form").elements, before = form.use_by.value;
+// The date is often on another side. Two photos in one request are cheaper than asking twice.
+async function photographed(file) {
+  const context = editing;
   $("editor-error").textContent = "";
-  $("claude-photo-label").hidden = $("claude-note").hidden = $("date-note").hidden = true;
-  showHint(...waiting(gettext("The AI is looking at the photo …")));
+  $("date-ask").hidden = $("date-note").hidden = true;
   try {
     const photo = await shrinkPhoto(file);
     if (!isOpen(context)) return;
     usePhoto(context, photo.small);
-    const { product, date } = await askClaude("recognize", { photo: photo.large, area: context.area, code: context.code });
+    if (!wantsDate()) {
+      recognize(photo);
+      return;
+    }
+    context.first = photo;
+    $("photos").hidden = true; // one question at a time
+    $("editor-hint").hidden = $("claude-note").hidden = true;
+    $("second-ask").hidden = false;
+    $("second-cost").hidden = !page.remote;
+    $("second-ask").scrollIntoView({ block: "center" });
+  } catch (error) {
+    if (isOpen(context)) $("editor-error").textContent = error.message;
+  }
+}
+
+function dropSecond() {
+  if (!editing.first) return;
+  editing.first = null;
+  $("second-ask").hidden = true;
+  $("photos").hidden = false;
+}
+
+async function secondPhoto(file) {
+  const context = editing, { first } = context;
+  try {
+    const second = await shrinkPhoto(file);
+    if (isOpen(context) && context.first === first) recognize(first, second);
+  } catch (error) {
+    if (isOpen(context)) $("editor-error").textContent = error.message;
+  }
+}
+
+// The form is open right away. Everything else can be filled in while Claude looks at the photos.
+async function recognize(photo, second = null) {
+  const context = editing, form = $("editor-form").elements, before = form.use_by.value;
+  dropSecond();
+  $("editor-error").textContent = "";
+  $("claude-photo-label").hidden = $("date-photo-label").hidden = $("claude-note").hidden = $("date-note").hidden = true;
+  showHint(...waiting(second ? gettext("The AI is looking at both photos …") : gettext("The AI is looking at the photo …")));
+  try {
+    const { product, date } = await askClaude("recognize", { photo: photo.large, date_photo: second?.large, area: context.area, code: context.code });
     if (!isOpen(context)) return;
     if (date) foundDate(date, before);
-    context.dateless = !date;
+    context.dateless = date ? 0 : second ? 2 : 1; // how many photos show none
     if (!product) {
       showHint(gettext("The AI could not recognise the product in the photo. Enter the name yourself or try another photo."));
       return;
@@ -568,7 +612,7 @@ async function readDate(file) {
     const { large } = await shrinkPhoto(file);
     const { date } = await askClaude("date", { photo: large });
     if (!isOpen(context)) return;
-    context.dateless = !date;
+    context.dateless = date ? 0 : 1;
     if (!date) say(gettext("No date could be read. Go closer and try again, or enter it yourself."));
     else foundDate(date, before);
   } catch (error) {
@@ -579,9 +623,11 @@ async function readDate(file) {
   }
 }
 
-onPhoto("claude-photo", recognize);
-onPhoto("date-photo", readDate);
-onPhoto("scan-claude", (file) => { closeScan(); openEditor({}); recognize(file); });
+onPhoto("claude-photo", photographed);
+onPhoto("date-photo", (file) => (editing.first ? secondPhoto(file) : readDate(file)));
+onPhoto("scan-claude", (file) => { closeScan(); openEditor({}); photographed(file); });
+$("second-yes").onclick = () => $("date-photo").click();
+$("second-no").onclick = () => recognize(editing.first);
 onPhoto("own-photo", async (file) => {
   const context = editing;
   $("editor-error").textContent = "";

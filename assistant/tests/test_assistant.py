@@ -241,6 +241,20 @@ class PhotoTest(ClaudeTestCase):
         answer = self.post("api_recognize", area=self.pantry.pk, photo=PHOTO)
         self.assertEqual(answer, {"product": None, "date": f"{year}-01-05"})
 
+    def test_second_photo_for_the_date_is_the_same_request(self):
+        year = timezone.localdate().year + 1
+        printed = {"text": f"05.01.{year}", "day": 5, "month": 1, "year": year}
+        self.answers = [self.found | {"best_before": printed}]
+        other = JPEG + b"date"
+        data = {"area": self.pantry.pk, "photo": PHOTO}
+        answer = self.post("api_recognize", date_photo=base64.b64encode(other).decode(), **data)
+        self.assertEqual((answer["product"]["brand"], answer["date"]), ("Iglo", f"{year}-01-05"))
+        self.assertEqual([part for part in self.asked[0] if isinstance(part, bytes)], [JPEG, other])
+        self.assertIn("zwei Fotos", self.asked[0][-1])
+        self.assertEqual(Usage.objects.get().requests, 1)
+        self.post("api_recognize", 400, date_photo="nonsense", **data)
+        self.assertEqual(len(self.asked), 1)
+
     def test_photo_becomes_the_picture(self):
         item = self.add(photo=PHOTO, ai_seen=True)
         self.assertTrue((self.folder / "images" / item.image).exists())

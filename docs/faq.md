@@ -18,7 +18,7 @@ There the date tells you what to use first. If it is missing when you save, you 
 
 ### Why does the AI find no date in my photo?
 
-It is often on the back or on the lid, or only faintly printed. If a digit cannot be read for certain, the AI is told to give no date rather than a wrong one. Take a second photo very close to the date, or type it in. Always compare a date that was read with the package before you save.
+It is often on the back or on the lid, or only faintly printed. If a digit cannot be read for certain, the AI is told to give no date rather than a wrong one. After the photo of the product, the app offers a second one just for the date, and both together are one request. Go very close to the date, or type it in. Always compare a date that was read with the package before you save.
 
 ### Is the date not in the barcode?
 

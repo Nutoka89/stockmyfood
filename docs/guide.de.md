@@ -33,7 +33,7 @@ Freiwillig. Ein Besitzer öffnet „Mehr“, „Verwalten und Einstellungen“, 
 Sie
 
 - erkennt Produkte auf Fotos und schlägt Name, Marke, Kategorie und Schlagwörter vor,
-- liest das Ablaufdatum gleich vom Produktfoto oder von einem eigenen Foto ab. Du vergleichst es mit der Packung und speicherst es dann. Ist auf dem Produktfoto keins zu sehen, sagt die App das und bietet ein zweites Foto an, das als weitere Anfrage zählt. Fehlt es beim Speichern immer noch, fragt sie noch einmal nach,
+- liest das Ablaufdatum gleich vom Produktfoto oder von einem eigenen Foto ab. Steht es auf der Rückseite oder am Deckel, machst du gleich ein zweites Foto davon, beide zusammen sind nur eine Anfrage. Du vergleichst das Datum mit der Packung und speicherst es dann. Findet die KI keins, sagt die App das und bietet noch ein Foto an, das als weitere Anfrage zählt. Fehlt es beim Speichern immer noch, fragt sie noch einmal nach,
 - ergänzt fehlende Angaben nach einem Scan (abschaltbar) oder für den ganzen Vorrat,
 - schlägt Rezepte vor, passend zu dem, was zuerst verbraucht werden sollte,
 - zeichnet Symbole für Lagerorte.

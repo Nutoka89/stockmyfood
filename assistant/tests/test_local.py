@@ -8,6 +8,7 @@ from unittest.mock import patch
 
 from django.test import SimpleTestCase
 from django.urls import reverse
+from django.utils import timezone
 
 from assistant import config, jobs, local, services
 from assistant.forms import AddressForm
@@ -183,6 +184,18 @@ class UseLocalTest(ClaudeTestCase):
         photo = base64.b64encode(JPEG).decode()
         answer = self.post("api_recognize", 409, photo=photo, area=self.freezer.pk)
         self.assertIn("cannot see pictures", answer["error"])
+
+    def test_second_photo_is_asked_about_on_its_own(self):
+        year = timezone.localdate().year + 1
+        printed = {"text": f"05.01.{year}", "day": 5, "month": 1, "year": year}
+        photo = base64.b64encode(JPEG).decode()
+        product = {"recognized": True, "name": "Peas"}
+        for second in (printed, StockError("No", 502)):
+            self.answers = [product, second]
+            answer = self.post("api_recognize", photo=photo, date_photo=photo, area=self.freezer.pk)
+            self.assertEqual(answer["product"]["name"], "Peas")
+            self.assertEqual(answer["date"], f"{year}-01-05" if second is printed else "")
+        self.assertEqual([parts.count(JPEG) for parts in self.asked], [1, 1, 1, 1])
 
     def test_slow_answers_become_a_job(self):
         ready = threading.Event()

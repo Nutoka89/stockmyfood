@@ -18,7 +18,7 @@ Dort sagt dir das Datum, was zuerst wegmuss. Fehlt es beim Speichern, kannst du 
 
 ### Warum findet die KI auf meinem Foto kein Datum?
 
-Oft steht es auf der Rückseite, am Deckel oder ist nur schwach aufgedruckt. Ist eine Ziffer nicht sicher zu lesen, soll die KI lieber kein Datum nennen als ein falsches. Mach ein zweites Foto ganz nah am Datum oder trag es von Hand ein. Vergleich ein gelesenes Datum vor dem Speichern immer mit der Packung.
+Oft steht es auf der Rückseite, am Deckel oder ist nur schwach aufgedruckt. Ist eine Ziffer nicht sicher zu lesen, soll die KI lieber kein Datum nennen als ein falsches. Nach dem Produktfoto bietet die App ein zweites nur fürs Datum an, beide zusammen sind nur eine Anfrage. Geh ganz nah ans Datum oder trag es von Hand ein. Vergleich ein gelesenes Datum vor dem Speichern immer mit der Packung.
 
 ### Steht das Datum nicht im Barcode?
 

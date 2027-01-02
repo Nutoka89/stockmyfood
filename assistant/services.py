@@ -182,13 +182,13 @@ def known_categories():
 # A photo of the product
 
 
-def photo_to_look_at(data):
+def photo_to_look_at(data, name="photo"):
     current = require_model()
     if current.is_local and not current.local_vision:
         text = _("%(model)s cannot see pictures. An owner can choose another model.")
         raise StockError(text % {"model": current.local_model}, 409)
     try:
-        return decode_jpeg(data.get("photo"))
+        return decode_jpeg(data.get(name))
     except ValueError:
         raise StockError(_("The photo could not be read.")) from None
 
@@ -227,15 +227,30 @@ def read_date(data):
 
 
 def recognize(data):
-    """The product in a photo, or nothing, and its best-before date if the photo shows it."""
-    photo = photo_to_look_at(data)
+    """The product in a photo, or nothing, and its best-before date if the photo shows it.
+
+    The date may have a photo of its own. Both together are one request.
+    """
+    photos = [photo_to_look_at(data)]
+    second = data.get("date_photo") and photo_to_look_at(data, "date_photo")
+    is_local = config.load().is_local
+    if second and not is_local:
+        photos = ["Erstes Foto:", *photos, "Zweites Foto:", second]
     area = read_area(data)
     task = prompts.localized(prompts.PHOTO_OF[area.kind] + "\n" + prompts.PHOTO) + used_tags()
     if is_product_code(code := str(data.get("code") or "")):
         task += "\n\n" + prompts.BARCODE.format(code=code)
     task += "\n\n" + date_task(prompts.DATE_TOO)
-    found = ask([photo, task], prompts.photo_schema(), max_tokens=4000, timeout=30, retries=1)
-    return {"product": product_in(found), "date": last_day(found.get("best_before"))}
+    if len(photos) > 1:
+        task += "\n\n" + prompts.TWO_PHOTOS
+    found = ask([*photos, task], prompts.photo_schema(), max_tokens=4000, timeout=30, retries=1)
+    day = last_day(found.get("best_before"))
+    if second and is_local:  # small models mix up several pictures, and nobody counts requests
+        try:
+            day = read_date({"photo": data["date_photo"]}) or day
+        except StockError as error:
+            logger.warning("The second photo was not read: %s", error)
+    return {"product": product_in(found), "date": day}
 
 
 def product_in(found):

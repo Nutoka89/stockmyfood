@@ -125,6 +125,11 @@ DATE = "Lies vom Foto das Haltbarkeitsdatum eines Lebensmittels ab. " + DATE_RUL
 DATE_TOO = f"""Sieh außerdem nach, ob auf demselben Foto ein Haltbarkeitsdatum zu lesen ist, und \
 gib es unter best_before an. Oft ist keins zu sehen, dann bleibt es leer. Auf die anderen Angaben \
 hat es keinen Einfluss. {DATE_RULE}"""
+TWO_PHOTOS = """Es sind zwei Fotos desselben Produkts. Das erste zeigt, was es ist. Das zweite \
+wurde gemacht, weil das Haltbarkeitsdatum an einer anderen Stelle der Packung steht, oft auf der \
+Rückseite oder am Deckel. recognized und alle Angaben zum Produkt richten sich nach dem ersten \
+Foto. Nur die Füllmenge darf auch vom zweiten kommen. Such das Haltbarkeitsdatum zuerst auf dem \
+zweiten Foto und nur, wenn dort keins zu lesen ist, auf dem ersten."""
 DATE_ORDER = {"US": "erst der Monat, dann der Tag, dann das Jahr"}
 USUAL_ORDER = "erst der Tag, dann der Monat, dann das Jahr"
 
