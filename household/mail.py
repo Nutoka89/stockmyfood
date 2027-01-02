@@ -79,7 +79,7 @@ def send_reminder(user, entries, more):
             _(
                 "Hello %(name)s,\n\nthis should be used up soon:\n\n%(list)s\n\n"
                 "To your stock: %(link)s\n\n"
-                "You get this email because the weekly reminder is switched on for you. "
+                "You get this email because the reminder is switched on for you. "
                 "Switch it off: %(off)s"
             )
             % {

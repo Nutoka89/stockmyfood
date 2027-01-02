@@ -90,7 +90,7 @@ Yes, from Home Assistant 2026.11, with your own server and with our cloud. It sh
 
 ### Why do I get no reminder by email?
 
-The server needs a [mail server](install.md) for it, and the reminder has to be switched on under "More", "Management and settings", your name, "Reminder by email". If nothing is due that week, nothing is sent.
+The server needs a [mail server](install.md) for it, and the reminder has to be switched on under "More", "Management and settings", your name, "Reminder by email". If nothing is due, nothing is sent. The daily one names each product only once, seven days before its date.
 
 ### Will I lose my data when I update?
 

@@ -12,7 +12,17 @@ from django.utils.translation import gettext_lazy as _
 from . import countries
 from .access import can_be_open
 from .links import client_address
-from .models import AccessKey, Household, Invitation, LoginAttempt, Role, User, Weekday
+from .models import (
+    DAILY,
+    REMINDER_DAYS,
+    AccessKey,
+    Household,
+    Invitation,
+    LoginAttempt,
+    Role,
+    User,
+    Weekday,
+)
 
 
 class LoginForm(AuthenticationForm):
@@ -205,7 +215,7 @@ class AccountForm(forms.ModelForm):
         return cleaned
 
 
-USUAL_DAY = Weekday.FRIDAY
+USUAL_DAY = DAILY
 
 
 def describe(person):
@@ -222,7 +232,11 @@ class ReminderForm(forms.ModelForm):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
         self.fields["reminder"].label = _("For me")
-        self.fields["reminder"].choices = [("", _("Never")), *Weekday.choices]
+        self.fields["reminder"].choices = [
+            ("", _("Never")),
+            REMINDER_DAYS[0],
+            (_("Once a week everything that is due"), Weekday.choices),
+        ]
         # Owners also choose who else gets it, but never against the will of that person.
         others = User.objects.exclude(pk=self.instance.pk).order_by("name", "pk")
         others = list(others) if self.instance.is_owner else []
@@ -236,8 +250,8 @@ class ReminderForm(forms.ModelForm):
                 widget=forms.CheckboxSelectMultiple,
                 required=False,
                 help_text=_(
-                    "They get it on the same day as you, or on Fridays if you do not get it. "
-                    "Everyone can choose another day or switch it off."
+                    "They get it as often as you, or daily if you do not get it. "
+                    "Everyone can change that or switch it off."
                 ),
             )
 

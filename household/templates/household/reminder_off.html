@@ -1,4 +1,4 @@
 {% extends "household/entry_page.html" %}{% load i18n %}
 {% block heading %}{% translate "Reminder by email" %}{% endblock %}
-{% block intro %}<p>{% if done %}{% translate "The reminder is off. You can switch it on again in the app, under “More”, “Management and settings”." %}{% else %}{% translate "Do you no longer want the weekly email about food that runs out?" %}{% endif %}</p>{% endblock %}
+{% block intro %}<p>{% if done %}{% translate "The reminder is off. You can switch it on again in the app, under “More”, “Management and settings”." %}{% else %}{% translate "Do you no longer want the email about food that runs out?" %}{% endif %}</p>{% endblock %}
 {% block form %}{% if done %}<p><a href="{% url 'home' %}">{% translate "To the stock" %}</a></p>{% else %}<form method="post"><button class="primary wide">{% translate "Switch off" %}</button></form>{% endif %}{% endblock %}

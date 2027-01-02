@@ -90,7 +90,7 @@ Ja, ab Home Assistant 2026.11, mit dem eigenen Server und mit unserer Cloud. Du 
 
 ### Warum bekomme ich keine Erinnerung per E-Mail?
 
-Dafür muss auf dem Server ein [Mailserver eingetragen](install.de.md) sein, und die Erinnerung muss unter „Mehr“, „Verwalten und Einstellungen“, deinem Namen, „Erinnerung per E-Mail“ eingeschaltet sein. Ist in der Woche nichts fällig, kommt keine.
+Dafür muss auf dem Server ein [Mailserver eingetragen](install.de.md) sein, und die Erinnerung muss unter „Mehr“, „Verwalten und Einstellungen“, deinem Namen, „Erinnerung per E-Mail“ eingeschaltet sein. Ist nichts fällig, kommt keine. Die tägliche nennt jedes Produkt nur einmal, sieben Tage vor dem Datum.
 
 ### Verliere ich bei einem Update meine Daten?
 

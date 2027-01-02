@@ -85,7 +85,7 @@ Läuft zu Hause auf deinem eigenen Server und auf jedem Handy im Haushalt, ganz 
 - Alle kommen über einen Einladungslink dazu und nutzen die App auf Deutsch, Englisch oder Französisch. Zu Hause geht es auch ohne Anmeldung.
 - Die Einkaufsliste ist für alle dieselbe. Was knapp wird, steht von selbst darauf, den Rest schreibt ihr dazu und hakt ihn im Laden ab.
 - Die App lässt sich ohne Store auf den Startbildschirm legen. Vorrat und Einkaufsliste sind dann auch ohne Empfang lesbar.
-- Wer mag, bekommt einmal in der Woche eine E-Mail mit allem, was bald wegmuss. Mit eigenem Mailserver gibt es außerdem Links bei vergessenem Passwort und einen Code für jedes neue Gerät, siehe [Installation](docs/install.de.md).
+- Wer mag, bekommt eine Woche vorher eine E-Mail, wenn etwas abläuft. Mit eigenem Mailserver gibt es außerdem Links bei vergessenem Passwort und einen Code für jedes neue Gerät, siehe [Installation](docs/install.de.md).
 - [Home Assistant](docs/guide.de.md#home-assistant) kann Lagerorte, Einkaufsliste und einen Haltbarkeits-Kalender anzeigen.
 - Ein Tutorial mit ausgedachtem Vorrat hilft allen, die neu sind.
 

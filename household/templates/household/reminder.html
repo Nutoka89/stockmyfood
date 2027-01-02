@@ -1,6 +1,6 @@
 {% extends "household/form_page.html" %}{% load i18n %}
 {% block back %}{% url 'manage_account' %}{% endblock %}
 {% block heading %}{% translate "Reminder" %}{% endblock %}
-{% block intro %}<p>{% blocktranslate with email=user.email %}Once a week you get a short email to {{ email }} with everything that runs out soon or has been frozen for too long. It comes in the morning, and only if there is something to use up.{% endblocktranslate %}</p>{% endblock %}
+{% block intro %}<p>{% blocktranslate with email=user.email %}You get a short email to {{ email }}, in the morning and only if there is something to use up. Every day: the app tells you once about each product, seven days before its date or when it has been frozen for too long. Once a week: everything that is due, also what you already know.{% endblocktranslate %}</p>{% endblock %}
 {% block after %}{% for name in form.refused %}<p class="muted">{% blocktranslate %}{{ name }} has switched it off and is the only one who can switch it on again.{% endblocktranslate %}</p>{% endfor %}
 <p class="muted">{% translate "Every email has a link to switch it off." %}</p>{% endblock %}

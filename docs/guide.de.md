@@ -68,7 +68,12 @@ Produkte mit Barcode können einen Mindestbestand haben. Du legst ihn beim Einla
 
 ## Erinnerung per E-Mail
 
-Einmal in der Woche schickt dir die App eine kurze E-Mail mit allem, was bald wegmuss: was abgelaufen ist, was in den nächsten Tagen abläuft und was zu lange eingefroren ist. Wie viele Tage oder Monate das sind, steht bei jedem Lagerort unter „Hinweisfrist“, bei Ungefrorenem sind es mindestens sieben Tage. Den Wochentag wählst du unter „Mehr“, „Verwalten und Einstellungen“, deinem Namen, „Erinnerung per E-Mail“. Am Anfang ist die Erinnerung aus. Jede Person kann sie für sich einschalten, und Besitzer wählen auf derselben Seite, wer sie sonst noch bekommt. Wer sie selbst ausgeschaltet hat, bekommt sie erst wieder, wenn die Person sie selbst einschaltet. Sie kommt morgens zwischen 6 und 10 Uhr. Ist nichts fällig, kommt keine.
+Die App kann dich per E-Mail an Vorräte erinnern, die wegmüssen. Wie oft, wählst du unter „Mehr“, „Verwalten und Einstellungen“, deinem Namen, „Erinnerung per E-Mail“:
+
+- **Täglich:** Die App sieht jeden Morgen nach und schreibt nur, wenn etwas Neues ansteht. Jedes Produkt nennt sie einmal, sieben Tage vor dem Datum. Gefrorenes ohne Datum zählt, sobald es länger liegt als unter „Hinweisfrist“ eingestellt. Die erste E-Mail nennt auch alles, was schon fällig ist.
+- **Einmal in der Woche:** Am gewählten Tag bekommst du eine Liste mit allem, was bald wegmuss, auch wenn es schon auf der letzten stand. Wie viele Tage vor dem Datum das beginnt, steht bei jedem Lagerort unter „Hinweisfrist“, es sind mindestens sieben und im Gefrierschrank 30.
+
+Am Anfang ist die Erinnerung aus. Jede Person kann sie für sich einschalten, und Besitzer wählen auf derselben Seite, wer sie sonst noch bekommt. Wer sie selbst ausgeschaltet hat, bekommt sie erst wieder, wenn die Person sie selbst einschaltet. Sie kommt morgens zwischen 6 und 10 Uhr. Ist nichts fällig, kommt keine.
 
 Die Erinnerung gibt es nur, wenn auf dem Server ein [Mailserver eingetragen](install.de.md) ist. Der Link am Ende jeder E-Mail schaltet sie ohne Anmeldung aus.
 

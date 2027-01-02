@@ -6,7 +6,7 @@ from django.test import override_settings
 from django.urls import reverse
 from django.utils import timezone
 
-from household.models import User
+from household.models import DAILY, User
 from stock import reminder
 
 from .base import StockTestCase
@@ -45,6 +45,48 @@ class ReminderTest(StockTestCase):
         for days in (0, 1, 6):
             self.assertEqual(self.send(FRIDAY + timedelta(days=days)), [])
         self.assertEqual(len(self.send(FRIDAY + timedelta(days=7))), 1)
+
+    def daily(self, after, hour=12):
+        """The names in the email so many days after Friday."""
+        found = self.send(FRIDAY + timedelta(days=after), hour)
+        return [
+            line.split(" (")[0][2:]
+            for m in found
+            for line in m.body.splitlines()
+            if "- " in line[:2]
+        ]
+
+    def test_daily_names_everything_once_seven_days_before(self):
+        User.objects.filter(pk=self.member.pk).update(reminder=DAILY)
+        self.pantry.soon = 30
+        self.pantry.save()
+        self.store("Old", -2)
+        milk = self.store("Milk", 8)
+        self.store("Rice", 9)
+        self.store("Frozen with a date", 10, self.freezer)
+        self.assertEqual(self.daily(0, hour=5), [])
+        self.assertEqual(self.daily(0), ["3 bags Old"])
+        self.assertEqual(self.daily(0), [])
+        self.assertEqual(self.daily(1), ["3 bags Milk"])
+        self.store("Milk", 8)  # one more pack with the same date
+        self.assertEqual(self.daily(3), ["3 bags Rice", "3 bags Frozen with a date"])
+        self.assertEqual(self.daily(4), [])
+        self.store("Yogurt", 6)  # was late when it was stored
+        reminder.Item.objects.filter(pk=milk.pk).update(use_by=FRIDAY + timedelta(days=5))
+        self.assertEqual(self.daily(5), ["3 bags Milk", "3 bags Yogurt"])
+
+    def test_daily_after_a_failure_and_after_a_break(self):
+        User.objects.filter(pk=self.member.pk).update(reminder=DAILY)
+        self.store("Milk", 3)
+        with patch("household.mail.EmailMessage.send", side_effect=ConnectionRefusedError):
+            with self.assertLogs("household.mail", "ERROR"):
+                self.send()
+        reminder.failed.clear()
+        self.assertEqual(self.daily(1), ["3 bags Milk"])
+        with patch("household.models.timezone.localdate", return_value=FRIDAY + timedelta(days=2)):
+            self.choose(self.member)
+            self.choose(self.member, DAILY)
+        self.assertEqual(self.daily(2), ["3 bags Milk"])
 
     def test_missed_days_are_made_up_for_but_not_for_long(self):
         self.store("Milk", 3)
@@ -138,7 +180,7 @@ class ReminderTest(StockTestCase):
             person.refresh_from_db()
             self.assertEqual(person.reminder, day)
         self.choose(self.owner, "", [anna.pk, self.member.pk])
-        for person, day in ((self.owner, None), (anna, 2), (self.member, 4)):
+        for person, day in ((self.owner, None), (anna, 2), (self.member, DAILY)):
             person.refresh_from_db()
             self.assertEqual(person.reminder, day)
 

@@ -1,4 +1,7 @@
-"""The weekly email about food that should be used up. Everyone switches it on for themselves."""
+"""The email about food that should be used up. Everyone switches it on for themselves.
+
+Daily it names each product once, as soon as it is due. Weekly it lists everything that is due.
+"""
 
 import logging
 import threading
@@ -13,7 +16,7 @@ from django.utils.translation import gettext as _
 from django.utils.translation import ngettext
 
 from household import mail
-from household.models import User
+from household.models import DAILY, User
 from log import record
 
 from .models import Item
@@ -22,6 +25,7 @@ from .templatetags.amounts import amount
 logger = logging.getLogger(__name__)
 
 MOST = 20  # entries in one email
+DAYS = 7  # before the date, in the daily email
 FROZEN_DAYS = 30  # before the date of something frozen, as in list.js
 GIVE_UP = 3  # days
 AGAIN = 60 * 60  # seconds after a failure
@@ -35,13 +39,14 @@ def start_minute():
     return 6 * 60 + int.from_bytes(digest[:4]) % (4 * 60)
 
 
-def due(today):
+def due(today, daily=False):
     """What runs out before the next email, then what has been frozen for too long."""
     found = []
     items = Item.objects.in_stock().select_related("area", "shelf").order_by("stored_on", "pk")
     for item in items:
         if item.use_by:
             days = FROZEN_DAYS if item.area.is_freezer else max(item.area.soon, 7)
+            days = DAYS if daily else days
             if (item.use_by - today).days <= days:
                 found.append((0, item.use_by, item))
         elif item.area.is_freezer and item.age != Item.Age.UNKNOWN:
@@ -81,8 +86,16 @@ def entry(item, today):
     }
 
 
+def key(item):
+    """The same product with the same date is one thing, in several packs or after moving."""
+    frozen = "" if item.use_by else f"frozen {item.stored_on}"
+    return f"{item.name.casefold()}|{item.use_by or frozen}"
+
+
 def is_waiting(person, today):
     """Whether the day of this week has come and nothing was sent for it yet."""
+    if person.reminder == DAILY:
+        return not person.reminder_done or person.reminder_done < today
     days = (today.weekday() - person.reminder) % 7
     day = today - timedelta(days=days)
     return days < GIVE_UP and (not person.reminder_done or person.reminder_done < day)
@@ -97,7 +110,11 @@ def send_all(now):
             continue
         if person.pk in failed and time.monotonic() - failed[person.pk] < AGAIN:
             continue
-        if items := due(today):
+        items = due(today, person.reminder == DAILY)
+        keys = sorted({key(item) for item in due(today, daily=True)})
+        if person.reminder == DAILY:
+            items = [item for item in items if key(item) not in person.reminder_named]
+        if items:
             with translation.override(person.language_of_reminder):
                 entries = [entry(item, today) for item in items[:MOST]]
             if not mail.send_reminder(person, entries, max(0, len(items) - MOST)):
@@ -107,7 +124,7 @@ def send_all(now):
                 continue
             record.system("reminder_sent", name=person.name)
         failed.pop(person.pk, None)
-        User.objects.filter(pk=person.pk).update(reminder_done=today)
+        User.objects.filter(pk=person.pk).update(reminder_done=today, reminder_named=keys)
 
 
 def run():

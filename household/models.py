@@ -54,6 +54,10 @@ class Weekday(models.IntegerChoices):
     SUNDAY = 6, _("Every Sunday")
 
 
+DAILY = 7  # instead of a weekday: looked at every day, sent when something new is due
+REMINDER_DAYS = [(DAILY, _("Every day, if something new is due")), *Weekday.choices]
+
+
 class UserManager(BaseUserManager):
     def get_by_natural_key(self, email):
         return self.get(email=email.strip().lower())
@@ -76,13 +80,15 @@ class User(AbstractBaseUser):
     language = models.CharField(_("Language"), max_length=5, blank=True)  # empty: of the device
     # The day for the email about food that runs out, see stock/reminder.py. Nothing means never.
     reminder = models.PositiveSmallIntegerField(
-        _("Reminder by email"), choices=Weekday, null=True, blank=True
+        _("Reminder by email"), choices=REMINDER_DAYS, null=True, blank=True
     )
     # Of the device where it was switched on. An email cannot ask the device.
     reminder_language = models.CharField(max_length=5, blank=True, editable=False)
     # Switched off by the person. Then owners cannot switch it on again.
     reminder_refused = models.BooleanField(default=False, editable=False)
     reminder_done = models.DateField(null=True, editable=False)  # up to here nothing is due
+    # What the emails have already named and is still due, so that the daily one names it once.
+    reminder_named = models.JSONField(default=list, editable=False)
     created_at = models.DateTimeField(auto_now_add=True)
 
     objects = UserManager()
@@ -108,6 +114,8 @@ class User(AbstractBaseUser):
         # Without this, a day earlier in this week would count as missed.
         yesterday = timezone.localdate() - timedelta(days=1)
         self.reminder_done = max(self.reminder_done or yesterday, yesterday)
+        if day is None:
+            self.reminder_named = []  # starts with everything when it is switched on again
 
     @property
     def language_of_reminder(self):

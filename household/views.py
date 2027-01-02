@@ -444,7 +444,9 @@ def reminder_off(request, uidb64, code):
         raise Http404
     done = request.method == "POST"
     if done:
-        User.objects.filter(pk=person.pk).update(reminder=None, reminder_refused=True)
+        User.objects.filter(pk=person.pk).update(
+            reminder=None, reminder_refused=True, reminder_named=[]
+        )
         note(request, "reminder_off_link", name=person.name)
     return render(request, "household/reminder_off.html", {"done": done})
 

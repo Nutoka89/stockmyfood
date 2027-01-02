@@ -85,7 +85,7 @@ Runs at home on your own server, on every phone in the household, without an app
 - Everyone joins with an invitation link and uses the app in English, German or French. At home it also works without logins.
 - The shopping list is shared. What runs low is on it by itself, the rest you write down and tick off in the shop.
 - You can put the app on your home screen without a store. Stock and shopping list can then be read without reception.
-- If you like, a weekly email lists everything to use up soon. With your own mail server there are also links for forgotten passwords and a code for every new device, see [installation](docs/install.md).
+- If you like, an email tells you a week before something runs out. With your own mail server there are also links for forgotten passwords and a code for every new device, see [installation](docs/install.md).
 - [Home Assistant](docs/guide.md#home-assistant) can show storage places, the shopping list and a best-before calendar.
 - A tutorial with made-up stock helps everyone who is new.
 
