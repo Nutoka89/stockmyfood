@@ -60,6 +60,18 @@ Die App sagt es dir auf der Übersicht und dort, wo du die KI brauchst. Am näch
 
 Fotos, die du für sie machst, samt gescanntem Barcode, dazu Namen, Angaben und Bilder von Produkten und für Rezepte die Vorratsliste. Genaueres steht im [Handbuch](guide.de.md#ki). Mit einem eigenen Modell verlässt nichts davon dein Netz. Ohne KI wird nichts davon an eine KI gesendet.
 
+## Deine Daten
+
+### Was passiert mit meinem Vorrat und meinen Fotos?
+
+Sie gehören dir. Niemand verkauft sie oder wertet sie für Werbung aus, und die App hat weder Werbung noch Tracking. Vorrat und Fotos liegen auf dem Server, auf dem die App läuft. Das Bild der Live-Kamera bleibt auf deinem Handy, auch der Barcode wird dort gelesen.
+
+Andere Dienste bekommen nur, was sie für ihre Aufgabe brauchen:
+
+- **Open Food Facts** bekommt den Barcode, wenn dein Haushalt ein Produkt noch nicht kennt. Veröffentlicht wird dort nur, was du selbst absendest.
+- **Die KI** bekommt die Fotos, die du für sie machst, und für Rezepte die Vorratsliste. Fehlen nach einem Scan Angaben zum Produkt, ergänzt sie diese von selbst. Dafür bekommt sie Name, Angaben und Bild von Open Food Facts, aber keins deiner Fotos. Das kannst du abschalten. Andere eigene Fotos bekommt sie nur, wenn du sie den ganzen Vorrat ergänzen oder prüfen lässt.
+- **E-Mail und Home Assistant** bekommen nur etwas aus deinem Vorrat, wenn jemand sie einschaltet.
+
 ## Einlagern und Einkaufen
 
 ### Was ist, wenn ein Barcode unbekannt ist?

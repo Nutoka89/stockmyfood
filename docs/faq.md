@@ -60,6 +60,18 @@ The app tells you on the overview and wherever you need the AI. The next day it 
 
 Photos you take for it with the barcode you scanned, and names, details and pictures of products, for recipes the stock list. The [guide](guide.md#ai) has the details. With a model of your own, none of this leaves your network. Without an AI, none of it is sent to one.
 
+## Your data
+
+### What happens to my stock and my photos?
+
+They are yours. Nobody sells them or uses them for advertising, and the app has neither ads nor tracking. Stock and photos are kept on the server the app runs on. The picture of the live camera stays on your phone, and the barcode is read there too.
+
+Other services only get what they need for their task:
+
+- **Open Food Facts** gets the barcode when your household does not know a product yet. Only what you send yourself is published there.
+- **The AI** gets the photos you take for it, and the stock list for recipes. If details of a product are missing after a scan, it adds them by itself. For that it gets the name, details and picture from Open Food Facts, but none of your photos. You can switch this off. It only gets other photos of yours when you let it complete or check the whole stock.
+- **Email and Home Assistant** only get something from your stock if someone switches them on.
+
 ## Storing and shopping
 
 ### What if a barcode is unknown?
