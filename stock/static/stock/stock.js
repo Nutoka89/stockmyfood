@@ -216,18 +216,36 @@ function editName() {
   $("f-name").focus();
 }
 
+// The compartments are always in sight, so that nobody forgets them. Choosing one stays optional.
+const shelfNew = $("shelf-new");
+function showShelves() {
+  const { area } = editing, { shelf } = $("editor-form").elements, typed = shelf.value.trim().toLowerCase();
+  const isNew = editing.newShelf || Boolean(typed && !shelvesOf(area).some((name) => name.toLowerCase() === typed));
+  shelfChips($("editor-shelves"), area, shelf.value, (name) => { shelf.value = name; editing.newShelf = false; showShelves(); });
+  $("editor-shelves").append(shelfNew);
+  shelfNew.hidden = isNew;
+  shelf.hidden = !isNew;
+}
+shelfNew.onclick = () => {
+  const { shelf } = $("editor-form").elements;
+  shelf.value = "";
+  editing.newShelf = true;
+  showShelves();
+  shelf.focus();
+};
+
 function fitEditor() {
   const { area, item } = editing, form = $("editor-form").elements;
   areaTabs($("editor-areas"), area, (id) => {
     const untouched = !form.age.value && form.stored_on.value === usualDay();
     editing.area = id;
     form.shelf.value = "";
+    editing.newShelf = false;
     if (untouched) form.stored_on.value = usualDay();
     fitEditor();
   });
-  if (item) $("editor-areas").hidden = true; // "Move" is there for this
-  shelfChips($("editor-shelves"), area, form.shelf.value, (name) => { form.shelf.value = name; fitEditor(); });
-  showPlace($("editor-place"), area, form.shelf.value);
+  showShelves();
+  showPlace($("editor-place"), area, "");
   showAges();
   drawDate();
 }
@@ -264,6 +282,10 @@ function openEditor({ item = null, product = null, favorite = null, code = "", h
   drawName();
   offerClaude();
   unfold("editor-place", "editor-where", false);
+  editing.newShelf = false;
+  const isFixed = Boolean(item) || state.areas.length < 2; // "Move" is there for an entry
+  $("editor-place").disabled = isFixed;
+  $("editor-place").querySelector("b").hidden = isFixed;
   $("label-box").hidden = Boolean(editing.code);
   // Only a barcode says that the next one is the same product.
   const rule = state.shopping.find((product) => product.code === editing.code);
@@ -453,7 +475,7 @@ $("date-none").onclick = () => {
 $("product-name").onclick = editName;
 $("f-name").addEventListener("input", () => { editing.naming = true; offerClaude(); });
 for (const key of ["brand", "category"]) $("editor-form").elements[key].addEventListener("input", drawName);
-$("editor-form").elements.shelf.oninput = fitEditor;
+$("editor-form").elements.shelf.oninput = showShelves;
 $("age-ask").onclick = () => { askAge = true; showAges(); $("stored-box").scrollIntoView({ block: "center" }); };
 $("editor-favorite").onclick = async () => {
   const { item, favorite } = editing, old = favorite || favoriteOf(item);

@@ -2,7 +2,7 @@
 msgid ""
 msgstr ""
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2027-01-02 12:54+0100\n"
+"POT-Creation-Date: 2027-01-02 14:58+0100\n"
 "Language: fr\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -3301,7 +3301,7 @@ msgstr "Cette entrée a déjà un code."
 msgid "There is not that much left."
 msgstr "Il n’en reste pas autant."
 
-#: stock/services.py:416 stock/services.py:497
+#: stock/services.py:416 stock/services.py:499
 msgid "This has already been put back."
 msgstr "Cela a déjà été remis."
 
@@ -3789,13 +3789,9 @@ msgstr "Photo"
 msgid "Without"
 msgstr "Sans"
 
-#: stock/templates/stock/home.html:105
+#: stock/templates/stock/home.html:104 stock/templates/stock/home.html:105
 msgid "New compartment"
 msgstr "Nouveau compartiment"
-
-#: stock/templates/stock/home.html:105
-msgid "Or type a new one"
-msgstr "Ou saisissez-en un nouveau"
 
 #: stock/templates/stock/home.html:106
 msgid "Own label"

@@ -192,6 +192,9 @@ label.button:focus-within { outline: 3px solid var(--accent); }
 .part > :is(label, strong), .line label { font-weight: 600; }
 .part .place { min-height: 32px; margin: -2px 0; padding: 0; background: none; }
 #editor-where { margin-top: 10px; }
+#shelf-title { display: block; margin-top: 10px; font-size: .92rem; font-weight: 400; color: var(--muted); }
+#editor-shelves { margin-bottom: 0; padding-bottom: 0; }
+#shelf-new { border-style: dashed; color: var(--accent); }
 #stored-front .field { margin-top: 12px; padding: 12px 14px; border-radius: 14px; background: var(--card); }
 .line { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
 #date-box p { margin: 6px 0; }
