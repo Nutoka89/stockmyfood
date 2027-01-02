@@ -6,12 +6,12 @@ Installation and settings of the server are in [install.md](install.md).
 
 ## The list
 
-Choose the storage place at the top. “Use first” shows only what should go soon, the most urgent on top. The search knows other words for the same thing (“shrimp” also finds prawns) and names matches in other storage places.
+Choose the storage place at the top, or “Everything” for one list of all places. It names the place of each entry and searches them all. “Use first” shows only what should go soon, the most urgent on top. The search knows other words for the same thing (“shrimp” also finds prawns) and names matches in other storage places.
 
 - Tap an entry to see and change all its details.
 - Tap the amount or swipe the entry a little to the left, and the button for taking out appears. A long swipe takes out at once. “Undo” puts it back.
 - "More" has "Recently taken out", where you can put something back later too. "Move" scans a product, label or compartment and asks for the new place.
-- The button next to the search opens the view: filter by compartment or tag, sort, group (by category, compartment, age or best-before date) and choose which details to show. Every storage place remembers its own view, on this device only. At first, every list is grouped by category.
+- The button next to the search opens the view: filter by compartment or tag, sort, group (by category, compartment, age or best-before date) and choose which details to show. “Everything” is grouped by storage place instead of compartment. Every storage place and “Everything” remember their own view, on this device only. At first, every list is grouped by category.
 
 ## Storing
 

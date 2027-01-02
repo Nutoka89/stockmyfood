@@ -6,12 +6,12 @@ Die Installation und die Einstellungen des Servers stehen in [install.de.md](ins
 
 ## Übersicht
 
-Oben wählst du den Lagerort. „Zuerst verbrauchen“ zeigt nur, was bald wegmuss, das Dringendste oben. Die Suche beachtet Umlaute und andere Wörter für dasselbe („Möhren“ findet auch Karotten) und nennt Treffer an anderen Lagerorten.
+Oben wählst du den Lagerort oder „Alles“ für eine Liste über alle Lagerorte. Dort steht bei jedem Eintrag, wo er liegt, und die Suche geht über alles. „Zuerst verbrauchen“ zeigt nur, was bald wegmuss, das Dringendste oben. Die Suche beachtet Umlaute und andere Wörter für dasselbe („Möhren“ findet auch Karotten) und nennt Treffer an anderen Lagerorten.
 
 - Tippst du auf einen Eintrag, siehst und änderst du alle Angaben.
 - Tippst du auf die Menge oder wischst den Eintrag kurz nach links, erscheint der Knopf zum Entnehmen. Weites Wischen entnimmt sofort. „Rückgängig“ legt es zurück.
 - Unter „Mehr“ steht „Zuletzt entnommen“. Dort legst du auch später noch etwas zurück. „Umlagern“ scannt ein Produkt, Etikett oder Fach und fragt nach dem neuen Platz.
-- Der Knopf neben der Suche öffnet die Ansicht: nach Fach oder Tag filtern, sortieren, gruppieren (nach Kategorie, Fach, Alter oder Haltbarkeit) und wählen, welche Angaben zu sehen sind. Jeder Lagerort merkt sich seine Ansicht, nur auf diesem Gerät. Am Anfang ist überall nach Kategorie gruppiert.
+- Der Knopf neben der Suche öffnet die Ansicht: nach Fach oder Tag filtern, sortieren, gruppieren (nach Kategorie, Fach, Alter oder Haltbarkeit) und wählen, welche Angaben zu sehen sind. Unter „Alles“ gruppierst du nach Lagerort statt nach Fach. Jeder Lagerort und „Alles“ merken sich ihre Ansicht, nur auf diesem Gerät. Am Anfang ist überall nach Kategorie gruppiert.
 
 ## Einlagern
 

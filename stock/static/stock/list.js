@@ -39,24 +39,41 @@ function picture(item) {
 // The list, the scanner and the form for new things all start at the place used last on this device.
 let storeArea = Number(memory.get("store")) || 0;
 let soonOnly = false;
+// The list can also show everything. Storing then still starts at the place used last.
+let everything = memory.get("list") ? memory.get("list") === "all" : !storeArea;
+const ALL = { id: 0, lines: ["M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"] };
 
 function setStoreArea(id) {
   if (storeArea === id) return;
   storeArea = id;
   roundShelf = "";
   memory.set("store", id);
-  $("only-shelf").value = $("only-tag").value = "";
-  soonOnly = false;
+  if (!everything) resetFilters();
   render();
 }
 
-function areaTabs(box, chosen, choose) {
-  const n = state.areas.length;
+function resetFilters() {
+  $("only-shelf").value = $("only-tag").value = "";
+  soonOnly = false;
+}
+
+// 0 is everything.
+function showList(id) {
+  if (everything === !id && (!id || storeArea === id)) return;
+  everything = !id;
+  memory.set("list", id ? "area" : "all");
+  resetFilters();
+  if (id && storeArea !== id) setStoreArea(id);
+  else render();
+}
+
+function areaTabs(box, chosen, choose, first = []) {
+  const tabs = [...first, ...state.areas], n = tabs.length;
   box.className = `areas${n > 6 ? " many" : n === 3 || n > 4 ? " three" : ""}`;
-  box.hidden = n < 2;
-  box.replaceChildren(...state.areas.map((area) => {
+  box.hidden = state.areas.length < 2;
+  box.replaceChildren(...tabs.map((area) => {
     const button = el("button", { type: "button", onclick: () => choose(area.id) },
-      symbol(area.lines, area.color), el("span", { textContent: area.name }));
+      symbol(area.lines, area.color), el("span", { textContent: area.id ? area.name : gettext("Everything") }));
     button.setAttribute("aria-pressed", area.id === chosen);
     return button;
   }));
@@ -69,24 +86,30 @@ function areaTabs(box, chosen, choose) {
 // Every storage place remembers its own view, on this device only.
 const usualView = () => ({
   group: "category", layout: "images", sort: "old",
-  age: isFreezer(storeArea), use_by: true, shelf: true, brand: true, category: false, tags: false, note: true, code: true,
+  age: everything || isFreezer(storeArea), use_by: true, shelf: true, brand: true, category: false, tags: false, note: true, code: true,
 });
 let view = {};
+const viewKey = () => `view-${everything ? "all" : storeArea}`;
 function loadView() {
   view = usualView();
   try {
-    for (const [key, value] of Object.entries(JSON.parse(memory.get(`view-${storeArea}`)))) if (key in view) view[key] = value;
+    for (const [key, value] of Object.entries(JSON.parse(memory.get(viewKey())))) if (key in view) view[key] = value;
   } catch { /* nothing chosen yet */ }
 }
 
 function saveView(next) {
-  memory.set(`view-${storeArea}`, JSON.stringify(next));
+  memory.set(viewKey(), JSON.stringify(next));
   render();
 }
 
 function fillView() {
-  const form = $("view-form"), freezer = isFreezer(storeArea);
-  $("view-title").textContent = fill(gettext("View: %(name)s"), { name: areaOf(storeArea).name });
+  const form = $("view-form"), freezer = !everything && isFreezer(storeArea);
+  $("view-title").textContent = fill(gettext("View: %(name)s"), { name: everything ? gettext("Everything") : areaOf(storeArea).name });
+  // "Compartment 3" can be in several places, so everything is grouped by place instead.
+  for (const [value, offered] of [["shelf", !everything], ["area", everything]]) {
+    const option = form.querySelector(`[name=group] [value=${value}]`);
+    option.hidden = option.disabled = !offered;
+  }
   form.querySelector("[name=sort] [value=old]").textContent = freezer ? gettext("Oldest first") : gettext("What runs out first");
   form.querySelector("[name=group] [value=age]").textContent = freezer ? gettext("By age") : gettext("By best-before date");
   for (const [key, value] of Object.entries(view)) {
@@ -110,7 +133,7 @@ $("view-reset").onclick = () => {
 const tagsOf = (item) => item.tags.split(",").map((tag) => tag.trim()).filter(Boolean);
 
 function fillFilters(here) {
-  const shelves = [...new Set(here.map((item) => item.shelf).filter(Boolean))].sort(natural);
+  const shelves = everything ? [] : [...new Set(here.map((item) => item.shelf).filter(Boolean))].sort(natural);
   const tags = new Map();
   for (const tag of here.flatMap(tagsOf)) {
     const [name, n] = tags.get(tag.toLowerCase()) || [tag, 0];
@@ -132,6 +155,8 @@ function fillFilters(here) {
 // ---------- What should be used first ----------
 
 function urgentTitles() {
+  // Every place has its own limits.
+  if (everything) return [gettext("Past the date"), gettext("Runs out soon"), gettext("In the freezer for a long time"), gettext("Age unknown")];
   const { soon } = areaOf(storeArea), days = isFreezer(storeArea) ? 30 : soon;
   const months = (n) => (n === 12 ? gettext("In here for over a year")
     : fill(ngettext("In here for over %(n)s month", "In here for over %(n)s months", n), { n }));
@@ -190,14 +215,14 @@ function detailsOf(item, by) {
   const freezer = isFreezer(item.area), urgent = stateClass(item);
   const badge = (text) => el("span", { className: urgent && `state ${urgent}`, textContent: text });
   const parts = [view.brand && brandOf(item), view.category && by !== "category" && item.category,
-    view.shelf && by !== "shelf" && shelfText(item.shelf), view.code && labelOf(item),
+    everything && by !== "area" && areaOf(item.area).name, view.shelf && by !== "shelf" && shelfText(item.shelf), view.code && labelOf(item),
     view.tags && tagsOf(item).map((tag) => `#${tag}`).join(" "), view.note && item.note];
   if (freezer) {
     // What runs out in the freezer is coloured by its date, not by its age.
     if (view.use_by && item.use_by) parts.push(urgent ? badge(leftText(item)) : fill(gettext("best before %(date)s"), { date: dateText(item.use_by) }));
     if (view.age) parts.push(item.use_by ? ageText(item) : badge(ageText(item)));
   } else {
-    if (view.age) parts.push(ageText(item));
+    if (view.age && !everything) parts.push(ageText(item));
     if (view.use_by && item.use_by) parts.push(badge(leftText(item)));
   }
   return parts.filter(Boolean).flatMap((part, n) => (n ? [" · ", part] : [part]));
@@ -281,15 +306,16 @@ const noArea = () => ($("first-area") ? gettext("Choose first where you keep you
 function groupsOf(items, by) {
   const steps = (titles, rank) => titles.map((title, n) => [title, items.filter((item) => rank(item) === n)]).filter(([, list]) => list.length);
   if (!by) return items.length ? [["", items]] : [];
-  if (by === "urgent") return steps(urgentTitles(), urgency);
-  if (by === "age" && isFreezer(storeArea)) {
+  if (by === "urgent") return steps(urgentTitles(), everything ? (item) => [0, 1, 2, 2, 2, 3][urgency(item)] : urgency);
+  if (by === "area") return state.areas.map((area) => [area.name, items.filter((item) => item.area === area.id)]).filter(([, list]) => list.length);
+  if (by === "age" && !everything && isFreezer(storeArea)) {
     return steps([gettext("Age unknown"), gettext("Over a year"), gettext("Over 6 months"), gettext("3 to 6 months"), gettext("Under 3 months")], (item) => {
       const days = storedDays(item);
       return item.age === "unknown" ? 0 : days > 365 ? 1 : days > 182 ? 2 : days > 91 ? 3 : 4;
     });
   }
   if (by === "age") {
-    const [limits, titles] = areaOf(storeArea).kind === "fridge"
+    const [limits, titles] = !everything && areaOf(storeArea).kind === "fridge"
       ? [[-1, 3, 7, 14], [gettext("Up to 3 days left"), gettext("4 to 7 days left"), gettext("1 to 2 weeks left"), gettext("More than 2 weeks left")]]
       : [[-1, 30, 92, 365], [gettext("Up to 1 month left"), gettext("1 to 3 months left"), gettext("3 to 12 months left"), gettext("More than a year left")]];
     return steps([gettext("Past the date"), ...titles, gettext("Without a best-before date")], (item) => {
@@ -324,7 +350,7 @@ function showChosen() {
 
 function summaryText(here) {
   const n = here.reduce((sum, item) => sum + (state.units[item.unit].measured ? 1 : Math.ceil(item.quantity)), 0);
-  const soon = isFreezer(storeArea) ? 0 : here.filter(stateClass).length;
+  const soon = here.filter((item) => !isFreezer(item.area) && stateClass(item)).length;
   return [fill(ngettext("%(n)s piece in here", "%(n)s pieces in here", n), { n }),
     fill(ngettext("%(n)s entry", "%(n)s entries", here.length), { n: here.length }),
     soon && fill(ngettext("%(n)s runs out soon or has already", "%(n)s run out soon or have already", soon), { n: soon })].filter(Boolean).join(", ");
@@ -337,13 +363,14 @@ function showNotices() {
     : fill(ngettext("To buy: %(n)s thing", "To buy: %(n)s things", n), { n });
   $("share").hidden = !state.share;
   $("share").textContent = fill(ngettext("Share %(n)s new product with Open Food Facts?", "Share %(n)s new products with Open Food Facts?", state.share), { n: state.share });
-  $("survey").hidden = !state.survey || !isFreezer(storeArea);
+  $("survey").hidden = !state.survey || !(everything ? state.areas.some((area) => area.kind === "freezer") : isFreezer(storeArea));
   if ($("first-area")) $("first-area").hidden = Boolean(state.areas.length);
 }
 
 function render() {
   if (!areaOf(storeArea)) storeArea = state.areas[0]?.id || 0;
-  areaTabs($("areas"), storeArea, setStoreArea);
+  if (state.areas.length < 2) everything = false;
+  areaTabs($("areas"), everything ? 0 : storeArea, showList, [ALL]);
   showNotices();
   $("search-row").hidden = !state.areas.length;
   if (!state.areas.length) {
@@ -352,7 +379,7 @@ function render() {
     return;
   }
   loadView();
-  const here = state.items.filter((item) => item.area === storeArea), urgent = here.filter((item) => urgency(item) >= 0);
+  const here = state.items.filter((item) => (everything ? areaOf(item.area) : item.area === storeArea)), urgent = here.filter((item) => urgency(item) >= 0);
   fillFilters(here);
   if (!urgent.length) soonOnly = false;
   $("quick").replaceChildren(...(urgent.length
@@ -364,7 +391,10 @@ function render() {
     return (!shelf || item.shelf === shelf) && (!tag || tagsOf(item).some((t) => t.toLowerCase() === tag)) && words.every((part) => text.some((word) => sameWord(word, part)));
   };
   const byName = (a, b) => natural(a.name, b.name);
+  // Over all places the server puts the freezers first, here the date counts.
+  const byDate = (a, b) => !a.use_by - !b.use_by || (a.use_by || "").localeCompare(b.use_by || "") || a.stored_on.localeCompare(b.stored_on);
   const order = {
+    old: everything && byDate,
     new: (a, b) => (a.age === "unknown") - (b.age === "unknown") || b.stored_on.localeCompare(a.stored_on) || b.id - a.id,
     name: byName,
     category: (a, b) => !a.category - !b.category || natural(a.category, b.category) || byName(a, b),
@@ -380,9 +410,9 @@ function render() {
     by ? groupHead(title, items, by) : null, el("ul", { className: "entries" }, ...items.map((item) => listRow(item, by)))].filter(Boolean)));
 
   // The search does not keep quiet about what lies in another place.
-  const others = words.length && !shelf && !tag ? state.areas.filter((area) => area.id !== storeArea) : [];
+  const others = words.length && !everything && !shelf && !tag ? state.areas.filter((area) => area.id !== storeArea) : [];
   $("elsewhere").replaceChildren(...others.map((area) => [area, state.items.filter((item) => item.area === area.id && matches(item)).length])
-    .filter(([, n]) => n).map(([area, n]) => el("button", { type: "button", className: "wide", onclick: () => setStoreArea(area.id),
+    .filter(([, n]) => n).map(([area, n]) => el("button", { type: "button", className: "wide", onclick: () => showList(area.id),
       textContent: `${area.name}: ${fill(ngettext("%(n)s match", "%(n)s matches", n), { n })}` })));
 }
 
