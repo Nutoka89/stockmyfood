@@ -180,16 +180,29 @@ function stateClass(item) {
 
 // ---------- Searching ----------
 
-// Umlauts, ß, c or k and double letters do not matter.
+// Umlauts, ß and c or k do not matter, double letters only in longer words: "tee" must not become "te".
 const fold = (text) => text.toLowerCase().replace(/ß/g, "ss").normalize("NFD").replace(/[\u0300-\u036f]/g, "")
-  .replace(/([aou])e/g, "$1").replace(/k/g, "c").replace(/(\p{L})\1+/gu, "$1");
+  .replace(/([aou])e/g, "$1").replace(/k/g, "c");
+const single = (word) => word.replace(/(\p{L})\1+/gu, "$1");
+const searchWords = (text) => fold(text).match(/#?[\p{L}\p{N}]+/gu) || [];
 const SAME = [["soße", "sauce"], ["hähnchen", "hühnchen", "huhn", "poulet", "chicken"], ["möhre", "karotte", "rübli", "carrot"], ["brötchen", "semmel"],
   ["pommes", "fritten", "frites", "fries"], ["frikadelle", "bulette", "fleischpflanzerl", "hackbällchen"], ["hackfleisch", "gehacktes", "faschiertes"],
   ["kloß", "klöße", "knödel"], ["quark", "topfen"], ["sahne", "rahm"], ["pilze", "champignon"], ["reibekuchen", "kartoffelpuffer", "rösti"],
   ["zucchini", "courgette"], ["aubergine", "eggplant"], ["prawn", "shrimp"]].map((words) => words.map(fold));
 
-function searchText(...parts) {
-  const text = fold(parts.filter(Boolean).join(" "));
-  return [text, ...SAME.filter((words) => words.some((word) => text.includes(word))).flat()].join(" ");
+// Inside a word only what can be a part of it counts: "tee" is in "Früchtetee", but "eis" is not in "Reis" or "Fleisch".
+function within(word, part) {
+  if (word.startsWith(part)) return true;
+  return part.length > 3 ? word.indexOf(part, 2) > 0 : part.length > 1 && word.length >= part.length + 3 && word.endsWith(part);
 }
-const searchWords = (text) => fold(text).split(/\s+/).filter(Boolean);
+function sameWord(word, part) {
+  if (/^\d{8,}$/.test(word) && part.length < 4) return false; // a barcode
+  if (within(word, part)) return true;
+  const short = single(part);
+  return short.length > 4 ? within(single(word), short) : short.length === 4 && single(word).startsWith(short);
+}
+
+function itemWords(...parts) {
+  const words = searchWords(parts.filter(Boolean).join(" ")).flatMap((word) => (word.startsWith("#") ? [word, word.slice(1)] : [word]));
+  return [...words, ...SAME.filter((same) => same.some((part) => words.some((word) => sameWord(word, part)))).flat().flatMap((word) => [word, `${word}n`])];
+}

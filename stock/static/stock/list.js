@@ -360,8 +360,8 @@ function render() {
 
   const words = searchWords($("search").value), shelf = $("only-shelf").value, tag = $("only-tag").value;
   const matches = (item) => {
-    const text = searchText(item.name, item.brand, item.category, shelfText(item.shelf), item.note, item.code, ...tagsOf(item).map((t) => `#${t}`));
-    return (!shelf || item.shelf === shelf) && (!tag || tagsOf(item).some((t) => t.toLowerCase() === tag)) && words.every((word) => text.includes(word));
+    const text = itemWords(item.name, item.brand, item.category, shelfText(item.shelf), item.note, item.code, ...tagsOf(item).map((t) => `#${t}`));
+    return (!shelf || item.shelf === shelf) && (!tag || tagsOf(item).some((t) => t.toLowerCase() === tag)) && words.every((part) => text.some((word) => sameWord(word, part)));
   };
   const byName = (a, b) => natural(a.name, b.name);
   const order = {
