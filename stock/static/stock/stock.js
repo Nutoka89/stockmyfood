@@ -169,8 +169,10 @@ function showAges() {
   $("age-title").textContent = freezer ? gettext("How long has it been frozen?") : gettext("How long has it been there?");
   const before = editing.item?.age ? ` (${stateText(editing.item)})` : "";
   $("stored-label").textContent = (shown ? gettext("Or the exact date") : freezer ? gettext("Frozen on") : gettext("Stored on")) + (before.length > 3 ? before : "");
+  storedOn.show();
   $("ages").replaceChildren(...ages().map(([value, text]) => chip(text, form.age.value === value, () => {
     form.age.value = form.age.value === value ? "" : value; // a second tap clears it
+    storedOn.clear();
     form.stored_on.value = form.age.value ? "" : usualDay();
     showAges();
   })));
@@ -277,6 +279,66 @@ function openEditor({ item = null, product = null, favorite = null, code = "", h
   else if (!source.name && $("top-photo").hidden) form.elements.name.focus(); // the keyboard would cover the button
 }
 
+// Dates are typed, the calendar is one more button. The date field behind it holds the value.
+const monthFirst = dateText("2027-12-31").startsWith("12"), mark = dateText("2027-12-31")[2];
+
+// The digits in groups: 24.12.2027, or 12.2027 where the second number can only be a year.
+function dateGroups(text) {
+  const digits = text.split(/\D+/).map((part, i, all) => (i < all.length - 1 && part.length === 1 ? `0${part}` : part)).join("");
+  const first = digits.slice(0, 2), second = digits.slice(2, 4), rest = digits.slice(4, 8);
+  return second.length === 2 && Number(second) > (monthFirst ? 31 : 12) ? [first, digits.slice(2, 6)] : [first, second, rest];
+}
+
+// Packages often show only the month. Then its last day counts for the best-before date and its first for storing.
+function readTyped(text, isEnd) {
+  const [first, second, rest] = dateGroups(text), isShort = !rest;
+  if (isShort && !monthFirst && Number(second) <= 12) return "";
+  const [day, month, year] = isShort ? ["", first, second] : monthFirst ? [second, first, rest] : [first, second, rest];
+  if (month.length !== 2 || ![2, 4].includes(year.length)) return "";
+  const full = year.length === 2 ? 2000 + Number(year) : Number(year);
+  const date = new Date(Date.UTC(full, isShort && isEnd ? month : month - 1, isShort ? Number(!isEnd) : day));
+  const isReal = month >= 1 && month <= 12 && full >= 2000 && full < 2100 && (isShort || date.getUTCDate() === Number(day));
+  return isReal ? date.toISOString().slice(0, 10) : "";
+}
+
+function typedDate(id, redraw) {
+  const field = $(id), text = $(`${id}-text`), error = text.parentElement.nextElementSibling;
+  const read = () => readTyped(text.value, id === "f-use-by");
+  // Anything that cannot be read stays as it is.
+  const show = () => {
+    if (field.value) text.value = dateText(field.value);
+    else if (read()) text.value = "";
+    if (field.value || !text.value) error.hidden = true;
+  };
+  text.addEventListener("input", (event) => {
+    const isAtEnd = text.selectionStart === text.value.length;
+    if (isAtEnd && !event.inputType?.startsWith("delete")) {
+      const groups = dateGroups(text.value), next = groups.findIndex((group) => group.length < 2);
+      text.value = groups.slice(0, next < 0 ? 3 : next + 1).join(mark);
+    }
+    field.value = read();
+    error.hidden = true;
+    if (id === "f-use-by") editing.typing = true;
+  });
+  // Redrawing moves what is below, so the tap that left the field has to arrive first.
+  text.addEventListener("change", () => setTimeout(() => {
+    if (document.activeElement === text) return;
+    show();
+    check();
+    redraw();
+  }, 250));
+  field.addEventListener("click", () => { try { field.showPicker(); } catch { /* opens by itself */ } });
+  field.addEventListener("change", () => { text.value = ""; show(); redraw(); });
+  const check = () => {
+    error.hidden = !text.value || Boolean(field.value);
+    error.textContent = error.hidden ? "" : monthFirst ? gettext("This date cannot be read. Type 12/24/27, or 12/27 for the month.") : gettext("This date cannot be read. Type 24.12.27, or 12.27 for the month.");
+    return error.hidden;
+  };
+  return { text, check, show: () => { if (document.activeElement !== text) show(); }, clear: () => { field.value = text.value = ""; error.hidden = true; } };
+}
+const useBy = typedDate("f-use-by", () => drawDate());
+const storedOn = typedDate("f-stored", () => { $("editor-form").elements.age.value = ""; showAges(); });
+
 // For homemade and frozen food the day of storing counts, unless somebody wants to be asked there too.
 function asksDate() {
   const { item, code, label, area } = editing, wish = memory.get("ask-date");
@@ -291,8 +353,9 @@ function drawDate() {
   const left = state.claude.enabled && state.claude.left, open = !field.value && !undated;
   $("date-box").classList.toggle("signal", isUrgent);
   $("date-state").textContent = field.value ? "" : undated ? gettext("without a date") : asksDate() ? gettext("still missing") : gettext("optional");
-  field.hidden = !field.value && !typing;
-  $("date-type").hidden = !field.hidden;
+  useBy.show();
+  $("date-field").hidden = !field.value && !typing;
+  $("date-type").hidden = !$("date-field").hidden;
   $("date-read").hidden = !left || Boolean(field.value) || Boolean(editing.looking);
   $("date-none").hidden = !asksDate() || Boolean(field.value);
   $("date-none").textContent = isUrgent ? gettext("Store without a date") : gettext("Without");
@@ -323,6 +386,12 @@ async function save() {
     form.elements.quantity.focus();
     return;
   }
+  const unclear = [useBy, storedOn].find((entry) => !entry.check());
+  if (unclear) {
+    if (unclear === storedOn) $("stored-box").closest("details")?.setAttribute("open", "");
+    unclear.text.focus();
+    return;
+  }
   if (needsAge() && !data.age && !data.stored_on) {
     $("editor-error").textContent = gettext("Please tap the age or enter a date.");
     $("age-box").scrollIntoView({ block: "center" });
@@ -332,7 +401,7 @@ async function save() {
     editing.urgent = true;
     drawDate();
     $("date-box").scrollIntoView({ block: "center" });
-    $("date-type").focus({ preventScroll: true });
+    ($("date-type").hidden ? useBy.text : $("date-type")).focus({ preventScroll: true });
     return;
   }
   if (label === "scan") { // the label comes last and saves without another tap
@@ -369,26 +438,23 @@ async function save() {
 
 $("editor-form").onsubmit = (event) => { event.preventDefault(); save(); };
 $("date-type").onclick = () => {
-  const field = $("f-use-by");
   Object.assign(editing, { typing: true, undated: false });
   drawDate();
-  field.focus();
-  try { field.showPicker(); } catch { /* older browsers */ }
+  useBy.text.focus();
 };
 $("date-read").onclick = () => openShoot(["date"]);
 $("date-none").onclick = () => {
   const isUrgent = $("date-box").classList.contains("signal");
   Object.assign(editing, { undated: !editing.undated, typing: false });
+  useBy.clear();
   drawDate();
   if (isUrgent) save();
 };
-$("f-use-by").addEventListener("change", drawDate);
 $("product-name").onclick = editName;
 $("f-name").addEventListener("input", () => { editing.naming = true; offerClaude(); });
 for (const key of ["brand", "category"]) $("editor-form").elements[key].addEventListener("input", drawName);
 $("editor-form").elements.shelf.oninput = fitEditor;
 $("age-ask").onclick = () => { askAge = true; showAges(); $("stored-box").scrollIntoView({ block: "center" }); };
-$("f-stored").onchange = () => { $("editor-form").elements.age.value = ""; showAges(); };
 $("editor-favorite").onclick = async () => {
   const { item, favorite } = editing, old = favorite || favoriteOf(item);
   try {
@@ -680,7 +746,7 @@ const sayDate = (...parts) => { $("date-note").hidden = false; $("date-note").re
 // The date is filled in, but only saved with the rest of the form. Nothing typed in is replaced.
 function foundDate(date, before) {
   const field = $("f-use-by");
-  if (field.value !== before || (before && before !== date)) sayDate(fill(gettext("In the photo it says %(date)s."), { date: dateText(date) }));
+  if (field.value !== before || (!before && useBy.text.value) || (before && before !== date)) sayDate(fill(gettext("In the photo it says %(date)s."), { date: dateText(date) }));
   else {
     field.value = date;
     drawDate();

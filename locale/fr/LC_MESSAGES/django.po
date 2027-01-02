@@ -2,7 +2,7 @@
 msgid ""
 msgstr ""
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2027-01-02 12:18+0100\n"
+"POT-Creation-Date: 2027-01-02 12:54+0100\n"
 "Language: fr\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -62,7 +62,8 @@ msgid "This Claude model is not available for the key."
 msgstr "Ce modèle Claude n’est pas disponible pour cette clé."
 
 #: assistant/claude.py:73
-msgid "Claude refused the request. Is there credit left in the Claude Console?"
+msgid ""
+"Claude refused the request. Is there credit left in the Claude Console?"
 msgstr ""
 "Claude a refusé la demande. Reste-t-il du crédit dans la Claude Console ?"
 
@@ -366,11 +367,11 @@ msgstr "Compléter les informations"
 #: assistant/templates/assistant/details.html:11
 msgid ""
 "The AI looks at everything in stock where brand, category or tags are "
-"missing, and adds them. What is already there stays. The app keeps a copy of "
-"the database first."
+"missing, and adds them. What is already there stays. The app keeps a copy of"
+" the database first."
 msgstr ""
-"L’IA examine tout ce qui est en stock sans marque, catégorie ou mots-clés et "
-"complète ces informations. Ce qui existe déjà est conservé. L’application "
+"L’IA examine tout ce qui est en stock sans marque, catégorie ou mots-clés et"
+" complète ces informations. Ce qui existe déjà est conservé. L’application "
 "fait d’abord une copie de la base de données."
 
 #: assistant/templates/assistant/details.html:12
@@ -398,8 +399,8 @@ msgid ""
 "Only what you accept is changed. Remove the tick where the current value "
 "should stay."
 msgstr ""
-"Seul ce que vous acceptez est modifié. Décochez ce qui doit garder sa valeur "
-"actuelle."
+"Seul ce que vous acceptez est modifié. Décochez ce qui doit garder sa valeur"
+" actuelle."
 
 #: assistant/templates/assistant/details.html:19
 msgid "Keep everything as it is"
@@ -429,8 +430,8 @@ msgstr "Vérifier à nouveau"
 
 #: assistant/templates/assistant/details.html:25
 msgid ""
-"The AI looks at everything once more, complete entries too. Empty fields are "
-"filled. Where the AI sees something differently, you get a proposal."
+"The AI looks at everything once more, complete entries too. Empty fields are"
+" filled. Where the AI sees something differently, you get a proposal."
 msgstr ""
 "L’IA réexamine tout, même les entrées complètes. Les champs vides sont "
 "remplis. Si elle voit les choses autrement, vous recevez une proposition."
@@ -520,7 +521,8 @@ msgstr ""
 
 #: assistant/templates/assistant/key.html:18
 msgid "Until a new key works, the current one stays."
-msgstr "La clé actuelle reste en place tant qu’une nouvelle ne fonctionne pas."
+msgstr ""
+"La clé actuelle reste en place tant qu’une nouvelle ne fonctionne pas."
 
 #: assistant/templates/assistant/key.html:19
 msgid "Check and save"
@@ -701,9 +703,9 @@ msgstr "IA"
 
 #: assistant/templates/assistant/settings.html:5
 msgid ""
-"An AI recognises products in photos, adds brand, category and tags, suggests "
-"recipes and draws symbols. Everything else works without it. Choose who does "
-"this for you:"
+"An AI recognises products in photos, adds brand, category and tags, suggests"
+" recipes and draws symbols. Everything else works without it. Choose who "
+"does this for you:"
 msgstr ""
 "Une IA reconnaît les produits en photo, ajoute la marque, la catégorie et "
 "les mots-clés, propose des recettes et dessine des symboles. Tout le reste "
@@ -980,8 +982,8 @@ msgid ""
 "They get it on the same day as you, or on Fridays if you do not get it. "
 "Everyone can choose another day or switch it off."
 msgstr ""
-"Ils le reçoivent le même jour que vous, ou le vendredi si vous ne le recevez "
-"pas. Chacun peut choisir un autre jour ou le désactiver."
+"Ils le reçoivent le même jour que vous, ou le vendredi si vous ne le recevez"
+" pas. Chacun peut choisir un autre jour ou le désactiver."
 
 #: household/forms.py:269 household/models.py:74 household/models.py:284
 #: log/texts.py:158 stock/export.py:27 stock/models.py:63 stock/models.py:103
@@ -1010,23 +1012,19 @@ msgstr "Nouveau mot de passe pour StockMyFood"
 msgid ""
 "Hello %(name)s,\n"
 "\n"
-"with this link you choose a new password for StockMyFood. It is valid for 24 "
-"hours and works once:\n"
+"with this link you choose a new password for StockMyFood. It is valid for 24 hours and works once:\n"
 "\n"
 "%(link)s\n"
 "\n"
-"If you did not ask for it, you can ignore this email. Your password stays as "
-"it is."
+"If you did not ask for it, you can ignore this email. Your password stays as it is."
 msgstr ""
 "Bonjour %(name)s,\n"
 "\n"
-"ce lien vous permet de choisir un nouveau mot de passe pour StockMyFood. Il "
-"est valable 24 heures et ne fonctionne qu’une fois :\n"
+"ce lien vous permet de choisir un nouveau mot de passe pour StockMyFood. Il est valable 24 heures et ne fonctionne qu’une fois :\n"
 "\n"
 "%(link)s\n"
 "\n"
-"Si vous n’avez rien demandé, ignorez cet e-mail. Votre mot de passe reste "
-"inchangé."
+"Si vous n’avez rien demandé, ignorez cet e-mail. Votre mot de passe reste inchangé."
 
 #: household/mail.py:55
 #, python-format
@@ -1042,8 +1040,7 @@ msgid ""
 "\n"
 "%(code)s\n"
 "\n"
-"It is valid for 10 minutes. If you are not logging in right now, somebody "
-"knows your password. Then choose a new one."
+"It is valid for 10 minutes. If you are not logging in right now, somebody knows your password. Then choose a new one."
 msgstr ""
 "Bonjour %(name)s,\n"
 "\n"
@@ -1051,8 +1048,7 @@ msgstr ""
 "\n"
 "%(code)s\n"
 "\n"
-"Il est valable 10 minutes. Si vous n’êtes pas en train de vous connecter, "
-"quelqu’un connaît votre mot de passe. Choisissez-en alors un nouveau."
+"Il est valable 10 minutes. Si vous n’êtes pas en train de vous connecter, quelqu’un connaît votre mot de passe. Choisissez-en alors un nouveau."
 
 #: household/mail.py:76
 #, python-format
@@ -1076,8 +1072,7 @@ msgid ""
 "\n"
 "To your stock: %(link)s\n"
 "\n"
-"You get this email because the weekly reminder is switched on for you. "
-"Switch it off: %(off)s"
+"You get this email because the weekly reminder is switched on for you. Switch it off: %(off)s"
 msgstr ""
 "Bonjour %(name)s,\n"
 "\n"
@@ -1087,8 +1082,7 @@ msgstr ""
 "\n"
 "Vers votre stock : %(link)s\n"
 "\n"
-"Vous recevez cet e-mail parce que le rappel hebdomadaire est activé pour "
-"vous. Le désactiver : %(off)s"
+"Vous recevez cet e-mail parce que le rappel hebdomadaire est activé pour vous. Le désactiver : %(off)s"
 
 #: household/models.py:41
 msgid "Owner"
@@ -1158,8 +1152,8 @@ msgstr "Le lien est incorrect ou n’est plus valable."
 
 #: household/templates/household/access_key.html:4
 msgid ""
-"In Home Assistant, open “Settings”, “Devices & services”, “Add integration”, "
-"choose StockMyFood and enter these two lines. The key is only shown now."
+"In Home Assistant, open “Settings”, “Devices & services”, “Add integration”,"
+" choose StockMyFood and enter these two lines. The key is only shown now."
 msgstr ""
 "Dans Home Assistant, ouvrez « Paramètres », « Appareils et services », « "
 "Ajouter une intégration », choisissez StockMyFood et saisissez ces deux "
@@ -1336,8 +1330,8 @@ msgstr "Cette invitation n’est plus valable"
 msgid ""
 "It was already used, withdrawn or is older than 7 days. Ask for a new link."
 msgstr ""
-"Elle a déjà été utilisée, a été retirée ou date de plus de 7 jours. Demandez "
-"un nouveau lien."
+"Elle a déjà été utilisée, a été retirée ou date de plus de 7 jours. Demandez"
+" un nouveau lien."
 
 #: household/templates/household/invitation_invalid.html:4
 #: household/templates/household/login.html:2
@@ -1560,8 +1554,8 @@ msgstr "Se déconnecter"
 
 #: household/templates/household/manage_account.html:10
 msgid ""
-"This account protects the administration. After logging out, it asks for the "
-"password again."
+"This account protects the administration. After logging out, it asks for the"
+" password again."
 msgstr ""
 "Ce compte protège l’administration. Après la déconnexion, elle redemande le "
 "mot de passe."
@@ -1777,7 +1771,8 @@ msgstr "Retirer du foyer"
 #: household/templates/household/member_remove.html:3
 #, python-format
 msgid ""
-"%(name)s loses access right away and the account is deleted. The stock stays."
+"%(name)s loses access right away and the account is deleted. The stock "
+"stays."
 msgstr ""
 "%(name)s perd l’accès immédiatement et le compte est supprimé. Le stock est "
 "conservé."
@@ -1787,8 +1782,8 @@ msgid "Remove"
 msgstr "Retirer"
 
 #: household/templates/household/member_remove.html:5
-#: stock/templates/stock/home.html:78 stock/templates/stock/home.html:130
-#: stock/templates/stock/home.html:148 stock/templates/stock/shopping.html:30
+#: stock/templates/stock/home.html:78 stock/templates/stock/home.html:132
+#: stock/templates/stock/home.html:150 stock/templates/stock/shopping.html:30
 msgid "Cancel"
 msgstr "Annuler"
 
@@ -1803,7 +1798,8 @@ msgstr "Plus"
 msgid "Shopping list"
 msgstr "Liste de courses"
 
-#: household/templates/household/more.html:7 stock/templates/stock/home.html:90
+#: household/templates/household/more.html:7
+#: stock/templates/stock/home.html:90
 msgid "Move"
 msgstr "Déplacer"
 
@@ -1907,12 +1903,13 @@ msgstr "Ce lien n’est plus valable"
 #: household/templates/household/password_reset.html:4
 msgid "It was already used or is older than 24 hours. Ask for a new link."
 msgstr ""
-"Il a déjà été utilisé ou date de plus de 24 heures. Demandez un nouveau lien."
+"Il a déjà été utilisé ou date de plus de 24 heures. Demandez un nouveau "
+"lien."
 
 #: household/templates/household/phone_app.html:4
 msgid ""
-"StockMyFood gets its own symbol on the home screen and opens in full screen. "
-"There is nothing to download from a store."
+"StockMyFood gets its own symbol on the home screen and opens in full screen."
+" There is nothing to download from a store."
 msgstr ""
 "StockMyFood obtient sa propre icône sur l’écran d’accueil et s’ouvre en "
 "plein écran. Il n’y a rien à télécharger depuis un store."
@@ -1931,7 +1928,8 @@ msgstr ""
 
 #: household/templates/household/phone_app.html:8
 msgid ""
-"Choose “Add to Home Screen”. You may have to scroll down or tap “More” first."
+"Choose “Add to Home Screen”. You may have to scroll down or tap “More” "
+"first."
 msgstr ""
 "Choisissez « Sur l’écran d’accueil ». Il faut parfois faire défiler ou "
 "toucher d’abord « Plus »."
@@ -1945,8 +1943,8 @@ msgstr ""
 #: household/templates/household/phone_app.html:10
 msgid "The new app does not know you yet, so you log in once more."
 msgstr ""
-"La nouvelle application ne vous connaît pas encore, vous vous connectez donc "
-"une nouvelle fois."
+"La nouvelle application ne vous connaît pas encore, vous vous connectez donc"
+" une nouvelle fois."
 
 #: household/templates/household/phone_app.html:12
 msgid "Open this page in Chrome and tap the three dots."
@@ -1995,8 +1993,8 @@ msgstr "Rappel"
 #: household/templates/household/reminder.html:4
 #, python-format
 msgid ""
-"Once a week you get a short email to %(email)s with everything that runs out "
-"soon or has been frozen for too long. It comes in the morning, and only if "
+"Once a week you get a short email to %(email)s with everything that runs out"
+" soon or has been frozen for too long. It comes in the morning, and only if "
 "there is something to use up."
 msgstr ""
 "Une fois par semaine, vous recevez un court e-mail à l’adresse %(email)s "
@@ -2046,8 +2044,8 @@ msgid ""
 "Send this link to %(name)s. It works once, for 24 hours, and lets them "
 "choose a new password."
 msgstr ""
-"Envoyez ce lien à %(name)s. Il fonctionne une seule fois, pendant 24 heures, "
-"et permet de choisir un nouveau mot de passe."
+"Envoyez ce lien à %(name)s. Il fonctionne une seule fois, pendant 24 heures,"
+" et permet de choisir un nouveau mot de passe."
 
 #: household/templates/household/roles.html:1
 msgid ""
@@ -2075,8 +2073,8 @@ msgstr "Pas encore configuré"
 
 #: household/templates/household/setup_needed.html:3
 msgid ""
-"Please open the setup link. The server shows it when it starts, or with this "
-"command:"
+"Please open the setup link. The server shows it when it starts, or with this"
+" command:"
 msgstr ""
 "Ouvrez le lien de configuration. Le serveur l’affiche au démarrage, ou avec "
 "cette commande :"
@@ -2201,7 +2199,8 @@ msgid "Settings"
 msgstr "Réglages"
 
 #: log/templates/log/log.html:4
-msgid "Nothing is recorded at the moment. You can change this in the settings."
+msgid ""
+"Nothing is recorded at the moment. You can change this in the settings."
 msgstr ""
 "Rien n’est enregistré pour le moment. Vous pouvez le changer dans les "
 "réglages."
@@ -2794,12 +2793,12 @@ msgid "Amount"
 msgstr "Quantité"
 
 #: log/texts.py:159 stock/export.py:28 stock/forms.py:160
-#: stock/templates/stock/home.html:66 stock/templates/stock/home.html:118
+#: stock/templates/stock/home.html:66 stock/templates/stock/home.html:120
 msgid "Brand"
 msgstr "Marque"
 
 #: log/texts.py:160 stock/export.py:29 stock/templates/stock/home.html:67
-#: stock/templates/stock/home.html:119
+#: stock/templates/stock/home.html:121
 msgid "Category"
 msgstr "Catégorie"
 
@@ -2822,7 +2821,7 @@ msgid "Tags"
 msgstr "Mots-clés"
 
 #: log/texts.py:165 stock/export.py:38 stock/templates/stock/home.html:69
-#: stock/templates/stock/home.html:121
+#: stock/templates/stock/home.html:123
 msgid "Note"
 msgstr "Note"
 
@@ -2896,7 +2895,7 @@ msgid "Unit"
 msgstr "Unité"
 
 #: stock/export.py:33 stock/templates/stock/home.html:16
-#: stock/templates/stock/home.html:36 stock/templates/stock/home.html:101
+#: stock/templates/stock/home.html:36 stock/templates/stock/home.html:102
 #: stock/templates/stock/review.html:6
 msgid "Storage place"
 msgstr "Emplacement"
@@ -2950,7 +2949,8 @@ msgstr "Réimprimer à partir du numéro (facultatif)"
 #: stock/forms.py:86
 msgid "Leave this empty for new numbers. No number is ever given out twice."
 msgstr ""
-"Laissez vide pour de nouveaux numéros. Aucun numéro n’est attribué deux fois."
+"Laissez vide pour de nouveaux numéros. Aucun numéro n’est attribué deux "
+"fois."
 
 #: stock/forms.py:99
 msgid "Please choose at least one compartment."
@@ -3001,7 +3001,8 @@ msgid "Language on the package"
 msgstr "Langue de l’emballage"
 
 #: stock/forms.py:169
-msgid "Send the photo too. I took it myself, and anyone may use it (CC BY-SA)."
+msgid ""
+"Send the photo too. I took it myself, and anyone may use it (CC BY-SA)."
 msgstr ""
 "Envoyer aussi la photo. Je l’ai prise moi-même et tout le monde peut "
 "l’utiliser (CC BY-SA)."
@@ -3163,7 +3164,8 @@ msgid "Point out after"
 msgstr "Signaler après"
 
 #: stock/models.py:68
-msgid "Frozen: months in storage. Otherwise: days before the best-before date."
+msgid ""
+"Frozen: months in storage. Otherwise: days before the best-before date."
 msgstr "Congelé : mois de conservation. Sinon : jours avant la date limite."
 
 #: stock/models.py:74
@@ -3522,14 +3524,14 @@ msgstr "Où gardez-vous vos provisions ?"
 
 #: stock/templates/stock/first_areas.html:6
 msgid ""
-"Choose everything you have. You can rename them later, add others and divide "
-"them into compartments."
+"Choose everything you have. You can rename them later, add others and divide"
+" them into compartments."
 msgstr ""
 "Choisissez tout ce que vous avez. Vous pourrez plus tard les renommer, en "
 "ajouter et les diviser en compartiments."
 
-#: stock/templates/stock/first_areas.html:10 stock/templates/stock/home.html:50
-#: stock/templates/stock/tutorial.html:5
+#: stock/templates/stock/first_areas.html:10
+#: stock/templates/stock/home.html:50 stock/templates/stock/tutorial.html:5
 msgid "Next"
 msgstr "Suivant"
 
@@ -3617,12 +3619,12 @@ msgstr "Affichage et filtres"
 msgid "Choose storage places"
 msgstr "Choisir les emplacements"
 
-#: stock/templates/stock/home.html:35 stock/templates/stock/home.html:100
+#: stock/templates/stock/home.html:35 stock/templates/stock/home.html:101
 msgid "Change"
 msgstr "Modifier"
 
-#: stock/templates/stock/home.html:37 stock/templates/stock/home.html:102
-#: stock/templates/stock/home.html:155
+#: stock/templates/stock/home.html:37 stock/templates/stock/home.html:103
+#: stock/templates/stock/home.html:157
 msgid "Compartment (optional)"
 msgstr "Compartiment (facultatif)"
 
@@ -3630,7 +3632,7 @@ msgstr "Compartiment (facultatif)"
 msgid "Turn the frame"
 msgstr "Tourner le cadre"
 
-#: stock/templates/stock/home.html:41 stock/templates/stock/home.html:132
+#: stock/templates/stock/home.html:41 stock/templates/stock/home.html:134
 msgid "Light"
 msgstr "Lumière"
 
@@ -3643,7 +3645,7 @@ msgid "Save without a label"
 msgstr "Enregistrer sans étiquette"
 
 #: stock/templates/stock/home.html:45 stock/templates/stock/home.html:88
-#: stock/templates/stock/home.html:113 stock/templates/stock/home.html:130
+#: stock/templates/stock/home.html:115 stock/templates/stock/home.html:132
 msgid "Photo with AI"
 msgstr "Photo avec l’IA"
 
@@ -3655,7 +3657,7 @@ msgstr "Sans code-barres"
 msgid "Favorites"
 msgstr "Favoris"
 
-#: stock/templates/stock/home.html:49 stock/templates/stock/home.html:138
+#: stock/templates/stock/home.html:49 stock/templates/stock/home.html:140
 msgid "Type it in"
 msgstr "Saisir soi-même"
 
@@ -3738,12 +3740,12 @@ msgstr ""
 msgid "Enlarge the picture"
 msgstr "Agrandir la photo"
 
-#: stock/templates/stock/home.html:80 stock/templates/stock/home.html:162
+#: stock/templates/stock/home.html:80 stock/templates/stock/home.html:164
 #: stock/templates/stock/share.html:8
 msgid "Picture of the product"
 msgstr "Image du produit"
 
-#: stock/templates/stock/home.html:81 stock/templates/stock/home.html:135
+#: stock/templates/stock/home.html:81 stock/templates/stock/home.html:137
 msgid "Take a photo"
 msgstr "Prendre une photo"
 
@@ -3759,47 +3761,55 @@ msgstr "Configurer une IA"
 msgid "Take a part"
 msgstr "Prendre une partie"
 
-#: stock/templates/stock/home.html:92 stock/templates/stock/home.html:152
+#: stock/templates/stock/home.html:92 stock/templates/stock/home.html:154
 msgid "Less"
 msgstr "Moins"
 
-#: stock/templates/stock/home.html:92 stock/templates/stock/home.html:152
+#: stock/templates/stock/home.html:92 stock/templates/stock/home.html:154
 msgid "More of it"
 msgstr "Plus"
 
-#: stock/templates/stock/home.html:98 stock/templates/stock/home.html:136
+#: stock/templates/stock/home.html:97 stock/templates/stock/home.html:112
+msgid "MM/DD/YYYY"
+msgstr "JJ/MM/AAAA"
+
+#: stock/templates/stock/home.html:97 stock/templates/stock/home.html:112
+msgid "Calendar"
+msgstr "Calendrier"
+
+#: stock/templates/stock/home.html:99 stock/templates/stock/home.html:138
 msgid "Date"
 msgstr "Date"
 
-#: stock/templates/stock/home.html:98
+#: stock/templates/stock/home.html:99
 msgid "Photo"
 msgstr "Photo"
 
-#: stock/templates/stock/home.html:98
+#: stock/templates/stock/home.html:99
 msgid "Without"
 msgstr "Sans"
 
-#: stock/templates/stock/home.html:104
+#: stock/templates/stock/home.html:105
 msgid "New compartment"
 msgstr "Nouveau compartiment"
 
-#: stock/templates/stock/home.html:104
+#: stock/templates/stock/home.html:105
 msgid "Or type a new one"
 msgstr "Ou saisissez-en un nouveau"
 
-#: stock/templates/stock/home.html:105
+#: stock/templates/stock/home.html:106
 msgid "Own label"
 msgstr "Étiquette"
 
-#: stock/templates/stock/home.html:106
+#: stock/templates/stock/home.html:107
 msgid "None"
 msgstr "Aucune"
 
-#: stock/templates/stock/home.html:106
+#: stock/templates/stock/home.html:107
 msgid "Scan a label"
 msgstr "Scanner une étiquette"
 
-#: stock/templates/stock/home.html:107
+#: stock/templates/stock/home.html:108
 msgid ""
 "Print the labels beforehand, under “More”, “Management and settings”, "
 "“Storage places and labels”."
@@ -3807,27 +3817,27 @@ msgstr ""
 "Imprimez les étiquettes à l’avance, sous « Plus », « Gestion et réglages », "
 "« Emplacements et étiquettes »."
 
-#: stock/templates/stock/home.html:108
+#: stock/templates/stock/home.html:109
 msgid "More details"
 msgstr "Plus d’informations"
 
-#: stock/templates/stock/home.html:112
+#: stock/templates/stock/home.html:114
 msgid "Only roughly known"
 msgstr "Connue seulement à peu près"
 
-#: stock/templates/stock/home.html:114
+#: stock/templates/stock/home.html:116
 msgid "Other photo"
 msgstr "Autre photo"
 
-#: stock/templates/stock/home.html:115
+#: stock/templates/stock/home.html:117
 msgid "Remove photo"
 msgstr "Supprimer la photo"
 
-#: stock/templates/stock/home.html:116
+#: stock/templates/stock/home.html:118
 msgid "Always keep at least"
 msgstr "Toujours garder au moins"
 
-#: stock/templates/stock/home.html:117
+#: stock/templates/stock/home.html:119
 msgid ""
 "If there is less in all storage places together, it appears on the shopping "
 "list. Empty means never."
@@ -3835,39 +3845,39 @@ msgstr ""
 "S’il en reste moins dans tous les emplacements réunis, le produit apparaît "
 "sur la liste de courses. Vide signifie jamais."
 
-#: stock/templates/stock/home.html:120
+#: stock/templates/stock/home.html:122
 msgid "Tags, separated by commas"
 msgstr "Mots-clés, séparés par des virgules"
 
-#: stock/templates/stock/home.html:124
+#: stock/templates/stock/home.html:126
 msgid "Delete entry"
 msgstr "Supprimer l’entrée"
 
-#: stock/templates/stock/home.html:133
+#: stock/templates/stock/home.html:135
 msgid "Front"
 msgstr "Devant"
 
-#: stock/templates/stock/home.html:134
+#: stock/templates/stock/home.html:136
 msgid "Take the photo"
 msgstr "Prendre la photo"
 
-#: stock/templates/stock/home.html:138
+#: stock/templates/stock/home.html:140
 msgid "No photo of the date"
 msgstr "Sans photo de la date"
 
-#: stock/templates/stock/home.html:142 stock/templates/stock/home.html:161
+#: stock/templates/stock/home.html:144 stock/templates/stock/home.html:163
 msgid "Close"
 msgstr "Fermer"
 
-#: stock/templates/stock/home.html:153
+#: stock/templates/stock/home.html:155
 msgid "Throw away"
 msgstr "Jeter"
 
-#: stock/templates/stock/home.html:154
+#: stock/templates/stock/home.html:156
 msgid "Where to?"
 msgstr "Où le mettre ?"
 
-#: stock/templates/stock/home.html:156
+#: stock/templates/stock/home.html:158
 msgid "Scan the compartment code"
 msgstr "Scanner le code du compartiment"
 
@@ -4038,7 +4048,8 @@ msgid ""
 "The photo should show the front of the package, and no people or anything "
 "private."
 msgstr ""
-"La photo doit montrer l’avant de l’emballage, sans personne ni rien de privé."
+"La photo doit montrer l’avant de l’emballage, sans personne ni rien de "
+"privé."
 
 #: stock/templates/stock/share.html:11
 msgid "Do not share this one"
@@ -4073,14 +4084,14 @@ msgid ""
 "Nothing to share at the moment. When you store something Open Food Facts "
 "does not know, it appears here."
 msgstr ""
-"Rien à partager pour le moment. Si vous rangez un produit qu’Open Food Facts "
-"ne connaît pas, il apparaît ici."
+"Rien à partager pour le moment. Si vous rangez un produit qu’Open Food Facts"
+" ne connaît pas, il apparaît ici."
 
 #: stock/templates/stock/share_settings.html:5
 msgid ""
 "Names and pictures of most products come from Open Food Facts, a free "
-"database that people all over the world fill together. If it does not know a "
-"product, you can add it there."
+"database that people all over the world fill together. If it does not know a"
+" product, you can add it there."
 msgstr ""
 "Les noms et photos de la plupart des produits viennent d’Open Food Facts, "
 "une base de données libre remplie par des gens du monde entier. Si un "
@@ -4127,14 +4138,14 @@ msgstr "Désactiver et oublier le compte"
 #, python-format
 msgid ""
 "You need an <a href=\"%(url)s\" target=\"_blank\" rel=\"noopener "
-"noreferrer\">account at Open Food Facts</a>. It is free. The whole household "
-"shares with it, and its user name is visible to everyone beside what is "
+"noreferrer\">account at Open Food Facts</a>. It is free. The whole household"
+" shares with it, and its user name is visible to everyone beside what is "
 "added."
 msgstr ""
 "Il vous faut un <a href=\"%(url)s\" target=\"_blank\" rel=\"noopener "
 "noreferrer\">compte Open Food Facts</a>. Il est gratuit. Tout le foyer "
-"partage avec ce compte, et son nom d’utilisateur est visible par tous à côté "
-"de ce qui est ajouté."
+"partage avec ce compte, et son nom d’utilisateur est visible par tous à côté"
+" de ce qui est ajouté."
 
 #: stock/templates/stock/share_settings.html:14
 msgid "Turn on"
@@ -4182,8 +4193,8 @@ msgstr "Vers les emplacements"
 msgid ""
 "No compartments yet. You do not need any, but they help you find things."
 msgstr ""
-"Pas encore de compartiments. Ils ne sont pas obligatoires, mais ils aident à "
-"retrouver les choses."
+"Pas encore de compartiments. Ils ne sont pas obligatoires, mais ils aident à"
+" retrouver les choses."
 
 #: stock/templates/stock/shelves.html:8
 msgid "Print codes"
@@ -4233,8 +4244,8 @@ msgstr "Toujours en stock"
 
 #: stock/templates/stock/shopping.html:21
 msgid ""
-"Once there is less than the number in the middle, the product is on the list "
-"by itself. At 0 it leaves this overview."
+"Once there is less than the number in the middle, the product is on the list"
+" by itself. At 0 it leaves this overview."
 msgstr ""
 "Dès qu’il y en a moins que le nombre au milieu, le produit est de lui-même "
 "sur la liste. À 0, il quitte cet aperçu."
@@ -4245,9 +4256,9 @@ msgid ""
 "how much you always want to have. Once there is less, it is on the list by "
 "itself."
 msgstr ""
-"Touchez dans votre stock un produit avec code-barres et indiquez sous « Plus "
-"d’informations » la quantité à toujours garder. S’il en reste moins, il est "
-"de lui-même sur la liste."
+"Touchez dans votre stock un produit avec code-barres et indiquez sous « Plus"
+" d’informations » la quantité à toujours garder. S’il en reste moins, il est"
+" de lui-même sur la liste."
 
 #: stock/templates/stock/shopping.html:25
 msgid "Edit entry"
@@ -4280,8 +4291,8 @@ msgstr "Y a-t-il déjà quelque chose au congélateur ?"
 #: stock/templates/stock/survey.html:5
 msgid ""
 "The app is asking for the age whenever something is stored in a freezer. "
-"Once you stop, today’s date counts again. Everything entered so far stays as "
-"it is."
+"Once you stop, today’s date counts again. Everything entered so far stays as"
+" it is."
 msgstr ""
 "L’application demande l’âge à chaque rangement au congélateur. Une fois "
 "l’inventaire terminé, la date du jour compte à nouveau. Tout ce qui est "
@@ -4297,8 +4308,8 @@ msgid ""
 "on, the app asks how old something is, roughly, whenever you store it. This "
 "applies to all phones in the household."
 msgstr ""
-"Le premier inventaire sert à saisir tout ce qui est déjà congelé. Tant qu’il "
-"est en cours, l’application demande l’âge approximatif à chaque rangement. "
+"Le premier inventaire sert à saisir tout ce qui est déjà congelé. Tant qu’il"
+" est en cours, l’application demande l’âge approximatif à chaque rangement. "
 "Cela vaut pour tous les téléphones du foyer."
 
 #: stock/templates/stock/survey.html:8
@@ -4341,8 +4352,8 @@ msgstr ""
 
 #: stock/templates/stock/tutorial.html:10
 msgid ""
-"Compartments have codes of their own. Scan one while storing, and everything "
-"after it goes in there."
+"Compartments have codes of their own. Scan one while storing, and everything"
+" after it goes in there."
 msgstr ""
 "Les compartiments ont leurs propres codes. Scannez-en un pendant le "
 "rangement, et tout ce qui suit y sera rangé."

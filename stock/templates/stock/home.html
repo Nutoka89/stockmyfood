@@ -91,10 +91,11 @@
 <div class="part"><label for="f-quantity">{% translate "Amount" %}</label>
 <div class="stepper"><button type="button" data-step="-1" aria-label="{% translate 'Less' %}">−</button><input id="f-quantity" name="quantity" inputmode="decimal" autocomplete="off"><button type="button" data-step="1" aria-label="{% translate 'More of it' %}">+</button>
 <select name="unit" aria-label="{% translate 'Unit' %}">{% for unit in units %}<option value="{{ unit.value }}">{{ unit.label }}</option>{% endfor %}</select></div></div>
-<div class="part" id="date-box"><div class="line"><label for="f-use-by">{% translate "Best before" %}</label><span class="muted" id="date-state"></span></div>
+<div class="part" id="date-box"><div class="line"><label for="f-use-by-text">{% translate "Best before" %}</label><span class="muted" id="date-state"></span></div>
 <p id="date-note" role="status" hidden></p>
 <p id="date-ask" role="alert" hidden></p>
-<input id="f-use-by" name="use_by" type="date" hidden>
+<div id="date-field" hidden><div class="typed"><input id="f-use-by-text" inputmode="numeric" maxlength="10" autocomplete="off" placeholder="{% translate 'MM/DD/YYYY' %}"><span class="button calendar"><svg class="symbol" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6.500h14V20H5ZM5 10.500h14M9 4v4M15 4v4"/></svg><input id="f-use-by" name="use_by" type="date" aria-label="{% translate 'Calendar' %}"></span></div>
+<p class="error" role="alert" hidden></p></div>
 <div class="answers"><button type="button" id="date-type">{% translate "Date" %}</button><button type="button" id="date-read" hidden>{% translate "Photo" %}</button><button type="button" id="date-none">{% translate "Without" %}</button></div></div>
 <div id="stored-front"></div>
 <div class="part" id="place-box"><button type="button" class="place" id="editor-place" aria-expanded="false"><span></span><b>{% translate "Change" %}</b></button>
@@ -108,7 +109,8 @@
 <details class="part"><summary>{% translate "More details" %}</summary>
 <div id="stored-back"><div class="field" id="stored-box"><div id="age-box" hidden><strong id="age-title"></strong>
 <div class="chips" id="ages" role="group" aria-labelledby="age-title"></div></div>
-<label for="f-stored" id="stored-label"></label><input id="f-stored" name="stored_on" type="date"><input name="age" type="hidden">
+<label for="f-stored-text" id="stored-label"></label><div class="typed"><input id="f-stored-text" inputmode="numeric" maxlength="10" autocomplete="off" placeholder="{% translate 'MM/DD/YYYY' %}"><span class="button calendar"><svg class="symbol" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6.500h14V20H5ZM5 10.500h14M9 4v4M15 4v4"/></svg><input id="f-stored" name="stored_on" type="date" aria-label="{% translate 'Calendar' %}"></span></div>
+<p class="error" role="alert" hidden></p><input name="age" type="hidden">
 <button type="button" class="plain" id="age-ask">{% translate "Only roughly known" %}</button></div></div>
 <div class="photos" id="photos"><button type="button" id="claude-photo" hidden>{% translate "Photo with AI" %}</button>
 <button type="button" id="photo-other">{% translate "Other photo" %}</button>
