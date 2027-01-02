@@ -84,6 +84,7 @@ async function api(name, data) {
 const chosen = new Map([["ask-date", "never"]]); // the guide does not know that question
 memory.get = (key) => chosen.get(key) ?? null;
 memory.set = (key, value) => chosen.set(key, String(value));
+Object.assign(visit, memory);
 page.images = "";
 
 // ---------- In place of the camera ----------

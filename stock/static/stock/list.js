@@ -39,8 +39,8 @@ function picture(item) {
 // The list, the scanner and the form for new things all start at the place used last on this device.
 let storeArea = Number(memory.get("store")) || 0;
 let soonOnly = false;
-// The list can also show everything. Storing then still starts at the place used last.
-let everything = memory.get("list") ? memory.get("list") === "all" : !storeArea;
+// The app always opens with everything. Storing still starts at the place used last.
+let everything = visit.get("list") !== "area";
 const ALL = { id: 0, lines: ["M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"] };
 
 function setStoreArea(id) {
@@ -61,11 +61,21 @@ function resetFilters() {
 function showList(id) {
   if (everything === !id && (!id || storeArea === id)) return;
   everything = !id;
-  memory.set("list", id ? "area" : "all");
+  visit.set("list", id ? "area" : "all");
   resetFilters();
   if (id && storeArea !== id) setStoreArea(id);
   else render();
 }
+
+// On a phone the app often only sleeps. After a while, coming back counts as opening it again.
+let leftAt = 0;
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) leftAt = Date.now();
+  else if (leftAt && Date.now() - leftAt > 10 * 60000 && !document.querySelector("dialog[open]")) {
+    $("search").value = "";
+    showList(0);
+  }
+});
 
 function areaTabs(box, chosen, choose, first = []) {
   const tabs = [...first, ...state.areas], n = tabs.length;

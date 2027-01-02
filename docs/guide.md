@@ -6,7 +6,7 @@ Installation and settings of the server are in [install.md](install.md).
 
 ## The list
 
-Choose the storage place at the top, or “Everything” for one list of all places. It names the place of each entry and searches them all. “Use first” shows only what should go soon, the most urgent on top. The search knows other words for the same thing (“shrimp” also finds prawns) and names matches in other storage places.
+Choose the storage place at the top, or “Everything” for one list of all places. It names the place of each entry and searches them all. The app always opens with “Everything”. “Use first” shows only what should go soon, the most urgent on top. The search knows other words for the same thing (“shrimp” also finds prawns) and names matches in other storage places.
 
 - Tap an entry to see and change all its details.
 - Tap the amount or swipe the entry a little to the left, and the button for taking out appears. A long swipe takes out at once. “Undo” puts it back.

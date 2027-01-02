@@ -6,7 +6,7 @@ Die Installation und die Einstellungen des Servers stehen in [install.de.md](ins
 
 ## Übersicht
 
-Oben wählst du den Lagerort oder „Alles“ für eine Liste über alle Lagerorte. Dort steht bei jedem Eintrag, wo er liegt, und die Suche geht über alles. „Zuerst verbrauchen“ zeigt nur, was bald wegmuss, das Dringendste oben. Die Suche beachtet Umlaute und andere Wörter für dasselbe („Möhren“ findet auch Karotten) und nennt Treffer an anderen Lagerorten.
+Oben wählst du den Lagerort oder „Alles“ für eine Liste über alle Lagerorte. Dort steht bei jedem Eintrag, wo er liegt, und die Suche geht über alles. Beim Öffnen zeigt die App immer „Alles“. „Zuerst verbrauchen“ zeigt nur, was bald wegmuss, das Dringendste oben. Die Suche beachtet Umlaute und andere Wörter für dasselbe („Möhren“ findet auch Karotten) und nennt Treffer an anderen Lagerorten.
 
 - Tippst du auf einen Eintrag, siehst und änderst du alle Angaben.
 - Tippst du auf die Menge oder wischst den Eintrag kurz nach links, erscheint der Knopf zum Entnehmen. Weites Wischen entnimmt sofort. „Rückgängig“ legt es zurück.

@@ -50,6 +50,11 @@ const memory = {
   get: (key) => localStorage.getItem(`stockmyfood-${key}`),
   set: (key, value) => localStorage.setItem(`stockmyfood-${key}`, value),
 };
+// Only until the app is closed.
+const visit = {
+  get: (key) => sessionStorage.getItem(`stockmyfood-${key}`),
+  set: (key, value) => sessionStorage.setItem(`stockmyfood-${key}`, value),
+};
 
 let toastTimer;
 // With any number of actions: [text, what to do]
