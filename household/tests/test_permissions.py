@@ -75,6 +75,8 @@ class AccessTest(HouseholdTestCase):
         "api_state",
         "api_shopping",
         "api_shopping_add",
+        "api_shopping_change",
+        "api_shopping_remove",
         "api_shopping_tick",
         "api_scan",
         "api_add",

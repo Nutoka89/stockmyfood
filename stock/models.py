@@ -163,7 +163,11 @@ class Product(Description):
 
 
 class ShoppingEntry(models.Model):
-    """Something to buy that was typed in, or the tick on a product below its minimum."""
+    """Something to buy that was typed in, or the tick on a product below its minimum.
+
+    A tick without a name has been removed from the basket. It hides the product for as long as
+    the tick would have stayed.
+    """
 
     name = models.CharField(max_length=120)
     product = models.OneToOneField(

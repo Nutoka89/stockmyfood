@@ -1,4 +1,4 @@
-{% load i18n amounts %}{% for product in products %}<li><div class="buy"><span class="text"><strong>{{ product.name }}</strong>
+{% load i18n amounts %}{% for product in products %}<li id="minimum-{{ product.code }}"><div class="buy"><span class="text"><strong>{{ product.name }}</strong>
 {% amount product.have product.unit as have %}{% amount product.missing product.unit as missing_amount %}{% if product.missing %}<small><span class="state warn">{% blocktranslate with amount=missing_amount %}buy {{ amount }}{% endblocktranslate %}</span></small>{% endif %}
 <small>{% blocktranslate with amount=have %}{{ amount }} there{% endblocktranslate %}{% if product.brand %} · {{ product.brand }}{% endif %}{% if product.minimum_area %} · {{ product.minimum_area }}{% endif %}</small></span>
 <form method="post">{% csrf_token %}<input type="hidden" name="code" value="{{ product.code }}">

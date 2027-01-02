@@ -14,6 +14,7 @@ from .models import Item, Product, ShoppingEntry, Unit
 from .services import StockError, read_text
 
 MOST = 200  # entries that are typed in
+MOST_AT_ONCE = 1000  # entries to remove, products included
 STAYS = timedelta(days=1)  # so long a ticked entry can still be seen and put back
 
 
@@ -49,14 +50,14 @@ def is_short(code):
 def entries():
     """Everything on the list, with "id", "name" and "done". Products also have what is missing."""
     since = timezone.now() - STAYS
-    typed, ticked = [], set()
+    typed, ticked, hidden = [], set(), set()
     for entry in ShoppingEntry.objects.all():
         if entry.done_at and entry.done_at < since:
             continue
         if entry.product_id is None:
             typed.append({"id": f"e{entry.pk}", "name": entry.name, "done": bool(entry.done_at)})
         else:
-            ticked.add(entry.product_id)
+            (ticked if entry.name else hidden).add(entry.product_id)
     products = [
         {
             "id": f"p{product.code}",
@@ -65,7 +66,7 @@ def entries():
             "product": product,
         }
         for product in rules()
-        if product.missing
+        if product.missing and product.code not in hidden
     ]
     return typed + products
 
@@ -118,15 +119,29 @@ def rename(data):
 
 @transaction.atomic
 def remove(data):
-    """Products below their minimum can only be ticked off, they come back by themselves."""
-    key = str(data.get("id") or "")
-    if key.startswith("p"):
-        return tick({"id": key, "done": True})
-    entry = typed_entry(key)
-    if not entry:
-        return ""
-    entry.delete()
-    return entry.name
+    """Take away everything in "ids" and return the names of what was still there.
+
+    Products below their minimum are only hidden. They come back once the tick has run out or
+    when something was stored and it still is too little.
+    """
+    keys = data.get("ids")
+    if not isinstance(keys, list) or len(keys) > MOST_AT_ONCE:
+        raise StockError(_("This request is incomplete. Please reload the page."))
+    clean()
+    names = []
+    for key in map(str, keys):
+        if key.startswith("p"):
+            product = Product.objects.filter(pk=key[1:]).first()
+            if not product or ShoppingEntry.objects.filter(product=product, name="").exists():
+                continue
+            ShoppingEntry.objects.update_or_create(
+                product=product, defaults={"name": "", "done_at": timezone.now()}
+            )
+            names.append(product.name)
+        elif entry := typed_entry(key):
+            entry.delete()
+            names.append(entry.name)
+    return names
 
 
 @transaction.atomic

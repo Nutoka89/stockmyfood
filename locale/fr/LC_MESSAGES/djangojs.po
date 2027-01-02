@@ -2,7 +2,7 @@
 msgid ""
 msgstr ""
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2027-01-02 11:57+0100\n"
+"POT-Creation-Date: 2027-01-02 12:18+0100\n"
 "Language: fr\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -178,113 +178,113 @@ msgstr "Pas de connexion à l’application."
 msgid "That did not work. Please reload the page."
 msgstr "Cela n’a pas fonctionné. Rechargez la page."
 
-#: stock/static/stock/basics.js:105
+#: stock/static/stock/basics.js:107
 msgid "Compartment %(name)s"
 msgstr "Compartiment %(name)s"
 
-#: stock/static/stock/basics.js:110
+#: stock/static/stock/basics.js:112
 msgid "piece"
 msgid_plural "pieces"
 msgstr[0] "pièce"
 msgstr[1] "pièces"
 
-#: stock/static/stock/basics.js:111
+#: stock/static/stock/basics.js:113
 msgid "bag"
 msgid_plural "bags"
 msgstr[0] "sachet"
 msgstr[1] "sachets"
 
-#: stock/static/stock/basics.js:112
+#: stock/static/stock/basics.js:114
 msgid "pack"
 msgid_plural "packs"
 msgstr[0] "paquet"
 msgstr[1] "paquets"
 
-#: stock/static/stock/basics.js:113
+#: stock/static/stock/basics.js:115
 msgid "portion"
 msgid_plural "portions"
 msgstr[0] "portion"
 msgstr[1] "portions"
 
-#: stock/static/stock/basics.js:114
+#: stock/static/stock/basics.js:116
 msgid "can"
 msgid_plural "cans"
 msgstr[0] "boîte"
 msgstr[1] "boîtes"
 
-#: stock/static/stock/basics.js:115
+#: stock/static/stock/basics.js:117
 msgid "jar"
 msgid_plural "jars"
 msgstr[0] "bocal"
 msgstr[1] "bocaux"
 
-#: stock/static/stock/basics.js:116
+#: stock/static/stock/basics.js:118
 msgid "cup"
 msgid_plural "cups"
 msgstr[0] "pot"
 msgstr[1] "pots"
 
-#: stock/static/stock/basics.js:136
+#: stock/static/stock/basics.js:138
 msgid "%(n)s day"
 msgid_plural "%(n)s days"
 msgstr[0] "%(n)s jour"
 msgstr[1] "%(n)s jours"
 
-#: stock/static/stock/basics.js:138
+#: stock/static/stock/basics.js:140
 msgid "%(n)s week"
 msgid_plural "%(n)s weeks"
 msgstr[0] "%(n)s semaine"
 msgstr[1] "%(n)s semaines"
 
-#: stock/static/stock/basics.js:139
+#: stock/static/stock/basics.js:141
 msgid "%(n)s month"
 msgid_plural "%(n)s months"
 msgstr[0] "%(n)s mois"
 msgstr[1] "%(n)s mois"
 
-#: stock/static/stock/basics.js:140
+#: stock/static/stock/basics.js:142
 msgid "%(n)s year"
 msgid_plural "%(n)s years"
 msgstr[0] "%(n)s an"
 msgstr[1] "%(n)s ans"
 
-#: stock/static/stock/basics.js:148
+#: stock/static/stock/basics.js:150
 msgid "age unknown"
 msgstr "âge inconnu"
 
-#: stock/static/stock/basics.js:150
+#: stock/static/stock/basics.js:152
 msgid "since today"
 msgstr "depuis aujourd’hui"
 
-#: stock/static/stock/basics.js:151
+#: stock/static/stock/basics.js:153
 msgid "for over %(time)s"
 msgstr "depuis plus de %(time)s"
 
-#: stock/static/stock/basics.js:151
+#: stock/static/stock/basics.js:153
 msgid "for about %(time)s"
 msgstr "depuis environ %(time)s"
 
-#: stock/static/stock/basics.js:151
+#: stock/static/stock/basics.js:153
 msgid "for %(time)s"
 msgstr "depuis %(time)s"
 
-#: stock/static/stock/basics.js:158
+#: stock/static/stock/basics.js:160
 msgid "%(n)s day past its date"
 msgid_plural "%(n)s days past its date"
 msgstr[0] "date dépassée de %(n)s jour"
 msgstr[1] "date dépassée de %(n)s jours"
 
-#: stock/static/stock/basics.js:159
+#: stock/static/stock/basics.js:161
 msgid "best before today"
 msgstr "à consommer aujourd’hui"
 
-#: stock/static/stock/basics.js:160
+#: stock/static/stock/basics.js:162
 msgid "%(n)s day left"
 msgid_plural "%(n)s days left"
 msgstr[0] "encore %(n)s jour"
 msgstr[1] "encore %(n)s jours"
 
-#: stock/static/stock/basics.js:161 stock/static/stock/list.js:197
+#: stock/static/stock/basics.js:163 stock/static/stock/list.js:197
 msgid "best before %(date)s"
 msgstr "à consommer avant le %(date)s"
 
@@ -478,6 +478,14 @@ msgid "%(n)s match"
 msgid_plural "%(n)s matches"
 msgstr[0] "%(n)s résultat"
 msgstr[1] "%(n)s résultats"
+
+#: stock/static/stock/shopping.js:36
+msgid "Delete %(name)s"
+msgstr "Supprimer %(name)s"
+
+#: stock/static/stock/shopping.js:39
+msgid "Edit %(name)s"
+msgstr "Modifier %(name)s"
 
 #: stock/static/stock/stock.js:20
 msgid "No connection. This is the stock as of %(time)s, to read only."
@@ -704,8 +712,7 @@ msgstr "La photo n’a pas pu être lue."
 
 #: stock/static/stock/stock.js:528
 msgid "Now the best-before date. It is often on the back or on the lid."
-msgstr ""
-"Maintenant la date. Elle se trouve souvent au dos ou sur le couvercle."
+msgstr "Maintenant la date. Elle se trouve souvent au dos ou sur le couvercle."
 
 #: stock/static/stock/stock.js:528
 msgid "Go close to the best-before date."
@@ -742,8 +749,8 @@ msgstr "L’IA examine la photo…"
 
 #: stock/static/stock/stock.js:623
 msgid ""
-"The AI could not recognise the product in the photo. Enter the name yourself"
-" or try another photo."
+"The AI could not recognise the product in the photo. Enter the name yourself "
+"or try another photo."
 msgstr ""
 "L’IA n’a pas reconnu le produit sur la photo. Saisissez le nom vous-même ou "
 "essayez une autre photo."
@@ -782,8 +789,7 @@ msgstr "Sur la photo, il est écrit %(date)s."
 
 #: stock/static/stock/stock.js:687
 msgid ""
-"Read from the photo: %(date)s. Please compare it with the package, then "
-"save."
+"Read from the photo: %(date)s. Please compare it with the package, then save."
 msgstr ""
 "Lu sur la photo : %(date)s. Comparez avec l’emballage, puis enregistrez."
 
@@ -1054,8 +1060,8 @@ msgstr ""
 #: stock/static/stock/tutorial.js:123
 msgid "Stored. You could scan the next thing right away. Tap “Done”."
 msgstr ""
-"C’est rangé. Vous pourriez scanner tout de suite le produit suivant. Touchez"
-" « Terminé »."
+"C’est rangé. Vous pourriez scanner tout de suite le produit suivant. Touchez "
+"« Terminé »."
 
 #: stock/static/stock/tutorial.js:124
 msgid "This is your list. Tap an entry to see everything about it."
@@ -1094,13 +1100,12 @@ msgid ""
 "the list shows. Try it: choose a compartment under “Show only”."
 msgstr ""
 "Ici, vous filtrez par compartiment ou mot-clé, triez, regroupez et "
-"choisissez les informations affichées dans la liste. Essayez : choisissez un"
-" compartiment sous « Afficher seulement »."
+"choisissez les informations affichées dans la liste. Essayez : choisissez un "
+"compartiment sous « Afficher seulement »."
 
 #: stock/static/stock/tutorial.js:135
 msgid ""
-"The list has changed already. “Reset” brings the usual view back. Tap "
-"“Done”."
+"The list has changed already. “Reset” brings the usual view back. Tap “Done”."
 msgstr ""
 "La liste a déjà changé. « Réinitialiser » rétablit l’affichage habituel. "
 "Touchez « Terminé »."
@@ -1127,8 +1132,8 @@ msgid ""
 "Only what matches the filter is shown now. Tap the filter above the list to "
 "remove it."
 msgstr ""
-"Seul ce qui correspond au filtre est affiché. Touchez le filtre au-dessus de"
-" la liste pour le retirer."
+"Seul ce qui correspond au filtre est affiché. Touchez le filtre au-dessus de "
+"la liste pour le retirer."
 
 #: stock/static/stock/tutorial.js:141
 msgid "That is all you need. Have fun with your stock!"

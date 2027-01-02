@@ -62,7 +62,7 @@ Wer neu ist, findet zwei Wochen lang ein Tutorial über der Vorratsliste, späte
 
 ## Einkaufsliste
 
-Unter „Mehr“, „Einkaufsliste“ schreibst du auf, was du brauchst, und hakst es im Laden ab. Alle im Haushalt haben dieselbe Liste und sehen Änderungen nach wenigen Sekunden. Abgehaktes bleibt noch einen Tag stehen, falls du dich vertippt hast. Reißt im Laden die Verbindung ab, kannst du weiter abhaken. Die App überträgt es, sobald sie wieder Empfang hat.
+Unter „Mehr“, „Einkaufsliste“ schreibst du auf, was du brauchst, und hakst es im Laden ab. Alle im Haushalt haben dieselbe Liste und sehen Änderungen nach wenigen Sekunden. Mit dem Stift änderst oder löschst du einen Eintrag. Abgehaktes bleibt noch einen Tag stehen, falls du dich vertippt hast, du kannst es auch gleich einzeln oder ganz löschen. Reißt im Laden die Verbindung ab, kannst du weiter abhaken. Die App überträgt es, sobald sie wieder Empfang hat.
 
 Produkte mit Barcode können einen Mindestbestand haben. Du legst ihn beim Einlagern oder Bearbeiten unter „Weitere Angaben“ fest. Die App zählt alle Lagerorte zusammen und setzt von selbst auf die Liste, was darunter gefallen ist. Hast du genug nachgekauft und eingelagert, verschwindet es wieder.
 

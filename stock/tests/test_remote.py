@@ -109,6 +109,8 @@ class RemoteTest(StockTestCase):
         self.assertTrue(Product.objects.exists())
         self.assertFalse(self.remote("change", id=entry["id"], done=False)["shopping"][0]["done"])
         self.remote("change", 400, id=entry["id"], name="Other")
+        self.remote("remove", id=entry["id"])
+        self.assertEqual(self.remote("remove", id=entry["id"])["shopping"], [])
 
     def test_log_names_the_device_and_skips_the_asking(self):
         Entry.objects.all().delete()

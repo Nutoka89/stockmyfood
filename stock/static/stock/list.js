@@ -165,7 +165,7 @@ const labelOf = (item) => (item.code.startsWith("GT-") ? item.code : "");
 // With a button of its own, for the choice after scanning.
 // Next to the button for taking out, for what ends up in the bin.
 function wasteButton(item, onclick) {
-  const button = el("button", { type: "button", className: "waste", onclick }, symbol(["M4.5 6.5h15M9 6.5V4h6v2.5M6.5 6.5 7.5 20.5h9l1-14M10 10.5v6M14 10.5v6"]));
+  const button = el("button", { type: "button", className: "waste", onclick }, symbol(BIN));
   button.title = gettext("Throw away");
   button.setAttribute("aria-label", `${gettext("Throw away")}: ${item.name}`);
   return button;

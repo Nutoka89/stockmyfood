@@ -220,6 +220,20 @@ def shopping_tick(request, data):
     return shopping_list()
 
 
+@json_post
+def shopping_change(request, data):
+    if name := shopping.rename(data):
+        note(request, "shopping_changed", name=name)
+    return shopping_list()
+
+
+@json_post
+def shopping_remove(request, data):
+    for name in shopping.remove(data):
+        note(request, "shopping_removed", name=name)
+    return shopping_list()
+
+
 def place(item):
     return {"area": item.area.name, "shelf": item.shelf.name if item.shelf else ""}
 

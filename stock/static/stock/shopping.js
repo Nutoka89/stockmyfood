@@ -1,7 +1,9 @@
 "use strict";
 // The shopping list. Everyone in the household sees the same one, so it keeps asking for news.
 const NEWS_EVERY = 5000; // milliseconds
-let entries = [], drawn = "", busy = false, added = 0;
+let entries = [], drawn = "", busy = false, changes = 0;
+let editing = ""; // id of the entry in the dialog
+const PENCIL = ["M5 19l1-4L16.5 4.5l3 3L9 18l-4 1M14 7l3 3"];
 
 // Ticks wait on this device until the server knows them, for shops without reception.
 let ticks = {};
@@ -15,10 +17,44 @@ function setTick(id, done) {
   sync();
 }
 
-function buyRow({ id, name, details, done }) {
+// What the server has answered counts, not what was asked for before.
+function take(answer) {
+  ({ entries } = answer);
+  changes += 1;
+}
+
+async function remove(ids) {
+  take(await api("shopping/remove", { ids }));
+  for (const id of ids) delete ticks[id];
+  keepTicks();
+  draw();
+}
+
+// Ticked entries are deleted right away, others are edited. What is always in stock has its number below.
+function rowButton({ id, name, done }) {
+  if (done) {
+    const title = fill(gettext("Delete %(name)s"), { name });
+    return el("button", { type: "button", title, ariaLabel: title, onclick: () => remove([id]).catch((error) => toast(error.message)) }, symbol(BIN));
+  }
+  const title = fill(gettext("Edit %(name)s"), { name });
+  if (id.startsWith("p")) return el("a", { className: "button", href: `#minimum-${id.slice(1)}`, title, ariaLabel: title }, symbol(PENCIL));
+  return el("button", { type: "button", title, ariaLabel: title, onclick: () => edit(id, name) }, symbol(PENCIL));
+}
+
+function edit(id, name) {
+  editing = id;
+  $("buy-edit-name").value = name;
+  $("buy-edit-error").textContent = "";
+  openDialog($("buy-edit"));
+  $("buy-edit-name").focus();
+}
+
+function buyRow(entry) {
+  const { id, name, details, done } = entry;
   const box = el("input", { type: "checkbox", checked: done, onchange: () => setTick(id, box.checked) });
-  return el("li", {}, el("label", { className: "tick" }, box,
-    el("span", { className: "text" }, el("strong", { textContent: name }), details ? el("small", { textContent: details }) : null)));
+  return el("li", {}, el("div", { className: "entry-row" }, el("label", { className: "tick" }, box,
+    el("span", { className: "text" }, el("strong", { textContent: name }), details ? el("small", { textContent: details }) : null)),
+  rowButton(entry)));
 }
 
 function draw() {
@@ -36,7 +72,8 @@ function draw() {
 async function passOn() {
   for (const [id, done] of Object.entries(ticks)) {
     try {
-      ({ entries } = await api("shopping/tick", { id, done }));
+      const before = changes, news = await api("shopping/tick", { id, done });
+      if (before === changes) ({ entries } = news);
     } catch (error) {
       if (error.offline) throw error;
       toast(error.message); // refused, so asking again would not help
@@ -56,8 +93,8 @@ async function sync() {
     } catch {
       reached = false; // the list may still be on this device
     }
-    const before = added, news = await api("shopping");
-    if (before === added && (reached || !entries.length)) ({ entries } = news);
+    const before = changes, news = await api("shopping");
+    if (before === changes && (reached || !entries.length)) ({ entries } = news);
     $("buy-offline").hidden = reached && !savedAt;
   } catch (error) {
     if (error.offline) $("buy-offline").hidden = false;
@@ -74,14 +111,35 @@ $("buy-form").onsubmit = async (event) => {
   field.focus();
   if (!name) return;
   try {
-    ({ entries } = await api("shopping/add", { name }));
-    added += 1;
+    take(await api("shopping/add", { name }));
     if (field.value.trim() === name) field.value = "";
     draw();
   } catch (error) {
     $("buy-error").textContent = error.message;
   }
 };
+
+$("buy-edit-form").onsubmit = async (event) => {
+  event.preventDefault();
+  try {
+    take(await api("shopping/change", { id: editing, name: $("buy-edit-name").value.trim() }));
+    draw();
+    closeDialog($("buy-edit"));
+  } catch (error) {
+    $("buy-edit-error").textContent = error.message;
+  }
+};
+$("buy-edit-delete").onclick = async () => {
+  try {
+    await remove([editing]);
+    closeDialog($("buy-edit"));
+  } catch (error) {
+    $("buy-edit-error").textContent = error.message;
+  }
+};
+$("buy-edit-close").onclick = () => closeDialog($("buy-edit"));
+$("buy-clear").onclick = () => remove(entries.filter((entry) => ticks[entry.id] ?? entry.done).map((entry) => entry.id))
+  .catch((error) => toast(error.message));
 
 setInterval(() => { if (!document.hidden) sync(); }, NEWS_EVERY);
 document.addEventListener("visibilitychange", () => { if (!document.hidden) sync(); });

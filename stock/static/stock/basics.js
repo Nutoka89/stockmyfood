@@ -93,6 +93,8 @@ function symbol(lines, color = "") {
   return svg;
 }
 
+const BIN = ["M4.5 6.5h15M9 6.5V4h6v2.5M6.5 6.5 7.5 20.5h9l1-14M10 10.5v6M14 10.5v6"];
+
 const waiting = (text) => [el("span", { className: "spinner" }), ` ${text}`];
 
 // ---------- Words for areas, amounts and dates ----------

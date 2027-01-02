@@ -100,7 +100,7 @@ def add(request, data):
 def change(request, data):
     """A new name, ticked or not, or both."""
     if "name" in data and (name := shopping.rename(data)):
-        note(request, "shopping_added", name=name)
+        note(request, "shopping_changed", name=name)
     if "done" in data and (name := shopping.tick(data)):
         note(request, "shopping_done" if data["done"] is True else "shopping_open", name=name)
     return {"shopping": shopping_list()["entries"]}
@@ -109,6 +109,11 @@ def change(request, data):
 @with_key
 @json_post
 def remove(request, data):
-    if name := shopping.remove(data):
+    """A product below its minimum is ticked off first. Removing it again clears the tick."""
+    key = str(data.get("id") or "")
+    if key.startswith("p") and (name := shopping.tick({"id": key, "done": True})):
         note(request, "shopping_done", name=name)
+    else:
+        for name in shopping.remove({"ids": [key]}):
+            note(request, "shopping_removed", name=name)
     return {"shopping": shopping_list()["entries"]}

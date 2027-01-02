@@ -135,7 +135,42 @@ class ListTest(StockTestCase):
         self.assertEqual(ShoppingEntry.objects.count(), 1)
         self.assertEqual(self.tick(entry, False), [("Bread", False)])  # gone, and that is fine
 
+    def remove(self, *entries):
+        ids = [entry["id"] for entry in entries]
+        return self.listed(self.call("shopping_remove", ids=ids)["entries"])
+
+    def test_edit(self):
+        (entry,) = self.write("Mlik")["entries"]
+        answer = self.call("shopping_change", id=entry["id"], name=" Milk  2 l ")
+        self.assertEqual(self.listed(answer["entries"]), [("Milk 2 l", False)])
+        self.call("shopping_change", 400, id=entry["id"], name=" ")
+        self.remove(entry)
+        answer = self.call("shopping_change", id=entry["id"], name="Milk")  # gone in the meantime
+        self.assertEqual(answer["entries"], [])
+
+    def test_delete(self):
+        self.write("Milk")
+        self.write("Bread")
+        milk, bread, butter = self.write("Butter")["entries"]
+        self.tick(milk)
+        self.assertEqual(self.remove(milk, butter), [("Bread", False)])
+        self.assertEqual(self.remove(milk), [("Bread", False)])
+
+    def test_deleted_products_come_back_if_still_missing(self):
+        self.add(code=BARCODE, quantity="1", minimum="5")
+        (entry,) = self.client.get(reverse("api_shopping")).json()["entries"]
+        self.tick(entry)
+        self.assertEqual(self.remove(entry), [])
+        self.assertEqual(self.state()["to_buy"], [])
+        self.add(code=BARCODE, quantity="1")
+        self.assertEqual(self.listed(), [("Peas", False)])
+        self.remove(entry)
+        ShoppingEntry.objects.update(done_at=timezone.now() - timedelta(hours=25))
+        self.assertEqual(self.listed(), [("Peas", False)])
+
     def test_refuses_nonsense(self):
+        self.call("shopping_remove", 400, ids="e1")
+        self.call("shopping_remove", 400, ids=["x1"])
         self.write("  ", 400)
         self.call("shopping_tick", 400, id="x1", done=True)
         self.call("shopping_tick", 400, id="e²", done=True)

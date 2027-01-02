@@ -2,7 +2,7 @@
 msgid ""
 msgstr ""
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2027-01-02 11:57+0100\n"
+"POT-Creation-Date: 2027-01-02 12:18+0100\n"
 "Language: de\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -178,113 +178,113 @@ msgstr "Keine Verbindung zur App."
 msgid "That did not work. Please reload the page."
 msgstr "Das hat nicht geklappt. Bitte lade die Seite neu."
 
-#: stock/static/stock/basics.js:105
+#: stock/static/stock/basics.js:107
 msgid "Compartment %(name)s"
 msgstr "Fach %(name)s"
 
-#: stock/static/stock/basics.js:110
+#: stock/static/stock/basics.js:112
 msgid "piece"
 msgid_plural "pieces"
 msgstr[0] "Stück"
 msgstr[1] "Stück"
 
-#: stock/static/stock/basics.js:111
+#: stock/static/stock/basics.js:113
 msgid "bag"
 msgid_plural "bags"
 msgstr[0] "Beutel"
 msgstr[1] "Beutel"
 
-#: stock/static/stock/basics.js:112
+#: stock/static/stock/basics.js:114
 msgid "pack"
 msgid_plural "packs"
 msgstr[0] "Packung"
 msgstr[1] "Packungen"
 
-#: stock/static/stock/basics.js:113
+#: stock/static/stock/basics.js:115
 msgid "portion"
 msgid_plural "portions"
 msgstr[0] "Portion"
 msgstr[1] "Portionen"
 
-#: stock/static/stock/basics.js:114
+#: stock/static/stock/basics.js:116
 msgid "can"
 msgid_plural "cans"
 msgstr[0] "Dose"
 msgstr[1] "Dosen"
 
-#: stock/static/stock/basics.js:115
+#: stock/static/stock/basics.js:117
 msgid "jar"
 msgid_plural "jars"
 msgstr[0] "Glas"
 msgstr[1] "Gläser"
 
-#: stock/static/stock/basics.js:116
+#: stock/static/stock/basics.js:118
 msgid "cup"
 msgid_plural "cups"
 msgstr[0] "Becher"
 msgstr[1] "Becher"
 
-#: stock/static/stock/basics.js:136
+#: stock/static/stock/basics.js:138
 msgid "%(n)s day"
 msgid_plural "%(n)s days"
 msgstr[0] "%(n)s Tag"
 msgstr[1] "%(n)s Tagen"
 
-#: stock/static/stock/basics.js:138
+#: stock/static/stock/basics.js:140
 msgid "%(n)s week"
 msgid_plural "%(n)s weeks"
 msgstr[0] "%(n)s Woche"
 msgstr[1] "%(n)s Wochen"
 
-#: stock/static/stock/basics.js:139
+#: stock/static/stock/basics.js:141
 msgid "%(n)s month"
 msgid_plural "%(n)s months"
 msgstr[0] "%(n)s Monat"
 msgstr[1] "%(n)s Monaten"
 
-#: stock/static/stock/basics.js:140
+#: stock/static/stock/basics.js:142
 msgid "%(n)s year"
 msgid_plural "%(n)s years"
 msgstr[0] "%(n)s Jahr"
 msgstr[1] "%(n)s Jahren"
 
-#: stock/static/stock/basics.js:148
+#: stock/static/stock/basics.js:150
 msgid "age unknown"
 msgstr "Alter unbekannt"
 
-#: stock/static/stock/basics.js:150
+#: stock/static/stock/basics.js:152
 msgid "since today"
 msgstr "seit heute"
 
-#: stock/static/stock/basics.js:151
+#: stock/static/stock/basics.js:153
 msgid "for over %(time)s"
 msgstr "seit über %(time)s"
 
-#: stock/static/stock/basics.js:151
+#: stock/static/stock/basics.js:153
 msgid "for about %(time)s"
 msgstr "seit ca. %(time)s"
 
-#: stock/static/stock/basics.js:151
+#: stock/static/stock/basics.js:153
 msgid "for %(time)s"
 msgstr "seit %(time)s"
 
-#: stock/static/stock/basics.js:158
+#: stock/static/stock/basics.js:160
 msgid "%(n)s day past its date"
 msgid_plural "%(n)s days past its date"
 msgstr[0] "%(n)s Tag über dem Datum"
 msgstr[1] "%(n)s Tage über dem Datum"
 
-#: stock/static/stock/basics.js:159
+#: stock/static/stock/basics.js:161
 msgid "best before today"
 msgstr "nur noch heute haltbar"
 
-#: stock/static/stock/basics.js:160
+#: stock/static/stock/basics.js:162
 msgid "%(n)s day left"
 msgid_plural "%(n)s days left"
 msgstr[0] "noch %(n)s Tag haltbar"
 msgstr[1] "noch %(n)s Tage haltbar"
 
-#: stock/static/stock/basics.js:161 stock/static/stock/list.js:197
+#: stock/static/stock/basics.js:163 stock/static/stock/list.js:197
 msgid "best before %(date)s"
 msgstr "haltbar bis %(date)s"
 
@@ -479,6 +479,14 @@ msgid_plural "%(n)s matches"
 msgstr[0] "%(n)s Treffer"
 msgstr[1] "%(n)s Treffer"
 
+#: stock/static/stock/shopping.js:36
+msgid "Delete %(name)s"
+msgstr "%(name)s löschen"
+
+#: stock/static/stock/shopping.js:39
+msgid "Edit %(name)s"
+msgstr "%(name)s bearbeiten"
+
 #: stock/static/stock/stock.js:20
 msgid "No connection. This is the stock as of %(time)s, to read only."
 msgstr "Keine Verbindung. Das ist der Vorrat vom %(time)s, nur zum Lesen."
@@ -637,8 +645,7 @@ msgid ""
 "Reading it from a photo works again tomorrow. The AI requests for today are "
 "used up."
 msgstr ""
-"Vom Foto lesen geht morgen wieder. Die KI-Anfragen für heute sind "
-"verbraucht."
+"Vom Foto lesen geht morgen wieder. Die KI-Anfragen für heute sind verbraucht."
 
 #: stock/static/stock/stock.js:305
 msgid "A photo is one more AI request, %(n)s is left today."
@@ -709,8 +716,7 @@ msgstr "Geh nah an das Haltbarkeitsdatum heran."
 #: stock/static/stock/stock.js:529
 msgid "Take a photo of the front, then of the date. The AI fills in the rest."
 msgstr ""
-"Fotografiere die Vorderseite und danach das Datum. Den Rest füllt die KI "
-"aus."
+"Fotografiere die Vorderseite und danach das Datum. Den Rest füllt die KI aus."
 
 #: stock/static/stock/stock.js:529
 msgid "Take a photo of the product. The AI fills in the rest."
@@ -738,8 +744,8 @@ msgstr "Die KI schaut sich das Foto an …"
 
 #: stock/static/stock/stock.js:623
 msgid ""
-"The AI could not recognise the product in the photo. Enter the name yourself"
-" or try another photo."
+"The AI could not recognise the product in the photo. Enter the name yourself "
+"or try another photo."
 msgstr ""
 "Die KI konnte das Produkt auf dem Foto nicht erkennen. Gib den Namen selbst "
 "ein oder versuch ein anderes Foto."
@@ -761,8 +767,8 @@ msgid ""
 "The AI adds nothing more by itself today. The rest of the daily limit is "
 "kept for your photos."
 msgstr ""
-"Die KI ergänzt heute nichts mehr von selbst. Der Rest des Tageslimits bleibt"
-" für deine Fotos."
+"Die KI ergänzt heute nichts mehr von selbst. Der Rest des Tageslimits bleibt "
+"für deine Fotos."
 
 #: stock/static/stock/stock.js:664
 msgid "Added by the AI: %(list)s"
@@ -778,8 +784,7 @@ msgstr "Auf dem Foto steht %(date)s."
 
 #: stock/static/stock/stock.js:687
 msgid ""
-"Read from the photo: %(date)s. Please compare it with the package, then "
-"save."
+"Read from the photo: %(date)s. Please compare it with the package, then save."
 msgstr ""
 "Vom Foto gelesen: %(date)s. Bitte mit der Packung vergleichen, dann "
 "speichern."
@@ -980,8 +985,8 @@ msgid ""
 "No barcode recognised. Do you want to use the AI? Tap “Photo with AI”. Or "
 "type in the number under “Without barcode”."
 msgstr ""
-"Kein Barcode erkannt. Möchtest du die KI verwenden? Dann tippe auf „Foto mit"
-" KI“. Oder gib die Nummer unter „Ohne Barcode“ ein."
+"Kein Barcode erkannt. Möchtest du die KI verwenden? Dann tippe auf „Foto mit "
+"KI“. Oder gib die Nummer unter „Ohne Barcode“ ein."
 
 #: stock/static/stock/stock.js:968
 msgid ""
@@ -1016,8 +1021,8 @@ msgid ""
 "This is where the camera picture appears. Hold the barcode of a product in "
 "front of it. For practice, tap the pack."
 msgstr ""
-"Hier siehst du sonst das Kamerabild. Halte den Barcode eines Produkts davor."
-" Zum Üben tippst du auf die Packung."
+"Hier siehst du sonst das Kamerabild. Halte den Barcode eines Produkts davor. "
+"Zum Üben tippst du auf die Packung."
 
 #: stock/static/stock/tutorial.js:113
 msgid ""
@@ -1031,16 +1036,16 @@ msgstr ""
 msgid ""
 "You can also type everything in. Enter a name and tap “Save and scan on”."
 msgstr ""
-"Du kannst auch alles eintippen. Gib einen Namen ein und tippe auf „Speichern"
-" und weiter scannen“."
+"Du kannst auch alles eintippen. Gib einen Namen ein und tippe auf „Speichern "
+"und weiter scannen“."
 
 #: stock/static/stock/tutorial.js:116
 msgid ""
 "Here you practise with made-up stock. Your own stays as it is. You have "
 "bought peas: tap “Store” at the bottom."
 msgstr ""
-"Hier übst du mit einem ausgedachten Vorrat. Dein eigener bleibt, wie er ist."
-" Du hast Erbsen gekauft: Tippe unten auf „Einlagern“."
+"Hier übst du mit einem ausgedachten Vorrat. Dein eigener bleibt, wie er ist. "
+"Du hast Erbsen gekauft: Tippe unten auf „Einlagern“."
 
 #: stock/static/stock/tutorial.js:121
 msgid "Here you change, move or delete an entry. Tap “Cancel” to go on."
@@ -1065,8 +1070,7 @@ msgstr "Scanne, was du herausnimmst. Tippe wieder auf die Packung."
 #: stock/static/stock/tutorial.js:126
 msgid "The app knows where it is. Tap the button beside it to take one out."
 msgstr ""
-"Die App weiß, wo es liegt. Tippe auf den Knopf daneben, um eins zu "
-"entnehmen."
+"Die App weiß, wo es liegt. Tippe auf den Knopf daneben, um eins zu entnehmen."
 
 #: stock/static/stock/tutorial.js:127
 msgid "Choose how much you take and confirm at the top."
@@ -1091,13 +1095,12 @@ msgid ""
 "the list shows. Try it: choose a compartment under “Show only”."
 msgstr ""
 "Hier filterst du nach Fach oder Tag, sortierst, gruppierst und wählst, "
-"welche Angaben die Liste zeigt. Probier es aus: Wähle unter „Nur zeigen“ ein"
-" Fach."
+"welche Angaben die Liste zeigt. Probier es aus: Wähle unter „Nur zeigen“ ein "
+"Fach."
 
 #: stock/static/stock/tutorial.js:135
 msgid ""
-"The list has changed already. “Reset” brings the usual view back. Tap "
-"“Done”."
+"The list has changed already. “Reset” brings the usual view back. Tap “Done”."
 msgstr ""
 "Die Liste hat sich schon geändert. „Zurücksetzen“ holt die übliche Ansicht "
 "zurück. Tippe auf „Fertig“."

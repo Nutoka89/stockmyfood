@@ -263,6 +263,14 @@ summary { min-height: 48px; padding: 14px 0 0; color: var(--accent); font-weight
 .tick { cursor: pointer; }
 .tick input { flex: none; width: 26px; height: 26px; margin: 0; accent-color: var(--accent); }
 .tick :checked + .text { color: var(--muted); text-decoration: line-through; }
+.entry-row .tick { display: flex; flex: 1; align-items: center; gap: 12px; min-width: 0; min-height: 44px; }
+.entry-row .text { overflow-wrap: anywhere; }
+.entry-row :is(button, .button) { flex: none; width: 44px; min-height: 44px; padding: 0; border-color: transparent; background: none; }
+.entry-row .symbol { stroke: var(--muted); }
+.rows li:target { background: var(--soft); }
+#buy-done-box .group { align-items: center; margin-bottom: 0; }
+dialog.small { width: min(100vw - 32px, 420px); height: fit-content; margin: 12dvh auto auto; padding: 16px; border-radius: 16px; }
+.small h2 { margin-top: 0; }
 #buy-form { margin: 0 0 12px; }
 .taken div { flex-wrap: wrap; }
 .taken .text { flex-basis: 100%; }

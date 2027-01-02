@@ -62,7 +62,7 @@ New people find a tutorial on their list for two weeks, later under "More", "Man
 
 ## Shopping list
 
-Under "More", "Shopping list" you write down what you need and tick it off in the shop. Everyone in the household has the same list and sees changes within seconds. Ticked entries stay for a day, in case you tapped the wrong one. If the connection breaks in the shop, you can go on ticking things off. The app passes it on once it has reception again.
+Under "More", "Shopping list" you write down what you need and tick it off in the shop. Everyone in the household has the same list and sees changes within seconds. The pencil changes or deletes an entry. Ticked entries stay for a day, in case you tapped the wrong one, and you can also delete them right away, one by one or all at once. If the connection breaks in the shop, you can go on ticking things off. The app passes it on once it has reception again.
 
 Products with a barcode can have a minimum, set under "More details" when storing or editing. The app counts all storage places together and puts what has fallen below it on the list by itself. Once enough is bought and stored, it disappears again.
 

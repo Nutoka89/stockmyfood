@@ -12,7 +12,7 @@
 <p class="message warn" id="buy-offline" role="status" hidden>{% translate "No connection at the moment. You can go on ticking things off, it is passed on later." %}</p>
 <ul class="rows" id="buy-open"></ul>
 <p id="buy-empty" hidden>{% translate "Nothing to buy." %}</p>
-<div id="buy-done-box" hidden><h2>{% translate "In the basket" %}</h2>
+<div id="buy-done-box" hidden><div class="group"><h2>{% translate "In the basket" %}</h2><button type="button" class="plain" id="buy-clear">{% translate "Delete all" %}</button></div>
 <ul class="rows" id="buy-done"></ul>
 <p class="muted">{% translate "Ticked entries disappear after a day. Tap them to put them back." %}</p></div>
 </div>
@@ -21,4 +21,11 @@
 <p class="muted">{% translate "Once there is less than the number in the middle, the product is on the list by itself. At 0 it leaves this overview." %}</p>
 {% else %}<p class="muted">{% translate "Tap a product with a barcode in your stock and enter under “More details” how much you always want to have. Once there is less, it is on the list by itself." %}</p>{% endif %}
 {% endblock %}
-{% block dialogs %}<div id="toast" role="status" hidden></div>{% endblock %}
+{% block dialogs %}<dialog id="buy-edit" class="small" aria-labelledby="buy-edit-title">
+<form id="buy-edit-form"><h2 id="buy-edit-title">{% translate "Edit entry" %}</h2>
+<input id="buy-edit-name" maxlength="120" aria-labelledby="buy-edit-title" autocomplete="off" enterkeyhint="done">
+<p class="error" id="buy-edit-error" role="alert"></p>
+<button class="primary wide">{% translate "Save" %}</button>
+<button type="button" class="danger wide" id="buy-edit-delete">{% translate "Delete" %}</button>
+<button type="button" class="plain wide" id="buy-edit-close">{% translate "Cancel" %}</button></form></dialog>
+<div id="toast" role="status" hidden></div>{% endblock %}

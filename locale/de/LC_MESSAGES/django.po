@@ -2,7 +2,7 @@
 msgid ""
 msgstr ""
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2027-01-02 11:57+0100\n"
+"POT-Creation-Date: 2027-01-02 12:18+0100\n"
 "Language: de\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -62,11 +62,9 @@ msgid "This Claude model is not available for the key."
 msgstr "Dieses Claude-Modell steht für den Schlüssel nicht zur Verfügung."
 
 #: assistant/claude.py:73
-msgid ""
-"Claude refused the request. Is there credit left in the Claude Console?"
+msgid "Claude refused the request. Is there credit left in the Claude Console?"
 msgstr ""
-"Claude hat die Anfrage abgelehnt. Ist in der Claude Console noch Guthaben "
-"da?"
+"Claude hat die Anfrage abgelehnt. Ist in der Claude Console noch Guthaben da?"
 
 #: assistant/forms.py:16
 msgid "API key"
@@ -297,7 +295,7 @@ msgstr "Dieser Code ist nicht lesbar."
 
 #: assistant/services.py:527 assistant/services.py:530
 #: assistant/services.py:620 assistant/services.py:631 stock/services.py:92
-#: stock/shopping.py:102
+#: stock/shopping.py:103 stock/shopping.py:129
 msgid "This request is incomplete. Please reload the page."
 msgstr "Die Anfrage ist unvollständig. Bitte lade die Seite neu."
 
@@ -362,15 +360,15 @@ msgstr "Zurück"
 
 #: assistant/templates/assistant/details.html:7
 #: household/templates/household/manage.html:12
-#: household/templates/household/manage_services.html:7 log/texts.py:139
+#: household/templates/household/manage_services.html:7 log/texts.py:141
 msgid "Add missing details"
 msgstr "Angaben ergänzen"
 
 #: assistant/templates/assistant/details.html:11
 msgid ""
 "The AI looks at everything in stock where brand, category or tags are "
-"missing, and adds them. What is already there stays. The app keeps a copy of"
-" the database first."
+"missing, and adds them. What is already there stays. The app keeps a copy of "
+"the database first."
 msgstr ""
 "Die KI sieht sich alles im Vorrat an, bei dem Marke, Kategorie oder Tags "
 "fehlen, und trägt sie nach. Was schon dasteht, bleibt. Vorher legt die App "
@@ -432,12 +430,12 @@ msgstr "Erneut prüfen"
 
 #: assistant/templates/assistant/details.html:25
 msgid ""
-"The AI looks at everything once more, complete entries too. Empty fields are"
-" filled. Where the AI sees something differently, you get a proposal."
+"The AI looks at everything once more, complete entries too. Empty fields are "
+"filled. Where the AI sees something differently, you get a proposal."
 msgstr ""
 "Die KI sieht sich alles noch einmal an, auch Vollständiges. Leere Felder "
-"werden ausgefüllt. Sieht sie etwas anders als eingetragen, bekommst du einen"
-" Vorschlag."
+"werden ausgefüllt. Sieht sie etwas anders als eingetragen, bekommst du einen "
+"Vorschlag."
 
 #: assistant/templates/assistant/first_ai.html:5
 msgid "Would you like help from an AI?"
@@ -490,8 +488,8 @@ msgid ""
 "Create an account at %(company)s for developers. A subscription to %(ai)s "
 "does not include it."
 msgstr ""
-"Leg bei %(company)s ein Konto für Entwickler an. In einem Abo von %(ai)s ist"
-" das nicht enthalten."
+"Leg bei %(company)s ein Konto für Entwickler an. In einem Abo von %(ai)s ist "
+"das nicht enthalten."
 
 #: assistant/templates/assistant/key.html:11
 #, python-format
@@ -511,8 +509,8 @@ msgid ""
 "noreferrer\">API keys</a> and copy it right away. It is only shown once."
 msgstr ""
 "Erstelle unter <a href=\"%(url)s\" target=\"_blank\" rel=\"noopener "
-"noreferrer\">API keys</a> einen Schlüssel und kopier ihn gleich. Er wird nur"
-" einmal gezeigt."
+"noreferrer\">API keys</a> einen Schlüssel und kopier ihn gleich. Er wird nur "
+"einmal gezeigt."
 
 #: assistant/templates/assistant/key.html:13
 msgid ""
@@ -545,8 +543,8 @@ msgid ""
 "Estimates in US cents with prices from %(prices_from)s. Your invoice from "
 "%(company)s is what counts."
 msgstr ""
-"Schätzung in US-Cent mit Preisen vom %(prices_from)s. Es gilt die Abrechnung"
-" von %(company)s."
+"Schätzung in US-Cent mit Preisen vom %(prices_from)s. Es gilt die Abrechnung "
+"von %(company)s."
 
 #: assistant/templates/assistant/key.html:25
 #: assistant/templates/assistant/local.html:16
@@ -625,7 +623,7 @@ msgid "On a computer at home, for example with Ollama"
 msgstr "Auf einem Rechner zu Hause, zum Beispiel mit Ollama"
 
 #: assistant/templates/assistant/recipes.html:7
-#: household/templates/household/more.html:6 log/texts.py:145
+#: household/templates/household/more.html:6 log/texts.py:147
 msgid "Recipe ideas"
 msgstr "Rezeptideen"
 
@@ -673,8 +671,8 @@ msgid ""
 "Everything is optional. The AI suggests two dishes, by itself from what "
 "should be used first."
 msgstr ""
-"Alle Angaben sind freiwillig. Die KI schlägt zwei Gerichte vor, ohne Auswahl"
-" aus dem, was zuerst weg sollte."
+"Alle Angaben sind freiwillig. Die KI schlägt zwei Gerichte vor, ohne Auswahl "
+"aus dem, was zuerst weg sollte."
 
 #: assistant/templates/assistant/recipes.html:24
 msgid "Your stock list stays at home. This can take a few minutes."
@@ -685,8 +683,8 @@ msgid ""
 "Your stock list is sent to an AI service for this. Each time counts as one "
 "request."
 msgstr ""
-"Dafür geht deine Vorratsliste an einen KI-Dienst. Jeder Abruf zählt als eine"
-" Anfrage."
+"Dafür geht deine Vorratsliste an einen KI-Dienst. Jeder Abruf zählt als eine "
+"Anfrage."
 
 #: assistant/templates/assistant/recipes.html:28
 msgid "More ideas"
@@ -699,9 +697,9 @@ msgstr "KI"
 
 #: assistant/templates/assistant/settings.html:5
 msgid ""
-"An AI recognises products in photos, adds brand, category and tags, suggests"
-" recipes and draws symbols. Everything else works without it. Choose who "
-"does this for you:"
+"An AI recognises products in photos, adds brand, category and tags, suggests "
+"recipes and draws symbols. Everything else works without it. Choose who does "
+"this for you:"
 msgstr ""
 "Eine KI erkennt Produkte auf Fotos, ergänzt Marke, Kategorie und Tags, "
 "schlägt Rezepte vor und zeichnet Symbole. Alles andere geht auch ohne. "
@@ -721,7 +719,7 @@ msgstr[1] "%(n)s Anfragen seit %(since)s, etwa %(cost)s $."
 
 #: assistant/templates/assistant/settings.html:12
 #: household/templates/household/form_page.html:5
-#: log/templates/log/settings.html:7
+#: log/templates/log/settings.html:7 stock/templates/stock/shopping.html:28
 msgid "Save"
 msgstr "Speichern"
 
@@ -738,8 +736,8 @@ msgid ""
 "Works again tomorrow: photo with AI, best-before date from a photo, recipe "
 "ideas and adding details by itself."
 msgstr ""
-"Geht morgen wieder: Foto mit KI, Haltbarkeitsdatum vom Foto, Rezeptideen und"
-" das automatische Ergänzen von Angaben."
+"Geht morgen wieder: Foto mit KI, Haltbarkeitsdatum vom Foto, Rezeptideen und "
+"das automatische Ergänzen von Angaben."
 
 #: assistant/templates/assistant/used_up.html:3
 msgid ""
@@ -936,8 +934,8 @@ msgid ""
 "later."
 msgstr ""
 "Ohne Anmeldung kann jeder in deinem Netz den Vorrat sehen und ändern. "
-"Einstellungen, Sicherungen und Personen brauchen immer dein Konto. Du kannst"
-" das später ändern."
+"Einstellungen, Sicherungen und Personen brauchen immer dein Konto. Du kannst "
+"das später ändern."
 
 #: household/forms.py:180 household/models.py:76
 msgid "Language"
@@ -980,7 +978,7 @@ msgstr ""
 "bekommst. Jede Person kann einen anderen Tag wählen oder sie ausschalten."
 
 #: household/forms.py:269 household/models.py:74 household/models.py:284
-#: log/texts.py:156 stock/export.py:27 stock/models.py:63 stock/models.py:103
+#: log/texts.py:158 stock/export.py:27 stock/models.py:63 stock/models.py:103
 #: stock/templates/stock/home.html:83
 msgid "Name"
 msgstr "Name"
@@ -1006,19 +1004,23 @@ msgstr "Neues Passwort für StockMyFood"
 msgid ""
 "Hello %(name)s,\n"
 "\n"
-"with this link you choose a new password for StockMyFood. It is valid for 24 hours and works once:\n"
+"with this link you choose a new password for StockMyFood. It is valid for 24 "
+"hours and works once:\n"
 "\n"
 "%(link)s\n"
 "\n"
-"If you did not ask for it, you can ignore this email. Your password stays as it is."
+"If you did not ask for it, you can ignore this email. Your password stays as "
+"it is."
 msgstr ""
 "Hallo %(name)s,\n"
 "\n"
-"mit diesem Link legst du ein neues Passwort für StockMyFood fest. Er gilt 24 Stunden und funktioniert einmal:\n"
+"mit diesem Link legst du ein neues Passwort für StockMyFood fest. Er gilt 24 "
+"Stunden und funktioniert einmal:\n"
 "\n"
 "%(link)s\n"
 "\n"
-"Wenn du das nicht angefordert hast, kannst du diese E-Mail ignorieren. Dein Passwort bleibt, wie es ist."
+"Wenn du das nicht angefordert hast, kannst du diese E-Mail ignorieren. Dein "
+"Passwort bleibt, wie es ist."
 
 #: household/mail.py:55
 #, python-format
@@ -1034,7 +1036,8 @@ msgid ""
 "\n"
 "%(code)s\n"
 "\n"
-"It is valid for 10 minutes. If you are not logging in right now, somebody knows your password. Then choose a new one."
+"It is valid for 10 minutes. If you are not logging in right now, somebody "
+"knows your password. Then choose a new one."
 msgstr ""
 "Hallo %(name)s,\n"
 "\n"
@@ -1042,7 +1045,8 @@ msgstr ""
 "\n"
 "%(code)s\n"
 "\n"
-"Er gilt 10 Minuten. Wenn du dich gerade nicht anmeldest, kennt jemand dein Passwort. Dann lege ein neues fest."
+"Er gilt 10 Minuten. Wenn du dich gerade nicht anmeldest, kennt jemand dein "
+"Passwort. Dann lege ein neues fest."
 
 #: household/mail.py:76
 #, python-format
@@ -1066,7 +1070,8 @@ msgid ""
 "\n"
 "To your stock: %(link)s\n"
 "\n"
-"You get this email because the weekly reminder is switched on for you. Switch it off: %(off)s"
+"You get this email because the weekly reminder is switched on for you. "
+"Switch it off: %(off)s"
 msgstr ""
 "Hallo %(name)s,\n"
 "\n"
@@ -1076,7 +1081,8 @@ msgstr ""
 "\n"
 "Zu deinem Vorrat: %(link)s\n"
 "\n"
-"Du bekommst diese E-Mail, weil die wöchentliche Erinnerung für dich eingeschaltet ist. Ausschalten: %(off)s"
+"Du bekommst diese E-Mail, weil die wöchentliche Erinnerung für dich "
+"eingeschaltet ist. Ausschalten: %(off)s"
 
 #: household/models.py:41
 msgid "Owner"
@@ -1119,7 +1125,7 @@ msgid "This email address is already in use."
 msgstr "Diese E-Mail-Adresse wird schon verwendet."
 
 #: household/models.py:79 household/templates/household/manage_account.html:7
-#: household/templates/household/reminder_off.html:2 log/texts.py:146
+#: household/templates/household/reminder_off.html:2 log/texts.py:148
 msgid "Reminder by email"
 msgstr "Erinnerung per E-Mail"
 
@@ -1136,7 +1142,7 @@ msgstr "Frag einen Besitzer deines Haushalts."
 msgid "To the start page"
 msgstr "Zur Startseite"
 
-#: household/templates/404.html:2 log/texts.py:127
+#: household/templates/404.html:2 log/texts.py:129
 msgid "Page not found"
 msgstr "Seite nicht gefunden"
 
@@ -1146,8 +1152,8 @@ msgstr "Der Link ist falsch oder nicht mehr gültig."
 
 #: household/templates/household/access_key.html:4
 msgid ""
-"In Home Assistant, open “Settings”, “Devices & services”, “Add integration”,"
-" choose StockMyFood and enter these two lines. The key is only shown now."
+"In Home Assistant, open “Settings”, “Devices & services”, “Add integration”, "
+"choose StockMyFood and enter these two lines. The key is only shown now."
 msgstr ""
 "Öffne in Home Assistant „Einstellungen“, „Geräte & Dienste“, „Integration "
 "hinzufügen“, wähle StockMyFood und trage diese beiden Zeilen ein. Den "
@@ -1205,11 +1211,12 @@ msgid "Not used yet"
 msgstr "Noch nicht benutzt"
 
 #: household/templates/household/access_keys.html:11
+#: stock/templates/stock/shopping.html:29
 msgid "Delete"
 msgstr "Löschen"
 
 #: household/templates/household/account.html:3
-#: household/templates/household/manage_account.html:2 log/texts.py:135
+#: household/templates/household/manage_account.html:2 log/texts.py:137
 msgid "Your account"
 msgstr "Dein Konto"
 
@@ -1282,8 +1289,8 @@ msgid ""
 "Enter the email address of your account. You get a link to choose a new "
 "password."
 msgstr ""
-"Gib die E-Mail-Adresse deines Kontos ein. Du bekommst einen Link, mit dem du"
-" ein neues Passwort festlegst."
+"Gib die E-Mail-Adresse deines Kontos ein. Du bekommst einen Link, mit dem du "
+"ein neues Passwort festlegst."
 
 #: household/templates/household/forgotten_password.html:4
 msgid "Send link"
@@ -1305,8 +1312,8 @@ msgid ""
 "valid for 24 hours. If nothing arrives within a few minutes, look into the "
 "spam folder."
 msgstr ""
-"Wenn es zu dieser Adresse ein Konto gibt, ist der Link unterwegs. Er gilt 24"
-" Stunden. Kommt in ein paar Minuten nichts an, sieh im Spam-Ordner nach."
+"Wenn es zu dieser Adresse ein Konto gibt, ist der Link unterwegs. Er gilt 24 "
+"Stunden. Kommt in ein paar Minuten nichts an, sieh im Spam-Ordner nach."
 
 #: household/templates/household/household_edit.html:3
 #: household/templates/household/manage.html:10
@@ -1402,7 +1409,7 @@ msgid "Send a new code"
 msgstr "Neuen Code schicken"
 
 #: household/templates/household/manage.html:2
-#: household/templates/household/more.html:10 log/texts.py:143
+#: household/templates/household/more.html:10 log/texts.py:145
 msgid "Management and settings"
 msgstr "Verwalten und Einstellungen"
 
@@ -1473,7 +1480,7 @@ msgstr "Angaben ergänzen, Open Food Facts"
 msgid "Brand, category and tags"
 msgstr "Marke, Kategorie und Tags"
 
-#: household/templates/household/manage.html:13 log/texts.py:148
+#: household/templates/household/manage.html:13 log/texts.py:150
 msgid "Share with Open Food Facts"
 msgstr "Mit Open Food Facts teilen"
 
@@ -1510,7 +1517,7 @@ msgstr "Dieses Gerät"
 msgid "Colors, storing, app on your phone"
 msgstr "Farben, Einlagern, App aufs Handy"
 
-#: household/templates/household/manage.html:19 log/texts.py:151
+#: household/templates/household/manage.html:19 log/texts.py:153
 #: stock/templates/stock/tutorial.html:4
 msgid "Tutorial"
 msgstr "Tutorial"
@@ -1545,13 +1552,13 @@ msgstr "Abmelden"
 
 #: household/templates/household/manage_account.html:10
 msgid ""
-"This account protects the administration. After logging out, it asks for the"
-" password again."
+"This account protects the administration. After logging out, it asks for the "
+"password again."
 msgstr ""
-"Dieses Konto schützt die Verwaltung. Nach dem Abmelden fragt sie wieder nach"
-" dem Passwort."
+"Dieses Konto schützt die Verwaltung. Nach dem Abmelden fragt sie wieder nach "
+"dem Passwort."
 
-#: household/templates/household/manage_data.html:5 log/texts.py:138
+#: household/templates/household/manage_data.html:5 log/texts.py:140
 #: stock/templates/stock/backups.html:2
 msgid "Backups"
 msgstr "Sicherungen"
@@ -1560,7 +1567,7 @@ msgstr "Sicherungen"
 msgid "Download, restore or start over"
 msgstr "Herunterladen, wiederherstellen oder neu anfangen"
 
-#: household/templates/household/manage_data.html:6 log/texts.py:142
+#: household/templates/household/manage_data.html:6 log/texts.py:144
 msgid "Import data from another server"
 msgstr "Daten von einem anderen Server importieren"
 
@@ -1633,7 +1640,7 @@ msgstr ""
 "Einlagerns."
 
 #: household/templates/household/manage_device.html:14
-#: household/templates/household/phone_app.html:2 log/texts.py:141
+#: household/templates/household/phone_app.html:2 log/texts.py:143
 msgid "As an app on your phone"
 msgstr "Als App aufs Handy"
 
@@ -1683,7 +1690,7 @@ msgstr "Von %(name)s, gültig bis %(date)s"
 msgid "Withdraw"
 msgstr "Zurückziehen"
 
-#: household/templates/household/manage_services.html:6 log/texts.py:136
+#: household/templates/household/manage_services.html:6 log/texts.py:138
 msgid "AI account"
 msgstr "KI-Konto"
 
@@ -1729,7 +1736,7 @@ msgstr "Vorrat, Einkaufsliste und Kalender im Smart Home"
 msgid "Storage places and compartments"
 msgstr "Lagerorte und Fächer"
 
-#: household/templates/household/manage_storage.html:6 log/texts.py:144
+#: household/templates/household/manage_storage.html:6 log/texts.py:146
 msgid "Print labels"
 msgstr "Etiketten drucken"
 
@@ -1762,11 +1769,10 @@ msgstr "Aus dem Haushalt entfernen"
 #: household/templates/household/member_remove.html:3
 #, python-format
 msgid ""
-"%(name)s loses access right away and the account is deleted. The stock "
-"stays."
+"%(name)s loses access right away and the account is deleted. The stock stays."
 msgstr ""
-"%(name)s verliert sofort den Zugang, und das Konto wird gelöscht. Der Vorrat"
-" bleibt."
+"%(name)s verliert sofort den Zugang, und das Konto wird gelöscht. Der Vorrat "
+"bleibt."
 
 #: household/templates/household/member_remove.html:4
 msgid "Remove"
@@ -1774,7 +1780,7 @@ msgstr "Entfernen"
 
 #: household/templates/household/member_remove.html:5
 #: stock/templates/stock/home.html:78 stock/templates/stock/home.html:130
-#: stock/templates/stock/home.html:148
+#: stock/templates/stock/home.html:148 stock/templates/stock/shopping.html:30
 msgid "Cancel"
 msgstr "Abbrechen"
 
@@ -1785,16 +1791,15 @@ msgstr "Mehr"
 
 #: household/templates/household/more.html:5
 #: household/templates/household/offline.html:5 household/views.py:84
-#: log/texts.py:150 stock/templates/stock/shopping.html:7
+#: log/texts.py:152 stock/templates/stock/shopping.html:7
 msgid "Shopping list"
 msgstr "Einkaufsliste"
 
-#: household/templates/household/more.html:7
-#: stock/templates/stock/home.html:90
+#: household/templates/household/more.html:7 stock/templates/stock/home.html:90
 msgid "Move"
 msgstr "Umlagern"
 
-#: household/templates/household/more.html:8 log/texts.py:140
+#: household/templates/household/more.html:8 log/texts.py:142
 #: stock/templates/stock/history.html:3
 msgid "Recently taken out"
 msgstr "Zuletzt entnommen"
@@ -1867,16 +1872,16 @@ msgid ""
 msgstr ""
 "Ohne Anmeldung kann jeder in deinem Netz den Vorrat sehen und ändern, auch "
 "Gäste in deinem WLAN. Ist eine KI eingerichtet, können sie auch die nutzen, "
-"bis zum Tageslimit. Mach das nur zu Hause, nie auf einem Server, der aus dem"
-" Internet erreichbar ist."
+"bis zum Tageslimit. Mach das nur zu Hause, nie auf einem Server, der aus dem "
+"Internet erreichbar ist."
 
 #: household/templates/household/open_access.html:9
 msgid ""
 "Settings, AI keys, people and backups still need the account of an owner. "
 "Accounts stay, so you can turn the login on again at any time."
 msgstr ""
-"Einstellungen, KI-Schlüssel, Personen und Sicherungen brauchen weiterhin das"
-" Konto eines Besitzers. Die Konten bleiben, du kannst die Anmeldung also "
+"Einstellungen, KI-Schlüssel, Personen und Sicherungen brauchen weiterhin das "
+"Konto eines Besitzers. Die Konten bleiben, du kannst die Anmeldung also "
 "jederzeit wieder einschalten."
 
 #: household/templates/household/open_access.html:10
@@ -1899,8 +1904,8 @@ msgstr ""
 
 #: household/templates/household/phone_app.html:4
 msgid ""
-"StockMyFood gets its own symbol on the home screen and opens in full screen."
-" There is nothing to download from a store."
+"StockMyFood gets its own symbol on the home screen and opens in full screen. "
+"There is nothing to download from a store."
 msgstr ""
 "StockMyFood bekommt ein eigenes Symbol auf dem Startbildschirm und öffnet "
 "sich im Vollbild. Aus einem Store musst du dafür nichts laden."
@@ -1914,13 +1919,12 @@ msgid ""
 "Open this page in Safari and tap the share symbol, the square with the "
 "arrow. It may be behind the three dots."
 msgstr ""
-"Öffne diese Seite in Safari und tippe auf das Teilen-Symbol, das Quadrat mit"
-" dem Pfeil. Manchmal steckt es hinter den drei Punkten."
+"Öffne diese Seite in Safari und tippe auf das Teilen-Symbol, das Quadrat mit "
+"dem Pfeil. Manchmal steckt es hinter den drei Punkten."
 
 #: household/templates/household/phone_app.html:8
 msgid ""
-"Choose “Add to Home Screen”. You may have to scroll down or tap “More” "
-"first."
+"Choose “Add to Home Screen”. You may have to scroll down or tap “More” first."
 msgstr ""
 "Wähle „Zum Home-Bildschirm“. Vielleicht musst du dafür nach unten wischen "
 "oder erst auf „Mehr“ tippen."
@@ -1983,8 +1987,8 @@ msgstr "Erinnerung"
 #: household/templates/household/reminder.html:4
 #, python-format
 msgid ""
-"Once a week you get a short email to %(email)s with everything that runs out"
-" soon or has been frozen for too long. It comes in the morning, and only if "
+"Once a week you get a short email to %(email)s with everything that runs out "
+"soon or has been frozen for too long. It comes in the morning, and only if "
 "there is something to use up."
 msgstr ""
 "Einmal in der Woche bekommst du eine kurze E-Mail an %(email)s mit allem, "
@@ -2064,11 +2068,11 @@ msgstr "Noch nicht eingerichtet"
 
 #: household/templates/household/setup_needed.html:3
 msgid ""
-"Please open the setup link. The server shows it when it starts, or with this"
-" command:"
+"Please open the setup link. The server shows it when it starts, or with this "
+"command:"
 msgstr ""
-"Bitte öffne den Link zum Einrichten. Der Server zeigt ihn beim Start an oder"
-" mit diesem Befehl:"
+"Bitte öffne den Link zum Einrichten. Der Server zeigt ihn beim Start an oder "
+"mit diesem Befehl:"
 
 #: household/views.py:222
 msgid "The email with the code could not be sent. Please try again later."
@@ -2098,8 +2102,7 @@ msgstr "Passwort geändert. Du kannst dich jetzt anmelden."
 
 #: household/views.py:460
 msgid "You are the only owner. Make somebody else an owner first."
-msgstr ""
-"Du bist der einzige Besitzer. Mach zuerst jemand anderen zum Besitzer."
+msgstr "Du bist der einzige Besitzer. Mach zuerst jemand anderen zum Besitzer."
 
 #: household/views.py:464
 msgid "Your account is deleted."
@@ -2191,11 +2194,9 @@ msgid "Settings"
 msgstr "Einstellungen"
 
 #: log/templates/log/log.html:4
-msgid ""
-"Nothing is recorded at the moment. You can change this in the settings."
+msgid "Nothing is recorded at the moment. You can change this in the settings."
 msgstr ""
-"Zurzeit wird nichts aufgezeichnet. Das kannst du in den Einstellungen "
-"ändern."
+"Zurzeit wird nichts aufgezeichnet. Das kannst du in den Einstellungen ändern."
 
 #: log/templates/log/log.html:6
 msgid "What"
@@ -2289,8 +2290,8 @@ msgid ""
 "The log shows who opened or changed something, when, and with which device. "
 "Only owners see it."
 msgstr ""
-"Das Protokoll zeigt, wer wann mit welchem Gerät etwas geöffnet oder geändert"
-" hat. Nur Besitzer sehen es."
+"Das Protokoll zeigt, wer wann mit welchem Gerät etwas geöffnet oder geändert "
+"hat. Nur Besitzer sehen es."
 
 #: log/templates/log/settings.html:8
 #, python-format
@@ -2379,452 +2380,462 @@ msgstr "Auf die Einkaufsliste gesetzt: %(name)s"
 
 #: log/texts.py:33
 #, python-format
+msgid "Changed on the shopping list: %(name)s"
+msgstr "Auf der Einkaufsliste geändert: %(name)s"
+
+#: log/texts.py:34
+#, python-format
+msgid "Deleted from the shopping list: %(name)s"
+msgstr "Von der Einkaufsliste gelöscht: %(name)s"
+
+#: log/texts.py:35
+#, python-format
 msgid "Ticked off the shopping list: %(name)s"
 msgstr "Von der Einkaufsliste abgehakt: %(name)s"
 
-#: log/texts.py:34
+#: log/texts.py:36
 #, python-format
 msgid "Back on the shopping list: %(name)s"
 msgstr "Wieder auf der Einkaufsliste: %(name)s"
 
-#: log/texts.py:35
+#: log/texts.py:37
 #, python-format
 msgid "Scanned: %(code)s (%(name)s)"
 msgstr "Gescannt: %(code)s (%(name)s)"
 
-#: log/texts.py:36
+#: log/texts.py:38
 #, python-format
 msgid "Scanned: %(code)s (unknown)"
 msgstr "Gescannt: %(code)s (unbekannt)"
 
-#: log/texts.py:38
+#: log/texts.py:40
 msgid "First storage places created"
 msgstr "Erste Lagerorte angelegt"
 
-#: log/texts.py:39
+#: log/texts.py:41
 #, python-format
 msgid "Storage place “%(name)s” added"
 msgstr "Lagerort „%(name)s“ angelegt"
 
-#: log/texts.py:40
+#: log/texts.py:42
 #, python-format
 msgid "Storage place “%(name)s” changed"
 msgstr "Lagerort „%(name)s“ geändert"
 
-#: log/texts.py:41
+#: log/texts.py:43
 #, python-format
 msgid "Storage place “%(old)s” renamed to “%(name)s”"
 msgstr "Lagerort „%(old)s“ umbenannt in „%(name)s“"
 
-#: log/texts.py:42
+#: log/texts.py:44
 #, python-format
 msgid "Storage place “%(name)s” deleted"
 msgstr "Lagerort „%(name)s“ gelöscht"
 
-#: log/texts.py:43
+#: log/texts.py:45
 msgid "Order of the storage places changed"
 msgstr "Reihenfolge der Lagerorte geändert"
 
-#: log/texts.py:44
+#: log/texts.py:46
 #, python-format
 msgid "Compartment “%(name)s” added in “%(area)s”"
 msgstr "Fach „%(name)s“ angelegt in „%(area)s“"
 
-#: log/texts.py:45
+#: log/texts.py:47
 #, python-format
 msgid "Compartment “%(old)s” renamed to “%(name)s”"
 msgstr "Fach „%(old)s“ umbenannt in „%(name)s“"
 
-#: log/texts.py:46
+#: log/texts.py:48
 #, python-format
 msgid "Compartment “%(name)s” deleted"
 msgstr "Fach „%(name)s“ gelöscht"
 
-#: log/texts.py:47
+#: log/texts.py:49
 #, python-format
 msgid "Labels printed: %(first)s to %(last)s"
 msgstr "Etiketten gedruckt: %(first)s bis %(last)s"
 
-#: log/texts.py:48
+#: log/texts.py:50
 msgid "Codes for compartments printed"
 msgstr "Codes für Fächer gedruckt"
 
-#: log/texts.py:49
+#: log/texts.py:51
 msgid "First stocktaking switched on"
 msgstr "Ersterfassung eingeschaltet"
 
-#: log/texts.py:50
+#: log/texts.py:52
 msgid "First stocktaking switched off"
 msgstr "Ersterfassung ausgeschaltet"
 
-#: log/texts.py:52
+#: log/texts.py:54
 msgid "Backup saved automatically"
 msgstr "Automatisch gesichert"
 
-#: log/texts.py:53
+#: log/texts.py:55
 msgid "Backup saved by hand"
 msgstr "Sicherung von Hand angelegt"
 
-#: log/texts.py:54
+#: log/texts.py:56
 #, python-format
 msgid "Backup downloaded: %(name)s"
 msgstr "Sicherung heruntergeladen: %(name)s"
 
-#: log/texts.py:55
+#: log/texts.py:57
 #, python-format
 msgid "Backup restored: %(name)s"
 msgstr "Sicherung wiederhergestellt: %(name)s"
 
-#: log/texts.py:56
+#: log/texts.py:58
 #, python-format
 msgid "Backup deleted: %(name)s"
 msgstr "Sicherung gelöscht: %(name)s"
 
-#: log/texts.py:57
+#: log/texts.py:59
 msgid "Data from another server imported"
 msgstr "Daten von einem anderen Server importiert"
 
-#: log/texts.py:58
+#: log/texts.py:60
 msgid "Stock emptied"
 msgstr "Vorrat geleert"
 
-#: log/texts.py:59
+#: log/texts.py:61
 msgid "Stock downloaded as a table"
 msgstr "Vorrat als Tabelle heruntergeladen"
 
-#: log/texts.py:61
+#: log/texts.py:63
 #, python-format
 msgid "Sent to Open Food Facts: %(name)s"
 msgstr "An Open Food Facts gesendet: %(name)s"
 
-#: log/texts.py:62
+#: log/texts.py:64
 #, python-format
 msgid "Not sent to Open Food Facts: %(name)s"
 msgstr "Nicht an Open Food Facts gesendet: %(name)s"
 
-#: log/texts.py:63
+#: log/texts.py:65
 msgid "Sharing with Open Food Facts switched on"
 msgstr "Teilen mit Open Food Facts eingeschaltet"
 
-#: log/texts.py:64
+#: log/texts.py:66
 msgid "Sharing with Open Food Facts switched off"
 msgstr "Teilen mit Open Food Facts ausgeschaltet"
 
-#: log/texts.py:66
+#: log/texts.py:68
 msgid "Asked the AI about a photo"
 msgstr "Foto von der KI ansehen lassen"
 
-#: log/texts.py:67
+#: log/texts.py:69
 msgid "Asked the AI for the date in a photo"
 msgstr "KI nach dem Datum auf einem Foto gefragt"
 
-#: log/texts.py:68
+#: log/texts.py:70
 msgid "Asked the AI for details"
 msgstr "KI nach Angaben gefragt"
 
-#: log/texts.py:69
+#: log/texts.py:71
 msgid "Asked for recipe ideas"
 msgstr "Rezeptideen geholt"
 
-#: log/texts.py:70
+#: log/texts.py:72
 msgid "Had symbols drawn"
 msgstr "Symbole zeichnen lassen"
 
-#: log/texts.py:71
+#: log/texts.py:73
 #, python-format
 msgid "Details checked by the AI, products: %(count)s"
 msgstr "Angaben von der KI geprüft, Produkte: %(count)s"
 
-#: log/texts.py:72
+#: log/texts.py:74
 #, python-format
 msgid "Ticked off: %(name)s"
 msgstr "Abgehakt: %(name)s"
 
-#: log/texts.py:73
+#: log/texts.py:75
 #, python-format
 msgid "Proposal of the AI accepted: %(name)s"
 msgstr "Vorschlag der KI übernommen: %(name)s"
 
-#: log/texts.py:74
+#: log/texts.py:76
 #, python-format
 msgid "Proposal of the AI rejected: %(name)s"
 msgstr "Vorschlag der KI verworfen: %(name)s"
 
-#: log/texts.py:75
+#: log/texts.py:77
 msgid "All proposals of the AI rejected"
 msgstr "Alle Vorschläge der KI verworfen"
 
-#: log/texts.py:76
+#: log/texts.py:78
 #, python-format
 msgid "Key for %(name)s changed"
 msgstr "Schlüssel für %(name)s geändert"
 
-#: log/texts.py:77
+#: log/texts.py:79
 #, python-format
 msgid "Key for %(name)s removed"
 msgstr "Schlüssel für %(name)s entfernt"
 
-#: log/texts.py:78
+#: log/texts.py:80
 #, python-format
 msgid "AI model set to %(name)s"
 msgstr "KI-Modell auf %(name)s gestellt"
 
-#: log/texts.py:79
+#: log/texts.py:81
 #, python-format
 msgid "AI switched to %(name)s"
 msgstr "KI auf %(name)s umgestellt"
 
-#: log/texts.py:80
+#: log/texts.py:82
 msgid "AI switched off"
 msgstr "KI ausgeschaltet"
 
-#: log/texts.py:81
+#: log/texts.py:83
 #, python-format
 msgid "AI settings changed, at most %(limit)s requests per day"
 msgstr "KI eingestellt, höchstens %(limit)s Anfragen pro Tag"
 
-#: log/texts.py:83
+#: log/texts.py:85
 msgid "Household set up"
 msgstr "Haushalt eingerichtet"
 
-#: log/texts.py:84
+#: log/texts.py:86
 msgid "Logged in"
 msgstr "Angemeldet"
 
-#: log/texts.py:85
+#: log/texts.py:87
 msgid "Login refused"
 msgstr "Anmeldung abgelehnt"
 
-#: log/texts.py:86
+#: log/texts.py:88
 msgid "Logged out"
 msgstr "Abgemeldet"
 
-#: log/texts.py:87
+#: log/texts.py:89
 msgid "Joined the household"
 msgstr "Dem Haushalt beigetreten"
 
-#: log/texts.py:88
+#: log/texts.py:90
 msgid "Own account changed"
 msgstr "Eigenes Konto geändert"
 
-#: log/texts.py:89
+#: log/texts.py:91
 msgid "Own account deleted"
 msgstr "Eigenes Konto gelöscht"
 
-#: log/texts.py:90
+#: log/texts.py:92
 msgid "Reminder by email switched on"
 msgstr "Erinnerung per E-Mail eingeschaltet"
 
-#: log/texts.py:91
+#: log/texts.py:93
 msgid "Reminder by email switched off"
 msgstr "Erinnerung per E-Mail ausgeschaltet"
 
-#: log/texts.py:92
+#: log/texts.py:94
 #, python-format
 msgid "Reminder by email switched on for %(name)s"
 msgstr "Erinnerung per E-Mail für %(name)s eingeschaltet"
 
-#: log/texts.py:93
+#: log/texts.py:95
 #, python-format
 msgid "Reminder by email switched off for %(name)s"
 msgstr "Erinnerung per E-Mail für %(name)s ausgeschaltet"
 
-#: log/texts.py:96
+#: log/texts.py:98
 #, python-format
 msgid "Reminder by email switched off with the link: %(name)s"
 msgstr "Erinnerung per E-Mail über den Link ausgeschaltet: %(name)s"
 
-#: log/texts.py:98
+#: log/texts.py:100
 #, python-format
 msgid "Reminder sent to %(name)s"
 msgstr "Erinnerung an %(name)s gesendet"
 
-#: log/texts.py:99
+#: log/texts.py:101
 #, python-format
 msgid "Reminder to %(name)s could not be sent"
 msgstr "Erinnerung an %(name)s konnte nicht gesendet werden"
 
-#: log/texts.py:100
+#: log/texts.py:102
 msgid "Password changed"
 msgstr "Passwort geändert"
 
-#: log/texts.py:101
+#: log/texts.py:103
 msgid "Password set with a link"
 msgstr "Passwort über einen Link neu gesetzt"
 
-#: log/texts.py:102
+#: log/texts.py:104
 msgid "Link for a new password requested by email"
 msgstr "Link für ein neues Passwort per E-Mail angefordert"
 
-#: log/texts.py:103
+#: log/texts.py:105
 msgid "Invitation created"
 msgstr "Einladung erstellt"
 
-#: log/texts.py:104
+#: log/texts.py:106
 msgid "Invitation withdrawn"
 msgstr "Einladung zurückgezogen"
 
-#: log/texts.py:105
+#: log/texts.py:107
 #, python-format
 msgid "Role of %(name)s changed"
 msgstr "Rolle von %(name)s geändert"
 
-#: log/texts.py:106
+#: log/texts.py:108
 #, python-format
 msgid "Link for a new password created for %(name)s"
 msgstr "Link für ein neues Passwort erstellt für %(name)s"
 
-#: log/texts.py:107
+#: log/texts.py:109
 #, python-format
 msgid "Access created for %(name)s"
 msgstr "Zugang angelegt: %(name)s"
 
-#: log/texts.py:108
+#: log/texts.py:110
 #, python-format
 msgid "Access deleted for %(name)s"
 msgstr "Zugang gelöscht: %(name)s"
 
-#: log/texts.py:109
+#: log/texts.py:111
 #, python-format
 msgid "%(name)s removed from the household"
 msgstr "%(name)s aus dem Haushalt entfernt"
 
-#: log/texts.py:110
+#: log/texts.py:112
 msgid "Household changed"
 msgstr "Haushalt geändert"
 
-#: log/texts.py:111
+#: log/texts.py:113
 msgid "Login switched off"
 msgstr "Anmeldung ausgeschaltet"
 
-#: log/texts.py:112
+#: log/texts.py:114
 msgid "Login switched on"
 msgstr "Anmeldung eingeschaltet"
 
-#: log/texts.py:114
+#: log/texts.py:116
 msgid "Log settings changed"
 msgstr "Protokoll eingestellt"
 
-#: log/texts.py:115
+#: log/texts.py:117
 msgid "Read the log"
 msgstr "Protokoll angesehen"
 
-#: log/texts.py:116
+#: log/texts.py:118
 msgid "Log cleared"
 msgstr "Protokoll geleert"
 
-#: log/texts.py:117
+#: log/texts.py:119
 msgid "Started"
 msgstr "Gestartet"
 
-#: log/texts.py:118
+#: log/texts.py:120
 #, python-format
 msgid "Started, version %(version)s"
 msgstr "Gestartet, Version %(version)s"
 
-#: log/texts.py:120
+#: log/texts.py:122
 msgid "Opened StockMyFood"
 msgstr "StockMyFood geöffnet"
 
-#: log/texts.py:121
+#: log/texts.py:123
 msgid "Came back to StockMyFood"
 msgstr "StockMyFood wieder geöffnet"
 
-#: log/texts.py:122
+#: log/texts.py:124
 #, python-format
 msgid "Opened: %(page)s"
 msgstr "Geöffnet: %(page)s"
 
-#: log/texts.py:123
+#: log/texts.py:125
 msgid "Loaded the stock"
 msgstr "Bestand geladen"
 
-#: log/texts.py:124
+#: log/texts.py:126
 msgid "Request"
 msgstr "Abfrage"
 
-#: log/texts.py:126
+#: log/texts.py:128
 #, python-format
 msgid "Did not work: %(message)s"
 msgstr "Nicht ausgeführt: %(message)s"
 
-#: log/texts.py:128
+#: log/texts.py:130
 msgid "Not allowed"
 msgstr "Nicht erlaubt"
 
-#: log/texts.py:129
+#: log/texts.py:131
 msgid "Error in the app"
 msgstr "Fehler in der App"
 
-#: log/texts.py:137 stock/templates/stock/areas.html:2
+#: log/texts.py:139 stock/templates/stock/areas.html:2
 #: stock/templates/stock/import_done.html:7
 msgid "Storage places"
 msgstr "Lagerorte"
 
-#: log/texts.py:147 stock/templates/stock/history.html:5
+#: log/texts.py:149 stock/templates/stock/history.html:5
 #: stock/templates/stock/review.html:3
 msgid "Year in review"
 msgstr "Jahresrückblick"
 
-#: log/texts.py:149 stock/forms.py:96 stock/templates/stock/import_done.html:8
+#: log/texts.py:151 stock/forms.py:96 stock/templates/stock/import_done.html:8
 msgid "Compartments"
 msgstr "Fächer"
 
-#: log/texts.py:155 stock/export.py:31 stock/templates/stock/home.html:91
+#: log/texts.py:157 stock/export.py:31 stock/templates/stock/home.html:91
 msgid "Amount"
 msgstr "Menge"
 
-#: log/texts.py:157 stock/export.py:28 stock/forms.py:160
+#: log/texts.py:159 stock/export.py:28 stock/forms.py:160
 #: stock/templates/stock/home.html:66 stock/templates/stock/home.html:118
 msgid "Brand"
 msgstr "Marke"
 
-#: log/texts.py:158 stock/export.py:29 stock/templates/stock/home.html:67
+#: log/texts.py:160 stock/export.py:29 stock/templates/stock/home.html:67
 #: stock/templates/stock/home.html:119
 msgid "Category"
 msgstr "Kategorie"
 
-#: log/texts.py:159 stock/export.py:34 stock/templates/stock/home.html:58
+#: log/texts.py:161 stock/export.py:34 stock/templates/stock/home.html:58
 #: stock/templates/stock/home.html:65
 msgid "Compartment"
 msgstr "Fach"
 
-#: log/texts.py:160
+#: log/texts.py:162
 msgid "Stored on"
 msgstr "Eingelagert am"
 
-#: log/texts.py:161 stock/export.py:37 stock/templates/stock/home.html:64
+#: log/texts.py:163 stock/export.py:37 stock/templates/stock/home.html:64
 #: stock/templates/stock/home.html:94
 msgid "Best before"
 msgstr "Haltbar bis"
 
-#: log/texts.py:162 stock/export.py:30 stock/templates/stock/home.html:68
+#: log/texts.py:164 stock/export.py:30 stock/templates/stock/home.html:68
 msgid "Tags"
 msgstr "Tags"
 
-#: log/texts.py:163 stock/export.py:38 stock/templates/stock/home.html:69
+#: log/texts.py:165 stock/export.py:38 stock/templates/stock/home.html:69
 #: stock/templates/stock/home.html:121
 msgid "Note"
 msgstr "Notiz"
 
-#: log/texts.py:164
+#: log/texts.py:166
 msgid "Picture"
 msgstr "Bild"
 
-#: log/texts.py:165
+#: log/texts.py:167
 msgid "Label"
 msgstr "Etikett"
 
-#: log/texts.py:178
+#: log/texts.py:180
 msgid "empty"
 msgstr "leer"
 
-#: log/texts.py:192
+#: log/texts.py:194
 #, python-format
 msgid "%(field)s: %(new)s instead of %(old)s"
 msgstr "%(field)s: %(new)s statt %(old)s"
 
-#: log/texts.py:198
+#: log/texts.py:200
 msgid "nothing changed"
 msgstr "nichts geändert"
 
@@ -2981,8 +2992,7 @@ msgid "Language on the package"
 msgstr "Sprache auf der Packung"
 
 #: stock/forms.py:169
-msgid ""
-"Send the photo too. I took it myself, and anyone may use it (CC BY-SA)."
+msgid "Send the photo too. I took it myself, and anyone may use it (CC BY-SA)."
 msgstr ""
 "Foto mitsenden. Ich habe es selbst gemacht, und jeder darf es verwenden (CC "
 "BY-SA)."
@@ -3144,8 +3154,7 @@ msgid "Point out after"
 msgstr "Hinweisfrist"
 
 #: stock/models.py:68
-msgid ""
-"Frozen: months in storage. Otherwise: days before the best-before date."
+msgid "Frozen: months in storage. Otherwise: days before the best-before date."
 msgstr "Gefroren: Monate im Lager. Sonst: Tage vor dem Haltbarkeitsdatum."
 
 #: stock/models.py:74
@@ -3160,15 +3169,15 @@ msgstr "Für Rezeptideen berücksichtigen"
 msgid "There already is a storage place with this name."
 msgstr "Einen Lagerort mit diesem Namen gibt es schon."
 
-#: stock/models.py:246
+#: stock/models.py:250
 msgid "Exact date"
 msgstr "Genaues Datum"
 
-#: stock/models.py:247
+#: stock/models.py:251
 msgid "Estimated"
 msgstr "Geschätzt"
 
-#: stock/models.py:248
+#: stock/models.py:252
 msgid "Unknown"
 msgstr "Unbekannt"
 
@@ -3287,8 +3296,7 @@ msgstr "Das wurde schon zurückgelegt."
 
 #: stock/services.py:419
 msgid "The unit has changed since. Please correct the amount yourself."
-msgstr ""
-"Die Einheit wurde inzwischen geändert. Bitte pass die Menge selbst an."
+msgstr "Die Einheit wurde inzwischen geändert. Bitte pass die Menge selbst an."
 
 #: stock/services.py:421
 msgid "Its storage place no longer exists. Please store it again."
@@ -3332,11 +3340,11 @@ msgstr ""
 "Die Angaben sind angekommen, aber das Foto hat Open Food Facts nicht "
 "angenommen."
 
-#: stock/shopping.py:85 stock/shopping.py:111
+#: stock/shopping.py:86 stock/shopping.py:112
 msgid "Please enter what you want to buy."
 msgstr "Bitte gib ein, was du kaufen willst."
 
-#: stock/shopping.py:94
+#: stock/shopping.py:95
 msgid "The shopping list is full. Tick something off first."
 msgstr "Die Einkaufsliste ist voll. Hak zuerst etwas ab."
 
@@ -3506,14 +3514,14 @@ msgstr "Wo lagerst du deine Vorräte?"
 
 #: stock/templates/stock/first_areas.html:6
 msgid ""
-"Choose everything you have. You can rename them later, add others and divide"
-" them into compartments."
+"Choose everything you have. You can rename them later, add others and divide "
+"them into compartments."
 msgstr ""
 "Wähle alles aus, was du hast. Umbenennen, weitere anlegen und in Fächer "
 "aufteilen kannst du später."
 
-#: stock/templates/stock/first_areas.html:10
-#: stock/templates/stock/home.html:50 stock/templates/stock/tutorial.html:5
+#: stock/templates/stock/first_areas.html:10 stock/templates/stock/home.html:50
+#: stock/templates/stock/tutorial.html:5
 msgid "Next"
 msgstr "Weiter"
 
@@ -3905,8 +3913,8 @@ msgid ""
 "not fit the sheet. On an iPhone, tap the share symbol, then “Print”."
 msgstr ""
 "Er öffnet sich als PDF. Drucke ihn in „Tatsächlicher Größe“, sonst passen "
-"die Etiketten nicht auf den Bogen. Am iPhone tippst du auf das Teilen-Symbol"
-" und dann auf „Drucken“."
+"die Etiketten nicht auf den Bogen. Am iPhone tippst du auf das Teilen-Symbol "
+"und dann auf „Drucken“."
 
 #: stock/templates/stock/number_labels.html:3
 msgid "Labels"
@@ -3919,8 +3927,8 @@ msgid ""
 "Once the box is empty, you can use its label again."
 msgstr ""
 "Für alles ohne Barcode. Drucke einen Bogen auf Vorrat und klebe beim "
-"Einlagern ein Etikett auf die Dose. Beim ersten Scan fragt die App, was drin"
-" ist. Ist die Dose leer, kannst du das Etikett wieder verwenden."
+"Einlagern ein Etikett auf die Dose. Beim ersten Scan fragt die App, was drin "
+"ist. Ist die Dose leer, kannst du das Etikett wieder verwenden."
 
 #: stock/templates/stock/number_labels.html:5
 #: stock/templates/stock/shelf_labels.html:3
@@ -4028,8 +4036,7 @@ msgstr "Dieses nicht teilen"
 
 #: stock/templates/stock/share.html:12
 msgid "Your stock, dates, places and names of people are not sent."
-msgstr ""
-"Dein Vorrat, Daten, Orte und Namen von Personen werden nicht gesendet."
+msgstr "Dein Vorrat, Daten, Orte und Namen von Personen werden nicht gesendet."
 
 #: stock/templates/stock/share_list.html:5
 msgid "Sharing is off. An owner can turn it on in the administration."
@@ -4041,8 +4048,8 @@ msgid ""
 "Open Food Facts does not know these products yet. Tap one to see what would "
 "be sent. Nothing is sent before you confirm it."
 msgstr ""
-"Diese Produkte kennt Open Food Facts noch nicht. Tippe eins an und sieh, was"
-" gesendet würde. Nichts geht raus, bevor du es bestätigst."
+"Diese Produkte kennt Open Food Facts noch nicht. Tippe eins an und sieh, was "
+"gesendet würde. Nichts geht raus, bevor du es bestätigst."
 
 #: stock/templates/stock/share_list.html:9
 msgid "Share none of these"
@@ -4059,8 +4066,8 @@ msgstr ""
 #: stock/templates/stock/share_settings.html:5
 msgid ""
 "Names and pictures of most products come from Open Food Facts, a free "
-"database that people all over the world fill together. If it does not know a"
-" product, you can add it there."
+"database that people all over the world fill together. If it does not know a "
+"product, you can add it there."
 msgstr ""
 "Namen und Bilder der meisten Produkte kommen von Open Food Facts, einer "
 "freien Datenbank, die Menschen weltweit gemeinsam füllen. Kennt sie ein "
@@ -4106,8 +4113,8 @@ msgstr "Ausschalten und Konto vergessen"
 #, python-format
 msgid ""
 "You need an <a href=\"%(url)s\" target=\"_blank\" rel=\"noopener "
-"noreferrer\">account at Open Food Facts</a>. It is free. The whole household"
-" shares with it, and its user name is visible to everyone beside what is "
+"noreferrer\">account at Open Food Facts</a>. It is free. The whole household "
+"shares with it, and its user name is visible to everyone beside what is "
 "added."
 msgstr ""
 "Du brauchst ein <a href=\"%(url)s\" target=\"_blank\" rel=\"noopener "
@@ -4184,8 +4191,7 @@ msgid ""
 "No connection at the moment. You can go on ticking things off, it is passed "
 "on later."
 msgstr ""
-"Gerade keine Verbindung. Du kannst weiter abhaken, es wird später "
-"übertragen."
+"Gerade keine Verbindung. Du kannst weiter abhaken, es wird später übertragen."
 
 #: stock/templates/stock/shopping.html:14
 msgid "Nothing to buy."
@@ -4194,6 +4200,10 @@ msgstr "Nichts einzukaufen."
 #: stock/templates/stock/shopping.html:15
 msgid "In the basket"
 msgstr "Im Einkaufswagen"
+
+#: stock/templates/stock/shopping.html:15
+msgid "Delete all"
+msgstr "Alle löschen"
 
 #: stock/templates/stock/shopping.html:17
 msgid "Ticked entries disappear after a day. Tap them to put them back."
@@ -4206,8 +4216,8 @@ msgstr "Immer im Haus"
 
 #: stock/templates/stock/shopping.html:21
 msgid ""
-"Once there is less than the number in the middle, the product is on the list"
-" by itself. At 0 it leaves this overview."
+"Once there is less than the number in the middle, the product is on the list "
+"by itself. At 0 it leaves this overview."
 msgstr ""
 "Ist weniger da als die Zahl in der Mitte, steht das Produkt von selbst auf "
 "der Liste. Bei 0 verschwindet es aus dieser Übersicht."
@@ -4218,9 +4228,13 @@ msgid ""
 "how much you always want to have. Once there is less, it is on the list by "
 "itself."
 msgstr ""
-"Tippe im Vorrat auf ein Produkt mit Barcode und trag unter „Weitere Angaben“"
-" ein, wie viel du immer dahaben willst. Ist weniger da, steht es von selbst "
+"Tippe im Vorrat auf ein Produkt mit Barcode und trag unter „Weitere Angaben“ "
+"ein, wie viel du immer dahaben willst. Ist weniger da, steht es von selbst "
 "auf der Liste."
+
+#: stock/templates/stock/shopping.html:25
+msgid "Edit entry"
+msgstr "Eintrag bearbeiten"
 
 #: stock/templates/stock/shopping_rows.html:2
 #, python-format
@@ -4249,8 +4263,8 @@ msgstr "Liegt schon etwas im Gefrierfach?"
 #: stock/templates/stock/survey.html:5
 msgid ""
 "The app is asking for the age whenever something is stored in a freezer. "
-"Once you stop, today’s date counts again. Everything entered so far stays as"
-" it is."
+"Once you stop, today’s date counts again. Everything entered so far stays as "
+"it is."
 msgstr ""
 "Die App fragt beim Einlagern ins Gefrorene gerade nach dem Alter. Nach dem "
 "Beenden gilt wieder das heutige Datum. Alles Erfasste bleibt so, wie es ist."
@@ -4274,8 +4288,8 @@ msgid ""
 "Estimates are always shown as estimates. What you enter with “Don’t know” "
 "appears under “Use first”."
 msgstr ""
-"Geschätztes bleibt als geschätzt erkennbar. Was du mit „Weiß nicht“ erfasst,"
-" steht unter „Zuerst verbrauchen“."
+"Geschätztes bleibt als geschätzt erkennbar. Was du mit „Weiß nicht“ erfasst, "
+"steht unter „Zuerst verbrauchen“."
 
 #: stock/templates/stock/survey.html:9
 msgid "Start the first stocktaking"
@@ -4309,8 +4323,8 @@ msgstr ""
 
 #: stock/templates/stock/tutorial.html:10
 msgid ""
-"Compartments have codes of their own. Scan one while storing, and everything"
-" after it goes in there."
+"Compartments have codes of their own. Scan one while storing, and everything "
+"after it goes in there."
 msgstr ""
 "Fächer haben eigene Codes. Scanne beim Einlagern einen, dann kommt alles "
 "Weitere in dieses Fach."

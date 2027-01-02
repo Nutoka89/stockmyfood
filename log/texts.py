@@ -30,6 +30,8 @@ EVENTS = {
     "minimum": (CHANGE, gettext_lazy("Minimum of %(name)s: %(amount)s")),
     "minimum_removed": (CHANGE, gettext_lazy("%(name)s taken off the shopping list")),
     "shopping_added": (CHANGE, gettext_lazy("On the shopping list: %(name)s")),
+    "shopping_changed": (CHANGE, gettext_lazy("Changed on the shopping list: %(name)s")),
+    "shopping_removed": (CHANGE, gettext_lazy("Deleted from the shopping list: %(name)s")),
     "shopping_done": (CHANGE, gettext_lazy("Ticked off the shopping list: %(name)s")),
     "shopping_open": (CHANGE, gettext_lazy("Back on the shopping list: %(name)s")),
     "scanned": (VISIT, gettext_lazy("Scanned: %(code)s (%(name)s)")),
