@@ -2,7 +2,7 @@
 msgid ""
 msgstr ""
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2027-01-02 11:35+0100\n"
+"POT-Creation-Date: 2027-01-02 11:57+0100\n"
 "Language: fr\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -3616,6 +3616,10 @@ msgstr "Modifier"
 #: stock/templates/stock/home.html:155
 msgid "Compartment (optional)"
 msgstr "Compartiment (facultatif)"
+
+#: stock/templates/stock/home.html:41
+msgid "Turn the frame"
+msgstr "Tourner le cadre"
 
 #: stock/templates/stock/home.html:41 stock/templates/stock/home.html:132
 msgid "Light"

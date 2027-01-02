@@ -2,7 +2,7 @@
 msgid ""
 msgstr ""
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2027-01-02 11:36+0100\n"
+"POT-Creation-Date: 2027-01-02 11:57+0100\n"
 "Language: fr\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -511,12 +511,12 @@ msgstr "C’est maintenant sur la liste de courses."
 msgid "Undo"
 msgstr "Annuler"
 
-#: stock/static/stock/stock.js:67 stock/static/stock/stock.js:770
-#: stock/static/stock/stock.js:913
+#: stock/static/stock/stock.js:67 stock/static/stock/stock.js:782
+#: stock/static/stock/stock.js:925
 msgid "Move"
 msgstr "Déplacer"
 
-#: stock/static/stock/stock.js:67 stock/static/stock/stock.js:770
+#: stock/static/stock/stock.js:67 stock/static/stock/stock.js:782
 msgid "Take out"
 msgstr "Sortir"
 
@@ -584,7 +584,7 @@ msgstr "Ajouter aux favoris"
 msgid "Label %(code)s"
 msgstr "Étiquette %(code)s"
 
-#: stock/static/stock/stock.js:252 stock/static/stock/stock.js:770
+#: stock/static/stock/stock.js:252 stock/static/stock/stock.js:782
 msgid "Store"
 msgstr "Ranger"
 
@@ -806,50 +806,50 @@ msgstr ""
 "Vient d’être rangé. Pour en ajouter un, éloignez-le un instant et présentez-"
 "le à nouveau."
 
-#: stock/static/stock/stock.js:770
+#: stock/static/stock/stock.js:782
 msgid "Scan compartment"
 msgstr "Scanner un compartiment"
 
-#: stock/static/stock/stock.js:770
+#: stock/static/stock/stock.js:782
 msgid "Scan label"
 msgstr "Scanner une étiquette"
 
-#: stock/static/stock/stock.js:771
+#: stock/static/stock/stock.js:783
 msgid "Done"
 msgstr "Terminé"
 
-#: stock/static/stock/stock.js:771
+#: stock/static/stock/stock.js:783
 msgid "Close"
 msgstr "Fermer"
 
-#: stock/static/stock/stock.js:784
+#: stock/static/stock/stock.js:796
 msgid "Starting the camera …"
 msgstr "Démarrage de la caméra…"
 
-#: stock/static/stock/stock.js:791
+#: stock/static/stock/stock.js:803
 msgid "Hold a barcode or compartment code in the frame"
 msgstr "Placez un code-barres ou un code de compartiment dans le cadre"
 
-#: stock/static/stock/stock.js:792
+#: stock/static/stock/stock.js:804
 msgid ""
 "What should move? Hold its barcode, label or compartment code in the frame"
 msgstr ""
 "Que voulez-vous déplacer ? Placez son code-barres, son étiquette ou le code "
 "du compartiment dans le cadre"
 
-#: stock/static/stock/stock.js:793
+#: stock/static/stock/stock.js:805
 msgid "Hold a compartment code in the frame"
 msgstr "Placez un code de compartiment dans le cadre"
 
-#: stock/static/stock/stock.js:794
+#: stock/static/stock/stock.js:806
 msgid "Hold a label in the frame"
 msgstr "Placez une étiquette dans le cadre"
 
-#: stock/static/stock/stock.js:795
+#: stock/static/stock/stock.js:807
 msgid "Hold a barcode in the frame"
 msgstr "Placez un code-barres dans le cadre"
 
-#: stock/static/stock/stock.js:803
+#: stock/static/stock/stock.js:815
 msgid ""
 "The live camera needs an address with https://. You can photograph the "
 "barcode instead."
@@ -857,7 +857,7 @@ msgstr ""
 "La caméra en direct nécessite une adresse https://. Vous pouvez "
 "photographier le code-barres."
 
-#: stock/static/stock/stock.js:804
+#: stock/static/stock/stock.js:816
 msgid ""
 "The camera is blocked for this page. Allow it in the browser settings or "
 "photograph the barcode."
@@ -865,121 +865,121 @@ msgstr ""
 "La caméra est bloquée pour cette page. Autorisez-la dans les réglages du "
 "navigateur ou photographiez le code-barres."
 
-#: stock/static/stock/stock.js:805
+#: stock/static/stock/stock.js:817
 msgid "No camera available. Photograph the barcode or type in the number."
 msgstr ""
 "Aucune caméra disponible. Photographiez le code-barres ou saisissez le "
 "numéro."
 
-#: stock/static/stock/stock.js:811
+#: stock/static/stock/stock.js:823
 msgid "The barcode reader could not be loaded. Please reload the page."
 msgstr "Le lecteur de codes-barres n’a pas pu être chargé. Rechargez la page."
 
-#: stock/static/stock/stock.js:831
+#: stock/static/stock/stock.js:843
 msgid "Looking up the product …"
 msgstr "Recherche du produit…"
 
-#: stock/static/stock/stock.js:831
+#: stock/static/stock/stock.js:843
 msgid "Searching …"
 msgstr "Recherche…"
 
-#: stock/static/stock/stock.js:843
+#: stock/static/stock/stock.js:855
 msgid "This is not a compartment code."
 msgstr "Ce n’est pas un code de compartiment."
 
-#: stock/static/stock/stock.js:845 stock/static/stock/stock.js:872
+#: stock/static/stock/stock.js:857 stock/static/stock/stock.js:884
 msgid "This is not one of your own labels. Their numbers start with GT."
 msgstr "Ce n’est pas une de vos étiquettes. Leurs numéros commencent par GT."
 
-#: stock/static/stock/stock.js:846
+#: stock/static/stock/stock.js:858
 msgid "Label %(code)s is already in use: %(name)s."
 msgstr "L’étiquette %(code)s est déjà utilisée : %(name)s."
 
-#: stock/static/stock/stock.js:854
+#: stock/static/stock/stock.js:866
 msgid "This label is still in use."
 msgstr "Cette étiquette est encore utilisée."
 
-#: stock/static/stock/stock.js:866
+#: stock/static/stock/stock.js:878
 msgid "%(shelf)s chosen. Now scan the product."
 msgstr "%(shelf)s choisi. Scannez maintenant le produit."
 
-#: stock/static/stock/stock.js:875
+#: stock/static/stock/stock.js:887
 msgid "This compartment is empty."
 msgstr "Ce compartiment est vide."
 
-#: stock/static/stock/stock.js:881
+#: stock/static/stock/stock.js:893
 msgid "Open Food Facts does not know this barcode."
 msgstr "Open Food Facts ne connaît pas ce code-barres."
 
-#: stock/static/stock/stock.js:881
+#: stock/static/stock/stock.js:893
 msgid "Open Food Facts did not answer."
 msgstr "Open Food Facts n’a pas répondu."
 
-#: stock/static/stock/stock.js:881
+#: stock/static/stock/stock.js:893
 msgid "This barcode is new."
 msgstr "Ce code-barres est nouveau."
 
-#: stock/static/stock/stock.js:882
+#: stock/static/stock/stock.js:894
 msgid "Enter the name once, the next scan will know it."
 msgstr "Saisissez le nom une fois, le prochain scan le reconnaîtra."
 
-#: stock/static/stock/stock.js:884
+#: stock/static/stock/stock.js:896
 msgid "Already in stock: %(amount)s."
 msgstr "Déjà en stock : %(amount)s."
 
-#: stock/static/stock/stock.js:885
+#: stock/static/stock/stock.js:897
 msgid "Name and picture: Open Food Facts. Please check briefly."
 msgstr "Nom et image : Open Food Facts. Vérifiez rapidement."
 
-#: stock/static/stock/stock.js:885
+#: stock/static/stock/stock.js:897
 msgid "Name: Open Food Facts. Please check briefly."
 msgstr "Nom : Open Food Facts. Vérifiez rapidement."
 
-#: stock/static/stock/stock.js:897
+#: stock/static/stock/stock.js:909
 msgid "Taken from where?"
 msgstr "Pris où ?"
 
-#: stock/static/stock/stock.js:898
+#: stock/static/stock/stock.js:910
 msgid "%(name)s is in several places."
 msgstr "%(name)s se trouve à plusieurs endroits."
 
-#: stock/static/stock/stock.js:900
+#: stock/static/stock/stock.js:912
 msgid "no compartment"
 msgstr "sans compartiment"
 
-#: stock/static/stock/stock.js:911
+#: stock/static/stock/stock.js:923
 msgid "What should go first is on top."
 msgstr "Ce qui doit partir en premier est en haut."
 
-#: stock/static/stock/stock.js:911
+#: stock/static/stock/stock.js:923
 msgid "This is not in stock."
 msgstr "Ce n’est pas en stock."
 
-#: stock/static/stock/stock.js:917
+#: stock/static/stock/stock.js:929
 msgid "Take another amount"
 msgstr "Prendre une autre quantité"
 
-#: stock/static/stock/stock.js:919
+#: stock/static/stock/stock.js:931
 msgid "Take a part"
 msgstr "Prendre une partie"
 
-#: stock/static/stock/stock.js:921
+#: stock/static/stock/stock.js:933
 msgid "Store with it anyway"
 msgstr "L’utiliser quand même"
 
-#: stock/static/stock/stock.js:922
+#: stock/static/stock/stock.js:934
 msgid "Keep scanning"
 msgstr "Continuer à scanner"
 
-#: stock/static/stock/stock.js:946
+#: stock/static/stock/stock.js:958
 msgid "Reading the photo …"
 msgstr "Lecture de la photo…"
 
-#: stock/static/stock/stock.js:950
+#: stock/static/stock/stock.js:962
 msgid "No barcode found in the photo. Go closer and try again."
 msgstr "Aucun code-barres trouvé sur la photo. Approchez-vous et réessayez."
 
-#: stock/static/stock/stock.js:955
+#: stock/static/stock/stock.js:967
 msgid ""
 "No barcode recognised. Do you want to use the AI? Tap “Photo with AI”. Or "
 "type in the number under “Without barcode”."
@@ -987,7 +987,7 @@ msgstr ""
 "Aucun code-barres reconnu. Voulez-vous utiliser l’IA ? Touchez « Photo avec "
 "l’IA ». Ou saisissez le numéro sous « Sans code-barres »."
 
-#: stock/static/stock/stock.js:956
+#: stock/static/stock/stock.js:968
 msgid ""
 "No barcode recognised. Go closer, look for more light or type in the number "
 "under “Without barcode”."
@@ -995,19 +995,19 @@ msgstr ""
 "Aucun code-barres reconnu. Approchez-vous, cherchez plus de lumière ou "
 "saisissez le numéro sous « Sans code-barres »."
 
-#: stock/static/stock/stock.js:961
+#: stock/static/stock/stock.js:973
 msgid "Add to Open Food Facts?"
 msgstr "Ajouter à Open Food Facts ?"
 
-#: stock/static/stock/stock.js:962
+#: stock/static/stock/stock.js:974
 msgid "Not known there yet: %(names)s."
 msgstr "Pas encore connu là-bas : %(names)s."
 
-#: stock/static/stock/stock.js:964
+#: stock/static/stock/stock.js:976
 msgid "Look and send"
 msgstr "Vérifier et envoyer"
 
-#: stock/static/stock/stock.js:965
+#: stock/static/stock/stock.js:977
 msgid "Not now"
 msgstr "Pas maintenant"
 

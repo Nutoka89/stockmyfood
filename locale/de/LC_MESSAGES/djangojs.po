@@ -2,7 +2,7 @@
 msgid ""
 msgstr ""
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2027-01-02 11:36+0100\n"
+"POT-Creation-Date: 2027-01-02 11:57+0100\n"
 "Language: de\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -511,12 +511,12 @@ msgstr "Steht jetzt auf der Einkaufsliste."
 msgid "Undo"
 msgstr "Rückgängig"
 
-#: stock/static/stock/stock.js:67 stock/static/stock/stock.js:770
-#: stock/static/stock/stock.js:913
+#: stock/static/stock/stock.js:67 stock/static/stock/stock.js:782
+#: stock/static/stock/stock.js:925
 msgid "Move"
 msgstr "Umlagern"
 
-#: stock/static/stock/stock.js:67 stock/static/stock/stock.js:770
+#: stock/static/stock/stock.js:67 stock/static/stock/stock.js:782
 msgid "Take out"
 msgstr "Entnehmen"
 
@@ -584,7 +584,7 @@ msgstr "Als Favorit merken"
 msgid "Label %(code)s"
 msgstr "Etikett %(code)s"
 
-#: stock/static/stock/stock.js:252 stock/static/stock/stock.js:770
+#: stock/static/stock/stock.js:252 stock/static/stock/stock.js:782
 msgid "Store"
 msgstr "Einlagern"
 
@@ -803,48 +803,48 @@ msgid "Just stored. For one more, take it away briefly and hold it up again."
 msgstr ""
 "Gerade eingelagert. Für noch eins kurz wegnehmen und wieder davorhalten."
 
-#: stock/static/stock/stock.js:770
+#: stock/static/stock/stock.js:782
 msgid "Scan compartment"
 msgstr "Fachcode scannen"
 
-#: stock/static/stock/stock.js:770
+#: stock/static/stock/stock.js:782
 msgid "Scan label"
 msgstr "Etikett scannen"
 
-#: stock/static/stock/stock.js:771
+#: stock/static/stock/stock.js:783
 msgid "Done"
 msgstr "Fertig"
 
-#: stock/static/stock/stock.js:771
+#: stock/static/stock/stock.js:783
 msgid "Close"
 msgstr "Schließen"
 
-#: stock/static/stock/stock.js:784
+#: stock/static/stock/stock.js:796
 msgid "Starting the camera …"
 msgstr "Kamera startet …"
 
-#: stock/static/stock/stock.js:791
+#: stock/static/stock/stock.js:803
 msgid "Hold a barcode or compartment code in the frame"
 msgstr "Barcode oder Fachcode in den Rahmen halten"
 
-#: stock/static/stock/stock.js:792
+#: stock/static/stock/stock.js:804
 msgid ""
 "What should move? Hold its barcode, label or compartment code in the frame"
 msgstr "Was soll umziehen? Barcode, Etikett oder Fachcode ins Bild halten"
 
-#: stock/static/stock/stock.js:793
+#: stock/static/stock/stock.js:805
 msgid "Hold a compartment code in the frame"
 msgstr "Fachcode in den Rahmen halten"
 
-#: stock/static/stock/stock.js:794
+#: stock/static/stock/stock.js:806
 msgid "Hold a label in the frame"
 msgstr "Etikett in den Rahmen halten"
 
-#: stock/static/stock/stock.js:795
+#: stock/static/stock/stock.js:807
 msgid "Hold a barcode in the frame"
 msgstr "Barcode in den Rahmen halten"
 
-#: stock/static/stock/stock.js:803
+#: stock/static/stock/stock.js:815
 msgid ""
 "The live camera needs an address with https://. You can photograph the "
 "barcode instead."
@@ -852,7 +852,7 @@ msgstr ""
 "Die Live-Kamera braucht eine Adresse mit https://. Du kannst den Barcode "
 "stattdessen fotografieren."
 
-#: stock/static/stock/stock.js:804
+#: stock/static/stock/stock.js:816
 msgid ""
 "The camera is blocked for this page. Allow it in the browser settings or "
 "photograph the barcode."
@@ -860,122 +860,122 @@ msgstr ""
 "Die Kamera ist für diese Seite gesperrt. Erlaube sie in den Browser-"
 "Einstellungen oder fotografiere den Barcode."
 
-#: stock/static/stock/stock.js:805
+#: stock/static/stock/stock.js:817
 msgid "No camera available. Photograph the barcode or type in the number."
 msgstr ""
 "Keine Kamera verfügbar. Fotografiere den Barcode oder tippe die Nummer ein."
 
-#: stock/static/stock/stock.js:811
+#: stock/static/stock/stock.js:823
 msgid "The barcode reader could not be loaded. Please reload the page."
 msgstr "Der Scanner konnte nicht laden. Bitte lade die Seite neu."
 
-#: stock/static/stock/stock.js:831
+#: stock/static/stock/stock.js:843
 msgid "Looking up the product …"
 msgstr "Suche Produkt …"
 
-#: stock/static/stock/stock.js:831
+#: stock/static/stock/stock.js:843
 msgid "Searching …"
 msgstr "Suche …"
 
-#: stock/static/stock/stock.js:843
+#: stock/static/stock/stock.js:855
 msgid "This is not a compartment code."
 msgstr "Das ist kein Fachcode."
 
-#: stock/static/stock/stock.js:845 stock/static/stock/stock.js:872
+#: stock/static/stock/stock.js:857 stock/static/stock/stock.js:884
 msgid "This is not one of your own labels. Their numbers start with GT."
 msgstr "Das ist kein eigenes Etikett. Die Nummer beginnt mit GT."
 
-#: stock/static/stock/stock.js:846
+#: stock/static/stock/stock.js:858
 msgid "Label %(code)s is already in use: %(name)s."
 msgstr "Etikett %(code)s ist schon belegt: %(name)s."
 
-#: stock/static/stock/stock.js:854
+#: stock/static/stock/stock.js:866
 msgid "This label is still in use."
 msgstr "Dieses Etikett ist noch belegt."
 
-#: stock/static/stock/stock.js:866
+#: stock/static/stock/stock.js:878
 msgid "%(shelf)s chosen. Now scan the product."
 msgstr "%(shelf)s gewählt. Jetzt das Produkt scannen."
 
-#: stock/static/stock/stock.js:875
+#: stock/static/stock/stock.js:887
 msgid "This compartment is empty."
 msgstr "Dieses Fach ist leer."
 
-#: stock/static/stock/stock.js:881
+#: stock/static/stock/stock.js:893
 msgid "Open Food Facts does not know this barcode."
 msgstr "Open Food Facts kennt diesen Barcode nicht."
 
-#: stock/static/stock/stock.js:881
+#: stock/static/stock/stock.js:893
 msgid "Open Food Facts did not answer."
 msgstr "Open Food Facts hat nicht geantwortet."
 
-#: stock/static/stock/stock.js:881
+#: stock/static/stock/stock.js:893
 msgid "This barcode is new."
 msgstr "Dieser Barcode ist neu."
 
-#: stock/static/stock/stock.js:882
+#: stock/static/stock/stock.js:894
 msgid "Enter the name once, the next scan will know it."
 msgstr "Trag den Namen einmal ein, beim nächsten Scan ist er bekannt."
 
-#: stock/static/stock/stock.js:884
+#: stock/static/stock/stock.js:896
 msgid "Already in stock: %(amount)s."
 msgstr "Schon im Vorrat: %(amount)s."
 
-#: stock/static/stock/stock.js:885
+#: stock/static/stock/stock.js:897
 msgid "Name and picture: Open Food Facts. Please check briefly."
 msgstr "Name und Bild: Open Food Facts. Bitte kurz prüfen."
 
-#: stock/static/stock/stock.js:885
+#: stock/static/stock/stock.js:897
 msgid "Name: Open Food Facts. Please check briefly."
 msgstr "Name: Open Food Facts. Bitte kurz prüfen."
 
-#: stock/static/stock/stock.js:897
+#: stock/static/stock/stock.js:909
 msgid "Taken from where?"
 msgstr "Aus welchem Fach?"
 
-#: stock/static/stock/stock.js:898
+#: stock/static/stock/stock.js:910
 msgid "%(name)s is in several places."
 msgstr "%(name)s liegt an mehreren Stellen."
 
-#: stock/static/stock/stock.js:900
+#: stock/static/stock/stock.js:912
 msgid "no compartment"
 msgstr "ohne Fach"
 
-#: stock/static/stock/stock.js:911
+#: stock/static/stock/stock.js:923
 msgid "What should go first is on top."
 msgstr "Was zuerst weg sollte, steht oben."
 
-#: stock/static/stock/stock.js:911
+#: stock/static/stock/stock.js:923
 msgid "This is not in stock."
 msgstr "Das ist nicht im Vorrat."
 
-#: stock/static/stock/stock.js:917
+#: stock/static/stock/stock.js:929
 msgid "Take another amount"
 msgstr "Andere Menge entnehmen"
 
-#: stock/static/stock/stock.js:919
+#: stock/static/stock/stock.js:931
 msgid "Take a part"
 msgstr "Teilmenge entnehmen"
 
-#: stock/static/stock/stock.js:921
+#: stock/static/stock/stock.js:933
 msgid "Store with it anyway"
 msgstr "Trotzdem damit einlagern"
 
-#: stock/static/stock/stock.js:922
+#: stock/static/stock/stock.js:934
 msgid "Keep scanning"
 msgstr "Weiter scannen"
 
-#: stock/static/stock/stock.js:946
+#: stock/static/stock/stock.js:958
 msgid "Reading the photo …"
 msgstr "Lese Foto …"
 
-#: stock/static/stock/stock.js:950
+#: stock/static/stock/stock.js:962
 msgid "No barcode found in the photo. Go closer and try again."
 msgstr ""
 "Auf dem Foto war kein Barcode zu erkennen. Geh näher heran und versuch es "
 "noch einmal."
 
-#: stock/static/stock/stock.js:955
+#: stock/static/stock/stock.js:967
 msgid ""
 "No barcode recognised. Do you want to use the AI? Tap “Photo with AI”. Or "
 "type in the number under “Without barcode”."
@@ -983,7 +983,7 @@ msgstr ""
 "Kein Barcode erkannt. Möchtest du die KI verwenden? Dann tippe auf „Foto mit"
 " KI“. Oder gib die Nummer unter „Ohne Barcode“ ein."
 
-#: stock/static/stock/stock.js:956
+#: stock/static/stock/stock.js:968
 msgid ""
 "No barcode recognised. Go closer, look for more light or type in the number "
 "under “Without barcode”."
@@ -991,19 +991,19 @@ msgstr ""
 "Kein Barcode erkannt. Geh näher heran, sorg für mehr Licht oder gib die "
 "Nummer unter „Ohne Barcode“ ein."
 
-#: stock/static/stock/stock.js:961
+#: stock/static/stock/stock.js:973
 msgid "Add to Open Food Facts?"
 msgstr "Bei Open Food Facts ergänzen?"
 
-#: stock/static/stock/stock.js:962
+#: stock/static/stock/stock.js:974
 msgid "Not known there yet: %(names)s."
 msgstr "Dort noch nicht bekannt: %(names)s."
 
-#: stock/static/stock/stock.js:964
+#: stock/static/stock/stock.js:976
 msgid "Look and send"
 msgstr "Ansehen und senden"
 
-#: stock/static/stock/stock.js:965
+#: stock/static/stock/stock.js:977
 msgid "Not now"
 msgstr "Jetzt nicht"
 

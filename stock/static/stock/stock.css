@@ -137,6 +137,9 @@ dialog::backdrop { background: #0008; }
 .finder > p:empty { display: none; }
 .finder:has(> div:not([hidden])) > p { position: absolute; inset: 10px 10px auto; z-index: 1; background: #10303ce6; color: #fff; pointer-events: none; }
 #frame { position: absolute; top: 50%; left: 8%; right: 8%; height: min(46%, 220px); transform: translateY(-40%); border: 3px solid #fff; border-radius: 12px; }
+#frame.upright { top: 22%; bottom: 6%; left: 50%; right: auto; width: min(52%, 220px); height: auto; transform: translateX(-50%); }
+#turn { position: absolute; left: 8px; bottom: 8px; width: 48px; padding: 0; background: #000a; }
+#turn .symbol { stroke: #fff; }
 .torch { position: absolute; right: 8px; bottom: 8px; background: #000a; color: #fff; }
 .place { justify-content: space-between; gap: 12px; width: 100%; padding: 6px 14px; border: 0; background: var(--soft); font-weight: 400; text-align: left; }
 .place span { min-width: 0; overflow-wrap: anywhere; }

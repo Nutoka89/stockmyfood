@@ -742,6 +742,18 @@ const scanner = new Scanner({
   onRepeat: () => say(gettext("Just stored. For one more, take it away briefly and hold it up again.")),
 });
 
+// The scanner reads in every direction. The frame shows how to hold the phone, such as for a bottle.
+function turnFrame(isUpright) {
+  $("frame").classList.toggle("upright", isUpright);
+  $("turn").setAttribute("aria-pressed", isUpright);
+}
+turnFrame(memory.get("frame") === "upright");
+$("turn").onclick = () => {
+  const isUpright = !$("frame").classList.contains("upright");
+  memory.set("frame", isUpright ? "upright" : "flat");
+  turnFrame(isUpright);
+};
+
 const say = (text) => { $("scan-message").textContent = text; };
 
 function showScanTarget() {

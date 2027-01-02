@@ -38,7 +38,7 @@
 <div class="chips" id="scan-shelves" role="group" aria-labelledby="scan-shelf-label"></div></div></div>
 </div>
 <div class="finder"><p id="scan-message" role="status"></p>
-<div id="camera"><video id="video" playsinline muted></video><div id="frame"></div><button type="button" class="torch" id="torch" hidden>{% translate "Light" %}</button></div></div>
+<div id="camera"><video id="video" playsinline muted></video><div id="frame"></div><button type="button" id="turn" aria-pressed="false" aria-label="{% translate 'Turn the frame' %}"><svg class="symbol" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.500 12.500h12v8h-12ZM7 8.500a9 9 0 0 1 12.500 7M17 13.500l2.500 2.500l2.500-2.500"/></svg></button><button type="button" class="torch" id="torch" hidden>{% translate "Light" %}</button></div></div>
 <label class="button wide" id="scan-photo-label" hidden>{% translate "Photograph the barcode" %}<input id="scan-photo" class="file" type="file" accept="image/*" capture="environment"></label>
 <button type="button" class="wide" id="scan-no-label" hidden>{% translate "Save without a label" %}</button>
 <p class="message signal" id="scan-limit" hidden></p>
