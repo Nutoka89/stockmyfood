@@ -76,7 +76,7 @@ The reminder only exists when the server has been given a [mail server](install.
 
 - An entry can be remembered as a favorite. Favorites are offered while storing, for things that are bought or cooked again and again.
 - "First stocktaking" is for what is already in the freezer. While it is on, storing asks for the rough age on all phones. The setup offers it at the end, later it is under "More", "Management and settings", "Storage places and labels". For a single thing, tap "Only roughly known" when storing. Estimates are always shown as such.
-- "More", "Recently taken out", "Year in review" shows what was used most, what often ends up in the bin and what stayed longest. "Stock as a table" under "More", "Management and settings" downloads a CSV file, for owners it is in "Data and backups".
+- "More", "Recently taken out", "Year in review" shows what was used most, what often ends up in the bin and what stayed longest, for everything or for one storage place. "Stock as a table" under "More", "Management and settings" downloads a CSV file, for owners it is in "Data and backups".
 
 ## Packaging to begin with
 

@@ -438,7 +438,9 @@ def move(user, data):
     quantity = read_quantity(data, Unit(item.unit), has_fraction(item))
     if quantity > item.quantity:
         raise StockError(_("There is not that much left."), 409)
-    if quantity < item.quantity:
+    # What was taken out before stays with the old place and its storage time.
+    was_used = area != item.area and item.withdrawals.filter(undone=False).exists()
+    if quantity < item.quantity or was_used:
         Item.objects.filter(pk=item.pk).update(quantity=item.quantity - quantity)
         item.pk = None
         item._state.adding = True

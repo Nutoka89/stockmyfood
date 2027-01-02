@@ -1,7 +1,7 @@
 """First stocktaking, favorites, the year in review and the table for spreadsheets."""
 
 import csv
-from datetime import date
+from datetime import date, timedelta
 
 from django.urls import reverse
 from django.utils import timezone
@@ -81,6 +81,19 @@ class ReviewTest(StockTestCase):
         self.assertEqual(page["top"][0]["amounts"], [(3, "bag")])
         self.assertEqual([stay["days"] for stay in page["longest"]], [30, 2])
         self.assertEqual(self.page(year=2025, area=self.pantry.pk)["times"], 1)
+
+    def test_moving_the_rest_changes_nothing_in_the_past(self):
+        today = timezone.localdate()
+        peas = self.add(stored_on=str(today - timedelta(days=30)))
+        self.call("take", id=peas.pk, quantity=1)
+        self.call("move", id=peas.pk, quantity=2, area=self.pantry.pk)
+        moved = Item.objects.in_stock().get()
+        self.assertEqual((moved.quantity, moved.area), (2, self.pantry))
+        self.call("take", id=moved.pk, quantity=2)
+        for area, days in ((self.freezer, [30]), (self.pantry, [0])):
+            page = self.page(area=area.pk)
+            self.assertEqual([stay["days"] for stay in page["longest"]], days)
+        self.assertEqual(self.page()["times"], 2)
 
     def test_now(self):
         for query in ({}, {"year": "x", "area": "²"}, {"year": "1999"}):

@@ -76,7 +76,7 @@ Die Erinnerung gibt es nur, wenn auf dem Server ein [Mailserver eingetragen](ins
 
 - Einen Eintrag kannst du dir als Favorit merken. Favoriten werden beim Einlagern angeboten, für alles, was du immer wieder kaufst oder kochst.
 - Die „Ersterfassung“ ist für das, was schon im Gefrierschrank liegt. Solange sie läuft, fragt das Einlagern auf allen Handys nach dem ungefähren Alter. Die Einrichtung bietet sie am Ende an, später steht sie unter „Mehr“, „Verwalten und Einstellungen“, „Lagerorte und Etiketten“. Für ein einzelnes Stück tippst du beim Einlagern auf „Nur ungefähr bekannt“. Schätzungen sind immer als solche zu erkennen.
-- „Mehr“, „Zuletzt entnommen“, „Jahresrückblick“ zeigt, was am meisten verbraucht wurde, was oft im Müll landet und was am längsten lag. „Vorrat als Tabelle“ unter „Mehr“, „Verwalten und Einstellungen“ lädt eine CSV-Datei herunter, bei Besitzern steht es unter „Daten und Sicherungen“.
+- „Mehr“, „Zuletzt entnommen“, „Jahresrückblick“ zeigt, was am meisten verbraucht wurde, was oft im Müll landet und was am längsten lag, für alles zusammen oder je Lagerort. „Vorrat als Tabelle“ unter „Mehr“, „Verwalten und Einstellungen“ lädt eine CSV-Datei herunter, bei Besitzern steht es unter „Daten und Sicherungen“.
 
 ## Vorausgewählte Verpackungsart
 
