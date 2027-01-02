@@ -188,9 +188,8 @@ function offerFavorite() {
 }
 
 // One line says where things go, "Change" opens the choice.
-function showPlace(button, area, shelf) {
-  const name = areaOf(area)?.name || "";
-  button.querySelector("span").replaceChildren(el("strong", { textContent: name }), shelf.trim() ? `, ${shelfText(shelf.trim())}` : "");
+function showPlace(button, area) {
+  button.querySelector("span").replaceChildren(el("strong", { textContent: areaOf(area)?.name || "" }));
 }
 
 function unfold(button, box, open) {
@@ -217,14 +216,20 @@ function editName() {
 }
 
 // The compartments are always in sight, so that nobody forgets them. Choosing one stays optional.
+function offerShelves(box, button, input, area, chosen, isTyping, choose) {
+  const typed = chosen.trim().toLowerCase();
+  const isNew = isTyping || Boolean(typed && !shelvesOf(area).some((name) => name.toLowerCase() === typed));
+  shelfChips(box, area, chosen, choose);
+  box.append(button);
+  button.hidden = isNew;
+  input.hidden = !isNew;
+}
+
 const shelfNew = $("shelf-new");
 function showShelves() {
-  const { area } = editing, { shelf } = $("editor-form").elements, typed = shelf.value.trim().toLowerCase();
-  const isNew = editing.newShelf || Boolean(typed && !shelvesOf(area).some((name) => name.toLowerCase() === typed));
-  shelfChips($("editor-shelves"), area, shelf.value, (name) => { shelf.value = name; editing.newShelf = false; showShelves(); });
-  $("editor-shelves").append(shelfNew);
-  shelfNew.hidden = isNew;
-  shelf.hidden = !isNew;
+  const { shelf } = $("editor-form").elements;
+  offerShelves($("editor-shelves"), shelfNew, shelf, editing.area, shelf.value, editing.newShelf,
+    (name) => { shelf.value = name; editing.newShelf = false; showShelves(); });
 }
 shelfNew.onclick = () => {
   const { shelf } = $("editor-form").elements;
@@ -245,7 +250,7 @@ function fitEditor() {
     fitEditor();
   });
   showShelves();
-  showPlace($("editor-place"), area, "");
+  showPlace($("editor-place"), area);
   showAges();
   drawDate();
 }
@@ -846,16 +851,36 @@ const say = (text) => { $("scan-message").textContent = text; };
 
 function showScanTarget() {
   areaTabs($("scan-areas"), storeArea, (id) => { setStoreArea(id); showScanTarget(); });
-  $("scan-shelf-box").hidden = !shelvesOf(storeArea).length;
   const favorites = state.favorites.filter((favorite) => !favorite.area || favorite.area === storeArea);
   $("scan-favorites").hidden = mode !== "in" || !favorites.length;
   $("favorites").replaceChildren(...favorites.map((favorite) => el("button", { type: "button", textContent: favorite.name, onclick: () => {
     closeScan();
     openEditor({ favorite, code: favorite.code });
   } })));
-  showPlace($("scan-place"), storeArea, roundShelf);
-  shelfChips($("scan-shelves"), storeArea, roundShelf, (name) => { roundShelf = name; showScanTarget(); });
+  const isFixed = state.areas.length < 2;
+  $("scan-place").disabled = isFixed;
+  $("scan-place").querySelector("b").hidden = isFixed;
+  showPlace($("scan-place"), storeArea);
+  $("scan-shelf").value = roundShelf;
+  showRoundShelves();
 }
+
+// The compartment for everything that is scanned now, until "Done" or another choice.
+const scanShelfNew = $("scan-shelf-new");
+function showRoundShelves(isTyping = false) {
+  const box = $("scan-shelves");
+  offerShelves(box, scanShelfNew, $("scan-shelf"), storeArea, roundShelf, isTyping, (name) => { roundShelf = name; showScanTarget(); });
+  const pressed = box.querySelector("[aria-pressed=true]");
+  if (pressed) box.scrollLeft = pressed.offsetLeft - box.offsetLeft - (box.clientWidth - pressed.offsetWidth) / 2;
+}
+scanShelfNew.onclick = () => {
+  roundShelf = $("scan-shelf").value = "";
+  showRoundShelves(true);
+  $("scan-shelf").focus();
+};
+$("scan-shelf").oninput = () => { roundShelf = $("scan-shelf").value; };
+$("scan-shelf").onchange = showScanTarget;
+$("scan-shelf").onkeydown = (event) => { if (event.key === "Enter") event.target.blur(); };
 
 // Favorites, the number and typing it in. Without a camera they are needed right away.
 const showOther = (open) => unfold("scan-no-code", "scan-other", open);

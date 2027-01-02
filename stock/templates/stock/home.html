@@ -33,9 +33,10 @@
 <p id="scan-done" class="message" role="status" hidden></p>
 <div id="scan-target">
 <button type="button" class="place" id="scan-place" aria-expanded="false"><span></span><b>{% translate "Change" %}</b></button>
-<div id="scan-where" hidden><div class="areas" id="scan-areas" role="group" aria-label="{% translate 'Storage place' %}"></div>
-<div id="scan-shelf-box"><strong id="scan-shelf-label">{% translate "Compartment (optional)" %}</strong>
-<div class="chips" id="scan-shelves" role="group" aria-labelledby="scan-shelf-label"></div></div></div>
+<div id="scan-where" hidden><div class="areas" id="scan-areas" role="group" aria-label="{% translate 'Storage place' %}"></div></div>
+<strong class="shelf-title" id="scan-shelf-label">{% translate "Compartment (optional)" %}</strong>
+<div class="chips" id="scan-shelves" role="group" aria-labelledby="scan-shelf-label"><button type="button" class="shelf-new" id="scan-shelf-new">{% translate "New compartment" %}</button></div>
+<input id="scan-shelf" maxlength="40" autocomplete="off" aria-label="{% translate 'New compartment' %}" placeholder="{% translate 'New compartment' %}" hidden>
 </div>
 <div class="finder"><p id="scan-message" role="status"></p>
 <div id="camera"><video id="video" playsinline muted></video><div id="frame"></div><button type="button" id="turn" aria-pressed="false" aria-label="{% translate 'Turn the frame' %}"><svg class="symbol" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.500 12.500h12v8h-12ZM7 8.500a9 9 0 0 1 12.500 7M17 13.500l2.500 2.500l2.500-2.500"/></svg></button><button type="button" class="torch" id="torch" hidden>{% translate "Light" %}</button></div></div>
@@ -100,9 +101,9 @@
 <div id="stored-front"></div>
 <div class="part" id="place-box"><button type="button" class="place" id="editor-place" aria-expanded="false"><span></span><b>{% translate "Change" %}</b></button>
 <div id="editor-where" hidden><div class="areas" id="editor-areas" role="group" aria-label="{% translate 'Storage place' %}"></div></div>
-<strong id="shelf-title">{% translate "Compartment (optional)" %}</strong>
-<div class="chips" id="editor-shelves" role="group" aria-labelledby="shelf-title"><button type="button" id="shelf-new">{% translate "New compartment" %}</button></div>
-<input name="shelf" maxlength="40" autocomplete="off" aria-label="{% translate 'New compartment' %}" hidden></div>
+<strong class="shelf-title" id="shelf-title">{% translate "Compartment (optional)" %}</strong>
+<div class="chips" id="editor-shelves" role="group" aria-labelledby="shelf-title"><button type="button" class="shelf-new" id="shelf-new">{% translate "New compartment" %}</button></div>
+<input name="shelf" maxlength="40" autocomplete="off" aria-label="{% translate 'New compartment' %}" placeholder="{% translate 'New compartment' %}" hidden></div>
 <div class="part" id="label-box"><strong id="label-title">{% translate "Own label" %}</strong>
 <div class="chips" role="group" aria-labelledby="label-title"><button type="button" data-label="">{% translate "None" %}</button><button type="button" data-label="scan">{% translate "Scan a label" %}</button></div>
 <div class="help">{% translate "Print the labels beforehand, under “More”, “Management and settings”, “Storage places and labels”." %}</div></div>
