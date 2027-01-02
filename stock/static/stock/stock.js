@@ -135,6 +135,7 @@ $("amount").addEventListener("close", () => {
 let editing = {}; // { item, code, area, label }
 let roundShelf = ""; // stays for the next piece
 let inRound = false;
+let roundShares = new Map(); // what Open Food Facts does not know, code and name
 let askAge = false; // stays open for the next piece, for putting away a whole freezer
 
 function shelfChips(box, area, chosen, choose) {
@@ -146,6 +147,7 @@ function shelfChips(box, area, chosen, choose) {
 
 function setLabel(value) {
   editing.label = value;
+  drawDate();
   for (const button of $("label-box").querySelectorAll("button")) {
     button.setAttribute("aria-pressed", button.dataset.label === value);
   }
@@ -161,6 +163,7 @@ const usualDay = () => (needsAge() || editing.item?.age ? "" : editing.item?.sto
 
 function showAges() {
   const form = $("editor-form").elements, freezer = isFreezer(editing.area), shown = askAge || needsAge();
+  $(shown ? "stored-front" : "stored-back").append($("stored-box"));
   $("age-ask").hidden = shown;
   $("age-box").hidden = !shown;
   $("age-title").textContent = freezer ? gettext("How long has it been frozen?") : gettext("How long has it been there?");
@@ -182,6 +185,35 @@ function offerFavorite() {
   $("editor-favorite").textContent = favorite || (item && favoriteOf(item)) ? gettext("Remove from favorites") : gettext("Remember as favorite");
 }
 
+// One line says where things go, "Change" opens the choice.
+function showPlace(button, area, shelf) {
+  const name = areaOf(area)?.name || "";
+  button.querySelector("span").replaceChildren(el("strong", { textContent: name }), shelf.trim() ? `, ${shelfText(shelf.trim())}` : "");
+}
+
+function unfold(button, box, open) {
+  $(button).setAttribute("aria-expanded", open);
+  $(box).hidden = !open;
+}
+for (const [button, box] of [["scan-place", "scan-where"], ["editor-place", "editor-where"]]) {
+  $(button).onclick = () => unfold(button, box, $(box).hidden);
+}
+
+// The name as a heading. A tap on it makes it a field.
+function drawName() {
+  const form = $("editor-form").elements, shown = !editing.naming && form.name.value.trim();
+  $("product-name").hidden = !shown;
+  $("name-box").hidden = Boolean(shown);
+  $("product-name").querySelector("strong").textContent = form.name.value;
+  $("product-name").querySelector("small").textContent = [form.brand.value, form.category.value].filter(Boolean).join(" · ");
+}
+
+function editName() {
+  editing.naming = true;
+  drawName();
+  $("f-name").focus();
+}
+
 function fitEditor() {
   const { area, item } = editing, form = $("editor-form").elements;
   areaTabs($("editor-areas"), area, (id) => {
@@ -193,12 +225,16 @@ function fitEditor() {
   });
   if (item) $("editor-areas").hidden = true; // "Move" is there for this
   shelfChips($("editor-shelves"), area, form.shelf.value, (name) => { form.shelf.value = name; fitEditor(); });
+  showPlace($("editor-place"), area, form.shelf.value);
   showAges();
+  drawDate();
 }
 
-function openEditor({ item = null, product = null, favorite = null, code = "", hint = "", ask = null }) {
+function openEditor({ item = null, product = null, favorite = null, code = "", hint = "", shoot = false }) {
   const form = $("editor-form"), source = item || favorite || product || {};
-  editing = { item, code: item ? item.code : code, area: item ? item.area : storeArea, favorite };
+  editing = { item, code: item ? item.code : code, area: item ? item.area : storeArea, favorite, naming: !source.name };
+  // What the household or this device has settled is not for the AI to change.
+  editing.unitChosen = Boolean(item || source.unit || memory.get("usual-unit"));
   form.reset();
   // A photo may replace what came from the last answer, but nothing typed in.
   editing.prefill = item ? {} : { name: source.name, brand: source.brand, category: source.category, tags: source.tags };
@@ -214,15 +250,18 @@ function openEditor({ item = null, product = null, favorite = null, code = "", h
   offerFavorite();
   $("categories").replaceChildren(...state.categories.map((value) => el("option", { value })));
   $("editor-title").textContent = item ? gettext("Edit") : code.startsWith("GT-") ? fill(gettext("Label %(code)s"), { code }) : gettext("Store");
+  $("editor-save").textContent = item ? gettext("Save") : gettext("Save and scan on");
+  showHint(hint);
   $("editor-hint").hidden = !hint;
-  $("editor-hint").textContent = hint;
   $("editor-actions").hidden = $("editor-delete").hidden = !item;
   $("editor-part").hidden = Boolean(item) && state.units[item.unit].whole && item.quantity <= 1;
   $("editor-delete").textContent = gettext("Delete entry");
-  askPhoto(ask);
   showImage(source.image ? page.images + source.image : "");
-  $("claude-note").hidden = $("unit-ask").hidden = $("second-ask").hidden = $("date-ask").hidden = $("date-note").hidden = true;
+  $("claude-note").hidden = $("date-note").hidden = true;
+  if ($("photo-setup")) $("photo-setup").hidden = Boolean(item || source.name || !editing.code || state.claude.enabled);
+  drawName();
   offerClaude();
+  unfold("editor-place", "editor-where", false);
   $("label-box").hidden = Boolean(editing.code);
   // Only a barcode says that the next one is the same product.
   const rule = state.shopping.find((product) => product.code === editing.code);
@@ -234,39 +273,39 @@ function openEditor({ item = null, product = null, favorite = null, code = "", h
   form.querySelector("details").open = Boolean(item && item.note);
   fitEditor();
   openDialog($("editor"));
-  // The keyboard would cover "Photo with Claude".
-  if (!source.name && !ask && $("claude-photo-label").hidden) form.elements.name.focus();
+  if (shoot) openShoot(photoSlots(), hint);
+  else if (!source.name && $("top-photo").hidden) form.elements.name.focus(); // the keyboard would cover the button
 }
 
 // For homemade and frozen food the day of storing counts, unless somebody wants to be asked there too.
-function wantsDate() {
-  const { item, code, label, undated, area } = editing, wish = memory.get("ask-date"), date = $("f-use-by").value;
+function asksDate() {
+  const { item, code, label, area } = editing, wish = memory.get("ask-date");
   const isHomemade = Boolean(label) || code.startsWith("GT-");
-  return !item && !date && !undated && !isHomemade && wish !== "never" && (wish === "all" || !isFreezer(area));
+  return !item && !isHomemade && wish !== "never" && (wish === "all" || !isFreezer(area));
 }
+const wantsDate = () => asksDate() && !editing.undated && !$("f-use-by").value;
 
-// As soon as a photo shows no date, and again when saving. Only tapping an answer settles it.
-function askDate(isSaving = false) {
-  const hasPhoto = Boolean(editing.dateless);
-  dropSecond();
-  const left = state.claude.enabled && state.claude.left;
-  $("date-ask").hidden = false;
-  $("date-ask").className = isSaving ? "message signal" : "message";
-  $("date-ask").querySelector("p").textContent = !hasPhoto ? gettext("There is no best-before date yet.")
-    : isSaving ? gettext("No best-before date has been entered, and the AI found none in the photo.")
-      : editing.dateless === 2 ? gettext("The AI could not read a best-before date in either photo.")
-      : gettext("The photo shows no best-before date. Maybe it is on the back or on the lid.");
-  $("date-read").textContent = hasPhoto ? gettext("Another photo") : gettext("Read it from a photo");
-  $("date-read").hidden = !left;
-  $("date-none").textContent = isSaving ? gettext("Store without a date") : gettext("Leave it empty");
-  $("date-cost").hidden = !page.remote || (!left && !state.claude.used_up);
-  $("date-cost").textContent = !left ? gettext("Reading it from a photo works again tomorrow. The AI requests for today are used up.") : fill(ngettext("The photo is one more AI request, %(n)s is left today.", "The photo is one more AI request, %(n)s are left today.", left), { n: left });
-  $("date-none").onclick = () => {
-    $("date-ask").hidden = true;
-    editing.undated = true;
-    if (isSaving) save();
-  };
-  $("date-ask").scrollIntoView({ block: "center" });
+// The date has three answers. Saving without one turns the box orange.
+function drawDate() {
+  const { undated, dateless, typing } = editing, field = $("f-use-by"), isUrgent = Boolean(editing.urgent) && wantsDate();
+  const left = state.claude.enabled && state.claude.left, open = !field.value && !undated;
+  $("date-box").classList.toggle("signal", isUrgent);
+  $("date-state").textContent = field.value ? "" : undated ? gettext("without a date") : asksDate() ? gettext("still missing") : gettext("optional");
+  field.hidden = !field.value && !typing;
+  $("date-type").hidden = !field.hidden;
+  $("date-read").hidden = !left || Boolean(field.value) || Boolean(editing.looking);
+  $("date-none").hidden = !asksDate() || Boolean(field.value);
+  $("date-none").textContent = isUrgent ? gettext("Store without a date") : gettext("Without");
+  $("date-none").setAttribute("aria-pressed", Boolean(undated));
+  const parts = [];
+  if (open && dateless) parts.push(dateless === 2 ? gettext("The AI could not read a best-before date in either photo.") : gettext("The AI found no best-before date in the photo."));
+  else if (isUrgent) parts.push(gettext("There is no best-before date yet."));
+  if (parts.length && page.remote && (left || state.claude.used_up)) {
+    parts.push(!left ? gettext("Reading it from a photo works again tomorrow. The AI requests for today are used up.")
+      : fill(ngettext("A photo is one more AI request, %(n)s is left today.", "A photo is one more AI request, %(n)s are left today.", left), { n: left }));
+  }
+  $("date-ask").hidden = !parts.length;
+  $("date-ask").textContent = parts.join(" ");
 }
 
 async function save() {
@@ -276,7 +315,7 @@ async function save() {
   $("editor-error").textContent = "";
   if (!data.name.trim()) {
     $("editor-error").textContent = gettext("Please enter a name.");
-    form.elements.name.focus();
+    editName();
     return;
   }
   if (!(parseAmount(data.quantity) > 0)) {
@@ -290,7 +329,9 @@ async function save() {
     return;
   }
   if (wantsDate()) {
-    askDate(true);
+    editing.urgent = true;
+    drawDate();
+    $("date-box").scrollIntoView({ block: "center" });
     $("date-type").focus({ preventScroll: true });
     return;
   }
@@ -303,7 +344,7 @@ async function save() {
     const result = await api(item ? "edit" : "add", { ...data, label, id: item?.id, favorite: editing.favorite?.id });
     if (!item) {
       if (!code) memory.set("label", label.startsWith("GT-") ? "scan" : label);
-      if (!state.units[data.unit].measured) memory.set("unit", data.unit);
+      if (!state.units[data.unit].measured && !editing.unitFromAi) memory.set("unit", data.unit);
       setStoreArea(area);
     }
     await refresh();
@@ -316,7 +357,8 @@ async function save() {
     const typed = data.shelf.trim().toLowerCase();
     roundShelf = shelvesOf(area).find((name) => name.toLowerCase() === typed) || "";
     const text = fill(gettext("%(amount)s %(name)s stored"), { amount: amountText(parseAmount(data.quantity), data.unit), name: data.name });
-    nextRound(label ? `${text}, ${result.code}` : text, result.share);
+    if (result.share) roundShares.set(result.share, data.name.trim());
+    nextRound(label ? `${text}, ${result.code}` : text);
   } catch (error) {
     if (label.startsWith("GT-")) setLabel("scan");
     $("editor-error").textContent = error.message;
@@ -328,18 +370,24 @@ async function save() {
 $("editor-form").onsubmit = (event) => { event.preventDefault(); save(); };
 $("date-type").onclick = () => {
   const field = $("f-use-by");
-  $("date-ask").hidden = true;
-  field.scrollIntoView({ block: "center" });
+  Object.assign(editing, { typing: true, undated: false });
+  drawDate();
   field.focus();
   try { field.showPicker(); } catch { /* older browsers */ }
 };
-$("date-read").onclick = () => { $("date-ask").hidden = true; $("date-photo").click(); };
-$("f-use-by").addEventListener("change", () => {
-  $("date-ask").hidden = true;
-  if (editing.first && $("f-use-by").value) recognize(editing.first); // typed in, so no photo is needed
-});
+$("date-read").onclick = () => openShoot(["date"]);
+$("date-none").onclick = () => {
+  const isUrgent = $("date-box").classList.contains("signal");
+  Object.assign(editing, { undated: !editing.undated, typing: false });
+  drawDate();
+  if (isUrgent) save();
+};
+$("f-use-by").addEventListener("change", drawDate);
+$("product-name").onclick = editName;
+$("f-name").addEventListener("input", () => { editing.naming = true; offerClaude(); });
+for (const key of ["brand", "category"]) $("editor-form").elements[key].addEventListener("input", drawName);
 $("editor-form").elements.shelf.oninput = fitEditor;
-$("age-ask").onclick = () => { askAge = true; showAges(); };
+$("age-ask").onclick = () => { askAge = true; showAges(); $("stored-box").scrollIntoView({ block: "center" }); };
 $("f-stored").onchange = () => { $("editor-form").elements.age.value = ""; showAges(); };
 $("editor-favorite").onclick = async () => {
   const { item, favorite } = editing, old = favorite || favoriteOf(item);
@@ -356,8 +404,7 @@ $("editor-favorite").onclick = async () => {
 };
 $("editor-form").elements.unit.onchange = (event) => {
   const field = $("editor-form").elements.quantity;
-  editing.unitChosen = true;
-  $("unit-ask").hidden = true;
+  Object.assign(editing, { unitChosen: true, unitFromAi: false });
   if (!editing.item && state.units[event.target.value].measured && field.value === "1") field.value = ""; // 1 g makes no sense
 };
 for (const button of $("label-box").querySelectorAll("button")) button.onclick = () => setLabel(button.dataset.label);
@@ -392,41 +439,31 @@ for (const button of document.querySelectorAll("[data-step]")) {
 
 const limitText = () => fill(gettext("“Photo with AI” works again tomorrow. All %(n)s requests for today are used up."), { n: state.claude.limit });
 const sentence = (text) => (/[.?!]$/.test(text) ? text : `${text}.`);
-const showHint = (...content) => { $("editor-hint").hidden = false; $("editor-hint").replaceChildren(...content); };
+// In a box while there is nothing else to see, later as small text.
+function showHint(...content) {
+  $("editor-hint").hidden = false;
+  $("editor-hint").className = $("f-name").value ? "muted" : "message";
+  $("editor-hint").replaceChildren(...content);
+}
 
 function showImage(source) {
-  $("editor-image").hidden = $("photo-remove").hidden = !source;
+  $("editor-image").hidden = $("photo-other").hidden = $("photo-remove").hidden = !source;
+  $("picture-add").hidden = Boolean(source);
   if (source) $("editor-image").querySelector("img").src = source;
-  $("own-photo-text").textContent = source ? gettext("Other photo") : gettext("Take a photo");
 }
-
-function askPhoto(question) {
-  $("photo-ask").hidden = !question;
-  $("photos").hidden = Boolean(question); // the same buttons once more would only confuse
-  if (!question) return;
-  $("photo-ask").querySelector("p").textContent = question.text;
-  $("photo-yes").textContent = question.yes || gettext("Take a photo");
-  $("photo-no").textContent = question.no;
-  if ($("photo-setup")) $("photo-setup").hidden = !question.setup;
-  $("photo-yes").onclick = () => $(question.input).click();
-}
-$("photo-no").onclick = () => {
-  askPhoto(null);
-  offerClaude();
-  if (!$("f-name").value) $("f-name").focus();
-};
 
 function hasGaps(item) {
   return !item.category || !item.tags || (!item.brand && item.code && !item.code.startsWith("GT-"));
 }
 
 function offerClaude() {
-  const { item } = editing, wanted = state.claude.enabled && (!item || hasGaps(item));
-  $("claude-photo-label").hidden = !wanted || !state.claude.left;
-  $("date-photo-label").hidden = !state.claude.enabled || !state.claude.left;
-  $("claude-photo-label").classList.toggle("primary", !$("editor-form").elements.name.value);
-  $("claude-limit").hidden = !wanted || state.claude.left > 0 || !$("photo-ask").hidden;
+  const { item } = editing, wanted = state.claude.enabled && !editing.looking && (!item || hasGaps(item));
+  const isEmpty = !item && !$("f-name").value.trim();
+  $("top-photo").hidden = !wanted || !state.claude.left || !isEmpty;
+  $("claude-photo").hidden = !wanted || !state.claude.left || isEmpty;
+  $("claude-limit").hidden = !wanted || state.claude.left > 0 || !isEmpty;
   $("claude-limit").textContent = limitText();
+  drawDate();
 }
 
 // Large for Claude, small as the picture in the list.
@@ -453,79 +490,129 @@ async function shrinkPhoto(file) {
 }
 
 function usePhoto(context, small) {
-  askPhoto(null);
   Object.assign(context, { photo: small, noPhoto: false });
   showImage(`data:image/jpeg;base64,${small}`);
 }
 
 const isOpen = (context) => $("editor").open && context === editing;
 
-// Claude only suggests the packaging.
-function askUnit(unit) {
+function useUnit(unit) {
   const field = $("editor-form").elements.unit;
-  if (!unit || editing.item || editing.unitChosen || state.units[field.value].measured || field.value === unit) return;
-  const word = (value) => [...field.options].find((option) => option.value === value).text;
-  $("unit-ask").querySelector("span").textContent = fill(gettext("%(unit)s, according to the AI. Is that right?"), { unit: word(unit) });
-  const answer = (button, text, value) => {
-    $(button).textContent = fill(text, { unit: word(value) });
-    $(button).onclick = () => {
-      field.value = value;
-      editing.unitChosen = true;
-      $("unit-ask").hidden = true;
-    };
-  };
-  answer("unit-yes", gettext("Yes, %(unit)s"), unit);
-  answer("unit-no", gettext("No, %(unit)s"), field.value);
-  $("unit-ask").hidden = false;
+  if (!unit || editing.unitChosen || state.units[field.value].measured || field.value === unit) return;
+  field.value = unit;
+  editing.unitFromAi = true;
 }
 
-// The date is often on another side. Two photos in one request are cheaper than asking twice.
-async function photographed(file) {
-  const context = editing;
-  $("editor-error").textContent = "";
-  $("date-ask").hidden = $("date-note").hidden = true;
+// ---------- Photos for the AI ----------
+
+// The date is often on another side. Both photos go along in one request.
+let shooting = null; // { slots, slot, front, reason, context }
+const shootCamera = new Camera($("shoot-video"));
+const photoSlots = () => (wantsDate() ? ["front", "date"] : ["front"]);
+
+function offerLight(track, button) {
+  button.hidden = !track.getCapabilities?.().torch;
+  let on = false;
+  button.onclick = () => track.applyConstraints({ advanced: [{ torch: (on = !on) }] }).catch(() => {});
+}
+
+function drawShoot() {
+  const { slots, slot, front, reason } = shooting, isPair = slots.length > 1;
+  for (const name of ["front", "date"]) {
+    $(`slot-${name}`).hidden = !isPair;
+    $(`slot-${name}`).setAttribute("aria-current", name === slot);
+  }
+  $("slot-front").querySelector("i").style.backgroundImage = front ? `url(data:image/jpeg;base64,${front.small})` : "";
+  $("slot-date").disabled = !front;
+  $("shoot-message").textContent = slot === "date"
+    ? (isPair ? gettext("Now the best-before date. It is often on the back or on the lid.") : gettext("Go close to the best-before date."))
+    : [reason, isPair ? gettext("Take a photo of the front, then of the date. The AI fills in the rest.") : gettext("Take a photo of the product. The AI fills in the rest.")].filter(Boolean).join(" ");
+  $("shoot-type").hidden = !shooting.isFirst;
+  $("shoot-enough").hidden = !isPair || !front;
+  $("shoot-note").textContent = !page.remote ? gettext("The photos stay at home.")
+    : isPair ? gettext("The photos are sent to an AI service, both in one request.") : gettext("The photo is sent to an AI service.");
+}
+
+async function openShoot(slots, reason = null) {
+  // With a reason, even an empty one, it comes before the form.
+  const now = shooting = { slots, slot: slots[0], front: null, reason, isFirst: reason !== null, context: editing };
+  $("shutter").hidden = $("shoot-camera").hidden = false;
+  $("shutter").disabled = true;
+  $("shoot-file-label").hidden = $("shoot-torch").hidden = true;
+  drawShoot();
+  openDialog($("shoot"));
   try {
-    const photo = await shrinkPhoto(file);
-    if (!isOpen(context)) return;
-    usePhoto(context, photo.small);
-    if (!wantsDate()) {
-      recognize(photo);
-      return;
-    }
-    context.first = photo;
-    $("photos").hidden = true; // one question at a time
-    $("editor-hint").hidden = $("claude-note").hidden = true;
-    $("second-ask").hidden = false;
-    $("second-cost").hidden = !page.remote;
-    $("second-ask").scrollIntoView({ block: "center" });
-  } catch (error) {
-    if (isOpen(context)) $("editor-error").textContent = error.message;
+    const track = await shootCamera.start(2560, 1440); // small print needs more than a barcode
+    if (!track) return;
+    offerLight(track, $("shoot-torch"));
+    $("shutter").disabled = false;
+  } catch {
+    if (shooting !== now) return;
+    $("shutter").hidden = $("shoot-camera").hidden = true; // the camera app takes over
+    $("shoot-file-label").hidden = false;
   }
 }
 
-function dropSecond() {
-  if (!editing.first) return;
-  editing.first = null;
-  $("second-ask").hidden = true;
-  $("photos").hidden = false;
+function closeShoot() {
+  shooting = null;
+  shootCamera.stop();
+  if ($("shoot").open) closeDialog($("shoot"));
 }
 
-async function secondPhoto(file) {
-  const context = editing, { first } = context;
+async function shot(file) {
+  const now = shooting, { context, slots } = now;
+  let photo;
   try {
-    const second = await shrinkPhoto(file);
-    if (isOpen(context) && context.first === first) recognize(first, second);
+    photo = await shrinkPhoto(file);
   } catch (error) {
-    if (isOpen(context)) $("editor-error").textContent = error.message;
+    if (shooting === now) $("shoot-message").textContent = error.message;
+    return;
+  }
+  if (shooting !== now || !isOpen(context)) return;
+  if (now.slot === "date") {
+    closeShoot();
+    if (now.front) recognize(now.front, photo);
+    else readDate(photo);
+    return;
+  }
+  now.front = photo;
+  usePhoto(context, photo.small);
+  if (slots.includes("date")) {
+    now.slot = "date";
+    drawShoot();
+  } else {
+    closeShoot();
+    recognize(photo);
   }
 }
+
+$("shutter").onclick = async () => {
+  $("shutter").disabled = true; // a double tap would take both photos
+  if (navigator.vibrate) navigator.vibrate(40);
+  const now = shooting, file = await shootCamera.photo();
+  if (file && shooting === now) await shot(file);
+  setTimeout(() => { $("shutter").disabled = false; }, 400);
+};
+onPhoto("shoot-file", shot);
+$("slot-front").onclick = () => { shooting.slot = "front"; drawShoot(); };
+$("slot-date").onclick = () => { shooting.slot = "date"; drawShoot(); };
+$("shoot-enough").onclick = () => { const { front } = shooting; closeShoot(); recognize(front); };
+$("shoot-type").onclick = () => { closeShoot(); editName(); };
+$("shoot-close").onclick = () => {
+  const { isFirst } = shooting;
+  closeShoot();
+  if (isFirst) $("editor").querySelector("[data-close]").click();
+};
+$("shoot").addEventListener("close", closeShoot);
+$("top-photo").onclick = $("claude-photo").onclick = () => openShoot(photoSlots());
 
 // The form is open right away. Everything else can be filled in while Claude looks at the photos.
 async function recognize(photo, second = null) {
   const context = editing, form = $("editor-form").elements, before = form.use_by.value;
-  dropSecond();
   $("editor-error").textContent = "";
-  $("claude-photo-label").hidden = $("date-photo-label").hidden = $("claude-note").hidden = $("date-note").hidden = true;
+  $("claude-note").hidden = $("date-note").hidden = true;
+  Object.assign(context, { looking: true, dateless: 0 });
+  offerClaude();
   showHint(...waiting(second ? gettext("The AI is looking at both photos …") : gettext("The AI is looking at the photo …")));
   try {
     const { product, date } = await askClaude("recognize", { photo: photo.large, date_photo: second?.large, area: context.area, code: context.code });
@@ -539,19 +626,16 @@ async function recognize(photo, second = null) {
     for (const key of ["name", "brand", "category", "tags"]) {
       if (!form[key].value || form[key].value === context.prefill[key]) form[key].value = product[key];
     }
-    Object.assign(context, { prefill: product, seen: true });
-    askUnit(product.unit);
-    const isNew = date && form.use_by.value === date;
-    showHint(isNew ? fill(gettext("Recognised by the AI, best before %(date)s. Please check both briefly, then save."), { date: dateText(date) })
-      : gettext("Recognised by the AI. Please check briefly, then save."));
+    Object.assign(context, { prefill: product, seen: true, naming: document.activeElement === form.name });
+    drawName();
+    useUnit(product.unit);
+    showHint(gettext("Recognised by the AI. Please check briefly, then save."));
   } catch (error) {
     if (isOpen(context)) showHint(`${sentence(error.message)} ${gettext("Enter the name yourself.")}`);
   } finally {
+    context.looking = false;
     await refresh();
-    if (isOpen(context)) {
-      offerClaude();
-      if (context.dateless && $("date-ask").hidden && wantsDate()) askDate();
-    }
+    if (isOpen(context)) offerClaude();
   }
 }
 
@@ -574,9 +658,10 @@ async function suggest() {
     const added = keys.filter((key) => !form[key].value && product[key]);
     for (const key of added) form[key].value = context.prefill[key] = product[key];
     context.seen = true;
-    askUnit(product.unit);
+    drawName();
+    useUnit(product.unit);
     note.hidden = !added.length;
-    note.textContent = fill(gettext("Added by the AI: %(list)s"), { list: added.map((key) => `${labels[key]} ${product[key]}`).join(" · ") });
+    note.textContent = fill(gettext("Added by the AI: %(list)s"), { list: added.map((key) => labels[key]).join(", ") });
   } catch (error) {
     if (open()) note.textContent = `${sentence(error.message)} ${gettext("You can store it anyway.")}`;
   }
@@ -598,36 +683,31 @@ function foundDate(date, before) {
   if (field.value !== before || (before && before !== date)) sayDate(fill(gettext("In the photo it says %(date)s."), { date: dateText(date) }));
   else {
     field.value = date;
-    $("date-ask").hidden = true;
+    drawDate();
     sayDate(fill(gettext("Read from the photo: %(date)s. Please compare it with the package, then save."), { date: dateText(date) }));
   }
 }
 
-async function readDate(file) {
+async function readDate({ large }) {
   const context = editing, before = $("f-use-by").value, say = sayDate;
   say(...waiting(gettext("The AI is reading the date …")));
   $("date-note").scrollIntoView({ block: "center" });
-  $("date-photo-label").hidden = true;
+  context.looking = true;
+  offerClaude();
   try {
-    const { large } = await shrinkPhoto(file);
     const { date } = await askClaude("date", { photo: large });
     if (!isOpen(context)) return;
-    context.dateless = date ? 0 : 1;
     if (!date) say(gettext("No date could be read. Go closer and try again, or enter it yourself."));
     else foundDate(date, before);
   } catch (error) {
     if (isOpen(context)) say(error.message);
   } finally {
+    context.looking = false;
     await refresh();
     if (isOpen(context)) offerClaude();
   }
 }
 
-onPhoto("claude-photo", photographed);
-onPhoto("date-photo", (file) => (editing.first ? secondPhoto(file) : readDate(file)));
-onPhoto("scan-claude", (file) => { closeScan(); openEditor({}); photographed(file); });
-$("second-yes").onclick = () => $("date-photo").click();
-$("second-no").onclick = () => recognize(editing.first);
 onPhoto("own-photo", async (file) => {
   const context = editing;
   $("editor-error").textContent = "";
@@ -645,6 +725,7 @@ $("editor-image").onclick = () => {
   openDialog($("viewer"));
 };
 $("viewer").querySelector("img").onclick = () => closeDialog($("viewer"));
+$("photo-other").onclick = () => $("own-photo").click();
 $("photo-remove").onclick = () => { Object.assign(editing, { photo: "", noPhoto: true }); showImage(""); };
 
 // ---------- Scanning ----------
@@ -672,8 +753,12 @@ function showScanTarget() {
     closeScan();
     openEditor({ favorite, code: favorite.code });
   } })));
+  showPlace($("scan-place"), storeArea, roundShelf);
   shelfChips($("scan-shelves"), storeArea, roundShelf, (name) => { roundShelf = name; showScanTarget(); });
 }
+
+// Favorites, the number and typing it in. Without a camera they are needed right away.
+const showOther = (open) => unfold("scan-no-code", "scan-other", open);
 
 async function openScan(which, then = null) {
   mode = which;
@@ -685,14 +770,14 @@ async function openScan(which, then = null) {
   $("scan-title").textContent = { in: gettext("Store"), out: gettext("Take out"), move: gettext("Move"), shelf: gettext("Scan compartment"), label: gettext("Scan label") }[mode];
   $("scan-close").textContent = mode === "in" && inRound ? gettext("Done") : gettext("Close");
   $("scan-done").hidden = !(mode === "in" && inRound);
-  $("scan-target").hidden = $("scan-no-code").hidden = mode !== "in";
+  $("scan-target").hidden = $("scan-ways").hidden = $("scan-type").hidden = mode !== "in";
   $("scan-no-label").hidden = mode !== "label";
-  $("scan-claude-label").hidden = mode !== "in" || !state.claude.left;
-  $("scan-claude-note").hidden = mode !== "in" || !state.claude.enabled;
-  $("scan-claude-note").className = state.claude.left ? "muted" : "message signal";
-  $("scan-claude-note").textContent = state.claude.left
-    ? `${gettext("“Photo with AI” also works for unpacked things.")} ${page.remote ? gettext("The photo is sent to an AI service.") : gettext("The photo stays at home.")}` : limitText();
+  $("scan-claude").hidden = !state.claude.left;
+  $("scan-limit").hidden = mode !== "in" || !state.claude.enabled || state.claude.left > 0;
+  $("scan-limit").textContent = limitText();
   $("scan-photo-label").hidden = $("torch").hidden = true;
+  unfold("scan-place", "scan-where", false);
+  showOther(mode !== "in");
   $("camera").hidden = false;
   $("scan-input").value = "";
   showScanTarget();
@@ -701,11 +786,7 @@ async function openScan(which, then = null) {
   try {
     const track = await scanner.start();
     if (!track) return;
-    if (track.getCapabilities?.().torch) {
-      let on = false;
-      $("torch").hidden = false;
-      $("torch").onclick = () => track.applyConstraints({ advanced: [{ torch: (on = !on) }] }).catch(() => {});
-    }
+    offerLight(track, $("torch"));
     const start = {
       in: gettext("Hold a barcode or compartment code in the frame"),
       move: gettext("What should move? Hold its barcode, label or compartment code in the frame"),
@@ -718,6 +799,7 @@ async function openScan(which, then = null) {
   } catch (error) {
     $("camera").hidden = true;
     $("scan-photo-label").hidden = false;
+    showOther(true);
     say(!navigator.mediaDevices ? gettext("The live camera needs an address with https://. You can photograph the barcode instead.")
       : error.name === "NotAllowedError" ? gettext("The camera is blocked for this page. Allow it in the browser settings or photograph the barcode.")
       : gettext("No camera available. Photograph the barcode or type in the number."));
@@ -735,15 +817,12 @@ function closeScan() {
   if ($("scan").open) closeDialog($("scan"));
 }
 
-function nextRound(text, share = "") {
+function nextRound(text) {
   inRound = true;
   scanner.rest();
-  $("scan-done").firstElementChild.textContent = text;
-  $("scan-share").hidden = !share;
-  $("scan-share-link").href = `${page.offer}${encodeURIComponent(share)}/`;
+  $("scan-done").textContent = text;
   openScan("in");
 }
-$("scan-share-no").onclick = () => { $("scan-share").hidden = true; };
 
 async function handleCode(code) {
   if (busy || !code.trim()) return;
@@ -773,7 +852,8 @@ async function handleCode(code) {
   if (mode === "out") return pickPlace(result);
   if (mode === "move") return result.items.length === 1 ? openMove(result.items[0]) : pick(result);
   if (result.own && result.items.length) return pick(result, gettext("This label is still in use."));
-  openEditor({ product: result.product, code: result.code, hint: storeHint(result), ask: photoQuestion(result) });
+  openEditor({ product: result.product, code: result.code, hint: storeHint(result),
+    shoot: !result.product && !result.own && state.claude.left > 0 });
   if (state.claude.left && state.claude.on_store && result.product && !result.own && !result.product.asked) suggest();
 }
 
@@ -797,28 +877,13 @@ function foundShelf(result) {
 }
 
 function storeHint({ own, product, lookup, items }) {
-  if (!product && !own) return ""; // the question about a photo says it
+  if (!product && !own) {
+    const reason = { missing: gettext("Open Food Facts does not know this barcode."), failed: gettext("Open Food Facts did not answer.") }[lookup] || gettext("This barcode is new.");
+    return state.claude.left ? reason : `${reason} ${gettext("Enter the name once, the next scan will know it.")}`;
+  }
   if (items.length) return fill(gettext("Already in stock: %(amount)s."), { amount: items.map((item) => amountText(item.quantity, item.unit)).join(", ") });
   if (lookup === "found") return product.image ? gettext("Name and picture: Open Food Facts. Please check briefly.") : gettext("Name: Open Food Facts. Please check briefly.");
   return "";
-}
-
-// What to ask after a scan when something is missing. Saving works without an answer.
-function photoQuestion({ own, product, lookup }) {
-  if (!product && !own) {
-    const reason = { missing: gettext("Open Food Facts does not know this barcode."), failed: gettext("Open Food Facts did not answer.") }[lookup] || gettext("This barcode is new.");
-    if (state.claude.left) {
-      return { input: "claude-photo", yes: gettext("Photo with AI"), no: gettext("Type it in"),
-        text: `${reason} ${gettext("Do you want to use the AI? Take a photo of the product, and the rest is filled in.")}` };
-    }
-    return { input: "own-photo", no: gettext("No photo"), setup: !state.claude.enabled,
-      text: [reason, state.claude.enabled ? limitText() : gettext("No AI is set up that could recognise it."),
-        gettext("Enter the name once, the next scan will know it. Do you want to take a picture for the list?")].join(" ") };
-  }
-  if (lookup === "found" && !product.image) {
-    return { input: "own-photo", no: gettext("No photo"), text: gettext("Open Food Facts has no picture of it. Do you want to take one?") };
-  }
-  return null;
 }
 
 // The same product in several places: ask where it was taken from.
@@ -861,11 +926,19 @@ function pick(result, hint = "", title = "") {
 
 $("scan").addEventListener("close", () => scanner.stop());
 $("scan-close").onclick = () => {
-  if (mode === "in") endRound();
+  const shares = [...roundShares];
   closeScan();
+  if (mode !== "in") return;
+  endRound();
+  if (shares.length) offerSharing(shares);
 };
 $("scan-form").onsubmit = (event) => { event.preventDefault(); handleCode($("scan-input").value); };
-$("scan-no-code").onclick = () => { closeScan(); openEditor({}); };
+$("scan-no-code").onclick = () => {
+  showOther($("scan-other").hidden);
+  if (!$("scan-other").hidden) $("scan-form").scrollIntoView({ block: "nearest" });
+};
+$("scan-type").onclick = () => { closeScan(); openEditor({}); };
+$("scan-claude").onclick = () => { closeScan(); openEditor({ shoot: true }); };
 $("scan-no-label").onclick = () => { closeScan(); setLabel(""); save(); };
 $("scan-photo").onchange = async (event) => {
   const [file] = event.target.files;
@@ -879,10 +952,22 @@ $("scan-photo").onchange = async (event) => {
 
 // The camera has been looking for a while without finding a barcode.
 const unreadable = () => (state.claude.left
-  ? gettext("No barcode recognised. Do you want to use the AI? Tap “Photo with AI”. Or type in the number.")
-  : gettext("No barcode recognised. Go closer, look for more light or type in the number."));
+  ? gettext("No barcode recognised. Do you want to use the AI? Tap “Photo with AI”. Or type in the number under “Without barcode”.")
+  : gettext("No barcode recognised. Go closer, look for more light or type in the number under “Without barcode”."));
+
+// Asked once for everything that was stored in a row.
+function offerSharing(shares) {
+  const path = shares.length === 1 ? `${encodeURIComponent(shares[0][0])}/` : "";
+  $("picker-title").textContent = gettext("Add to Open Food Facts?");
+  $("picker-hint").textContent = fill(gettext("Not known there yet: %(names)s."), { names: shares.map(([, name]) => name).join(", ") });
+  $("picker-list").replaceChildren();
+  $("picker-actions").replaceChildren(el("a", { className: "button primary wide", href: page.offer + path, textContent: gettext("Look and send") }),
+    el("button", { type: "button", className: "wide", textContent: gettext("Not now"), onclick: () => closeDialog($("picker")) }));
+  openDialog($("picker"));
+}
 
 function endRound() {
+  roundShares = new Map();
   inRound = false;
   askAge = false;
   roundShelf = "";

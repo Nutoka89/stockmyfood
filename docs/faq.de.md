@@ -18,7 +18,7 @@ Dort sagt dir das Datum, was zuerst wegmuss. Fehlt es beim Speichern, kannst du 
 
 ### Warum findet die KI auf meinem Foto kein Datum?
 
-Oft steht es auf der Rückseite, am Deckel oder ist nur schwach aufgedruckt. Ist eine Ziffer nicht sicher zu lesen, soll die KI lieber kein Datum nennen als ein falsches. Nach dem Produktfoto bietet die App ein zweites nur fürs Datum an, beide zusammen sind nur eine Anfrage. Geh ganz nah ans Datum oder trag es von Hand ein. Vergleich ein gelesenes Datum vor dem Speichern immer mit der Packung.
+Oft steht es auf der Rückseite, am Deckel oder ist nur schwach aufgedruckt. Ist eine Ziffer nicht sicher zu lesen, soll die KI lieber kein Datum nennen als ein falsches. Nach der Vorderseite fotografierst du deshalb gleich das Datum, beide Fotos zusammen sind nur eine Anfrage. Geh ganz nah ans Datum oder trag es von Hand ein. Vergleich ein gelesenes Datum vor dem Speichern immer mit der Packung.
 
 ### Steht das Datum nicht im Barcode?
 
@@ -68,7 +68,7 @@ Dann trägst du den Namen einmal ein oder lässt die KI das Produkt auf einem Fo
 
 ### Wie lagere ich Selbstgekochtes ein?
 
-Beim Scannen auf „Ohne Barcode“ tippen, Namen eintragen, speichern. Wer seine Dosen auseinanderhalten will, druckt vorab Etiketten mit QR-Codes und klebt sie auf. Zum Entnehmen scannst du dann einfach das Etikett.
+Beim Scannen auf „Ohne Barcode“ und „Selbst eintragen“ tippen, Namen eingeben, speichern. Wer seine Dosen auseinanderhalten will, druckt vorab Etiketten mit QR-Codes und klebt sie auf. Zum Entnehmen scannst du dann einfach das Etikett.
 
 ### Ich habe etwas versehentlich entnommen. Was nun?
 

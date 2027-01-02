@@ -15,12 +15,14 @@ Oben wählst du den Lagerort. „Zuerst verbrauchen“ zeigt nur, was bald wegmu
 
 ## Einlagern
 
-1. Barcode scannen. Kennt dein Haushalt das Produkt schon, gelten eure eigenen Angaben. Sonst fragt die App bei Open Food Facts nach.
-2. Ist es dort bekannt, stehen Name und Bild gleich da. Mit KI kommen Marke, Kategorie und Tags dazu, das lässt sich unter „KI-Konto“ abschalten. Fehlt das Bild, fragt die App, ob du eins aufnehmen möchtest.
-3. Kennt Open Food Facts den Barcode nicht oder antwortet es nicht, fragt die App, ob du die KI verwenden möchtest. Sie erkennt das Produkt auf einem Foto und füllt den Rest aus. Ist keine KI eingerichtet oder das Tageslimit erreicht, sagt die App das, und du trägst den Namen einmal von Hand ein. Lässt sich ein Barcode nicht lesen, weist die App nach zehn Sekunden auf das Foto mit der KI hin.
-4. Nach dem Speichern fragt die App, ob du ein dort unbekanntes Produkt bei Open Food Facts ergänzen möchtest, wenn das Teilen eingeschaltet ist.
+1. Barcode scannen. Über dem Kamerabild steht, wohin es kommt, „Ändern“ wechselt Lagerort und Fach. Kennt dein Haushalt das Produkt schon, gelten eure eigenen Angaben. Sonst fragt die App bei Open Food Facts nach.
+2. Kennt Open Food Facts den Barcode nicht, öffnet sich gleich die Foto-Ansicht für die KI. Du fotografierst die Vorderseite und danach das Haltbarkeitsdatum, den Rest füllt die KI aus. Gesendet wird erst, wenn beide Fotos gemacht sind oder du auf „Ohne Datumsfoto“ tippst. „Selbst eintragen“ geht ohne KI. Ist keine eingerichtet oder das Tageslimit erreicht, trägst du den Namen einmal von Hand ein.
+3. Kurz prüfen: Name, Menge, Haltbarkeit und Ort. Ein Tipp auf den Namen ändert ihn. Alles andere, etwa Marke, Kategorie, Einlagerdatum, Mindestbestand und Notiz, steht unter „Weitere Angaben“. Fehlt ein Bild, tippst du auf das Kamerasymbol.
+4. „Speichern und weiter scannen“ öffnet gleich wieder die Kamera. „Fertig“ beendet die Runde. Ist das Teilen eingeschaltet, fragt die App dann einmal, ob du neue Produkte bei Open Food Facts ergänzen möchtest.
 
-Speichern geht immer, auch ohne eine dieser Fragen zu beantworten. Nur wenn die [Haltbarkeit fehlt](#vorausgewählte-verpackungsart), will die App eine Antwort, und die darf „Ohne Datum einlagern“ heißen. Selbstgemachtes und Loses lagerst du über „Ohne Barcode“ ein. Wer mag, klebt ein vorab gedrucktes Etikett darauf und scannt es dabei. Von selbst vergibt die App keine Nummer.
+Nach einem Scan ergänzt die KI Marke, Kategorie und Tags, das lässt sich unter „KI-Konto“ abschalten. Lässt sich ein Barcode nicht lesen, weist die App nach zehn Sekunden auf das Foto mit der KI hin. Ohne https gibt es kein Live-Bild, dann machst du dieselben Fotos mit der Kamera-App.
+
+Fehlt die [Haltbarkeit](#vorausgewählte-verpackungsart), will die App beim Speichern eine Antwort, und die darf „Ohne“ heißen. Favoriten, die Nummer unter dem Strichcode, Selbstgemachtes und Loses findest du beim Scannen unter „Ohne Barcode“. Wer mag, klebt ein vorab gedrucktes Etikett darauf und scannt es dabei. Von selbst vergibt die App keine Nummer.
 
 ## KI
 
@@ -33,7 +35,7 @@ Freiwillig. Ein Besitzer öffnet „Mehr“, „Verwalten und Einstellungen“, 
 Sie
 
 - erkennt Produkte auf Fotos und schlägt Name, Marke, Kategorie und Schlagwörter vor,
-- liest das Ablaufdatum gleich vom Produktfoto oder von einem eigenen Foto ab. Steht es auf der Rückseite oder am Deckel, machst du gleich ein zweites Foto davon, beide zusammen sind nur eine Anfrage. Du vergleichst das Datum mit der Packung und speicherst es dann. Findet die KI keins, sagt die App das und bietet noch ein Foto an, das als weitere Anfrage zählt. Fehlt es beim Speichern immer noch, fragt sie noch einmal nach,
+- liest das Ablaufdatum gleich vom Produktfoto oder von einem eigenen Foto ab. Steht es auf der Rückseite oder am Deckel, machst du gleich danach ein Foto davon, beide zusammen sind nur eine Anfrage. Du vergleichst das Datum mit der Packung und speicherst es dann. Findet die KI keins, sagt die App das und bietet noch ein Foto an, das als weitere Anfrage zählt. Fehlt es beim Speichern immer noch, fragt sie noch einmal nach,
 - ergänzt fehlende Angaben nach einem Scan (abschaltbar) oder für den ganzen Vorrat,
 - schlägt Rezepte vor, passend zu dem, was zuerst verbraucht werden sollte,
 - zeichnet Symbole für Lagerorte.
@@ -78,9 +80,9 @@ Die Erinnerung gibt es nur, wenn auf dem Server ein [Mailserver eingetragen](ins
 
 ## Vorausgewählte Verpackungsart
 
-Neue Produkte beginnen mit der Verpackungsart, die du zuletzt gewählt hast. Lagerst du fast immer Beutel ein, stellst du unter „Mehr“, „Verwalten und Einstellungen“, „Dieses Gerät“ die „Verpackungsart beim Einlagern“ auf „Beutel“. Das gilt für dieses Gerät, mit und ohne Anmeldung. Ist ein Produkt schon bekannt, bleibt seine eigene Verpackungsart.
+Neue Produkte beginnen mit der Verpackungsart, die du zuletzt gewählt hast. Lagerst du fast immer Beutel ein, stellst du unter „Mehr“, „Verwalten und Einstellungen“, „Dieses Gerät“ die „Verpackungsart beim Einlagern“ auf „Beutel“. Das gilt für dieses Gerät, mit und ohne Anmeldung. Ist ein Produkt schon bekannt, bleibt seine eigene Verpackungsart. Bei neuen Produkten trägt die KI ein, was sie erkennt, außer du hast hier eine feste Art gewählt.
 
-Fehlt beim Speichern die Haltbarkeit, fragt die App nach: eintragen, mit der KI vom Foto lesen oder ohne Datum einlagern. Bei Gefrorenem fragt sie am Anfang nicht, bei Selbstgemachtem mit Etikett nie, dort zählt der Tag des Einlagerns. Unter „Nach fehlender Haltbarkeit fragen“ stellst du das für dieses Gerät um oder ab.
+Fehlt beim Speichern die Haltbarkeit, wird das Feld orange: Datum eintragen, mit der KI vom Foto lesen oder ohne Datum einlagern. Bei Gefrorenem fragt sie am Anfang nicht, bei Selbstgemachtem mit Etikett nie, dort zählt der Tag des Einlagerns. Unter „Nach fehlender Haltbarkeit fragen“ stellst du das für dieses Gerät um oder ab.
 
 ## Gegessen oder weggeworfen
 

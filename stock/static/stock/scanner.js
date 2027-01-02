@@ -1,12 +1,53 @@
 "use strict";
-// Reads codes from the camera, or from a photo where the camera is not available.
-class Scanner {
-  constructor({ video, wasm, onCode, onRepeat }) {
+class Camera {
+  constructor(video) {
     this.video = video;
-    this.onCode = onCode;
-    this.onRepeat = onRepeat;
     this.run = 0;
     this.stream = null;
+  }
+
+  stop() {
+    this.run++;
+    if (this.stream) this.stream.getTracks().forEach((track) => track.stop());
+    this.stream = null;
+    this.video.srcObject = null;
+  }
+
+  // Resolves with the video track, or null if it was stopped in the meantime.
+  async start(width = 1280, height = 720) {
+    this.stop();
+    const run = this.run;
+    if (!navigator.mediaDevices) throw new Error("insecure");
+    const stream = await navigator.mediaDevices.getUserMedia({
+      video: { facingMode: { ideal: "environment" }, width: { ideal: width }, height: { ideal: height } },
+    });
+    if (run !== this.run) {
+      stream.getTracks().forEach((track) => track.stop());
+      return null;
+    }
+    this.stream = stream;
+    this.video.srcObject = stream;
+    await this.video.play();
+    return stream.getVideoTracks()[0];
+  }
+
+  // Only what is visible on the screen, the video covers its box and sticks out.
+  photo() {
+    const { videoWidth, videoHeight, clientWidth, clientHeight } = this.video;
+    const scale = Math.max(clientWidth / videoWidth, clientHeight / videoHeight);
+    const width = Math.round(clientWidth / scale), height = Math.round(clientHeight / scale);
+    const canvas = Object.assign(document.createElement("canvas"), { width, height });
+    canvas.getContext("2d").drawImage(this.video, (videoWidth - width) / 2, (videoHeight - height) / 2, width, height, 0, 0, width, height);
+    return new Promise((resolve) => canvas.toBlob(resolve, "image/jpeg", 0.95));
+  }
+}
+
+// Reads codes from the camera, or from a photo where the camera is not available.
+class Scanner extends Camera {
+  constructor({ video, wasm, onCode, onRepeat }) {
+    super(video);
+    this.onCode = onCode;
+    this.onRepeat = onRepeat;
     this.read = new Set(); // read since the last round
     this.resting = new Set(); // just stored, may still lie in front of the camera
     this.restingSeen = 0;
@@ -33,30 +74,10 @@ class Scanner {
     this.read.clear();
   }
 
-  stop() {
-    this.run++;
-    if (this.stream) this.stream.getTracks().forEach((track) => track.stop());
-    this.stream = null;
-    this.video.srcObject = null;
-  }
-
-  // Resolves with the video track, or null if it was stopped in the meantime.
   async start() {
-    this.stop();
-    const run = this.run;
-    if (!navigator.mediaDevices) throw new Error("insecure");
-    const stream = await navigator.mediaDevices.getUserMedia({
-      video: { facingMode: { ideal: "environment" }, width: { ideal: 1280 }, height: { ideal: 720 } },
-    });
-    if (run !== this.run) {
-      stream.getTracks().forEach((track) => track.stop());
-      return null;
-    }
-    this.stream = stream;
-    this.video.srcObject = stream;
-    await this.video.play();
+    const track = await super.start();
     this.restingSeen = Date.now();
-    return stream.getVideoTracks()[0];
+    return track;
   }
 
   async loop() {

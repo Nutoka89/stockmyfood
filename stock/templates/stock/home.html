@@ -30,24 +30,25 @@
 {% block dialogs %}
 <dialog id="scan" aria-labelledby="scan-title" data-wasm="{% static 'stock/vendor/zxing-reader-3.1.9.wasm' %}">
 <div class="top"><div class="bar"><h2 id="scan-title"></h2><button type="button" class="plain" id="scan-close"></button></div></div>
-<div id="scan-done" class="message" role="status" hidden><span></span>
-<div id="scan-share" hidden><p>{% translate "Open Food Facts does not know it yet. Do you want to add it there?" %}</p>
-<div class="pair"><a class="button" id="scan-share-link">{% translate "Look and send" %}</a><button type="button" id="scan-share-no">{% translate "Not now" %}</button></div></div></div>
+<p id="scan-done" class="message" role="status" hidden></p>
 <div id="scan-target">
-<div class="areas" id="scan-areas" role="group" aria-label="{% translate 'Storage place' %}"></div>
+<button type="button" class="place" id="scan-place" aria-expanded="false"><span></span><b>{% translate "Change" %}</b></button>
+<div id="scan-where" hidden><div class="areas" id="scan-areas" role="group" aria-label="{% translate 'Storage place' %}"></div>
 <div id="scan-shelf-box"><strong id="scan-shelf-label">{% translate "Compartment (optional)" %}</strong>
-<div class="chips" id="scan-shelves" role="group" aria-labelledby="scan-shelf-label"></div></div>
+<div class="chips" id="scan-shelves" role="group" aria-labelledby="scan-shelf-label"></div></div></div>
 </div>
-<div id="camera"><video id="video" playsinline muted></video><div id="frame"></div><button type="button" id="torch" hidden>{% translate "Light" %}</button></div>
-<p id="scan-message" role="status"></p>
-<div id="scan-favorites"><strong id="favorites-title">{% translate "Favorites" %}</strong>
-<div class="chips" id="favorites" role="group" aria-labelledby="favorites-title"></div></div>
+<div class="finder"><p id="scan-message" role="status"></p>
+<div id="camera"><video id="video" playsinline muted></video><div id="frame"></div><button type="button" class="torch" id="torch" hidden>{% translate "Light" %}</button></div></div>
 <label class="button wide" id="scan-photo-label" hidden>{% translate "Photograph the barcode" %}<input id="scan-photo" class="file" type="file" accept="image/*" capture="environment"></label>
 <button type="button" class="wide" id="scan-no-label" hidden>{% translate "Save without a label" %}</button>
-<label class="button primary wide" id="scan-claude-label" hidden>{% translate "Photo with AI" %}<input id="scan-claude" class="file" type="file" accept="image/*" capture="environment"></label>
-<button type="button" class="wide" id="scan-no-code">{% translate "Without barcode" %}</button>
-<p class="muted" id="scan-claude-note" hidden></p>
+<p class="message signal" id="scan-limit" hidden></p>
+<div class="pair" id="scan-ways"><button type="button" id="scan-claude">{% translate "Photo with AI" %}</button><button type="button" id="scan-no-code" aria-expanded="false">{% translate "Without barcode" %}</button></div>
+<div id="scan-other">
+<div id="scan-favorites"><strong id="favorites-title">{% translate "Favorites" %}</strong>
+<div class="chips" id="favorites" role="group" aria-labelledby="favorites-title"></div></div>
+<button type="button" class="primary wide" id="scan-type">{% translate "Type it in" %}</button>
 <form id="scan-form" class="inline"><input id="scan-input" placeholder="{% translate 'Number below the code' %}" aria-label="{% translate 'Number below the code' %}" autocomplete="off" autocapitalize="characters"><button>{% translate "Next" %}</button></form>
+</div>
 </dialog>
 
 <dialog id="view" aria-labelledby="view-title">
@@ -74,39 +75,44 @@
 
 <dialog id="editor" aria-labelledby="editor-title">
 <form id="editor-form" novalidate>
-<div class="top"><div class="bar"><button type="button" class="plain" data-close>{% translate "Cancel" %}</button><h2 id="editor-title"></h2><button class="primary" id="editor-save">{% translate "Save" %}</button></div>
-<p class="error" id="editor-error" role="alert"></p></div>
-<p class="message" id="editor-hint" role="status" hidden></p>
-<div class="message" id="second-ask" role="status" hidden><p>{% translate "Is the best-before date somewhere else, for example on the back or on the lid? Then take a second photo of it right away." %}</p><div class="pair"><button type="button" class="primary" id="second-yes">{% translate "Photo of the date" %}</button><button type="button" id="second-no">{% translate "No second photo" %}</button></div><p class="muted" id="second-cost">{% translate "Both photos together are only one AI request." %}</p></div>
-<div class="message" id="date-ask" role="alert" hidden><p></p><div class="pair"><button type="button" class="primary" id="date-type">{% translate "Enter it" %}</button><button type="button" id="date-read"></button></div><button type="button" class="wide" id="date-none"></button><p class="muted" id="date-cost"></p></div>
-<div class="message" id="photo-ask" role="status" hidden><p></p><div class="pair"><button type="button" class="primary" id="photo-yes">{% translate "Take a photo" %}</button><button type="button" id="photo-no"></button></div>{% if may_set_up_ai %}<a class="plain" id="photo-setup" href="{% url 'ai' %}">{% translate "Set up an AI" %}</a>{% endif %}</div>
-<p class="muted" id="claude-note" role="status" hidden></p>
-<div class="areas" id="editor-areas" role="group" aria-label="{% translate 'Storage place' %}"></div>
-<div class="pair" id="editor-actions"><button type="button" id="editor-part">{% translate "Take a part" %}</button><button type="button" id="editor-move">{% translate "Move" %}</button></div>
+<div class="top"><div class="bar"><h2 id="editor-title"></h2><button type="button" class="plain" data-close>{% translate "Cancel" %}</button></div></div>
+<div id="product">
 <button type="button" id="editor-image" aria-label="{% translate 'Enlarge the picture' %}" hidden><img alt="{% translate 'Picture of the product' %}"></button>
-<div class="photos" id="photos"><label class="button" id="claude-photo-label" hidden>{% translate "Photo with AI" %}<input id="claude-photo" class="file" type="file" accept="image/*" capture="environment"></label>
-<label class="button"><span id="own-photo-text"></span><input id="own-photo" class="file" type="file" accept="image/*" capture="environment"></label>
-<button type="button" class="plain" id="photo-remove">{% translate "Remove photo" %}</button></div>
+<label class="button" id="picture-add"><svg class="symbol" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3.500l1.500-2.500h6L16.500 8H20v11H4ZM12 10a3.200 3.200 0 1 0 0 6.400a3.200 3.200 0 1 0 0-6.400"/></svg><span>{% translate "Take a photo" %}</span><input id="own-photo" class="file" type="file" accept="image/*" capture="environment"></label>
+<button type="button" id="product-name"><span><strong></strong><small></small></span><svg class="symbol" viewBox="0 0 24 24" role="img" aria-label="{% translate 'Change the name' %}"><path d="M5 19l.800-3.800L16 5l3 3L8.800 18.200ZM13.800 7.200l3 3"/></svg></button>
+<div id="name-box"><label for="f-name">{% translate "Name" %}</label><input id="f-name" name="name" maxlength="120" autocomplete="off"></div>
+</div>
+<p id="editor-hint" role="status" hidden></p>
+{% if may_set_up_ai %}<a class="plain" id="photo-setup" href="{% url 'ai' %}" hidden>{% translate "Set up an AI" %}</a>{% endif %}
+<p class="muted" id="claude-note" role="status" hidden></p>
+<button type="button" class="primary wide" id="top-photo" hidden>{% translate "Photo with AI" %}</button>
 <p class="message signal" id="claude-limit" hidden></p>
-<div class="field"><label for="f-name">{% translate "Name" %}</label><input id="f-name" name="name" maxlength="120" autocomplete="off"></div>
-<div class="field" id="label-box"><strong id="label-title">{% translate "Own label" %}</strong>
+<div class="pair" id="editor-actions"><button type="button" id="editor-part">{% translate "Take a part" %}</button><button type="button" id="editor-move">{% translate "Move" %}</button></div>
+<div class="part"><label for="f-quantity">{% translate "Amount" %}</label>
+<div class="stepper"><button type="button" data-step="-1" aria-label="{% translate 'Less' %}">−</button><input id="f-quantity" name="quantity" inputmode="decimal" autocomplete="off"><button type="button" data-step="1" aria-label="{% translate 'More of it' %}">+</button>
+<select name="unit" aria-label="{% translate 'Unit' %}">{% for unit in units %}<option value="{{ unit.value }}">{{ unit.label }}</option>{% endfor %}</select></div></div>
+<div class="part" id="date-box"><div class="line"><label for="f-use-by">{% translate "Best before" %}</label><span class="muted" id="date-state"></span></div>
+<p id="date-note" role="status" hidden></p>
+<p id="date-ask" role="alert" hidden></p>
+<input id="f-use-by" name="use_by" type="date" hidden>
+<div class="answers"><button type="button" id="date-type">{% translate "Date" %}</button><button type="button" id="date-read" hidden>{% translate "Photo" %}</button><button type="button" id="date-none">{% translate "Without" %}</button></div></div>
+<div id="stored-front"></div>
+<div class="part" id="place-box"><button type="button" class="place" id="editor-place" aria-expanded="false"><span></span><b>{% translate "Change" %}</b></button>
+<div id="editor-where" hidden><div class="areas" id="editor-areas" role="group" aria-label="{% translate 'Storage place' %}"></div>
+<strong id="shelf-title">{% translate "Compartment (optional)" %}</strong>
+<div class="chips" id="editor-shelves" role="group" aria-labelledby="shelf-title"></div>
+<input name="shelf" maxlength="40" autocomplete="off" aria-label="{% translate 'New compartment' %}" placeholder="{% translate 'Or type a new one' %}"></div></div>
+<div class="part" id="label-box"><strong id="label-title">{% translate "Own label" %}</strong>
 <div class="chips" role="group" aria-labelledby="label-title"><button type="button" data-label="">{% translate "None" %}</button><button type="button" data-label="scan">{% translate "Scan a label" %}</button></div>
 <div class="help">{% translate "Print the labels beforehand, under “More”, “Management and settings”, “Storage places and labels”." %}</div></div>
-<div class="field"><label for="f-quantity">{% translate "Amount" %}</label>
-<div class="stepper"><button type="button" data-step="-1" aria-label="{% translate 'Less' %}">−</button><input id="f-quantity" name="quantity" inputmode="decimal" autocomplete="off"><button type="button" data-step="1" aria-label="{% translate 'More of it' %}">+</button>
-<select name="unit" aria-label="{% translate 'Unit' %}">{% for unit in units %}<option value="{{ unit.value }}">{{ unit.label }}</option>{% endfor %}</select></div>
-<div class="message" id="unit-ask" role="status" hidden><span></span><div class="pair"><button type="button" id="unit-yes"></button><button type="button" id="unit-no"></button></div></div></div>
-<div class="field"><strong id="shelf-title">{% translate "Compartment (optional)" %}</strong>
-<div class="chips" id="editor-shelves" role="group" aria-labelledby="shelf-title"></div>
-<input name="shelf" maxlength="40" autocomplete="off" aria-label="{% translate 'New compartment' %}" placeholder="{% translate 'Or type a new one' %}"></div>
-<div class="field" id="stored-box"><div id="age-box" hidden><strong id="age-title"></strong>
+<details class="part"><summary>{% translate "More details" %}</summary>
+<div id="stored-back"><div class="field" id="stored-box"><div id="age-box" hidden><strong id="age-title"></strong>
 <div class="chips" id="ages" role="group" aria-labelledby="age-title"></div></div>
 <label for="f-stored" id="stored-label"></label><input id="f-stored" name="stored_on" type="date"><input name="age" type="hidden">
-<button type="button" class="plain" id="age-ask">{% translate "Only roughly known" %}</button></div>
-<div class="field"><label for="f-use-by">{% translate "Best before" %}</label><input id="f-use-by" name="use_by" type="date">
-<label class="button" id="date-photo-label" hidden>{% translate "Read the date from a photo" %}<input id="date-photo" class="file" type="file" accept="image/*" capture="environment"></label>
-<p class="muted" id="date-note" role="status" hidden></p></div>
-<details><summary>{% translate "More details" %}</summary>
+<button type="button" class="plain" id="age-ask">{% translate "Only roughly known" %}</button></div></div>
+<div class="photos" id="photos"><button type="button" id="claude-photo" hidden>{% translate "Photo with AI" %}</button>
+<button type="button" id="photo-other">{% translate "Other photo" %}</button>
+<button type="button" class="plain" id="photo-remove">{% translate "Remove photo" %}</button></div>
 <div class="field" id="minimum-box"><label for="f-minimum">{% translate "Always keep at least" %}</label><input id="f-minimum" name="minimum" inputmode="decimal" autocomplete="off" aria-describedby="minimum-help">
 <div class="help" id="minimum-help">{% translate "If there is less in all storage places together, it appears on the shopping list. Empty means never." %}</div></div>
 <div class="field"><label for="f-brand">{% translate "Brand" %}</label><input id="f-brand" name="brand" maxlength="80" autocomplete="off"></div>
@@ -116,7 +122,20 @@
 </details>
 <button type="button" class="wide" id="editor-favorite"></button>
 <button type="button" class="danger wide" id="editor-delete">{% translate "Delete entry" %}</button>
+<div class="bottom"><p class="error" id="editor-error" role="alert"></p><button class="primary wide" id="editor-save"></button></div>
 </form>
+</dialog>
+
+<dialog id="shoot" aria-labelledby="shoot-title">
+<div class="top"><div class="bar"><h2 id="shoot-title">{% translate "Photo with AI" %}</h2><button type="button" class="plain" id="shoot-close">{% translate "Cancel" %}</button></div></div>
+<div class="finder"><p id="shoot-message" role="status"></p>
+<div id="shoot-camera"><video id="shoot-video" playsinline muted></video><button type="button" class="torch" id="shoot-torch" hidden>{% translate "Light" %}</button></div></div>
+<div id="shutter-row"><button type="button" class="slot" id="slot-front"><i></i>{% translate "Front" %}</button>
+<button type="button" id="shutter" aria-label="{% translate 'Take the photo' %}"></button>
+<label class="button primary" id="shoot-file-label" hidden>{% translate "Take a photo" %}<input id="shoot-file" class="file" type="file" accept="image/*" capture="environment"></label>
+<button type="button" class="slot" id="slot-date"><i></i>{% translate "Date" %}</button></div>
+<p class="muted" id="shoot-note"></p>
+<div class="pair"><button type="button" id="shoot-type">{% translate "Type it in" %}</button><button type="button" class="primary" id="shoot-enough" hidden>{% translate "No photo of the date" %}</button></div>
 </dialog>
 
 <dialog id="picker" aria-labelledby="picker-title">

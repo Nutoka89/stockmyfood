@@ -15,12 +15,14 @@ Choose the storage place at the top. “Use first” shows only what should go s
 
 ## Storing
 
-1. Scan the barcode. If your household knows the product already, your own details apply. Otherwise the app asks Open Food Facts.
-2. If it is known there, name and picture are filled in right away. With an AI, brand, category and tags are added, which can be turned off under "AI account". If the picture is missing, the app asks whether you want to take one.
-3. If Open Food Facts does not know the barcode or does not answer, the app asks whether you want to use the AI. It recognises the product in a photo and fills in the rest. If no AI is set up or the daily limit is reached, the app says so, and you type in the name once. If a barcode cannot be read, the app points to the photo with the AI after ten seconds.
-4. After saving, the app asks whether you want to add a product that is unknown there to Open Food Facts, if sharing is turned on.
+1. Scan the barcode. Above the camera picture you see where it will go, "Change" switches the storage place and compartment. If your household knows the product already, your own details apply. Otherwise the app asks Open Food Facts.
+2. If Open Food Facts does not know the barcode, the photo view for the AI opens right away. Take a photo of the front, then of the best-before date, and the AI fills in the rest. Nothing is sent before both photos are taken or you tap "No photo of the date". "Type it in" works without the AI. If none is set up or the daily limit is reached, you type in the name once.
+3. Check briefly: name, amount, best-before date and place. Tap the name to change it. Everything else, such as brand, category, date of storing, minimum and note, is under "More details". If there is no picture, tap the camera symbol.
+4. "Save and scan on" opens the camera again. "Done" ends the round. If sharing is turned on, the app then asks once whether you want to add new products to Open Food Facts.
 
-You can always save without answering any of these questions. Only when the [best-before date is missing](#packaging-to-begin-with) the app wants an answer, and that may be "Store without a date". Homemade and loose food is stored with "Without barcode". If you like, put a label on it that you printed beforehand and scan it as well. The app never gives out a number by itself.
+After a scan the AI adds brand, category and tags, which can be turned off under "AI account". If a barcode cannot be read, the app points to the photo with the AI after ten seconds. Without https there is no live picture, and you take the same photos with the camera app.
+
+If the [best-before date](#packaging-to-begin-with) is missing, the app wants an answer when you save, and that may be "Without". Favorites, the number below the barcode, homemade and loose food are under "Without barcode" when scanning. If you like, put a label on it that you printed beforehand and scan it as well. The app never gives out a number by itself.
 
 ## AI
 
@@ -78,9 +80,9 @@ The reminder only exists when the server has been given a [mail server](install.
 
 ## Packaging to begin with
 
-New products start with the packaging you used last. If you nearly always store bags, set "Packaging when storing" under "More", "Management and settings", "This device" to "Bag". It counts for this device, with and without a login. Products the app already knows keep their own packaging.
+New products start with the packaging you used last. If you nearly always store bags, set "Packaging when storing" under "More", "Management and settings", "This device" to "Bag". It counts for this device, with and without a login. Products the app already knows keep their own packaging. For new ones the AI fills in what it recognises, unless you have chosen a fixed packaging here.
 
-If the best-before date is missing when you save, the app asks: enter it, let the AI read it from a photo, or store without a date. At first it does not ask about frozen food, and never about homemade food with a label, where the day of storing counts. Change or switch this off for this device under "Ask for a missing best-before date".
+If the best-before date is missing when you save, the field turns orange: enter it, let the AI read it from a photo, or store without a date. At first it does not ask about frozen food, and never about homemade food with a label, where the day of storing counts. Change or switch this off for this device under "Ask for a missing best-before date".
 
 ## Eaten or thrown away
 

@@ -18,7 +18,7 @@ There the date tells you what to use first. If it is missing when you save, you 
 
 ### Why does the AI find no date in my photo?
 
-It is often on the back or on the lid, or only faintly printed. If a digit cannot be read for certain, the AI is told to give no date rather than a wrong one. After the photo of the product, the app offers a second one just for the date, and both together are one request. Go very close to the date, or type it in. Always compare a date that was read with the package before you save.
+It is often on the back or on the lid, or only faintly printed. If a digit cannot be read for certain, the AI is told to give no date rather than a wrong one. That is why you take a photo of the date right after the front, and both photos together are one request. Go very close to the date, or type it in. Always compare a date that was read with the package before you save.
 
 ### Is the date not in the barcode?
 
@@ -68,7 +68,7 @@ Then you enter the name once, or let the AI recognise the product in a photo. Yo
 
 ### How do I store home cooking?
 
-Tap "Without barcode" when scanning, enter a name and save. To tell your boxes apart, print labels with QR codes beforehand and stick them on. To take something out, just scan its label.
+Tap "Without barcode" and "Type it in" when scanning, enter a name and save. To tell your boxes apart, print labels with QR codes beforehand and stick them on. To take something out, just scan its label.
 
 ### I took something out by mistake. What now?
 

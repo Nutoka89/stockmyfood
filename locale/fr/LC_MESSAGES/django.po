@@ -2,7 +2,7 @@
 msgid ""
 msgstr ""
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2027-01-02 11:13+0100\n"
+"POT-Creation-Date: 2027-01-02 11:35+0100\n"
 "Language: fr\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -453,7 +453,7 @@ msgstr ""
 
 #: assistant/templates/assistant/first_ai.html:8
 #: household/templates/household/done_page.html:2
-#: stock/templates/stock/home.html:55
+#: stock/templates/stock/home.html:56
 msgid "Done"
 msgstr "Terminé"
 
@@ -725,7 +725,7 @@ msgstr[1] "%(n)s demandes depuis le %(since)s, environ $%(cost)s."
 
 #: assistant/templates/assistant/settings.html:12
 #: household/templates/household/form_page.html:5
-#: log/templates/log/settings.html:7 stock/templates/stock/home.html:77
+#: log/templates/log/settings.html:7
 msgid "Save"
 msgstr "Enregistrer"
 
@@ -987,7 +987,7 @@ msgstr ""
 
 #: household/forms.py:269 household/models.py:74 household/models.py:284
 #: log/texts.py:156 stock/export.py:27 stock/models.py:63 stock/models.py:103
-#: stock/templates/stock/home.html:91
+#: stock/templates/stock/home.html:83
 msgid "Name"
 msgstr "Nom"
 
@@ -1781,7 +1781,8 @@ msgid "Remove"
 msgstr "Retirer"
 
 #: household/templates/household/member_remove.html:5
-#: stock/templates/stock/home.html:77 stock/templates/stock/home.html:129
+#: stock/templates/stock/home.html:78 stock/templates/stock/home.html:130
+#: stock/templates/stock/home.html:148
 msgid "Cancel"
 msgstr "Annuler"
 
@@ -1797,7 +1798,7 @@ msgid "Shopping list"
 msgstr "Liste de courses"
 
 #: household/templates/household/more.html:7
-#: stock/templates/stock/home.html:85
+#: stock/templates/stock/home.html:90
 msgid "Move"
 msgstr "Déplacer"
 
@@ -2776,22 +2777,22 @@ msgstr "Bilan de l’année"
 msgid "Compartments"
 msgstr "Compartiments"
 
-#: log/texts.py:155 stock/export.py:31 stock/templates/stock/home.html:95
+#: log/texts.py:155 stock/export.py:31 stock/templates/stock/home.html:91
 msgid "Amount"
 msgstr "Quantité"
 
 #: log/texts.py:157 stock/export.py:28 stock/forms.py:160
-#: stock/templates/stock/home.html:65 stock/templates/stock/home.html:112
+#: stock/templates/stock/home.html:66 stock/templates/stock/home.html:118
 msgid "Brand"
 msgstr "Marque"
 
-#: log/texts.py:158 stock/export.py:29 stock/templates/stock/home.html:66
-#: stock/templates/stock/home.html:113
+#: log/texts.py:158 stock/export.py:29 stock/templates/stock/home.html:67
+#: stock/templates/stock/home.html:119
 msgid "Category"
 msgstr "Catégorie"
 
-#: log/texts.py:159 stock/export.py:34 stock/templates/stock/home.html:57
-#: stock/templates/stock/home.html:64
+#: log/texts.py:159 stock/export.py:34 stock/templates/stock/home.html:58
+#: stock/templates/stock/home.html:65
 msgid "Compartment"
 msgstr "Compartiment"
 
@@ -2799,17 +2800,17 @@ msgstr "Compartiment"
 msgid "Stored on"
 msgstr "Rangé le"
 
-#: log/texts.py:161 stock/export.py:37 stock/templates/stock/home.html:63
-#: stock/templates/stock/home.html:106
+#: log/texts.py:161 stock/export.py:37 stock/templates/stock/home.html:64
+#: stock/templates/stock/home.html:94
 msgid "Best before"
 msgstr "À consommer avant"
 
-#: log/texts.py:162 stock/export.py:30 stock/templates/stock/home.html:67
+#: log/texts.py:162 stock/export.py:30 stock/templates/stock/home.html:68
 msgid "Tags"
 msgstr "Mots-clés"
 
-#: log/texts.py:163 stock/export.py:38 stock/templates/stock/home.html:68
-#: stock/templates/stock/home.html:115
+#: log/texts.py:163 stock/export.py:38 stock/templates/stock/home.html:69
+#: stock/templates/stock/home.html:121
 msgid "Note"
 msgstr "Note"
 
@@ -2878,12 +2879,12 @@ msgstr "Avant des modifications par l’IA"
 msgid "Before emptying"
 msgstr "Avant de vider le stock"
 
-#: stock/export.py:32 stock/templates/stock/home.html:97
+#: stock/export.py:32 stock/templates/stock/home.html:93
 msgid "Unit"
 msgstr "Unité"
 
 #: stock/export.py:33 stock/templates/stock/home.html:16
-#: stock/templates/stock/home.html:37 stock/templates/stock/home.html:84
+#: stock/templates/stock/home.html:36 stock/templates/stock/home.html:101
 #: stock/templates/stock/review.html:6
 msgid "Storage place"
 msgstr "Emplacement"
@@ -3607,116 +3608,113 @@ msgstr "Affichage et filtres"
 msgid "Choose storage places"
 msgstr "Choisir les emplacements"
 
-#: stock/templates/stock/home.html:34
-msgid "Open Food Facts does not know it yet. Do you want to add it there?"
-msgstr "Open Food Facts ne le connaît pas encore. Voulez-vous l’y ajouter ?"
+#: stock/templates/stock/home.html:35 stock/templates/stock/home.html:100
+msgid "Change"
+msgstr "Modifier"
 
-#: stock/templates/stock/home.html:35
-msgid "Look and send"
-msgstr "Voir et envoyer"
-
-#: stock/templates/stock/home.html:35 stock/templates/stock/survey.html:10
-msgid "Not now"
-msgstr "Pas maintenant"
-
-#: stock/templates/stock/home.html:38 stock/templates/stock/home.html:99
-#: stock/templates/stock/home.html:136
+#: stock/templates/stock/home.html:37 stock/templates/stock/home.html:102
+#: stock/templates/stock/home.html:155
 msgid "Compartment (optional)"
 msgstr "Compartiment (facultatif)"
 
-#: stock/templates/stock/home.html:41
+#: stock/templates/stock/home.html:41 stock/templates/stock/home.html:132
 msgid "Light"
 msgstr "Lumière"
 
-#: stock/templates/stock/home.html:43
-msgid "Favorites"
-msgstr "Favoris"
-
-#: stock/templates/stock/home.html:45
+#: stock/templates/stock/home.html:42
 msgid "Photograph the barcode"
 msgstr "Photographier le code-barres"
 
-#: stock/templates/stock/home.html:46
+#: stock/templates/stock/home.html:43
 msgid "Save without a label"
 msgstr "Enregistrer sans étiquette"
 
-#: stock/templates/stock/home.html:47 stock/templates/stock/home.html:87
+#: stock/templates/stock/home.html:45 stock/templates/stock/home.html:88
+#: stock/templates/stock/home.html:113 stock/templates/stock/home.html:130
 msgid "Photo with AI"
 msgstr "Photo avec l’IA"
 
-#: stock/templates/stock/home.html:48
+#: stock/templates/stock/home.html:45
 msgid "Without barcode"
 msgstr "Sans code-barres"
+
+#: stock/templates/stock/home.html:47
+msgid "Favorites"
+msgstr "Favoris"
+
+#: stock/templates/stock/home.html:49 stock/templates/stock/home.html:138
+msgid "Type it in"
+msgstr "Saisir soi-même"
 
 #: stock/templates/stock/home.html:50
 msgid "Number below the code"
 msgstr "Numéro sous le code"
 
-#: stock/templates/stock/home.html:56
+#: stock/templates/stock/home.html:57
 msgid "Show only"
 msgstr "Afficher seulement"
 
-#: stock/templates/stock/home.html:57
+#: stock/templates/stock/home.html:58
 msgid "Tag"
 msgstr "Mot-clé"
 
-#: stock/templates/stock/home.html:58
+#: stock/templates/stock/home.html:59
 msgid "Display"
 msgstr "Présentation"
 
-#: stock/templates/stock/home.html:58
+#: stock/templates/stock/home.html:59
 msgid "With pictures"
 msgstr "Avec images"
 
-#: stock/templates/stock/home.html:58
+#: stock/templates/stock/home.html:59
 msgid "Without pictures"
 msgstr "Sans images"
 
-#: stock/templates/stock/home.html:59
+#: stock/templates/stock/home.html:60
 msgid "Sort"
 msgstr "Trier"
 
-#: stock/templates/stock/home.html:59
+#: stock/templates/stock/home.html:60
 msgid "Newest first"
 msgstr "Les plus récents d’abord"
 
-#: stock/templates/stock/home.html:59
+#: stock/templates/stock/home.html:60
 msgid "By name"
 msgstr "Par nom"
 
-#: stock/templates/stock/home.html:59 stock/templates/stock/home.html:60
+#: stock/templates/stock/home.html:60 stock/templates/stock/home.html:61
 msgid "By category"
 msgstr "Par catégorie"
 
-#: stock/templates/stock/home.html:60
+#: stock/templates/stock/home.html:61
 msgid "Group"
 msgstr "Regrouper"
 
-#: stock/templates/stock/home.html:60
+#: stock/templates/stock/home.html:61
 msgid "By compartment"
 msgstr "Par compartiment"
 
-#: stock/templates/stock/home.html:60
+#: stock/templates/stock/home.html:61
 msgid "Do not group"
 msgstr "Ne pas regrouper"
 
-#: stock/templates/stock/home.html:61
+#: stock/templates/stock/home.html:62
 msgid "Show these details"
 msgstr "Afficher ces informations"
 
-#: stock/templates/stock/home.html:62
+#: stock/templates/stock/home.html:63
 msgid "In here since"
 msgstr "Présent depuis"
 
-#: stock/templates/stock/home.html:69
+#: stock/templates/stock/home.html:70
 msgid "Label number"
 msgstr "Numéro d’étiquette"
 
-#: stock/templates/stock/home.html:70
+#: stock/templates/stock/home.html:71
 msgid "Reset"
 msgstr "Réinitialiser"
 
-#: stock/templates/stock/home.html:71
+#: stock/templates/stock/home.html:72
 msgid ""
 "The view applies to this device only, separately for each storage place."
 msgstr ""
@@ -3724,67 +3722,71 @@ msgstr ""
 "emplacement."
 
 #: stock/templates/stock/home.html:80
-msgid ""
-"Is the best-before date somewhere else, for example on the back or on the "
-"lid? Then take a second photo of it right away."
-msgstr ""
-"La date se trouve ailleurs, par exemple au dos ou sur le couvercle ? Prenez-"
-"la tout de suite en photo."
-
-#: stock/templates/stock/home.html:80
-msgid "Photo of the date"
-msgstr "Photo de la date"
-
-#: stock/templates/stock/home.html:80
-msgid "No second photo"
-msgstr "Sans deuxième photo"
-
-#: stock/templates/stock/home.html:80
-msgid "Both photos together are only one AI request."
-msgstr "Les deux photos ne comptent que pour une seule demande IA."
-
-#: stock/templates/stock/home.html:81
-msgid "Enter it"
-msgstr "La saisir"
-
-#: stock/templates/stock/home.html:82
-msgid "Take a photo"
-msgstr "Prendre une photo"
-
-#: stock/templates/stock/home.html:82
-msgid "Set up an AI"
-msgstr "Configurer une IA"
-
-#: stock/templates/stock/home.html:85
-msgid "Take a part"
-msgstr "Prendre une partie"
-
-#: stock/templates/stock/home.html:86
 msgid "Enlarge the picture"
 msgstr "Agrandir la photo"
 
-#: stock/templates/stock/home.html:86 stock/templates/stock/home.html:143
+#: stock/templates/stock/home.html:80 stock/templates/stock/home.html:162
 #: stock/templates/stock/share.html:8
 msgid "Picture of the product"
 msgstr "Image du produit"
 
-#: stock/templates/stock/home.html:89
-msgid "Remove photo"
-msgstr "Supprimer la photo"
+#: stock/templates/stock/home.html:81 stock/templates/stock/home.html:135
+msgid "Take a photo"
+msgstr "Prendre une photo"
 
-#: stock/templates/stock/home.html:92
+#: stock/templates/stock/home.html:82
+msgid "Change the name"
+msgstr "Modifier le nom"
+
+#: stock/templates/stock/home.html:86
+msgid "Set up an AI"
+msgstr "Configurer une IA"
+
+#: stock/templates/stock/home.html:90
+msgid "Take a part"
+msgstr "Prendre une partie"
+
+#: stock/templates/stock/home.html:92 stock/templates/stock/home.html:152
+msgid "Less"
+msgstr "Moins"
+
+#: stock/templates/stock/home.html:92 stock/templates/stock/home.html:152
+msgid "More of it"
+msgstr "Plus"
+
+#: stock/templates/stock/home.html:98 stock/templates/stock/home.html:136
+msgid "Date"
+msgstr "Date"
+
+#: stock/templates/stock/home.html:98
+msgid "Photo"
+msgstr "Photo"
+
+#: stock/templates/stock/home.html:98
+msgid "Without"
+msgstr "Sans"
+
+#: stock/templates/stock/home.html:104
+msgid "New compartment"
+msgstr "Nouveau compartiment"
+
+#: stock/templates/stock/home.html:104
+msgid "Or type a new one"
+msgstr "Ou saisissez-en un nouveau"
+
+#: stock/templates/stock/home.html:105
 msgid "Own label"
 msgstr "Étiquette"
 
-#: stock/templates/stock/home.html:93
+#: stock/templates/stock/home.html:106
 msgid "None"
 msgstr "Aucune"
 
-#: stock/templates/stock/home.html:93
+#: stock/templates/stock/home.html:106
 msgid "Scan a label"
 msgstr "Scanner une étiquette"
 
-#: stock/templates/stock/home.html:94
+#: stock/templates/stock/home.html:107
 msgid ""
 "Print the labels beforehand, under “More”, “Management and settings”, "
 "“Storage places and labels”."
@@ -3792,39 +3794,27 @@ msgstr ""
 "Imprimez les étiquettes à l’avance, sous « Plus », « Gestion et réglages », "
 "« Emplacements et étiquettes »."
 
-#: stock/templates/stock/home.html:96 stock/templates/stock/home.html:133
-msgid "Less"
-msgstr "Moins"
-
-#: stock/templates/stock/home.html:96 stock/templates/stock/home.html:133
-msgid "More of it"
-msgstr "Plus"
-
-#: stock/templates/stock/home.html:101
-msgid "New compartment"
-msgstr "Nouveau compartiment"
-
-#: stock/templates/stock/home.html:101
-msgid "Or type a new one"
-msgstr "Ou saisissez-en un nouveau"
-
-#: stock/templates/stock/home.html:105
-msgid "Only roughly known"
-msgstr "Connue seulement à peu près"
-
-#: stock/templates/stock/home.html:107
-msgid "Read the date from a photo"
-msgstr "Lire la date sur une photo"
-
-#: stock/templates/stock/home.html:109
+#: stock/templates/stock/home.html:108
 msgid "More details"
 msgstr "Plus d’informations"
 
-#: stock/templates/stock/home.html:110
+#: stock/templates/stock/home.html:112
+msgid "Only roughly known"
+msgstr "Connue seulement à peu près"
+
+#: stock/templates/stock/home.html:114
+msgid "Other photo"
+msgstr "Autre photo"
+
+#: stock/templates/stock/home.html:115
+msgid "Remove photo"
+msgstr "Supprimer la photo"
+
+#: stock/templates/stock/home.html:116
 msgid "Always keep at least"
 msgstr "Toujours garder au moins"
 
-#: stock/templates/stock/home.html:111
+#: stock/templates/stock/home.html:117
 msgid ""
 "If there is less in all storage places together, it appears on the shopping "
 "list. Empty means never."
@@ -3832,27 +3822,39 @@ msgstr ""
 "S’il en reste moins dans tous les emplacements réunis, le produit apparaît "
 "sur la liste de courses. Vide signifie jamais."
 
-#: stock/templates/stock/home.html:114
+#: stock/templates/stock/home.html:120
 msgid "Tags, separated by commas"
 msgstr "Mots-clés, séparés par des virgules"
 
-#: stock/templates/stock/home.html:118
+#: stock/templates/stock/home.html:124
 msgid "Delete entry"
 msgstr "Supprimer l’entrée"
 
-#: stock/templates/stock/home.html:123 stock/templates/stock/home.html:142
+#: stock/templates/stock/home.html:133
+msgid "Front"
+msgstr "Devant"
+
+#: stock/templates/stock/home.html:134
+msgid "Take the photo"
+msgstr "Prendre la photo"
+
+#: stock/templates/stock/home.html:138
+msgid "No photo of the date"
+msgstr "Sans photo de la date"
+
+#: stock/templates/stock/home.html:142 stock/templates/stock/home.html:161
 msgid "Close"
 msgstr "Fermer"
 
-#: stock/templates/stock/home.html:134
+#: stock/templates/stock/home.html:153
 msgid "Throw away"
 msgstr "Jeter"
 
-#: stock/templates/stock/home.html:135
+#: stock/templates/stock/home.html:154
 msgid "Where to?"
 msgstr "Où le mettre ?"
 
-#: stock/templates/stock/home.html:137
+#: stock/templates/stock/home.html:156
 msgid "Scan the compartment code"
 msgstr "Scanner le code du compartiment"
 
@@ -4290,6 +4292,10 @@ msgstr ""
 #: stock/templates/stock/survey.html:9
 msgid "Start the first stocktaking"
 msgstr "Commencer le premier inventaire"
+
+#: stock/templates/stock/survey.html:10
+msgid "Not now"
+msgstr "Pas maintenant"
 
 #: stock/templates/stock/survey.html:11
 msgid "You can also start it later under “More”, “Management and settings”."

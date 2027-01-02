@@ -110,8 +110,8 @@ function nextStep() {
   const back = () => ({ text: fill(gettext("Tap “%(button)s” to go on."), { button: document.querySelector(quit).textContent }), target: quit });
   if (!done.stored) {
     if (open === "scan" && mode === "in") return { part: 1, text: gettext("This is where the camera picture appears. Hold the barcode of a product in front of it. For practice, tap the pack."), target: pack };
-    if (open === "editor" && editing.code) return { part: 1, text: gettext("Name and picture come by themselves for most products. Choose a compartment if you like, then tap “Save”."), target: "#editor-save" };
-    if (open === "editor" && !editing.item) return { part: 1, text: gettext("You can also type everything in. Enter a name and tap “Save”."), target: "#f-name" };
+    if (open === "editor" && editing.code) return { part: 1, text: gettext("Name and picture come by themselves for most products. Choose a compartment if you like, then tap “Save and scan on”."), target: "#editor-save" };
+    if (open === "editor" && !editing.item) return { part: 1, text: gettext("You can also type everything in. Enter a name and tap “Save and scan on”."), target: "#f-name" };
     if (open) return { part: 1, ...back() };
     return { part: 1, text: gettext("Here you practise with made-up stock. Your own stays as it is. You have bought peas: tap “Store” at the bottom."), target: menu("in") };
   }
